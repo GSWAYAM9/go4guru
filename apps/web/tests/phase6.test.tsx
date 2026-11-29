@@ -150,7 +150,7 @@ function makeSampleSubmission(overrides: Record<string, unknown> = {}) {
       safety_verdict: "allow",
       created_at: "2026-11-26T10:00:05Z",
     },
-    evaluation_history: [],
+    evaluation_history: [] as any[],
     created_at: "2026-11-26T10:00:00Z",
     updated_at: "2026-11-26T10:00:05Z",
     ...overrides,

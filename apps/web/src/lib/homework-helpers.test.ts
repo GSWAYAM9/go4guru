@@ -13,7 +13,7 @@ import {
   reorderPageQueue,
   SUBJECT_ERROR_TAXONOMY,
   validateHomeworkFileQueue,
-} from "./homework-helpers.ts";
+} from "./homework-helpers";
 
 test("validateHomeworkFileQueue accepts valid multi-page images and PDFs", () => {
   const result = validateHomeworkFileQueue([

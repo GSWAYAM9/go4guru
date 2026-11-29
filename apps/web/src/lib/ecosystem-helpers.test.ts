@@ -5,7 +5,7 @@ import {
   evaluateSeatQuotaHealth,
   formatConsentStatusLabel,
   sanitizeSlugInput,
-} from "./ecosystem-helpers.ts";
+} from "./ecosystem-helpers";
 
 describe("Phase 7 & 8 ecosystem pure helpers", () => {
   it("computes teacher override delta and effective percentage accurately", () => {

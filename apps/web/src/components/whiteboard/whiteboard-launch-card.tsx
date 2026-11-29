@@ -2,7 +2,11 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import type { SavedWhiteboardSession } from "@/lib/whiteboard-engine";
+import {
+  inferSubjectFromTopic,
+  type SavedWhiteboardSession,
+  type WhiteboardTeachingLanguage,
+} from "@/lib/whiteboard-engine";
 import { Go4GuruMark } from "./go4guru-mark";
 
 interface StarterChip {
@@ -25,9 +29,59 @@ interface WhiteboardLaunchCardProps {
     completedSegments: number;
     totalSegments: number;
   }>;
-  onStartTopic: (topic: string, mode: "guided_ai" | "demo_offline") => void;
+  selectedLanguage: WhiteboardTeachingLanguage;
+  onSelectLanguage: (lang: WhiteboardTeachingLanguage) => void;
+  onStartTopic: (
+    topic: string,
+    mode: "guided_ai" | "demo_offline",
+    options?: {
+      targetClass?: string;
+      subject?: string;
+      curriculum?: string;
+      difficultyLevel?: string;
+      teacherPersona?: string;
+    }
+  ) => void;
   onResumeSaved: () => void;
 }
+
+export interface TrackOption {
+  id: string;
+  label: string;
+  group: "Middle (6-8)" | "High (9-10)" | "Senior (11-12)" | "Competitive";
+  curriculum: string;
+  difficultyLevel: "easy_foundational" | "intermediate" | "senior_rigor" | "competitive_neet" | "extreme_jee";
+  badge: string;
+}
+
+export const TARGET_TRACKS: TrackOption[] = [
+  // Class 6 to 8 (Easy / Foundational)
+  { id: "Class 6", label: "Class 6", group: "Middle (6-8)", curriculum: "CBSE & NCERT", difficultyLevel: "easy_foundational", badge: "Easy / Intuitive" },
+  { id: "Class 7", label: "Class 7", group: "Middle (6-8)", curriculum: "CBSE & NCERT", difficultyLevel: "easy_foundational", badge: "Easy / Intuitive" },
+  { id: "Class 8", label: "Class 8", group: "Middle (6-8)", curriculum: "CBSE & NCERT", difficultyLevel: "easy_foundational", badge: "Foundational" },
+
+  // Class 9 & 10 (Secondary / Board Standard)
+  { id: "Class 9", label: "Class 9", group: "High (9-10)", curriculum: "CBSE & NCERT", difficultyLevel: "intermediate", badge: "High School" },
+  { id: "Class 10", label: "Class 10", group: "High (9-10)", curriculum: "CBSE & Boards", difficultyLevel: "intermediate", badge: "Board Standard" },
+
+  // Class 11 & 12 (Senior Secondary Depth)
+  { id: "Class 11", label: "Class 11", group: "Senior (11-12)", curriculum: "CBSE & State Boards", difficultyLevel: "senior_rigor", badge: "Advanced Rigor" },
+  { id: "Class 12", label: "Class 12", group: "Senior (11-12)", curriculum: "CBSE & State Boards", difficultyLevel: "senior_rigor", badge: "Board Mastery" },
+
+  // Competitive Entrance Exams (NEET, JEE)
+  { id: "NEET", label: "NEET UG", group: "Competitive", curriculum: "NEET UG Medical", difficultyLevel: "competitive_neet", badge: "Medical Entrance" },
+  { id: "JEE Main", label: "JEE Main", group: "Competitive", curriculum: "NTA JEE Main", difficultyLevel: "extreme_jee", badge: "Engineering Entrance" },
+  { id: "JEE Advanced", label: "JEE Advanced", group: "Competitive", curriculum: "IIT JEE Advanced", difficultyLevel: "extreme_jee", badge: "Extreme IIT Rigor" },
+];
+
+const SUBJECTS = ["Physics", "Mathematics", "Chemistry", "Biology"];
+
+const LANGUAGES: Array<{ id: WhiteboardTeachingLanguage; label: string }> = [
+  { id: "English", label: "English" },
+  { id: "Hindi", label: "हिन्दी (Hindi)" },
+  { id: "Tamil", label: "தமிழ் (Tamil)" },
+  { id: "Hinglish", label: "Hinglish" },
+];
 
 export function WhiteboardLaunchCard({
   studentName,
@@ -35,13 +89,19 @@ export function WhiteboardLaunchCard({
   starterTopics,
   activeSession,
   recentSessions,
+  selectedLanguage,
+  onSelectLanguage,
   onStartTopic,
   onResumeSaved,
 }: WhiteboardLaunchCardProps) {
   const [topicInput, setTopicInput] = useState(initialTopic);
+  const [selectedTrack, setSelectedTrack] = useState("Class 10");
+  const [selectedSubject, setSelectedSubject] = useState("Physics");
+  const [selectedTeacher, setSelectedTeacher] = useState("Nilaa AI");
   const [validationError, setValidationError] = useState<string | null>(null);
 
   const firstName = studentName.trim().split(/\s+/)[0] || "Learner";
+  const activeTrackObj = TARGET_TRACKS.find((t) => t.id === selectedTrack) || TARGET_TRACKS[4];
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -51,188 +111,311 @@ export function WhiteboardLaunchCard({
       return;
     }
     setValidationError(null);
-    onStartTopic(cleaned, "guided_ai");
+    const inferred = inferSubjectFromTopic(cleaned, selectedSubject);
+    const track = TARGET_TRACKS.find((t) => t.id === selectedTrack) || TARGET_TRACKS[4];
+    onStartTopic(cleaned, "guided_ai", {
+      targetClass: track.label,
+      curriculum: track.curriculum,
+      difficultyLevel: track.difficultyLevel,
+      subject: inferred,
+      teacherPersona: selectedTeacher,
+    });
+  }
+
+  function handleSelectChip(topic: string, subject: string) {
+    setTopicInput(topic);
+    setSelectedSubject(subject);
+    setValidationError(null);
+    const track = TARGET_TRACKS.find((t) => t.id === selectedTrack) || TARGET_TRACKS[4];
+    onStartTopic(topic, "guided_ai", {
+      targetClass: track.label,
+      curriculum: track.curriculum,
+      difficultyLevel: track.difficultyLevel,
+      subject,
+      teacherPersona: selectedTeacher,
+    });
   }
 
   return (
-    <div className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#FDFBF7] px-4 py-20 [background-image:radial-gradient(#D6D3CD_1.35px,transparent_1.35px)] [background-size:24px_24px]">
-      {/* Top-left floating classroom header pill */}
+    <div className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#FDFBF7] px-4 py-16 [background-image:radial-gradient(#D6D3CD_1.35px,transparent_1.35px)] [background-size:24px_24px]">
+      {/* Top Header Link */}
       <div className="fixed left-4 top-4 z-20 sm:left-6 sm:top-5">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-2.5 rounded-full border border-slate-200/90 bg-white/95 px-4 py-2 text-sm font-semibold text-[#0B104A] shadow-[0_8px_24px_-10px_rgba(11,16,74,0.18)] backdrop-blur transition hover:border-[#1D4ED8]/40 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
+          className="inline-flex items-center gap-2.5 rounded-full border border-slate-200/90 bg-white/95 px-4 py-2 text-sm font-semibold text-[#0B104A] shadow-[0_8px_24px_-10px_rgba(11,16,74,0.18)] backdrop-blur transition hover:border-[#1D4ED8]/40 hover:bg-white"
         >
-          <svg
-            className="h-4 w-4 text-slate-500"
-            viewBox="0 0 20 20"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M12.5 5L7.5 10L12.5 15"
-              stroke="currentColor"
-              strokeWidth="1.9"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+          <svg className="h-4 w-4 text-slate-500" viewBox="0 0 20 20" fill="none">
+            <path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <Go4GuruMark className="h-6 w-6" />
-          <span>Your classroom with Go4Guru</span>
+          <span>GO4GURU AI Teacher Classroom</span>
         </Link>
       </div>
 
-      {/* Main centered topic launch card */}
-      <main className="w-full max-w-[540px]">
+      {/* Main launch card */}
+      <main className="w-full max-w-[580px]">
         <section
           aria-labelledby="wb-launch-heading"
           className="rounded-3xl border border-slate-200/90 bg-white/95 p-7 shadow-[0_20px_50px_-18px_rgba(11,16,74,0.16)] backdrop-blur sm:p-9"
         >
           <div className="mb-4 flex items-center justify-between">
-            <Go4GuruMark className="h-10 w-10" />
-            <span className="rounded-full bg-[#EEF2FF] px-3 py-1 text-xs font-semibold text-[#1D4ED8]">
-              Interactive Board Studio
+            <div className="flex items-center gap-2">
+              <Go4GuruMark className="h-10 w-10" />
+              <div>
+                <div className="font-display text-base font-bold text-[#0B104A]">GO4GURU</div>
+              </div>
+            </div>
+            <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 border border-emerald-200">
+              Classes 6-12 · NEET · JEE
             </span>
           </div>
 
           <h1
             id="wb-launch-heading"
-            className="font-display text-2xl font-bold tracking-tight text-[#0B104A] sm:text-[28px]"
+            className="font-display text-2xl font-bold tracking-tight text-[#0B104A] sm:text-[27px]"
           >
-            Hi {firstName}, what shall we explore?
+            What shall we master today, {firstName}?
           </h1>
-          <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
-            Pick a topic. Go4Guru will explain it, draw diagrams and formulas on
-            the board, and check in with you along the way.
+          <p className="mt-2 text-sm text-slate-600">
+            Your realistic AI Avatar teacher writes notes, sketches diagrams, derives formulas on the whiteboard, and explains in natural voice.
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-6">
-            <label htmlFor="whiteboard-topic-input" className="sr-only">
-              Topic to explore on the whiteboard
-            </label>
-            <div className="flex flex-col gap-2.5 sm:flex-row">
-              <input
-                id="whiteboard-topic-input"
-                type="text"
-                value={topicInput}
-                onChange={(e) => {
-                  setTopicInput(e.target.value);
-                  if (validationError) setValidationError(null);
-                }}
-                placeholder="e.g. how photosynthesis works"
-                className="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-3 text-[15px] text-slate-900 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20"
-              />
-              <button
-                type="submit"
-                className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white shadow-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] ${
-                  topicInput.trim().length > 0
-                    ? "bg-[#0B104A] hover:bg-[#17217A]"
-                    : "bg-[#C2410C]/75 hover:bg-[#C2410C]"
-                }`}
-              >
-                <svg
-                  className="h-3.5 w-3.5"
-                  viewBox="0 0 16 16"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path d="M4 2.75L13.25 8L4 13.25V2.75Z" />
-                </svg>
-                <span>Start</span>
-              </button>
+          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+            {/* Exam / Curriculum Track Selector */}
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="text-xs font-bold text-slate-700">
+                  Target Curriculum &amp; Class:
+                </label>
+                <span className="text-[11px] font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-200">
+                  {activeTrackObj.badge} ({activeTrackObj.curriculum})
+                </span>
+              </div>
+
+              {/* Grouped Class & Exam Chips */}
+              <div className="space-y-2 rounded-2xl border border-slate-200 bg-slate-50/70 p-2.5">
+                {/* Middle School (6-8) */}
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 w-16">
+                    Middle:
+                  </span>
+                  {TARGET_TRACKS.filter((t) => t.group === "Middle (6-8)").map((track) => (
+                    <button
+                      key={track.id}
+                      type="button"
+                      onClick={() => setSelectedTrack(track.id)}
+                      className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                        selectedTrack === track.id
+                          ? "bg-[#0B104A] text-white shadow-sm ring-1 ring-[#0B104A]"
+                          : "bg-white text-slate-700 hover:bg-slate-200 border border-slate-200/80"
+                      }`}
+                    >
+                      {track.label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* High School (9-10) */}
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 w-16">
+                    Secondary:
+                  </span>
+                  {TARGET_TRACKS.filter((t) => t.group === "High (9-10)").map((track) => (
+                    <button
+                      key={track.id}
+                      type="button"
+                      onClick={() => setSelectedTrack(track.id)}
+                      className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                        selectedTrack === track.id
+                          ? "bg-[#0B104A] text-white shadow-sm ring-1 ring-[#0B104A]"
+                          : "bg-white text-slate-700 hover:bg-slate-200 border border-slate-200/80"
+                      }`}
+                    >
+                      {track.label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Senior Secondary (11-12) */}
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 w-16">
+                    Senior:
+                  </span>
+                  {TARGET_TRACKS.filter((t) => t.group === "Senior (11-12)").map((track) => (
+                    <button
+                      key={track.id}
+                      type="button"
+                      onClick={() => setSelectedTrack(track.id)}
+                      className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                        selectedTrack === track.id
+                          ? "bg-[#0B104A] text-white shadow-sm ring-1 ring-[#0B104A]"
+                          : "bg-white text-slate-700 hover:bg-slate-200 border border-slate-200/80"
+                      }`}
+                    >
+                      {track.label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Competitive Entrance (NEET, JEE Main, JEE Advanced) */}
+                <div className="flex items-center gap-1.5 flex-wrap pt-0.5 border-t border-slate-200/60">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 w-16">
+                    Entrance:
+                  </span>
+                  {TARGET_TRACKS.filter((t) => t.group === "Competitive").map((track) => (
+                    <button
+                      key={track.id}
+                      type="button"
+                      onClick={() => setSelectedTrack(track.id)}
+                      className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                        selectedTrack === track.id
+                          ? "bg-[#C2410C] text-white shadow-sm ring-1 ring-[#C2410C]"
+                          : "bg-amber-50/80 text-amber-900 hover:bg-amber-100 border border-amber-200"
+                      }`}
+                    >
+                      {track.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
-            {validationError ? (
-              <p
-                role="alert"
-                className="mt-2 text-xs font-medium text-[#C2410C]"
-              >
-                {validationError}
-              </p>
-            ) : null}
+
+            {/* Subject & Teaching Language Selectors */}
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-xs font-bold text-slate-700 block mb-1">
+                  Subject:
+                </label>
+                <select
+                  value={selectedSubject}
+                  onChange={(e) => setSelectedSubject(e.target.value)}
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-[#1D4ED8] focus:outline-none"
+                >
+                  {SUBJECTS.map((s) => (
+                    <option key={s} value={s}>{s}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="text-xs font-bold text-slate-700 block mb-1">
+                  Teaching Language:
+                </label>
+                <select
+                  value={selectedLanguage}
+                  onChange={(e) => onSelectLanguage(e.target.value as WhiteboardTeachingLanguage)}
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-[#1D4ED8] focus:outline-none"
+                >
+                  {LANGUAGES.map((l) => (
+                    <option key={l.id} value={l.id}>{l.label}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {/* AI Teacher Persona */}
+            <div>
+              <label className="text-xs font-bold text-slate-700 block mb-1.5">
+                AI Teacher:
+              </label>
+              <div className="rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50/80 via-blue-50/60 to-purple-50/40 p-3 shadow-xs">
+                <div className="flex items-center gap-3">
+                  <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-indigo-400 bg-slate-900 shadow-md">
+                    <img
+                      src="/avatars/nilaa-ai-portrait.jpg"
+                      alt="Nilaa AI"
+                      className="h-full w-full object-cover"
+                    />
+                    <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-emerald-500" title="Active" />
+                  </div>
+                  <div className="flex-1">
+                    <span className="text-sm font-bold text-[#0B104A]">Nilaa AI</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Topic Input Box */}
+            <div>
+              <label htmlFor="topic-input" className="text-xs font-bold text-slate-700 block mb-1">
+                Enter Chapter or Topic:
+              </label>
+              <div className="relative flex items-center">
+                <input
+                  id="topic-input"
+                  type="text"
+                  value={topicInput}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setTopicInput(val);
+                    if (validationError) setValidationError(null);
+                    if (val.trim()) {
+                      const inferred = inferSubjectFromTopic(val);
+                      if (inferred && SUBJECTS.includes(inferred)) {
+                        setSelectedSubject(inferred);
+                      }
+                    }
+                  }}
+                  placeholder="e.g. Laws of Motion, Photosynthesis, Quadratic Equations..."
+                  className="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 shadow-inner placeholder:text-slate-400 focus:border-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20"
+                />
+              </div>
+              {validationError && (
+                <p className="mt-1.5 text-xs text-rose-600 font-medium">{validationError}</p>
+              )}
+            </div>
+
+            <button
+              type="submit"
+              className="w-full rounded-2xl bg-[#0B104A] py-3 text-sm font-bold text-white shadow-lg transition hover:bg-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B104A]"
+            >
+              Start Interactive Lesson →
+            </button>
           </form>
 
-          {/* Starter topic chips */}
-          <div className="mt-4 flex flex-wrap gap-2" aria-label="Suggested topics">
-            {starterTopics.map((item) => (
-              <button
-                key={item.topic}
-                type="button"
-                onClick={() => {
-                  setTopicInput(item.topic);
-                  setValidationError(null);
-                  onStartTopic(item.topic, "guided_ai");
-                }}
-                className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 transition hover:border-[#1D4ED8]/50 hover:bg-[#EEF2FF]/60 hover:text-[#0B104A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
-              >
-                {item.topic}
-              </button>
-            ))}
-          </div>
-
-          <hr className="my-6 border-slate-200/80" />
-
-          <div className="space-y-3">
-            <p className="text-xs leading-relaxed text-slate-500">
-              A 30-minute interactive class with visual diagrams, step-by-step
-              KaTeX derivations, live drawing tools, and a practice check at the
-              end.
-            </p>
-            <button
-              type="button"
-              onClick={() =>
-                onStartTopic(
-                  topicInput.trim() || "Real Numbers",
-                  "demo_offline"
-                )
-              }
-              className="text-sm font-semibold text-[#0B104A] underline-offset-4 transition hover:text-[#1D4ED8] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
-            >
-              Or try a guided demo lesson without AI
-            </button>
-          </div>
-        </section>
-
-        {/* Resume active or recent saved session strip */}
-        {activeSession ? (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#1D4ED8]/25 bg-white/95 px-5 py-3.5 shadow-sm">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#1D4ED8]">
-                Saved Board Session
-              </p>
-              <p className="text-sm font-semibold text-[#0B104A]">
-                {activeSession.displayTitle}
-              </p>
-              <p className="text-xs text-slate-500">
-                {activeSession.notes.length} notes saved · Step{" "}
-                {activeSession.currentSegmentIndex + 1}
-              </p>
+          {/* Quick Starter Topics */}
+          <div className="mt-6 border-t border-slate-100 pt-5">
+            <div className="text-xs font-bold text-slate-600 mb-2.5">
+              Popular CBSE, NEET &amp; JEE Topics:
             </div>
-            <button
-              type="button"
-              onClick={onResumeSaved}
-              className="rounded-xl bg-[#EEF2FF] px-4 py-2 text-xs font-semibold text-[#1D4ED8] transition hover:bg-[#DBEAFE]"
-            >
-              Resume session →
-            </button>
-          </div>
-        ) : recentSessions.length > 0 ? (
-          <div className="mt-4 rounded-2xl border border-slate-200/80 bg-white/90 px-5 py-3.5 shadow-sm">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-              Recent Whiteboard Classes
-            </p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {recentSessions.slice(0, 3).map((sess) => (
+            <div className="flex flex-wrap gap-1.5">
+              {starterTopics.slice(0, 6).map((chip) => (
                 <button
-                  key={sess.id}
+                  key={chip.topic}
                   type="button"
-                  onClick={() => onStartTopic(sess.topic, "guided_ai")}
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-[#1D4ED8]/40 hover:bg-[#EEF2FF]/60 hover:text-[#0B104A]"
+                  onClick={() => handleSelectChip(chip.topic, chip.subject)}
+                  className="rounded-full border border-slate-200 bg-slate-50/80 px-3 py-1 text-xs font-medium text-slate-700 transition hover:border-[#1D4ED8] hover:bg-white"
                 >
-                  {sess.topic}
+                  <span>{chip.topic}</span>
+                  <span className="ml-1 text-[10px] text-slate-400">({chip.subject})</span>
                 </button>
               ))}
             </div>
           </div>
-        ) : null}
+
+          {/* Resume active session if exists */}
+          {activeSession && (
+            <div className="mt-6 rounded-2xl border border-amber-200/80 bg-amber-50/70 p-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="text-xs font-bold text-amber-900">
+                    Resume Previous Lesson: {activeSession.displayTitle}
+                  </div>
+                  <div className="text-[11px] text-amber-700">
+                    Step {activeSession.currentSegmentIndex + 1} · {activeSession.subject}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={onResumeSaved}
+                  className="rounded-xl bg-amber-800 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-amber-900"
+                >
+                  Resume
+                </button>
+              </div>
+            </div>
+          )}
+        </section>
       </main>
     </div>
   );

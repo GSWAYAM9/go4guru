@@ -374,7 +374,7 @@ function buildRealNumbersLesson(
       {
         id: "rn-seg-1",
         stepNumber: 1,
-        title: "Where Real Numbers Live",
+        title: "1. Try it first: Where Real Numbers Live",
         spokenText: `${greeting} Every point on the continuous number line belongs to the set of Real Numbers — split into Rational numbers you can write as fractions and Irrational numbers whose decimals never repeat.`,
         durationMs: 11000,
         noteSummary:
@@ -420,27 +420,65 @@ function buildRealNumbersLesson(
       {
         id: "rn-seg-2",
         stepNumber: 2,
-        title: "Euclid's Division Lemma & Prime DNA",
+        title: "2. Bottom line and plain words: Euclid's Lemma & Prime DNA",
         spokenText:
-          "Now let's look at the building blocks of integers. The Fundamental Theorem of Arithmetic guarantees that every composite number factors into a unique product of primes — like the DNA of a number! Watch how 140 breaks down.",
+          "Step 2: Let's state the bottom line rule. Euclid's Division Lemma guarantees that for any positive integers a and b, there exist unique integers q and r such that a equals bq plus r, with remainder r strictly between zero and b.",
         durationMs: 12000,
         noteSummary:
-          "Euclid's Division Lemma: a = bq + r (0 ≤ r < b). Fundamental Theorem of Arithmetic: every composite number has a unique prime factorization, e.g., 140 = 2² × 5 × 7.",
-        formulaLatex: "140 = 2^2 \\times 5 \\times 7 \\quad\\text{and}\\quad \\mathrm{HCF}(a,b) \\times \\mathrm{LCM}(a,b) = a \\times b",
-        keyTakeaway: "Unique prime factorization lets us find HCF & LCM reliably.",
+          "Euclid's Division Lemma: For integers a and b (b > 0), a = bq + r (0 ≤ r < b). Fundamental Theorem of Arithmetic: Every composite number factors into primes uniquely.",
+        formulaLatex: "a = bq + r \\quad (0 \\le r < b)",
+        keyTakeaway: "Euclid's Lemma formalizes division and powers the Euclidean Algorithm for finding HCF.",
         actions: [
-          makeAction("rn-clear-1", "ERASE", 5, 11000, "Clear intro diagram for factorization board", {
+          makeAction("rn-clear-1", "ERASE", 5, 11000, "Clear intro diagram for lemma definition", {
             clear_all: true,
           }),
-          makeAction("rn-s2-title", "WRITE_TEXT", 6, 11200, "Step 2 heading: Fundamental Theorem of Arithmetic", {
+          makeAction("rn-s2-title", "WRITE_TEXT", 6, 11200, "Step 2 heading: Euclid's Division Lemma", {
             x: 56,
             y: 62,
-            text: "Step 2: Unique Prime Factorization (Number DNA)",
+            text: "Step 2: Euclid's Division Lemma & Prime Building Blocks",
             fontSize: 25,
             fontWeight: "bold",
             color: "#0B104A",
           }),
-          makeAction("rn-tree", "DRAW_DIAGRAM", 7, 12200, "Factor tree breaking 140 into 2, 2, 5, and 7", {
+          makeAction("rn-lemma-card", "DRAW_SHAPE", 7, 12000, "Lemma Definition Box", {
+            shape: "rect",
+            x: 56,
+            y: 110,
+            width: 500,
+            height: 120,
+            fill: "#ECFDF5",
+            stroke: "#059669",
+            strokeWidth: 2,
+            rx: 12,
+          }),
+          makeAction("rn-lemma-text", "WRITE_TEXT", 8, 12400, "Lemma Statement", {
+            x: 76,
+            y: 145,
+            text: "Given positive integers a and b, there exist unique integers q and r satisfying:",
+            fontSize: 14,
+            fontWeight: "bold",
+            color: "#065F46",
+          }),
+          makeAction("rn-lemma-formula", "INSERT_FORMULA", 9, 13200, "Lemma Formula", {
+            x: 76,
+            y: 175,
+            latex: "a = bq + r, \\quad 0 \\le r < b",
+          }),
+        ],
+      },
+      {
+        id: "rn-seg-3",
+        stepNumber: 3,
+        title: "3. Analogies, diagrams & structure: Prime Factor Tree",
+        spokenText:
+          "Step 3: The Fundamental Theorem of Arithmetic guarantees that every composite number factors into a unique product of primes — like the DNA of a number! Watch how 140 breaks down into primes on our factor tree.",
+        durationMs: 13000,
+        noteSummary:
+          "Fundamental Theorem of Arithmetic: Every composite number has a unique prime factorization. HCF(a, b) * LCM(a, b) = a * b.",
+        formulaLatex: "140 = 2^2 \\times 5 \\times 7 \\quad\\text{and}\\quad \\mathrm{HCF}(a,b) \\times \\mathrm{LCM}(a,b) = a \\times b",
+        keyTakeaway: "Unique prime factorization lets us find HCF & LCM reliably.",
+        actions: [
+          makeAction("rn-tree", "DRAW_DIAGRAM", 10, 14000, "Factor tree breaking 140 into 2, 2, 5, and 7", {
             nodes: [
               { id: "n140", label: "140", x: 185, y: 112, width: 100, height: 42, fill: "#EEF2FF", stroke: "#1D4ED8" },
               { id: "n2a", label: "2 (Prime)", x: 85, y: 196, width: 110, height: 40, fill: "#ECFDF5", stroke: "#059669" },
@@ -459,7 +497,7 @@ function buildRealNumbersLesson(
               { from: "n35", to: "n7" },
             ],
           }),
-          makeAction("rn-box", "DRAW_SHAPE", 8, 14800, "Key identity card for HCF and LCM", {
+          makeAction("rn-box", "DRAW_SHAPE", 11, 15000, "Key identity card for HCF and LCM", {
             shape: "rect",
             x: 540,
             y: 120,
@@ -470,7 +508,7 @@ function buildRealNumbersLesson(
             strokeWidth: 2,
             rx: 14,
           }),
-          makeAction("rn-box-label", "WRITE_TEXT", 9, 15200, "Worked formula box heading", {
+          makeAction("rn-box-label", "WRITE_TEXT", 12, 15400, "Worked formula box heading", {
             x: 564,
             y: 156,
             text: "Board Formula & Worked Pair",
@@ -478,76 +516,57 @@ function buildRealNumbersLesson(
             fontWeight: "bold",
             color: "#92400E",
           }),
-          makeAction("rn-f2", "INSERT_FORMULA", 10, 15800, "Prime factorization of 140", {
+          makeAction("rn-f2", "INSERT_FORMULA", 13, 16000, "Prime factorization of 140", {
             x: 564,
             y: 184,
             latex: "140 = 2^2 \\times 5^1 \\times 7^1",
           }),
-          makeAction("rn-f3", "INSERT_FORMULA", 11, 17400, "HCF times LCM identity", {
+          makeAction("rn-f3", "INSERT_FORMULA", 14, 17000, "HCF times LCM identity", {
             x: 564,
             y: 248,
             latex: "\\mathrm{HCF}(a,b) \\times \\mathrm{LCM}(a,b) = a \\times b",
           }),
-          makeAction("rn-hl", "HIGHLIGHT", 12, 19500, "Highlight the prime factorization formula", {
-            target_id: "rn-f3",
-            color: "#D97706",
-          }),
         ],
-        checkpoint: {
-          question: "Using prime factorization, what is the HCF of 24 (2³ × 3) and 36 (2² × 3²)?",
-          options: ["6", "12", "18", "72"],
-          correctIndex: 1,
-          explanation:
-            "Take the smallest power of each common prime: 2² × 3¹ = 4 × 3 = 12.",
-        },
       },
       {
-        id: "rn-seg-3",
-        stepNumber: 3,
-        title: "Proving √2 is Irrational (Contradiction)",
+        id: "rn-seg-4",
+        stepNumber: 4,
+        title: "4. Worked examples & derivations: Proving √2 is Irrational",
         spokenText:
-          "Finally, one of the most famous proofs in all of mathematics: why √2 can never be written as a reduced fraction p/q. Assume it can, square both sides, and watch both p and q turn out to be even — contradicting that they were co-prime!",
-        durationMs: 12000,
+          "Step 4: Now for the classic CBSE/Board derivation: proving √2 is irrational. We use proof by contradiction. Assume √2 is rational as p/q in lowest terms. Squaring gives p² = 2q², proving p is even. Substituting p = 2k shows q is also even — contradicting that p and q were co-prime!",
+        durationMs: 14000,
         noteSummary:
-          "Proof by contradiction: Assume √2 = p/q with gcd(p, q) = 1. Then 2q² = p², so 2 divides p. Write p = 2k ⇒ 2q² = 4k² ⇒ q² = 2k², so 2 divides q too. Contradiction! Therefore √2 is irrational.",
+          "Proof by contradiction: Assume √2 = p/q with gcd(p, q) = 1. Then 2q² = p², so 2 | p. Put p = 2k ⇒ q² = 2k², so 2 | q. Contradiction! Hence √2 is irrational.",
         formulaLatex: "\\sqrt{2} = \\frac{p}{q} \\implies p^2 = 2q^2 \\implies 2 \\mid p \\text{ and } 2 \\mid q \\; (\\text{Contradiction!})",
-        keyTakeaway: "If a prime divides p², it must divide p — creating the contradiction.",
+        keyTakeaway: "If a prime divides p², it must divide p — forcing both to share a common factor.",
         actions: [
-          makeAction("rn-clear-2", "ERASE", 13, 23000, "Clear factorization board for proof by contradiction", {
+          makeAction("rn-clear-2", "ERASE", 15, 23000, "Clear board for contradiction derivation", {
             clear_all: true,
           }),
-          makeAction("rn-s3-title", "WRITE_TEXT", 14, 23200, "Step 3 heading: Proving root 2 is irrational", {
+          makeAction("rn-s4-title", "WRITE_TEXT", 16, 23200, "Step 4 heading: Proving root 2 is irrational", {
             x: 56,
             y: 62,
-            text: "Step 3: Classic Proof by Contradiction — Why √2 ∉ ℚ",
+            text: "Step 4: Classic Proof by Contradiction — Why √2 ∉ ℚ",
             fontSize: 24,
             fontWeight: "bold",
             color: "#0B104A",
           }),
-          makeAction("rn-p1", "INSERT_FORMULA", 15, 24200, "Step 1 assumption root 2 equals p over q", {
+          makeAction("rn-p1", "INSERT_FORMULA", 17, 24200, "Step 1 assumption root 2 equals p over q", {
             x: 64,
             y: 108,
             latex: "\\text{1. Assume } \\sqrt{2} = \\frac{p}{q}, \\quad \\gcd(p, q) = 1",
           }),
-          makeAction("rn-p2", "INSERT_FORMULA", 16, 26000, "Step 2 square both sides", {
+          makeAction("rn-p2", "INSERT_FORMULA", 18, 26000, "Step 2 square both sides", {
             x: 64,
             y: 186,
             latex: "\\text{2. Square both sides: } p^2 = 2q^2 \\implies 2 \\mid p",
           }),
-          makeAction("rn-p3", "INSERT_FORMULA", 17, 28000, "Step 3 substitute p equals 2k", {
+          makeAction("rn-p3", "INSERT_FORMULA", 19, 28000, "Step 3 substitute p equals 2k", {
             x: 64,
             y: 264,
             latex: "\\text{3. Put } p = 2k \\implies 4k^2 = 2q^2 \\implies q^2 = 2k^2 \\implies 2 \\mid q",
           }),
-          makeAction("rn-arrow", "DRAW_ARROW", 18, 30000, "Arrow linking both divisibility results to contradiction box", {
-            x1: 590,
-            y1: 210,
-            x2: 655,
-            y2: 265,
-            color: "#C2410C",
-            strokeWidth: 3,
-          }),
-          makeAction("rn-contra", "DRAW_SHAPE", 19, 30400, "Contradiction conclusion box", {
+          makeAction("rn-contra", "DRAW_SHAPE", 20, 30400, "Contradiction conclusion box", {
             shape: "rect",
             x: 560,
             y: 270,
@@ -558,7 +577,7 @@ function buildRealNumbersLesson(
             strokeWidth: 2,
             rx: 14,
           }),
-          makeAction("rn-contra-text", "WRITE_TEXT", 20, 30800, "Contradiction explanation", {
+          makeAction("rn-contra-text", "WRITE_TEXT", 21, 30800, "Contradiction explanation", {
             x: 582,
             y: 310,
             text: "Both p & q share factor 2!",
@@ -566,25 +585,35 @@ function buildRealNumbersLesson(
             fontWeight: "bold",
             color: "#991B1B",
           }),
-          makeAction("rn-contra-sub", "WRITE_TEXT", 21, 31400, "Final conclusion root 2 is irrational", {
-            x: 582,
-            y: 342,
-            text: "Contradicts gcd(p, q) = 1 → √2 is Irrational.",
-            fontSize: 14,
-            color: "#7F1D1D",
+        ],
+      },
+      {
+        id: "rn-seg-5",
+        stepNumber: 5,
+        title: "5. Check you were understood: Decimals & HCF Mastery",
+        spokenText:
+          "Step 5: Checkpoint time! Let's test your conceptual grip with a practice question on prime factorization and HCF. Look at the question on the right and pick your answer!",
+        durationMs: 12000,
+        noteSummary:
+          "Practice Checkpoint: HCF is the product of smallest powers of each common prime. Decimal terminating condition: q = 2^n * 5^m.",
+        formulaLatex: "q = 2^n \\times 5^m \\iff \\text{Terminating decimal}",
+        keyTakeaway: "Rational number p/q has a terminating decimal if and only if q factors into only 2s and 5s.",
+        actions: [
+          makeAction("rn-check-header", "WRITE_TEXT", 22, 0, "Checkpoint Header", {
+            x: 56,
+            y: 420,
+            text: "Practice Checkpoint: Test your understanding in the right pane!",
+            fontSize: 16,
+            fontWeight: "bold",
+            color: "#4338CA",
           }),
         ],
         checkpoint: {
-          question: "Why does finding 2 | p and 2 | q finish the proof that √2 is irrational?",
-          options: [
-            "Because even numbers cannot be squared",
-            "Because it contradicts our assumption that p/q was already in lowest terms (gcd = 1)",
-            "Because 2 is not a prime number",
-            "Because q must equal zero",
-          ],
+          question: "Using prime factorization, what is the HCF of 24 (2³ × 3) and 36 (2² × 3²)?",
+          options: ["6", "12", "18", "72"],
           correctIndex: 1,
           explanation:
-            "Starting with co-prime integers p and q and deriving a common factor of 2 proves the original rational assumption is impossible.",
+            "Take the smallest power of each common prime: 2² × 3¹ = 4 × 3 = 12.",
         },
       },
     ],
@@ -1179,6 +1208,272 @@ function buildGenericTopicLesson(
   };
 }
 
+export function inferSubjectFromTopic(
+  topic: string,
+  fallbackSubject: string = "Science"
+): string {
+  const lower = topic.trim().toLowerCase();
+  if (
+    /number|real|euclid|prime|factor|rational|irrational|hcf|lcm|quadrat|polynomial|trigon|geometr|algebra|calculus|statist|probab|triangle|circle|matrix|determinant|arithmetic|progression/.test(
+      lower
+    )
+  ) {
+    return "Mathematics";
+  }
+  if (
+    /motion|force|newton|inertia|gravity|light|optic|current|electric|circuit|magnet|wave|energy|work|kinematic|thermodynamic|sound|ray/.test(
+      lower
+    )
+  ) {
+    return "Physics";
+  }
+  if (
+    /chemical|reaction|acid|base|salt|metal|non-metal|carbon|atom|molecule|periodic|bond|mole|solution|electrochem|organic/.test(
+      lower
+    )
+  ) {
+    return "Chemistry";
+  }
+  if (
+    /photosynth|cell|life process|reproduction|heredity|evolution|respiration|circulation|digest|heart|brain|eye|plant|ecology|organism/.test(
+      lower
+    )
+  ) {
+    return "Biology";
+  }
+  return fallbackSubject;
+}
+
+function buildMotionLesson(
+  studentName: string,
+  gradeLabel: string,
+  language: WhiteboardTeachingLanguage,
+  mode: "guided_ai" | "demo_offline"
+): WhiteboardLesson {
+  const isHindi = language === "Hindi" || language === "Hinglish";
+  const isTamil = language === "Tamil";
+
+  const seg1Spoken = isHindi
+    ? `नमस्ते ${studentName}! आज हम न्यूटन के गति के नियमों को बिल्कुल बेसिक से समझेंगे। क्या आपने कभी सोचा है कि चलती बस के अचानक रुकने पर हम आगे की तरफ क्यों झुक जाते हैं? यही है इनर्शिया का रहस्य!`
+    : isTamil
+      ? `வணக்கம் ${studentName}! இன்று நாம் நியூட்டனின் இயக்க விதிகள் பற்றி தெளிவாகக் கற்றுக் கொள்வோம். பஸ் திடீரென நிற்கும்போது நாம் ஏன் முன்னோக்கி சாய்கிறோம் என்று யோசித்திருக்கிறீர்களா? அதுதான் நிலைமம்!`
+      : `Welcome ${studentName}! Today we master Newton's Laws of Motion. Have you wondered why your body lurches forward when a moving bus suddenly brakes? That is the heart of inertia!`;
+
+  const seg2Spoken = isHindi
+    ? `स्टेप 2: न्यूटन का पहला नियम कहता है कि कोई भी वस्तु अपनी स्थिति तब तक नहीं बदलती जब तक उस पर कोई बाहरी असंतुलित बल न लगे। गणितीय रूप से, यदि नेट फोर्स शून्य है, तो त्वरण भी शून्य होता है।`
+    : isTamil
+      ? `படி 2: நியூட்டனின் முதல் விதி: புற விசை செயல்படாதவரை எந்தப் பொருளும் தனது ஓய்வு அல்லது இயக்க நிலையை மாற்றாது. நிகர விசை பூஜ்ஜியம் எனில், முடுக்கமும் பூஜ்ஜியம்.`
+      : `Step 2: Newton's First Law states an object remains at rest or in uniform motion unless acted upon by an external unbalanced force. Mathematically: if net force is zero, acceleration is zero.`;
+
+  const seg3Spoken = isHindi
+    ? `स्टेप 3: आइए बोर्ड पर बल और त्वरण का संबंध देखें। दूसरा नियम हमें सूत्र देता है: एफ बराबर एम गुणा ए। जितना अधिक द्रव्यमान, उतना ही अधिक बल चाहिए त्वरण उत्पन्न करने के लिए!`
+    : isTamil
+      ? `படி 3: விசை மற்றும் முடுக்கத்தின் தொடர்பைப் பாருங்கள்: F = m × a. நிறை அதிகமாக இருந்தால், அதே முடுக்கத்தை உண்டாக்க அதிக விசை தேவைப்படுகிறது.`
+      : `Step 3: Look at the visual board breakdown: F = m × a. Net force produces acceleration proportional to force and inversely proportional to mass. Watch how the force vectors balance.`;
+
+  const seg4Spoken = isHindi
+    ? `स्टेप 4: एक उदाहरण हल करते हैं। यदि 5 किलोग्राम द्रव्यमान की वस्तु पर 20 न्यूटन का बल लगाया जाए, तो त्वरण कितना होगा? a = F / m = 20 / 5 = 4 मीटर प्रति सेकंड स्क्वायर!`
+    : isTamil
+      ? `படி 4: ஒரு கணக்கு தீர்ப்போம். 5 கிலோகிராம் நிறைக்கு 20 நியூட்டன் விசை செலுத்தப்பட்டால், முடுக்கம் a = 20 / 5 = 4 m/s² ஆகும்.`
+      : `Step 4: Worked Example: A constant net force of 20 Newtons acts on a 5 kilogram block. Acceleration = Force divided by mass = 20 / 5 = 4 meters per second squared.`;
+
+  const seg5Spoken = isHindi
+    ? `स्टेप 5: अब एक क्विक चेक प्रश्न आपके लिए। यदि किसी चलती हुई कार पर लगने वाले सभी बल आपस में संतुलित हो जाएं, तो कार की गति में क्या होगा? ध्यान से सोचकर उत्तर दें!`
+    : isTamil
+      ? `படி 5: விரைவுச் சோதனை: ஒரு காரின் மீது செயல்படும் அனைத்து விசைகளும் சமநிலையில் இருந்தால், அதன் வேகம் என்னவாகும்? யோசித்து விடையளியுங்கள்!`
+      : `Step 5: Quick practice check. If all horizontal forces on a moving vehicle become completely balanced, what happens to its velocity? Pick your answer!`;
+
+  return {
+    id: `wb-motion-${mode}`,
+    topic: "Laws of Motion",
+    displayTitle: "Newton's Laws of Motion",
+    subject: "Physics",
+    gradeLabel,
+    estimatedMinutes: 30,
+    mode,
+    segments: [
+      {
+        id: "mot-seg-1",
+        stepNumber: 1,
+        title: "1. Try it first: Intuition & Hook",
+        spokenText: seg1Spoken,
+        durationMs: 12000,
+        noteSummary: "Inertia is the natural tendency of an object to resist changes in its state of rest or motion.",
+        keyTakeaway: "Inertia depends directly on the mass of the object.",
+        actions: [
+          makeAction("mot_1_title", "WRITE_TEXT", 1, 0, "Lesson Title: Laws of Motion", {
+            x: 56,
+            y: 62,
+            text: "Newton's Laws of Motion (Physics)",
+            fontSize: 27,
+            fontWeight: "bold",
+            color: "#0B104A",
+          }),
+          makeAction("mot_1_sub", "WRITE_TEXT", 2, 1200, "Subtitle", {
+            x: 56,
+            y: 94,
+            text: `${gradeLabel} · Physics Foundation & Problem Solving`,
+            fontSize: 15,
+            color: "#475569",
+          }),
+          makeAction("mot_1_hook", "DRAW_SHAPE", 3, 2200, "Hook Card", {
+            shape: "rect",
+            x: 56,
+            y: 130,
+            width: 440,
+            height: 90,
+            fill: "#EEF2FF",
+            stroke: "#1D4ED8",
+            strokeWidth: 2,
+            rx: 10,
+          }),
+          makeAction("mot_1_hook_txt", "WRITE_TEXT", 4, 2800, "Hook Text", {
+            x: 74,
+            y: 165,
+            text: "Real-world Hook: Why do we lurch forward when a bus stops?",
+            fontSize: 14,
+            fontWeight: "bold",
+            color: "#1E3A8A",
+          }),
+        ],
+      },
+      {
+        id: "mot-seg-2",
+        stepNumber: 2,
+        title: "2. Bottom line and plain words",
+        spokenText: seg2Spoken,
+        durationMs: 13000,
+        noteSummary: "First Law: If net external force is zero, velocity remains constant (acceleration = 0).",
+        formulaLatex: "\\sum \\vec{F} = 0 \\iff \\vec{a} = \\frac{d\\vec{v}}{dt} = 0",
+        keyTakeaway: "Zero net force means constant velocity (or remaining at rest).",
+        actions: [
+          makeAction("mot_2_box", "DRAW_SHAPE", 5, 0, "Definition Container", {
+            shape: "rect",
+            x: 56,
+            y: 235,
+            width: 580,
+            height: 105,
+            fill: "#ECFDF5",
+            stroke: "#059669",
+            strokeWidth: 2,
+            rx: 10,
+          }),
+          makeAction("mot_2_txt", "WRITE_TEXT", 6, 800, "First Law Definition", {
+            x: 74,
+            y: 268,
+            text: "First Law: In the absence of net external force, an object persists in its state.",
+            fontSize: 14,
+            fontWeight: "bold",
+            color: "#065F46",
+          }),
+          makeAction("mot_2_formula", "INSERT_FORMULA", 7, 2200, "First Law Formula", {
+            x: 74,
+            y: 300,
+            latex: "\\sum \\vec{F} = 0 \\iff \\vec{a} = 0, \\quad \\vec{v} = \\text{constant}",
+          }),
+        ],
+      },
+      {
+        id: "mot-seg-3",
+        stepNumber: 3,
+        title: "3. Analogies, diagrams & structure",
+        spokenText: seg3Spoken,
+        durationMs: 14000,
+        noteSummary: "Second Law relates force, mass, and acceleration: F_net = m * a.",
+        formulaLatex: "\\vec{F}_{\\mathrm{net}} = m\\vec{a} = \\frac{d\\vec{p}}{dt}",
+        keyTakeaway: "Acceleration is directly proportional to net force and inversely proportional to mass.",
+        actions: [
+          makeAction("mot_3_diagram", "DRAW_DIAGRAM", 8, 1000, "Force and Mass Diagram", {
+            nodes: [
+              { id: "f_node", label: "Net Force (F in N)", x: 260, y: 360, width: 180, height: 44, fill: "#FEF3C7", stroke: "#D97706" },
+              { id: "m_node", label: "Mass (m in kg)", x: 110, y: 440, width: 160, height: 42, fill: "#EEF2FF", stroke: "#1D4ED8" },
+              { id: "a_node", label: "Accel (a in m/s²)", x: 410, y: 440, width: 170, height: 42, fill: "#ECFDF5", stroke: "#059669" },
+            ],
+            edges: [
+              { from: "f_node", to: "m_node", label: "Inertial measure" },
+              { from: "f_node", to: "a_node", label: "Produces acceleration" },
+            ],
+          }),
+        ],
+      },
+      {
+        id: "mot-seg-4",
+        stepNumber: 4,
+        title: "4. Worked examples & derivations",
+        spokenText: seg4Spoken,
+        durationMs: 13000,
+        noteSummary: "Numerical: Given m = 5 kg, F = 20 N. Using a = F / m -> a = 4 m/s².",
+        formulaLatex: "a = \\frac{F}{m} = \\frac{20\\,\\mathrm{N}}{5\\,\\mathrm{kg}} = 4\\,\\mathrm{m/s^2}",
+        keyTakeaway: "Isolate the target variable first and verify SI units.",
+        actions: [
+          makeAction("mot_4_card", "DRAW_SHAPE", 9, 0, "Worked Numerical Box", {
+            shape: "rect",
+            x: 520,
+            y: 130,
+            width: 380,
+            height: 195,
+            fill: "#FFFBEB",
+            stroke: "#F59E0B",
+            strokeWidth: 2,
+            rx: 12,
+          }),
+          makeAction("mot_4_head", "WRITE_TEXT", 10, 600, "Example Title", {
+            x: 540,
+            y: 162,
+            text: "Worked Numerical (CBSE / NEET Standard)",
+            fontSize: 14,
+            fontWeight: "bold",
+            color: "#92400E",
+          }),
+          makeAction("mot_4_given", "WRITE_TEXT", 11, 1400, "Given quantities", {
+            x: 540,
+            y: 192,
+            text: "Given: m = 5 kg, Net Force F = 20 N. Find: a",
+            fontSize: 13,
+            color: "#78350F",
+          }),
+          makeAction("mot_4_formula", "INSERT_FORMULA", 12, 2600, "Acceleration Formula", {
+            x: 540,
+            y: 226,
+            latex: "a = \\frac{20\\,\\mathrm{N}}{5\\,\\mathrm{kg}} = 4\\,\\mathrm{m/s^2}",
+          }),
+        ],
+      },
+      {
+        id: "mot-seg-5",
+        stepNumber: 5,
+        title: "5. Check you were understood",
+        spokenText: seg5Spoken,
+        durationMs: 12000,
+        noteSummary: "Practice Checkpoint: Balanced forces maintain velocity; unbalanced forces cause acceleration.",
+        formulaLatex: "\\vec{F}_{\\mathrm{net}} = 0 \\implies \\Delta \\vec{v} = 0",
+        keyTakeaway: "Balanced forces mean no change in speed or direction.",
+        actions: [
+          makeAction("mot_5_tag", "WRITE_TEXT", 13, 0, "Checkpoint Header", {
+            x: 56,
+            y: 520,
+            text: "Practice Checkpoint: Test your understanding!",
+            fontSize: 15,
+            fontWeight: "bold",
+            color: "#4338CA",
+          }),
+        ],
+        checkpoint: {
+          question: "A car is traveling along a straight road at 60 km/h. If all horizontal forces on the car suddenly become balanced, the car will:",
+          options: [
+            "Immediately come to a stop",
+            "Continue moving at 60 km/h in the same direction",
+            "Slow down gradually and then stop",
+            "Accelerate because friction disappears",
+          ],
+          correctIndex: 1,
+          explanation: "According to Newton's First Law, when the net force is zero, acceleration is zero, so the object continues at constant velocity (60 km/h) indefinitely.",
+        },
+      },
+    ],
+  };
+}
+
 export function generateWhiteboardLesson(
   topic: string,
   options?: {
@@ -1194,8 +1489,26 @@ export function generateWhiteboardLesson(
   const mode = options?.mode ?? "guided_ai";
   const lower = topic.trim().toLowerCase();
 
-  if (lower.includes("real number") || lower === "" || lower.includes("euclid")) {
+  if (
+    lower.includes("real number") ||
+    lower === "" ||
+    lower.includes("euclid") ||
+    lower.includes("prime factor") ||
+    lower.includes("rational") ||
+    lower.includes("irrational") ||
+    lower.includes("hcf") ||
+    lower.includes("lcm")
+  ) {
     return buildRealNumbersLesson(studentName, gradeLabel, language, mode);
+  }
+  if (
+    lower.includes("motion") ||
+    lower.includes("newton") ||
+    lower.includes("force") ||
+    lower.includes("inertia") ||
+    lower.includes("kinematic")
+  ) {
+    return buildMotionLesson(studentName, gradeLabel, language, mode);
   }
   if (lower.includes("quadratic") || lower.includes("parabola") || lower.includes("discriminant")) {
     return buildQuadraticLesson(studentName, gradeLabel, language, mode);

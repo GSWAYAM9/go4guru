@@ -1,36 +1,37 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { WhiteboardAction } from "@go4guru/whiteboard-schema";
 import { useAuth } from "@/lib/auth-context";
 import {
-  buildWhiteboardDoubtResponse,
   createDefaultWhiteboardState,
   DEFAULT_WHITEBOARD_PREFERENCES,
-  formatLessonNotesMarkdown,
   formatSessionTimer,
-  generateWhiteboardLesson,
   getKaraokeCaptionState,
   getStarterTopicsForProfile,
+  inferSubjectFromTopic,
   SPEECH_INPUT_LANGUAGES,
   TEACHING_LANGUAGES,
-  VOICE_PERSONAS,
-  type DoubtResponseMode,
   type LessonNoteEntry,
   type PersistedWhiteboardState,
   type StudentBoardAnnotation,
   type WhiteboardLesson,
+  type WhiteboardLessonSegment,
   type WhiteboardPreferences,
+  type WhiteboardTeachingLanguage,
 } from "@/lib/whiteboard-engine";
+import { AIAvatarTeacher, type AvatarTeacherState } from "./ai-avatar-teacher";
+import type { CharacterCue } from "@/lib/elevenlabs-tts-service";
 import { Go4GuruMark } from "./go4guru-mark";
-import { HandUpPanel } from "./hand-up-panel";
-import { HomeworkUploadModal } from "./homework-upload-modal";
-import { LessonNotesPanel } from "./lesson-notes-panel";
-import { MoreSettingsMenu } from "./more-settings-menu";
 import { WhiteboardLaunchCard } from "./whiteboard-launch-card";
 import { WhiteboardStage } from "./whiteboard-stage";
+import {
+  exportBoardAsSvg,
+  exportNotesAsMarkdown,
+  exportNotesAsPrintablePdf,
+} from "@/lib/whiteboard-notes-export";
 
 type StudioPhase = "picker" | "planning" | "active" | "ended";
 
@@ -45,10 +46,17 @@ interface SpeechRecognitionLike {
   stop: () => void;
 }
 
+interface LessonSnapshot {
+  segmentIndex: number;
+  segmentProgressMs: number;
+  customActions: WhiteboardAction[];
+  notes: LessonNoteEntry[];
+  studentAnnotations: StudentBoardAnnotation[];
+}
+
 const SESSION_DURATION_SECONDS = 30 * 60;
 
 export function WhiteboardStudio() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const { user } = useAuth();
 
@@ -57,12 +65,8 @@ export function WhiteboardStudio() {
 
   const [phase, setPhase] = useState<StudioPhase>("picker");
   const [studentName, setStudentName] = useState("Learner");
-  const [gradeLabel, setGradeLabel] = useState("Class 10 · CBSE");
-  const [subjects, setSubjects] = useState<string[]>([
-    "Mathematics",
-    "Science",
-    "English",
-  ]);
+  const [gradeLabel, setGradeLabel] = useState("Class 10 · CBSE & NCERT");
+  const [subjects, setSubjects] = useState<string[]>(["Physics", "Mathematics", "Chemistry", "Biology"]);
   const [authenticated, setAuthenticated] = useState(false);
 
   const [persistedState, setPersistedState] = useState<PersistedWhiteboardState>(
@@ -77,34 +81,58 @@ export function WhiteboardStudio() {
   const [segmentIndex, setSegmentIndex] = useState(0);
   const [segmentProgressMs, setSegmentProgressMs] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [remainingSeconds, setRemainingSeconds] = useState(
-    SESSION_DURATION_SECONDS
-  );
+  const [remainingSeconds, setRemainingSeconds] = useState(SESSION_DURATION_SECONDS);
   const [notes, setNotes] = useState<LessonNoteEntry[]>([]);
   const [customActions, setCustomActions] = useState<WhiteboardAction[]>([]);
-  const [studentAnnotations, setStudentAnnotations] = useState<
-    StudentBoardAnnotation[]
-  >([]);
+  const [studentAnnotations, setStudentAnnotations] = useState<StudentBoardAnnotation[]>([]);
   const [redoStack, setRedoStack] = useState<StudentBoardAnnotation[]>([]);
   const [pinnedHomework, setPinnedHomework] = useState<{
     promptText: string;
     imageDataUrl?: string;
   } | null>(null);
 
-  // UI panels & drawers
-  const [writeMode, setWriteMode] = useState(false);
-  const [notesOpen, setNotesOpen] = useState(true);
-  const [hasUnreadNotes, setHasUnreadNotes] = useState(false);
-  const [moreMenuOpen, setMoreMenuOpen] = useState(false);
-  const [handUpOpen, setHandUpOpen] = useState(false);
-  const [homeworkModalOpen, setHomeworkModalOpen] = useState(false);
+  // AI Avatar Teacher State
+  const [teacherState, setTeacherState] = useState<AvatarTeacherState>("idle");
+  const [teacherPersona, setTeacherPersona] = useState<string>("Nilaa AI");
+  const [currentAudioUrl, setCurrentAudioUrl] = useState<string | null>(null);
+  const [activenessScore, setActivenessScore] = useState(61);
+  const [activeWordCues, setActiveWordCues] = useState<
+    Array<{ word: string; startMs: number; endMs: number }>
+  >([]);
+  const [activeCharCues, setActiveCharCues] = useState<CharacterCue[]>([]);
 
-  // Speech recognition state
+  // Interruption & Snapshot Preservation State (Step 4 & 5)
+  const [lessonSnapshot, setLessonSnapshot] = useState<LessonSnapshot | null>(null);
+  const [isDoubtMode, setIsDoubtMode] = useState(false);
+  const [doubtInputText, setDoubtInputText] = useState("");
+  const [doubtIsSubmitting, setDoubtIsSubmitting] = useState(false);
+  const [activeDialogue, setActiveDialogue] = useState<{
+    studentQuery?: string;
+    tutorReply?: string;
+    socraticHint?: string;
+    isRemediation?: boolean;
+  } | null>(null);
+
+  // Checkpoint State
+  const [selectedCheckpointOption, setSelectedCheckpointOption] = useState<number | null>(null);
+
+  // UI drawers & settings
+  const [writeMode, setWriteMode] = useState(false);
+  const [notesOpen, setNotesOpen] = useState(false);
+  const [downloadMenuOpen, setDownloadMenuOpen] = useState(false);
+  const [mobileBoardsOpen, setMobileBoardsOpen] = useState(false);
+
+  // Speech recognition
   const [isListening, setIsListening] = useState(false);
   const [transcriptDraft, setTranscriptDraft] = useState("");
   const [speechSupported, setSpeechSupported] = useState(false);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
+  const speechTranscriptRef = useRef<string>("");
 
+  // Audio Playback
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const playbackIdRef = useRef<number>(0);
+  const timerIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const autostartConsumedRef = useRef(false);
   const recordedSegmentsRef = useRef<Set<string>>(new Set());
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -116,10 +144,11 @@ export function WhiteboardStudio() {
         webkitSpeechRecognition?: new () => SpeechRecognitionLike;
       };
       setSpeechSupported(Boolean(w.SpeechRecognition || w.webkitSpeechRecognition));
+      audioRef.current = new Audio();
     }
   }, []);
 
-  // Hydrate user profile + persisted whiteboard sessions from DB
+  // Hydrate user profile + persisted whiteboard sessions
   useEffect(() => {
     let cancelled = false;
     async function hydrate() {
@@ -130,30 +159,19 @@ export function WhiteboardStudio() {
           authenticated?: boolean;
           user?: { name?: string };
           state?: PersistedWhiteboardState;
-          onboarding?: {
-            gradeLabel?: string;
-            board?: string;
-            subjects?: string[];
-          } | null;
+          onboarding?: { gradeLabel?: string; board?: string; subjects?: string[] } | null;
         };
         if (cancelled) return;
         setAuthenticated(Boolean(data.authenticated));
-        if (data.user?.name) {
-          setStudentName(data.user.name);
-        } else if (user?.display_name) {
-          setStudentName(user.display_name);
-        }
+        if (data.user?.name) setStudentName(data.user.name);
+        else if (user?.display_name) setStudentName(user.display_name);
+
         if (data.onboarding?.gradeLabel) {
           setGradeLabel(
-            `${data.onboarding.gradeLabel}${
-              data.onboarding.board ? ` · ${data.onboarding.board}` : ""
-            }`
+            `${data.onboarding.gradeLabel}${data.onboarding.board ? ` · ${data.onboarding.board}` : ""}`
           );
         }
-        if (
-          Array.isArray(data.onboarding?.subjects) &&
-          data.onboarding.subjects.length > 0
-        ) {
+        if (Array.isArray(data.onboarding?.subjects) && data.onboarding.subjects.length > 0) {
           setSubjects(data.onboarding.subjects);
         }
         if (data.state) {
@@ -161,7 +179,7 @@ export function WhiteboardStudio() {
           setPreferences(data.state.preferences);
         }
       } catch {
-        // Keep defaults in standalone preview
+        // Standalone preview fallback
       }
     }
     void hydrate();
@@ -170,7 +188,6 @@ export function WhiteboardStudio() {
     };
   }, [user?.display_name]);
 
-  // Persist changes back to /api/whiteboard when authenticated
   const schedulePersist = useCallback(
     (nextState: PersistedWhiteboardState) => {
       setPersistedState(nextState);
@@ -182,15 +199,19 @@ export function WhiteboardStudio() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ state: nextState }),
         }).catch(() => {});
-      }, 350);
+      }, 400);
     },
     [authenticated]
   );
 
-  // Clean up speech synthesis & timers on unmount
   useEffect(() => {
     return () => {
       if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+      if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.src = "";
+      }
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
@@ -198,353 +219,591 @@ export function WhiteboardStudio() {
     };
   }, []);
 
-  const currentSegment = useMemo(() => {
-    if (!lesson) return null;
+  const currentSegment: WhiteboardLessonSegment | null = useMemo(() => {
+    if (!lesson || !lesson.segments) return null;
     return lesson.segments[segmentIndex] ?? lesson.segments[0] ?? null;
   }, [lesson, segmentIndex]);
 
-  // Compute cumulative playhead ms for WhiteboardStage reducer
-  const cumulativePlayheadMs = useMemo(() => {
-    if (!lesson) return 0;
-    let base = 0;
-    for (let i = 0; i < segmentIndex; i++) {
-      base += lesson.segments[i]?.durationMs ?? 0;
+  // Active board actions: each pedagogical stage gets a pristine, dedicated chalkboard
+  const currentStageActions = useMemo(() => {
+    if (!currentSegment) return [];
+    return currentSegment.actions;
+  }, [currentSegment]);
+
+  // Stage playhead ms: animates actions during speech; shows complete board when reviewing/idle
+  const stagePlayheadMs = useMemo(() => {
+    if (teacherState === "speaking") {
+      return segmentProgressMs;
     }
-    return base + segmentProgressMs;
-  }, [lesson, segmentIndex, segmentProgressMs]);
+    return currentSegment?.durationMs || 999999;
+  }, [currentSegment?.durationMs, segmentProgressMs, teacherState]);
 
-  const allLessonActions = useMemo(() => {
-    if (!lesson) return [];
-    return lesson.segments.flatMap((s) => s.actions);
-  }, [lesson]);
+  // Gender-locked Speech Synthesis helper to prevent unexpected voice swaps
+  const speakWithGenderLockedVoice = useCallback(
+    (
+      text: string,
+      persona: string,
+      currentLang: WhiteboardTeachingLanguage,
+      speed = 1.0,
+      onEnd?: () => void
+    ) => {
+      if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+        if (onEnd) onEnd();
+        return;
+      }
+      window.speechSynthesis.cancel();
 
-  // Start a fresh topic lesson with brief "Planning the lesson..." transition
-  const startTopicLesson = useCallback(
-    (topic: string, mode: "guided_ai" | "demo_offline") => {
+      const isMale = /arun|sir|male|guy/i.test(persona);
+      const utter = new SpeechSynthesisUtterance(text);
+      const langMeta = TEACHING_LANGUAGES.find((l) => l.id === currentLang);
+      utter.lang = langMeta?.speechLang ?? "en-IN";
+      utter.rate = speed || 1.0;
+
+      const voices = window.speechSynthesis.getVoices();
+      if (voices && voices.length > 0) {
+        if (isMale) {
+          const maleKeywords = ["david", "george", "mark", "male", "ravi", "rishi", "guy", "man"];
+          const matched = voices.find((v) => maleKeywords.some((k) => v.name.toLowerCase().includes(k)));
+          if (matched) utter.voice = matched;
+        } else {
+          // Strictly avoid male voices (David, George, Mark, etc.) when Riya Ma'am is selected
+          const femaleKeywords = ["zira", "heera", "kalpana", "veena", "samantha", "aria", "jenny", "female", "woman", "swara"];
+          const maleKeywords = ["david", "george", "mark", "male", "ravi", "rishi", "guy", "man"];
+          const matched =
+            voices.find((v) => {
+              const n = v.name.toLowerCase();
+              return femaleKeywords.some((k) => n.includes(k)) || (!maleKeywords.some((k) => n.includes(k)) && n.includes("female"));
+            }) || voices.find((v) => !maleKeywords.some((k) => v.name.toLowerCase().includes(k)));
+          if (matched) utter.voice = matched;
+        }
+      }
+
+      if (onEnd) {
+        utter.onend = onEnd;
+        utter.onerror = () => onEnd();
+      }
+      window.speechSynthesis.speak(utter);
+    },
+    []
+  );
+
+  // Audio Playback & Voice Narration Handler
+  const playCurrentSegmentAudio = useCallback(
+    async (seg: WhiteboardLessonSegment, currentLang: WhiteboardTeachingLanguage) => {
+      // Immediately cancel any lingering browser speech synthesis to ensure only one voice speaks
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
-      const nextLesson = generateWhiteboardLesson(topic, {
-        studentName,
-        gradeLabel,
-        language: preferences.teachingLanguage,
-        mode,
-      });
 
-      recordedSegmentsRef.current = new Set();
-      setLesson(nextLesson);
-      setSegmentIndex(0);
-      setSegmentProgressMs(0);
-      setRemainingSeconds(SESSION_DURATION_SECONDS);
-      setNotes([]);
-      setCustomActions([]);
-      setStudentAnnotations([]);
-      setRedoStack([]);
-      setPinnedHomework(null);
-      setWriteMode(false);
-      setHandUpOpen(false);
-      setMoreMenuOpen(false);
-      setPhase("planning");
-      setIsPlaying(false);
+      const thisPlaybackId = ++playbackIdRef.current;
 
-      setTimeout(() => {
-        const firstSeg = nextLesson.segments[0];
-        const initialNotes: LessonNoteEntry[] = firstSeg
-          ? [
-              {
-                id: `seg-note-${firstSeg.id}`,
-                role: "tutor",
-                title: firstSeg.title,
-                text: firstSeg.spokenText,
-                formulaLatex: firstSeg.formulaLatex,
-                stepNumber: firstSeg.stepNumber,
-                createdAt: new Date().toISOString(),
-              },
-            ]
-          : [];
-        if (firstSeg) {
-          recordedSegmentsRef.current.add(firstSeg.id);
+      if (preferences.voiceMuted) {
+        setTeacherState("speaking");
+        return;
+      }
+
+      setTeacherState("speaking");
+      let hasSynthesizedAudio = false;
+
+      try {
+        const resp = await fetch("/api/whiteboard/synthesize-speech", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            text: seg.spokenText,
+            language: currentLang,
+            voicePersona: teacherPersona,
+            voiceSpeed: preferences.voiceSpeed,
+            chunkIndex: seg.stepNumber,
+          }),
+        });
+
+        // Abort if interrupted, paused, or new audio initiated while fetching
+        if (thisPlaybackId !== playbackIdRef.current) {
+          return;
         }
-        setNotes(initialNotes);
+
+        if (resp.ok) {
+          const data = (await resp.json()) as {
+            audioUrl?: string;
+            durationMs?: number;
+            wordCues?: Array<{ word: string; startMs: number; endMs: number }>;
+            charCues?: CharacterCue[];
+          };
+
+          if (thisPlaybackId !== playbackIdRef.current) {
+            return;
+          }
+
+          setActiveWordCues(data.wordCues || []);
+          setActiveCharCues(data.charCues || []);
+          setCurrentAudioUrl(data.audioUrl || null);
+
+          if (data.audioUrl && audioRef.current) {
+            hasSynthesizedAudio = true;
+            audioRef.current.src = data.audioUrl;
+            audioRef.current.playbackRate = preferences.voiceSpeed || 1.0;
+            audioRef.current.onended = () => {
+              setTeacherState("idle");
+              setActiveWordCues([]);
+              setActiveCharCues([]);
+              // If checkpoint exists on this segment, prompt the student
+              if (seg.checkpoint) {
+                setActiveDialogue({
+                  tutorReply: `${seg.checkpoint.question}`,
+                  socraticHint: "Select one option or type your doubt in the box below.",
+                });
+              }
+            };
+            audioRef.current.ontimeupdate = () => {
+              if (audioRef.current && audioRef.current.duration) {
+                const ratio = audioRef.current.currentTime / audioRef.current.duration;
+                setSegmentProgressMs(Math.round(ratio * (seg.durationMs || 10000)));
+              }
+            };
+            try {
+              await audioRef.current.play();
+            } catch (playErr) {
+              console.warn("Local audio playback notice:", playErr);
+            }
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn("ElevenLabs audio fetch failed:", err);
+      }
+
+      // Fallback ONLY if not interrupted and ElevenLabs audio could not be synthesized
+      if (thisPlaybackId === playbackIdRef.current && !hasSynthesizedAudio) {
+        speakWithGenderLockedVoice(
+          seg.spokenText,
+          teacherPersona,
+          currentLang,
+          preferences.voiceSpeed,
+          () => {
+            setTeacherState("idle");
+            if (seg.checkpoint) {
+              setActiveDialogue({
+                tutorReply: `${seg.checkpoint.question}`,
+                socraticHint: "Select one option or type your doubt in the box below.",
+              });
+            }
+          }
+        );
+      }
+    },
+    [preferences.voiceMuted, preferences.voiceSpeed, speakWithGenderLockedVoice, teacherPersona]
+  );
+
+  // STEP 1: Gemini creates lesson content
+  const startTopicLesson = useCallback(
+    async (
+      topic: string,
+      mode: "guided_ai" | "demo_offline",
+      options?: {
+        targetClass?: string;
+        subject?: string;
+        curriculum?: string;
+        difficultyLevel?: string;
+        teacherPersona?: string;
+      }
+    ) => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+
+      setPhase("planning");
+      setTeacherState("thinking");
+      setIsPlaying(false);
+      setSelectedCheckpointOption(null);
+      setActiveDialogue(null);
+      setIsDoubtMode(false);
+      setLessonSnapshot(null);
+
+      const activeTeacher = options?.teacherPersona || teacherPersona;
+      if (options?.teacherPersona) {
+        setTeacherPersona(options.teacherPersona);
+      }
+
+      try {
+        const resolvedSubject = inferSubjectFromTopic(
+          topic,
+          options?.subject || subjects[0] || "Mathematics"
+        );
+
+        const resp = await fetch("/api/whiteboard/generate-lesson", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            topic,
+            targetClass: options?.targetClass || gradeLabel,
+            subject: resolvedSubject,
+            curriculum: options?.curriculum || "CBSE & NCERT",
+            difficultyLevel: options?.difficultyLevel || "intermediate",
+            teachingLanguage: preferences.teachingLanguage,
+            teacherPersona: activeTeacher,
+            durationMinutes: 30,
+          }),
+        });
+
+        let generatedLesson: WhiteboardLesson | null = null;
+        if (resp.ok) {
+          const data = (await resp.json()) as { lesson?: WhiteboardLesson };
+          if (data.lesson && data.lesson.segments?.length > 0) {
+            generatedLesson = data.lesson;
+          }
+        }
+
+        if (!generatedLesson) {
+          // Dynamic fallback lesson
+          const { generateWhiteboardLesson } = await import("@/lib/whiteboard-engine");
+          generatedLesson = generateWhiteboardLesson(topic, {
+            studentName,
+            gradeLabel: options?.targetClass || gradeLabel,
+            language: preferences.teachingLanguage,
+            mode,
+          });
+        }
+
+        recordedSegmentsRef.current = new Set();
+        setLesson(generatedLesson);
+        setSegmentIndex(0);
+        setSegmentProgressMs(0);
+        setRemainingSeconds(SESSION_DURATION_SECONDS);
+        setNotes([]);
+        setCustomActions([]);
+        setStudentAnnotations([]);
+        setRedoStack([]);
+        setPinnedHomework(null);
+        setWriteMode(false);
         setPhase("active");
         setIsPlaying(true);
 
-        const nextSession = {
-          id: nextLesson.id,
-          topic: nextLesson.topic,
-          displayTitle: nextLesson.displayTitle,
-          subject: nextLesson.subject,
-          mode: nextLesson.mode,
-          currentSegmentIndex: 0,
-          remainingSeconds: SESSION_DURATION_SECONDS,
-          notes: initialNotes,
-          customActions: [],
-          studentAnnotations: [],
-          updatedAt: new Date().toISOString(),
-        };
-
-        schedulePersist({
-          preferences,
-          activeSession: nextSession,
-          recentSessions: [
+        const firstSeg = generatedLesson.segments[0];
+        if (firstSeg) {
+          recordedSegmentsRef.current.add(firstSeg.id);
+          setNotes([
             {
-              id: nextLesson.id,
-              topic: nextLesson.topic,
-              displayTitle: nextLesson.displayTitle,
-              subject: nextLesson.subject,
-              updatedAt: nextSession.updatedAt,
-              completedSegments: 1,
-              totalSegments: nextLesson.segments.length,
+              id: `seg-note-${firstSeg.id}`,
+              role: "tutor",
+              title: firstSeg.title,
+              text: firstSeg.noteSummary,
+              formulaLatex: firstSeg.formulaLatex,
+              stepNumber: firstSeg.stepNumber,
+              createdAt: new Date().toISOString(),
             },
-            ...persistedState.recentSessions.filter(
-              (r) => r.topic.toLowerCase() !== nextLesson.topic.toLowerCase()
-            ),
-          ].slice(0, 8),
-        });
-      }, 650);
+          ]);
+
+          // STEP 2 & 3: ElevenLabs narrates chunk 1 & synchronizes
+          void playCurrentSegmentAudio(firstSeg, preferences.teachingLanguage);
+        }
+      } catch (err) {
+        console.error("Lesson creation failed:", err);
+        setPhase("picker");
+      }
     },
-    [
-      gradeLabel,
-      persistedState.recentSessions,
-      preferences,
-      schedulePersist,
-      studentName,
-    ]
+    [gradeLabel, playCurrentSegmentAudio, preferences.teachingLanguage, studentName, subjects]
   );
 
-  // Handle ?topic= or ?autostart=1 launch cleanly once
+  // Autostart URL handler
   useEffect(() => {
     if (autostartConsumedRef.current) return;
     if (autostartParam) {
       autostartConsumedRef.current = true;
-      startTopicLesson(initialTopicParam || "Real Numbers", "guided_ai");
+      void startTopicLesson(initialTopicParam || "Laws of Motion", "guided_ai");
     } else if (initialTopicParam) {
       autostartConsumedRef.current = true;
-      startTopicLesson(initialTopicParam, "guided_ai");
+      void startTopicLesson(initialTopicParam, "guided_ai");
     }
   }, [autostartParam, initialTopicParam, startTopicLesson]);
 
-  // Resume saved session from DB
-  function handleResumeSavedSession() {
-    const saved = persistedState.activeSession;
-    if (!saved) return;
-    const restoredLesson = generateWhiteboardLesson(saved.topic, {
-      studentName,
-      gradeLabel,
-      language: preferences.teachingLanguage,
-      mode: saved.mode,
-    });
-    const clampedIdx = Math.min(
-      saved.currentSegmentIndex,
-      Math.max(0, restoredLesson.segments.length - 1)
-    );
-    recordedSegmentsRef.current = new Set(
-      restoredLesson.segments.slice(0, clampedIdx + 1).map((s) => s.id)
-    );
-    setLesson(restoredLesson);
-    setSegmentIndex(clampedIdx);
-    setSegmentProgressMs(
-      Math.floor((restoredLesson.segments[clampedIdx]?.durationMs ?? 8000) * 0.65)
-    );
-    setRemainingSeconds(saved.remainingSeconds || SESSION_DURATION_SECONDS);
-    setNotes(saved.notes);
-    setCustomActions(saved.customActions);
-    setStudentAnnotations(saved.studentAnnotations);
-    setRedoStack([]);
-    setPhase("active");
-    setIsPlaying(false);
-  }
-
-  // Record segment note when advancing to a new step
+  // Session countdown timer
   useEffect(() => {
-    if (phase !== "active" || !currentSegment) return;
-    if (recordedSegmentsRef.current.has(currentSegment.id)) return;
-    recordedSegmentsRef.current.add(currentSegment.id);
-    const nextEntry: LessonNoteEntry = {
-      id: `seg-note-${currentSegment.id}`,
-      role: "tutor",
-      title: currentSegment.title,
-      text: currentSegment.noteSummary,
-      formulaLatex: currentSegment.formulaLatex,
-      stepNumber: currentSegment.stepNumber,
-      createdAt: new Date().toISOString(),
-    };
-    setNotes((prev) => [...prev, nextEntry]);
-    if (!notesOpen) {
-      setHasUnreadNotes(true);
-    }
-  }, [currentSegment, notesOpen, phase]);
-
-  // Web Speech API narration (with graceful fallback to timed captions)
-  useEffect(() => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    if (
-      phase !== "active" ||
-      !isPlaying ||
-      preferences.voiceMuted ||
-      !currentSegment
-    ) {
+    if (phase !== "active" || !isPlaying) {
+      if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
       return;
     }
-
-    try {
-      const utter = new SpeechSynthesisUtterance(currentSegment.spokenText);
-      const langMeta = TEACHING_LANGUAGES.find(
-        (l) => l.id === preferences.teachingLanguage
-      );
-      const voiceMeta = VOICE_PERSONAS.find(
-        (v) => v.id === preferences.voicePersona
-      );
-      utter.lang = langMeta?.speechLang ?? "en-IN";
-      utter.pitch = voiceMeta?.pitch ?? 1;
-      utter.rate = Math.min(
-        1.6,
-        Math.max(0.65, (voiceMeta?.baseRate ?? 1) * preferences.voiceSpeed)
-      );
-      window.speechSynthesis.speak(utter);
-    } catch {
-      // Timed visual captions still drive the entire experience seamlessly
-    }
-  }, [
-    currentSegment,
-    isPlaying,
-    phase,
-    preferences.teachingLanguage,
-    preferences.voiceMuted,
-    preferences.voicePersona,
-    preferences.voiceSpeed,
-  ]);
-
-  // Playback progress loop & 30-minute session countdown
-  useEffect(() => {
-    if (phase !== "active" || !isPlaying || !lesson || !currentSegment) return;
-
-    const tickMs = 150;
-    const progressTimer = setInterval(() => {
-      setSegmentProgressMs((prev) =>
-        Math.min(currentSegment.durationMs, prev + tickMs * preferences.voiceSpeed)
-      );
-    }, tickMs);
-
-    const clockTimer = setInterval(() => {
-      setRemainingSeconds((sec) => (sec > 0 ? sec - 1 : 0));
+    timerIntervalRef.current = setInterval(() => {
+      setRemainingSeconds((prev) => Math.max(0, prev - 1));
     }, 1000);
-
     return () => {
-      clearInterval(progressTimer);
-      clearInterval(clockTimer);
+      if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
     };
-  }, [currentSegment, isPlaying, lesson, phase, preferences.voiceSpeed]);
+  }, [isPlaying, phase]);
 
-  // Cleanly advance exactly one segment when current segment completes (StrictMode-safe)
-  useEffect(() => {
-    if (phase !== "active" || !isPlaying || !lesson || !currentSegment) return;
-    if (segmentProgressMs < currentSegment.durationMs) return;
+  // STEP 4: Student interrupts — Pause playback & save complete lesson snapshot
+  const handleStudentInterrupt = useCallback(() => {
+    ++playbackIdRef.current; // Instantly abort any in-flight lesson audio fetch
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.src = ""; // Clear src so lesson cannot play
+      audioRef.current.ontimeupdate = null;
+    }
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    setCurrentAudioUrl(null);
+    setActiveWordCues([]);
+    setActiveCharCues([]);
+    setIsPlaying(false);
+    setTeacherState("listening");
 
-    if (segmentIndex < lesson.segments.length - 1) {
-      setSegmentIndex((idx) => Math.min(lesson.segments.length - 1, idx + 1));
-      setSegmentProgressMs(0);
-    } else {
+    // Save complete lesson snapshot
+    const snapshot: LessonSnapshot = {
+      segmentIndex,
+      segmentProgressMs,
+      customActions: [...customActions],
+      notes: [...notes],
+      studentAnnotations: [...studentAnnotations],
+    };
+    setLessonSnapshot(snapshot);
+    setIsDoubtMode(true);
+    setActiveDialogue({
+      tutorReply: "I've paused the board for you! Ask your doubt in English, हिन्दी, or தமிழ் — by speaking or typing.",
+      socraticHint: "What part of this stage or formula would you like clarified?",
+    });
+  }, [customActions, notes, segmentIndex, segmentProgressMs, studentAnnotations]);
+
+  // Resume lesson from saved snapshot
+  const handleResumeLesson = useCallback(() => {
+    setIsDoubtMode(false);
+    setActiveDialogue(null);
+    setIsPlaying(true);
+    if (lessonSnapshot) {
+      setSegmentIndex(lessonSnapshot.segmentIndex);
+      setSegmentProgressMs(lessonSnapshot.segmentProgressMs);
+      setCustomActions(lessonSnapshot.customActions);
+      setNotes(lessonSnapshot.notes);
+      setStudentAnnotations(lessonSnapshot.studentAnnotations);
+    }
+    if (lesson && currentSegment) {
+      void playCurrentSegmentAudio(currentSegment, preferences.teachingLanguage);
+    }
+  }, [currentSegment, lesson, lessonSnapshot, playCurrentSegmentAudio, preferences.teachingLanguage]);
+
+  // STEP 5: Gemini Contextual Doubt Processing + ElevenLabs voice answer
+  const handleSubmitDoubt = useCallback(
+    async (doubtText: string) => {
+      const clean = doubtText.trim();
+      if (!clean || !lesson || !currentSegment) return;
+
+      const currentDoubtId = ++playbackIdRef.current;
+
+      // Immediately clear the input box so the user sees their typed question entered
+      setDoubtInputText("");
+
+      if (!isDoubtMode) {
+        handleStudentInterrupt();
+      }
+
+      // Hard stop any playing or queued lesson audio
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.src = "";
+      }
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      setCurrentAudioUrl(null);
       setIsPlaying(false);
-    }
-  }, [currentSegment, isPlaying, lesson, phase, segmentIndex, segmentProgressMs]);
+      setIsDoubtMode(true);
+      setDoubtIsSubmitting(true);
+      setTeacherState("thinking");
 
-  // Sync active session snapshots periodically when notes/annotations/segment change
-  useEffect(() => {
-    if (phase !== "active" || !lesson) return;
-    schedulePersist({
-      preferences,
-      activeSession: {
-        id: lesson.id,
-        topic: lesson.topic,
-        displayTitle: lesson.displayTitle,
-        subject: lesson.subject,
-        mode: lesson.mode,
-        currentSegmentIndex: segmentIndex,
-        remainingSeconds,
-        notes,
-        customActions,
-        studentAnnotations,
-        updatedAt: new Date().toISOString(),
-      },
-      recentSessions: persistedState.recentSessions,
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    notes,
-    customActions,
-    studentAnnotations,
-    segmentIndex,
-    preferences,
-    phase,
-  ]);
-
-  // Keyboard shortcuts
-  useEffect(() => {
-    if (phase !== "active") return;
-    function onKeyDown(e: KeyboardEvent) {
-      const target = e.target as HTMLElement | null;
-      const isTyping =
-        target &&
-        (target.tagName === "INPUT" ||
-          target.tagName === "TEXTAREA" ||
-          target.isContentEditable);
-      if (e.key === "Escape") {
-        setHandUpOpen(false);
-        setMoreMenuOpen(false);
-        setHomeworkModalOpen(false);
-        return;
-      }
-      if (isTyping) return;
-      if (e.code === "Space") {
-        e.preventDefault();
-        setIsPlaying((p) => !p);
-      } else if (e.key.toLowerCase() === "w") {
-        setWriteMode((w) => !w);
-      } else if (e.key.toLowerCase() === "n") {
-        setNotesOpen((n) => !n);
-        setHasUnreadNotes(false);
-      } else if (e.key.toLowerCase() === "h") {
-        setIsPlaying(false);
-        setHandUpOpen(true);
-      }
-    }
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [phase]);
-
-  function handleUpdatePreferences(patch: Partial<WhiteboardPreferences>) {
-    setPreferences((prev) => {
-      const next = { ...prev, ...patch };
-      if (
-        patch.teachingLanguage &&
-        lesson &&
-        patch.teachingLanguage !== prev.teachingLanguage
-      ) {
-        const localized = generateWhiteboardLesson(lesson.topic, {
-          studentName,
-          gradeLabel,
-          language: patch.teachingLanguage,
-          mode: lesson.mode,
-        });
-        setLesson(localized);
-      }
-      schedulePersist({
-        ...persistedState,
-        preferences: next,
+      // Immediately acknowledge the student query on screen
+      setActiveDialogue({
+        studentQuery: clean,
+        tutorReply: `Thinking through your doubt: "${clean}"...`,
+        socraticHint: "Connecting this to the key concepts on the whiteboard.",
       });
-      return next;
-    });
-  }
 
-  function handleToggleSpeechInput() {
-    if (!speechSupported) {
-      return;
-    }
+      const studentNoteEntry: LessonNoteEntry = {
+        id: `student_doubt_${Date.now()}`,
+        role: "student",
+        text: clean,
+        createdAt: new Date().toISOString(),
+      };
+      setNotes((prev) => [...prev, studentNoteEntry]);
+
+      try {
+        const resp = await fetch("/api/whiteboard/resolve-doubt", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            doubtPrompt: clean,
+            topic: lesson.topic,
+            subject: lesson.subject,
+            gradeLabel: lesson.gradeLabel,
+            teachingLanguage: preferences.teachingLanguage,
+            teacherPersona: teacherPersona, // Strictly pass current teacher persona
+            currentSegmentTitle: currentSegment.title,
+            currentSegmentSummary: currentSegment.noteSummary,
+            currentFormulaLatex: currentSegment.formulaLatex,
+          }),
+        });
+
+        if (resp.ok) {
+          if (currentDoubtId !== playbackIdRef.current) {
+            return;
+          }
+          const data = (await resp.json()) as {
+            spokenText?: string;
+            writtenNote?: string;
+            formulaLatex?: string;
+            boardAction?: WhiteboardAction;
+            socraticHint?: string;
+            followUpQuestion?: string;
+            detectedLanguage?: WhiteboardTeachingLanguage;
+            audioUrl?: string;
+            wordCues?: Array<{ word: string; startMs: number; endMs: number }>;
+            charCues?: CharacterCue[];
+          };
+
+          setActiveWordCues(data.wordCues || []);
+          setActiveCharCues(data.charCues || []);
+
+          if (data.boardAction) {
+            setCustomActions((prev) => [...prev, data.boardAction!]);
+          }
+
+          const tutorEntry: LessonNoteEntry = {
+            id: `tutor_reply_${Date.now()}`,
+            role: "tutor",
+            title: `Doubt Clarification`,
+            text: data.writtenNote || data.spokenText || "Clarification provided.",
+            formulaLatex: data.formulaLatex,
+            createdAt: new Date().toISOString(),
+          };
+          setNotes((prev) => [...prev, tutorEntry]);
+
+          setActiveDialogue({
+            studentQuery: clean,
+            tutorReply: data.spokenText || data.writtenNote,
+            socraticHint: data.socraticHint || "Notice how this connects to the core rule.",
+          });
+
+          // Immediately cancel any lingering speech synthesis to prevent voice overlapping
+          if (typeof window !== "undefined" && "speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+          }
+
+          // Play ElevenLabs doubt voice
+          if (data.audioUrl && audioRef.current) {
+            setCurrentAudioUrl(data.audioUrl);
+            setTeacherState("speaking");
+            audioRef.current.ontimeupdate = null; // Do not step lesson progress during doubt answer
+            audioRef.current.src = data.audioUrl;
+            audioRef.current.onended = () => {
+              setTeacherState("idle");
+              setActiveWordCues([]);
+              setActiveCharCues([]);
+            };
+            try {
+              await audioRef.current.play();
+            } catch {
+              // ignore playback errors
+            }
+          } else {
+            setTeacherState("speaking");
+            const effectiveLang = data.detectedLanguage || preferences.teachingLanguage;
+            speakWithGenderLockedVoice(
+              data.spokenText || data.writtenNote || "",
+              teacherPersona,
+              effectiveLang,
+              preferences.voiceSpeed,
+              () => {
+                setTeacherState("idle");
+                setActiveWordCues([]);
+                setActiveCharCues([]);
+              }
+            );
+          }
+        } else {
+          setActiveDialogue({
+            studentQuery: clean,
+            tutorReply: `Great question about "${clean}". In ${currentSegment.title}: ${currentSegment.noteSummary.slice(0, 100)}`,
+            socraticHint: "Review the key relationships on the board.",
+          });
+          setTeacherState("idle");
+        }
+      } catch (err) {
+        console.error("Doubt processing error:", err);
+        setActiveDialogue({
+          studentQuery: clean,
+          tutorReply: `Great question about "${clean}". In ${currentSegment.title}: ${currentSegment.noteSummary.slice(0, 100)}`,
+          socraticHint: "Review the key relationships on the board.",
+        });
+        setTeacherState("idle");
+      } finally {
+        setDoubtIsSubmitting(false);
+        setDoubtInputText("");
+      }
+    },
+    [currentSegment, handleStudentInterrupt, isDoubtMode, lesson, preferences.teachingLanguage, preferences.voiceSpeed, speakWithGenderLockedVoice, teacherPersona]
+  );
+
+  // Checkpoint Answer Submission
+  const handleSelectCheckpointOption = useCallback(
+    (index: number) => {
+      if (!currentSegment?.checkpoint) return;
+      setSelectedCheckpointOption(index);
+      const isCorrect = index === currentSegment.checkpoint.correctIndex;
+
+      if (isCorrect) {
+        setActivenessScore((prev) => Math.min(100, prev + 10));
+        setActiveDialogue({
+          tutorReply: `Spot on! ${currentSegment.checkpoint.explanation}`,
+          socraticHint: "Outstanding work! You've successfully completed this stage.",
+        });
+      } else {
+        setActiveDialogue({
+          tutorReply: `Not quite. ${currentSegment.checkpoint.explanation}`,
+          socraticHint: "Take a look at the key relationship on the board and try again!",
+          isRemediation: true,
+        });
+      }
+    },
+    [currentSegment]
+  );
+
+  // Stage / Board Navigation
+  const handleSelectStage = useCallback(
+    (idx: number) => {
+      if (!lesson || idx === segmentIndex) return;
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      setSegmentIndex(idx);
+      setSegmentProgressMs(0);
+      setSelectedCheckpointOption(null);
+      setActiveDialogue(null);
+      const targetSeg = lesson.segments[idx];
+      if (targetSeg) {
+        recordedSegmentsRef.current.add(targetSeg.id);
+        void playCurrentSegmentAudio(targetSeg, preferences.teachingLanguage);
+      }
+    },
+    [lesson, playCurrentSegmentAudio, preferences.teachingLanguage, segmentIndex]
+  );
+
+  // Speech Recognition toggle for doubt / answering
+  const handleToggleSpeechInput = useCallback(() => {
+    if (!speechSupported) return;
     if (isListening) {
       recognitionRef.current?.stop();
       setIsListening(false);
+      const pendingText = speechTranscriptRef.current.trim();
+      if (pendingText) {
+        void handleSubmitDoubt(pendingText);
+        speechTranscriptRef.current = "";
+        setTranscriptDraft("");
+      }
       return;
     }
     const w = window as unknown as {
@@ -555,10 +814,15 @@ export function WhiteboardStudio() {
     if (!Ctor) return;
     try {
       const rec = new Ctor();
-      const lang = SPEECH_INPUT_LANGUAGES.find(
-        (l) => l.id === preferences.speechInputLanguage
-      );
-      rec.lang = lang?.bcp47 ?? "en-IN";
+      const activeTeachingLang = preferences.teachingLanguage;
+      const speechLangMeta = SPEECH_INPUT_LANGUAGES.find((l) => l.id === preferences.speechInputLanguage);
+      const bcp47 =
+        activeTeachingLang === "Hindi"
+          ? "hi-IN"
+          : activeTeachingLang === "Tamil"
+            ? "ta-IN"
+            : speechLangMeta?.bcp47 ?? "en-IN";
+      rec.lang = bcp47;
       rec.interimResults = true;
       rec.continuous = false;
       rec.onresult = (ev) => {
@@ -566,683 +830,716 @@ export function WhiteboardStudio() {
         for (let i = 0; i < ev.results.length; i++) {
           merged += ev.results[i][0]?.transcript ?? "";
         }
-        setTranscriptDraft(merged.trim());
+        const text = merged.trim();
+        speechTranscriptRef.current = text;
+        setTranscriptDraft(text);
+        setDoubtInputText(text); // Updates visible input box in real time
       };
       rec.onerror = () => setIsListening(false);
-      rec.onend = () => setIsListening(false);
+      rec.onend = () => {
+        setIsListening(false);
+        const finalSpoken = speechTranscriptRef.current.trim();
+        if (finalSpoken) {
+          void handleSubmitDoubt(finalSpoken);
+          speechTranscriptRef.current = "";
+          setTranscriptDraft("");
+        }
+      };
       recognitionRef.current = rec;
+      speechTranscriptRef.current = "";
       setTranscriptDraft("");
       setIsListening(true);
+      setTeacherState("listening");
       rec.start();
     } catch {
       setIsListening(false);
     }
-  }
+  }, [handleSubmitDoubt, isListening, preferences.speechInputLanguage, speechSupported]);
 
-  function handleDoubtInteraction(mode: DoubtResponseMode, prompt: string) {
-    if (!lesson) return;
-    const response = buildWhiteboardDoubtResponse({
-      lesson,
-      segmentIndex,
-      prompt,
-      mode,
-      existingCustomCount: customActions.length,
-    });
-    const now = new Date().toISOString();
-    const studentEntry: LessonNoteEntry = {
-      id: `student-${Date.now()}`,
-      role: "student",
-      text: response.studentLabel,
-      createdAt: now,
-    };
-    const tutorEntry: LessonNoteEntry = {
-      id: `tutor-${Date.now() + 1}`,
-      role: mode === "homework" ? "homework" : "tutor",
-      title:
-        mode === "homework"
-          ? "Homework Hint 1 (Spoiler Guard)"
-          : mode === "show_example"
-            ? "Worked Example"
-            : "Go4Guru Board Clarification",
-      text: response.tutorReply,
-      formulaLatex: response.formulaLatex,
-      createdAt: now,
-    };
+  // Karaoke caption text
+  const captionState = useMemo(() => {
+    if (!currentSegment) return { words: [], activeWordIndex: -1, windowStart: 0, windowEnd: 0 };
+    const ratio = segmentProgressMs / Math.max(1, currentSegment.durationMs || 10000);
+    return getKaraokeCaptionState(currentSegment.spokenText, ratio);
+  }, [currentSegment, segmentProgressMs]);
 
-    setNotes((prev) => [...prev, studentEntry, tutorEntry]);
-    setCustomActions((prev) => [...prev, response.boardAction]);
-    setHandUpOpen(false);
-    setNotesOpen(true);
-    setHasUnreadNotes(false);
-  }
+  // Starter topics for profile
+  const starterChips = useMemo(() => {
+    return getStarterTopicsForProfile(gradeLabel, subjects);
+  }, [gradeLabel, subjects]);
 
-  function handleSubmitHomework(payload: {
-    promptText: string;
-    imageDataUrl?: string;
-    fileName?: string;
-  }) {
-    setIsPlaying(false);
-    setPinnedHomework({
-      promptText: payload.promptText,
-      imageDataUrl: payload.imageDataUrl,
-    });
-    handleDoubtInteraction("homework", payload.promptText);
-  }
-
-  function handleDownloadNotes() {
-    if (!lesson) return;
-    const md = formatLessonNotesMarkdown(
-      lesson,
-      notes,
-      preferences.teachingLanguage
-    );
-    const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `go4guru-${lesson.topic.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-notes.md`;
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-
-  function handleAddAnnotation(ann: StudentBoardAnnotation) {
-    setStudentAnnotations((prev) => [...prev, ann]);
-    setRedoStack([]);
-  }
-
-  function handleRemoveAnnotation(id: string) {
-    setStudentAnnotations((prev) => prev.filter((item) => item.id !== id));
-  }
-
-  function handleUndoAnnotation() {
-    setStudentAnnotations((prev) => {
-      if (prev.length === 0) return prev;
-      const last = prev[prev.length - 1];
-      setRedoStack((r) => [...r, last]);
-      return prev.slice(0, -1);
-    });
-  }
-
-  function handleRedoAnnotation() {
-    setRedoStack((prev) => {
-      if (prev.length === 0) return prev;
-      const last = prev[prev.length - 1];
-      setStudentAnnotations((s) => [...s, last]);
-      return prev.slice(0, -1);
-    });
-  }
-
-  function handleEndClass() {
-    setIsPlaying(false);
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
-    setPhase("ended");
-  }
-
-  const starterTopics = useMemo(
-    () => getStarterTopicsForProfile(gradeLabel, subjects),
-    [gradeLabel, subjects]
-  );
-
-  // Screen 1: Topic Picker Launch Card
   if (phase === "picker") {
     return (
       <WhiteboardLaunchCard
         studentName={studentName}
-        initialTopic={initialTopicParam}
-        starterTopics={starterTopics}
+        initialTopic={initialTopicParam || "Laws of Motion"}
+        starterTopics={starterChips}
         activeSession={persistedState.activeSession}
         recentSessions={persistedState.recentSessions}
+        selectedLanguage={preferences.teachingLanguage}
+        onSelectLanguage={(lang) => setPreferences((p) => ({ ...p, teachingLanguage: lang }))}
         onStartTopic={startTopicLesson}
-        onResumeSaved={handleResumeSavedSession}
+        onResumeSaved={() => {
+          if (persistedState.activeSession) {
+            void startTopicLesson(persistedState.activeSession.topic, "guided_ai");
+          }
+        }}
       />
     );
   }
 
-  const progressRatio =
-    currentSegment && currentSegment.durationMs > 0
-      ? Math.min(1, segmentProgressMs / currentSegment.durationMs)
-      : 0;
-  const karaoke = currentSegment
-    ? getKaraokeCaptionState(currentSegment.spokenText, progressRatio)
-    : { words: [], activeWordIndex: -1, windowStart: 0, windowEnd: 0 };
-
   return (
-    <div
-      data-whiteboard-phase={phase}
-      className="flex h-screen w-full overflow-hidden bg-[#FDFBF7]"
-    >
-      {/* Left/Main Interactive Whiteboard Area */}
-      <div className="relative flex min-w-0 flex-1 flex-col overflow-y-auto bg-[#FDFBF7] [background-image:radial-gradient(#D6D3CD_1.35px,transparent_1.35px)] [background-size:24px_24px]">
-        {/* Top Floating Controls */}
-        <header className="pointer-events-none fixed left-0 right-0 top-0 z-30 flex items-center justify-between gap-2 px-2.5 py-2.5 sm:px-5 sm:py-4 lg:absolute">
-          {/* Top-Left Title Pill */}
-          <div className="pointer-events-auto flex min-w-0 items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/95 px-2.5 py-1.5 shadow-[0_8px_24px_-10px_rgba(11,16,74,0.18)] backdrop-blur sm:gap-2 sm:px-3.5">
-            <button
-              type="button"
-              onClick={() => {
-                setIsPlaying(false);
-                if (typeof window !== "undefined" && "speechSynthesis" in window) {
-                  window.speechSynthesis.cancel();
-                }
-                setPhase("picker");
-              }}
-              aria-label="Back to topic picker"
-              className="shrink-0 rounded-full p-1 text-slate-500 transition hover:bg-slate-100 hover:text-[#0B104A]"
-            >
-              <svg
-                className="h-4 w-4"
-                viewBox="0 0 20 20"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M12.5 5L7.5 10L12.5 15"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
-            <Go4GuruMark className="h-5 w-5 shrink-0 sm:h-6 sm:w-6" />
-            <h1 className="max-w-[116px] truncate font-display text-xs font-bold text-[#0B104A] sm:max-w-[280px] sm:text-sm">
-              {lesson?.displayTitle ?? "Go4Guru Whiteboard"}
-            </h1>
-            {lesson?.mode === "demo_offline" ? (
-              <span className="hidden rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-800 sm:inline">
-                Guided Demo
-              </span>
-            ) : null}
-          </div>
+    <div className="relative flex h-screen w-screen overflow-hidden bg-[#FDFBF7]">
+      {/* 3-COLUMN CLASSROOM ARCHITECTURE (MATCHING IMAGE 2) */}
 
-          {/* Step Selector Pills (Desktop Center) */}
-          {lesson && phase === "active" ? (
-            <nav
-              aria-label="Lesson steps"
-              className="pointer-events-auto hidden items-center gap-1 rounded-full border border-slate-200/90 bg-white/95 px-2 py-1 shadow-xs backdrop-blur xl:flex"
-            >
-              {lesson.segments.map((seg, idx) => {
-                const active = idx === segmentIndex;
+      {/* COLUMN 1: LEFT SIDEBAR — COURSE NAVIGATION & BOARDS LIST */}
+      <aside className="hidden md:flex w-64 shrink-0 flex-col border-r border-slate-200/90 bg-[#FAF8F5] p-4">
+        {/* Course Header */}
+        <Link
+          href="/dashboard"
+          className="mb-3 inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#0B104A]"
+        >
+          <span>← Course</span>
+        </Link>
+
+        <div className="mb-4">
+          <h2 className="font-display text-sm font-bold leading-snug text-[#0B104A]">
+            {lesson?.displayTitle || lesson?.topic}
+          </h2>
+          <div className="mt-1 flex items-center gap-2 text-[11px] font-semibold text-slate-500">
+            <span>{gradeLabel}</span>
+            <span>·</span>
+            <span className="text-[#1D4ED8]">
+              {segmentIndex + 1}/{lesson?.segments.length || 5}
+            </span>
+          </div>
+        </div>
+
+        {/* BOARDS STAGE LIST */}
+        <div className="flex-1 overflow-y-auto">
+          <div className="text-[11px] font-bold tracking-wider text-slate-400 uppercase mb-2">
+            BOARDS
+          </div>
+          <nav className="flex flex-col gap-1.5">
+            {lesson?.segments.map((seg, idx) => {
+              const isActive = idx === segmentIndex;
+              const isPast = idx < segmentIndex;
+              return (
+                <button
+                  key={seg.id}
+                  type="button"
+                  onClick={() => handleSelectStage(idx)}
+                  className={`flex items-start gap-2.5 rounded-xl px-3 py-2 text-left text-xs transition ${
+                    isActive
+                      ? "bg-white font-bold text-[#0B104A] shadow-xs border border-slate-200"
+                      : "text-slate-600 hover:bg-white/60"
+                  }`}
+                >
+                  <span
+                    className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] ${
+                      isActive
+                        ? "bg-[#0B104A] text-white"
+                        : isPast
+                          ? "bg-emerald-100 text-emerald-800 font-bold"
+                          : "border border-slate-300 text-slate-400"
+                    }`}
+                  >
+                    {isPast ? "✓" : idx + 1}
+                  </span>
+                  <div className="flex-1 leading-tight">
+                    <div>{seg.title.replace(/^\d+\.\s*/, "")}</div>
+                    {isActive && (
+                      <div className="mt-0.5 text-[10px] font-normal text-slate-500">
+                        {seg.keyTakeaway.slice(0, 48)}...
+                      </div>
+                    )}
+                  </div>
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* Classroom Controls */}
+        <div className="border-t border-slate-200 pt-3 flex flex-col gap-2">
+          <div className="flex items-center justify-between text-xs font-semibold text-slate-600">
+            <span>Timer:</span>
+            <span className="font-mono text-[#0B104A] font-bold">
+              {formatSessionTimer(remainingSeconds)}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setNotesOpen((o) => !o)}
+            className="flex items-center justify-between rounded-xl bg-white border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          >
+            <span>📝 Lesson Notes</span>
+            <span className="text-[10px] text-slate-400">{notes.length}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setPhase("picker")}
+            className="w-full rounded-xl border border-rose-200 bg-rose-50/50 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100/70"
+          >
+            End Lesson
+          </button>
+        </div>
+      </aside>
+
+      {/* MOBILE BOARDS DRAWER MODAL */}
+      {mobileBoardsOpen && (
+        <div className="fixed inset-0 z-50 flex md:hidden">
+          <div
+            className="fixed inset-0 bg-black/40 backdrop-blur-xs"
+            onClick={() => setMobileBoardsOpen(false)}
+          />
+          <aside className="relative flex w-72 flex-col bg-[#FAF8F5] p-5 shadow-2xl">
+            <div className="flex items-center justify-between mb-4">
+              <span className="font-display text-sm font-bold text-[#0B104A]">Lesson Boards</span>
+              <button
+                type="button"
+                onClick={() => setMobileBoardsOpen(false)}
+                className="rounded-lg p-1 text-slate-500 hover:bg-slate-200"
+              >
+                ✕
+              </button>
+            </div>
+            <nav className="flex-1 overflow-y-auto space-y-2">
+              {lesson?.segments.map((seg, idx) => {
+                const isActive = idx === segmentIndex;
+                const isPast = idx < segmentIndex;
                 return (
                   <button
                     key={seg.id}
                     type="button"
                     onClick={() => {
-                      setSegmentIndex(idx);
-                      setSegmentProgressMs(seg.durationMs * 0.85);
+                      handleSelectStage(idx);
+                      setMobileBoardsOpen(false);
                     }}
-                    className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
-                      active
-                        ? "bg-[#0B104A] text-white"
-                        : "text-slate-600 hover:bg-slate-100"
+                    className={`w-full flex items-start gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs transition ${
+                      isActive
+                        ? "bg-white font-bold text-[#0B104A] shadow-xs border border-slate-200"
+                        : "text-slate-600 hover:bg-white/60"
                     }`}
                   >
-                    Step {seg.stepNumber}
+                    <span
+                      className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] ${
+                        isActive
+                          ? "bg-[#0B104A] text-white"
+                          : isPast
+                            ? "bg-emerald-100 text-emerald-800 font-bold"
+                            : "border border-slate-300 text-slate-400"
+                      }`}
+                    >
+                      {isPast ? "✓" : idx + 1}
+                    </span>
+                    <div className="flex-1 leading-tight">
+                      <div>{seg.title.replace(/^\d+\.\s*/, "")}</div>
+                      <div className="mt-0.5 text-[10px] text-slate-500">
+                        {seg.keyTakeaway.slice(0, 48)}...
+                      </div>
+                    </div>
                   </button>
                 );
               })}
             </nav>
-          ) : null}
+          </aside>
+        </div>
+      )}
 
-          {/* Top-Right Session Timer + Practice + End class */}
-          <div className="pointer-events-auto flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/95 px-2.5 py-1.5 shadow-[0_8px_24px_-10px_rgba(11,16,74,0.18)] backdrop-blur sm:gap-2 sm:px-3">
-            <span
-              aria-label="Remaining class time"
-              className="inline-flex items-center gap-1 pl-0.5 text-xs font-semibold text-slate-700 tabular-nums sm:gap-1.5 sm:text-sm"
-            >
-              <svg
-                className="h-3.5 w-3.5 text-slate-400 sm:h-4 sm:w-4"
-                viewBox="0 0 20 20"
-                fill="none"
-                aria-hidden="true"
-              >
-                <circle
-                  cx="10"
-                  cy="10"
-                  r="7.2"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                />
-                <path
-                  d="M10 6V10.2L12.8 12"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <span>{formatSessionTimer(remainingSeconds)}</span>
-            </span>
-
-            <Link
-              href={`/practice?topic=${encodeURIComponent(lesson?.topic ?? "")}`}
-              className="hidden items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold text-[#1D4ED8] transition hover:bg-[#EEF2FF] sm:inline-flex"
-            >
-              <span>Practice</span>
-            </Link>
-
+      {/* COLUMN 2: CENTER PANEL — INTERACTIVE WHITEBOARD */}
+      <main className="relative flex flex-1 flex-col overflow-hidden">
+        {/* Top Header Bar */}
+        <header className="z-10 flex h-12 shrink-0 items-center justify-between border-b border-slate-200/80 bg-white/85 px-4 backdrop-blur-sm">
+          <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={handleEndClass}
-              className="whitespace-nowrap rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-800 transition hover:border-slate-300 hover:bg-slate-50 sm:px-3"
+              onClick={() => setMobileBoardsOpen((o) => !o)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-[#0B104A] shadow-xs hover:bg-slate-50 md:hidden"
             >
-              <span className="sm:hidden">End</span>
-              <span className="hidden sm:inline">End class</span>
+              <span>📋 Boards</span>
+              <span className="rounded-full bg-blue-100 px-1.5 py-0.5 text-[10px] text-blue-700">
+                {segmentIndex + 1}/{lesson?.segments.length || 5}
+              </span>
             </button>
-          </div>
-        </header>
-
-        {/* Main Board Stage OR Planning State */}
-        {phase === "planning" ? (
-          <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
-            <div className="rounded-3xl border border-slate-200/80 bg-white/90 px-8 py-7 shadow-sm">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF]">
-                <Go4GuruMark className="h-8 w-8 animate-pulse" />
-              </div>
-              <p className="mt-4 font-display text-lg font-bold text-[#0B104A]">
-                Planning the lesson...
-              </p>
-              <p className="mt-1 text-xs text-slate-500">
-                Preparing diagrams, KaTeX derivations &amp; check-ins for{" "}
-                <strong>{lesson?.topic}</strong>
-              </p>
+            <div className="flex items-center gap-2">
+              <span className="font-display text-xs font-bold text-[#0B104A]">
+                {lesson?.topic}
+              </span>
+              <span className="hidden text-slate-300 sm:inline">·</span>
+              <span className="hidden text-xs text-slate-500 sm:inline">
+                Stage {segmentIndex + 1}: {currentSegment?.title.replace(/^\d+\.\s*/, "")}
+              </span>
             </div>
           </div>
-        ) : (
-          <WhiteboardStage
-            lessonActions={allLessonActions}
-            customActions={customActions}
-            playheadMs={cumulativePlayheadMs}
-            writeMode={writeMode}
-            studentAnnotations={studentAnnotations}
-            canUndo={studentAnnotations.length > 0}
-            canRedo={redoStack.length > 0}
-            pinnedHomework={pinnedHomework}
-            checkpoint={currentSegment?.checkpoint}
-            onAddAnnotation={handleAddAnnotation}
-            onRemoveAnnotation={handleRemoveAnnotation}
-            onUndo={handleUndoAnnotation}
-            onRedo={handleRedoAnnotation}
-            onClearInk={() => {
-              setStudentAnnotations([]);
-              setRedoStack([]);
-            }}
-            onDismissHomework={() => setPinnedHomework(null)}
-          />
-        )}
-
-        {/* Bottom Floating Overlays: Hand Up Card + Live Caption Row + 4-Button Action Dock */}
-        <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex flex-col items-center gap-2.5 px-3 pb-3.5 sm:px-5 sm:pb-4 lg:absolute">
-          {/* Hand Up Interruption Card */}
-          {handUpOpen ? (
-            <div className="pointer-events-auto w-full">
-              <HandUpPanel
-                isListening={isListening}
-                speechSupported={speechSupported}
-                transcriptDraft={transcriptDraft}
-                onToggleSpeechInput={handleToggleSpeechInput}
-                onSubmitDoubt={handleDoubtInteraction}
-                onDismiss={() => {
-                  setHandUpOpen(false);
-                  setIsPlaying(true);
-                }}
-              />
-            </div>
-          ) : null}
-
-          {/* Synchronized Caption Bar + Quick Controls + Hand up Button */}
-          {phase === "planning" ? (
-            <div className="pointer-events-auto flex items-center gap-2.5 rounded-full border border-slate-200 bg-white/95 px-4 py-2 text-sm font-medium text-slate-700 shadow-sm">
-              <Go4GuruMark className="h-5 w-5 animate-pulse" />
-              <span>Planning the lesson...</span>
-            </div>
-          ) : (
-            <div className="pointer-events-auto flex w-full max-w-[820px] flex-wrap items-center justify-center gap-2">
-              {preferences.captionsEnabled ? (
-                <div
-                  aria-live="polite"
-                  className="flex min-w-[240px] flex-1 items-center gap-2.5 rounded-2xl border border-slate-200/90 bg-white/95 px-4 py-2.5 text-sm text-slate-700 shadow-[0_10px_28px_-12px_rgba(11,16,74,0.16)] backdrop-blur"
-                >
-                  <Go4GuruMark className="h-5 w-5 shrink-0" />
-                  <p className="leading-snug">
-                    {karaoke.windowStart > 0 ? (
-                      <span className="mr-1 text-slate-400">…</span>
-                    ) : null}
-                    {karaoke.words
-                      .slice(karaoke.windowStart, karaoke.windowEnd)
-                      .map((word, offset) => {
-                        const idx = karaoke.windowStart + offset;
-                        const active = idx === karaoke.activeWordIndex;
-                        const spoken = idx < karaoke.activeWordIndex;
-                        return (
-                          <span
-                            key={`${idx}-${word}`}
-                            className={`mr-1 inline-block rounded px-1 py-0.5 transition-colors ${
-                              active
-                                ? "bg-[#EEF2FF] font-bold text-[#0B104A]"
-                                : spoken
-                                  ? "text-slate-900"
-                                  : "text-slate-500"
-                            }`}
-                          >
-                            {word}
-                          </span>
-                        );
-                      })}
-                    {karaoke.windowEnd < karaoke.words.length ? (
-                      <span className="text-slate-400">…</span>
-                    ) : null}
-                  </p>
-                </div>
-              ) : null}
-
-              {/* Quick Notes Bubble */}
-              <button
-                type="button"
-                onClick={() => {
-                  setNotesOpen((o) => !o);
-                  setHasUnreadNotes(false);
-                }}
-                aria-label="Toggle lesson notes panel"
-                className="relative flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white/95 text-[#1D4ED8] shadow-sm transition hover:bg-[#EEF2FF]"
-              >
-                <svg
-                  className="h-5 w-5"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M4.5 5.5C4.5 4.4 5.4 3.5 6.5 3.5H13.5C14.6 3.5 15.5 4.4 15.5 5.5V11.5C15.5 12.6 14.6 13.5 13.5 13.5H8.5L5 16.5V13.5H6.5"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                {hasUnreadNotes ? (
-                  <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[#C2410C]" />
-                ) : null}
-              </button>
-
-              {/* Voice Mute/Unmute Toggle */}
-              <button
-                type="button"
-                onClick={() =>
-                  handleUpdatePreferences({
-                    voiceMuted: !preferences.voiceMuted,
-                  })
-                }
-                aria-label={
-                  preferences.voiceMuted
-                    ? "Unmute Go4Guru voice"
-                    : "Mute Go4Guru voice"
-                }
-                aria-pressed={preferences.voiceMuted}
-                className={`flex h-11 w-11 items-center justify-center rounded-2xl border shadow-sm transition ${
-                  preferences.voiceMuted
-                    ? "border-slate-200 bg-slate-100 text-slate-500"
-                    : "border-slate-200 bg-white/95 text-[#0B104A] hover:bg-slate-50"
-                }`}
-              >
-                {preferences.voiceMuted ? (
-                  <svg
-                    className="h-5 w-5"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M9 5L5.5 8H3V12H5.5L9 15V5Z"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="M13 8L17 12M17 8L13 12"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                ) : (
-                  <svg
-                    className="h-5 w-5"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M9 5L5.5 8H3V12H5.5L9 15V5Z"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="M12.5 7.5C13.6 8.6 13.6 11.4 12.5 12.5M14.8 5.5C17 7.8 17 12.2 14.8 14.5"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                )}
-              </button>
-
-              {/* Prominent Terracotta "Hand up" Button */}
-              <button
-                type="button"
-                onClick={() => {
-                  setIsPlaying(false);
-                  setMoreMenuOpen(false);
-                  setHandUpOpen((open) => !open);
-                }}
-                aria-expanded={handUpOpen}
-                className="inline-flex h-11 items-center gap-2 rounded-2xl bg-[#C2410C] px-4 text-sm font-bold text-white shadow-[0_10px_24px_-8px_rgba(194,65,12,0.55)] transition hover:bg-[#9A3412] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2410C]"
-              >
-                <span aria-hidden="true">✋</span>
-                <span>Hand up</span>
-              </button>
-            </div>
-          )}
-
-          {/* Bottom 4-Control Floating Dock */}
-          <div className="pointer-events-auto relative flex items-center gap-1.5 rounded-2xl border border-slate-200/90 bg-white/95 p-1.5 shadow-[0_14px_34px_-12px_rgba(11,16,74,0.22)] backdrop-blur">
-            <button
-              type="button"
-              onClick={() => {
-                if (phase !== "active") return;
-                if (
-                  lesson &&
-                  segmentIndex === lesson.segments.length - 1 &&
-                  currentSegment &&
-                  segmentProgressMs >= currentSegment.durationMs
-                ) {
-                  setSegmentIndex(0);
-                  setSegmentProgressMs(0);
-                  setIsPlaying(true);
-                  return;
-                }
-                setHandUpOpen(false);
-                setIsPlaying((p) => !p);
-              }}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#0B104A] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#17217A]"
-            >
-              <span aria-hidden="true">{isPlaying ? "⏸" : "▶"}</span>
-              <span>{isPlaying ? "Pause" : "Resume"}</span>
-            </button>
-
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setWriteMode((w) => !w)}
-              aria-pressed={writeMode}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold transition ${
+              className={`rounded-xl px-3 py-1 text-xs font-semibold transition ${
                 writeMode
-                  ? "bg-[#EEF2FF] text-[#1D4ED8]"
-                  : "text-slate-700 hover:bg-slate-100"
+                  ? "bg-[#0B104A] text-white shadow-xs"
+                  : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50"
               }`}
             >
-              <span aria-hidden="true">✏️</span>
-              <span>Write</span>
+              ✍️ {writeMode ? "Done Drawing" : "Draw Ink"}
             </button>
 
+            {/* Download Notes Dropdown */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setDownloadMenuOpen((o) => !o)}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50/80 px-3 py-1 text-xs font-bold text-indigo-900 shadow-2xs hover:bg-indigo-100 transition"
+              >
+                <svg className="h-3.5 w-3.5 text-indigo-700" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M10 3v10m0 0l-3.5-3.5M10 13l3.5-3.5M4 17h12" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span>Download Notes</span>
+                <svg className="h-3 w-3 text-indigo-500" viewBox="0 0 20 20" fill="currentColor">
+                  <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
+                </svg>
+              </button>
+
+              {downloadMenuOpen && (
+                <div className="absolute right-0 top-full mt-1.5 z-50 w-56 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2.5 py-1">
+                    Download Notes Format
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDownloadMenuOpen(false);
+                      if (lesson) exportNotesAsPrintablePdf(lesson, notes);
+                    }}
+                    className="w-full flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-100 transition"
+                  >
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-100 text-sm">📄</span>
+                    <div>
+                      <div className="font-bold text-[#0B104A]">Print / Save PDF</div>
+                      <div className="text-[10px] text-slate-500">Formatted study sheet with KaTeX math</div>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDownloadMenuOpen(false);
+                      if (lesson) exportNotesAsMarkdown(lesson, notes);
+                    }}
+                    className="w-full flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-100 transition"
+                  >
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-100 text-sm">📝</span>
+                    <div>
+                      <div className="font-bold text-[#0B104A]">Markdown (.md)</div>
+                      <div className="text-[10px] text-slate-500">For Notion, Obsidian &amp; Docs</div>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDownloadMenuOpen(false);
+                      exportBoardAsSvg(`${lesson?.topic || "Whiteboard"}_Stage_${segmentIndex + 1}.svg`);
+                    }}
+                    className="w-full flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-100 transition"
+                  >
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-100 text-sm">🖼️</span>
+                    <div>
+                      <div className="font-bold text-[#0B104A]">Board Canvas (.svg)</div>
+                      <div className="text-[10px] text-slate-500">Vector graphic of this stage</div>
+                    </div>
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setNotesOpen((o) => !o)}
+              className="rounded-xl bg-white border border-slate-200 px-3 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            >
+              📝 Notes ({notes.length})
+            </button>
+          </div>
+        </header>
+        {/* Whiteboard Canvas */}
+        <div className="relative flex-1 bg-[#FDFBF7]">
+          {phase === "planning" ? (
+            <div className="flex h-full flex-col items-center justify-center px-6 text-center">
+              <div className="rounded-3xl border border-slate-200/80 bg-white/95 px-8 py-7 shadow-sm">
+                <Go4GuruMark className="mx-auto h-10 w-10 animate-pulse" />
+                <p className="mt-4 font-display text-lg font-bold text-[#0B104A]">
+                  Gemini is planning your lesson...
+                </p>
+                <p className="mt-1 text-xs text-slate-500">
+                  Formulating structured explanation, vector diagrams, and KaTeX derivations.
+                </p>
+              </div>
+            </div>
+          ) : (
+            <WhiteboardStage
+              lessonActions={currentStageActions}
+              customActions={customActions}
+              playheadMs={stagePlayheadMs}
+              writeMode={writeMode}
+              studentAnnotations={studentAnnotations}
+              canUndo={studentAnnotations.length > 0}
+              canRedo={redoStack.length > 0}
+              pinnedHomework={pinnedHomework}
+              checkpoint={currentSegment?.checkpoint}
+              onAddAnnotation={(ann) => setStudentAnnotations((prev) => [...prev, ann])}
+              onRemoveAnnotation={(id) =>
+                setStudentAnnotations((prev) => prev.filter((a) => a.id !== id))
+              }
+              onUndo={() => {
+                if (studentAnnotations.length === 0) return;
+                const last = studentAnnotations[studentAnnotations.length - 1];
+                setRedoStack((prev) => [...prev, last]);
+                setStudentAnnotations((prev) => prev.slice(0, -1));
+              }}
+              onRedo={() => {
+                if (redoStack.length === 0) return;
+                const next = redoStack[redoStack.length - 1];
+                setStudentAnnotations((prev) => [...prev, next]);
+                setRedoStack((prev) => prev.slice(0, -1));
+              }}
+              onClearInk={() => {
+                setStudentAnnotations([]);
+                setRedoStack([]);
+              }}
+              onDismissHomework={() => setPinnedHomework(null)}
+            />
+          )}
+
+          {/* Karaoke Subtitles Bar across bottom of Whiteboard */}
+          {preferences.captionsEnabled && currentSegment && (
+            <div className="absolute inset-x-4 bottom-3 z-20 flex justify-center pointer-events-none">
+              <div className="pointer-events-auto max-w-2xl rounded-2xl border border-slate-200/90 bg-white/95 px-4 py-2.5 shadow-md backdrop-blur-md text-center">
+                <p className="text-xs font-medium text-slate-700 leading-relaxed">
+                  {captionState.words.map((word, wIdx) => {
+                    const isWordActive = wIdx === captionState.activeWordIndex;
+                    return (
+                      <span
+                        key={wIdx}
+                        className={`inline-block mr-1 transition-colors duration-150 ${
+                          isWordActive
+                            ? "font-bold text-[#1D4ED8] bg-blue-100 rounded px-1"
+                            : "text-slate-700"
+                        }`}
+                      >
+                        {word}
+                      </span>
+                    );
+                  })}
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+      </main>
+
+      {/* COLUMN 3: RIGHT SIDEBAR — AI AVATAR TEACHER + DOUBT & CHECKPOINT INTERACTION (MATCHING IMAGE 2) */}
+      <section
+        aria-label="Interactive AI Classroom Tutor Panel"
+        className="flex w-80 shrink-0 flex-col border-l border-slate-200/90 bg-white/95 p-3.5 shadow-sm backdrop-blur-md overflow-y-auto"
+      >
+        {/* Top: AI Avatar Teacher Widget */}
+        <AIAvatarTeacher
+          teacherName={teacherPersona}
+          state={teacherState}
+          teachingLanguage={preferences.teachingLanguage}
+          voiceSpeed={preferences.voiceSpeed}
+          activenessScore={activenessScore}
+          remainingTimeFormatted={`${formatSessionTimer(remainingSeconds)} left`}
+          isMuted={preferences.voiceMuted}
+          onToggleMute={() => setPreferences((p) => ({ ...p, voiceMuted: !p.voiceMuted }))}
+          audioElement={audioRef.current}
+          audioUrl={currentAudioUrl || undefined}
+          wordCues={activeWordCues}
+          charCues={activeCharCues}
+          spokenText={currentSegment?.spokenText}
+        />
+
+        {/* Middle: Interactive Checkpoint & Dialogue Area (Matching Image 2) */}
+        <div className="mt-3 flex-1 flex flex-col gap-2.5">
+          {/* Active Dialogue / Remediation Card */}
+          {activeDialogue ? (
+            <div
+              className={`rounded-xl border p-3 text-xs leading-relaxed transition ${
+                activeDialogue.isRemediation
+                  ? "border-amber-200 bg-amber-50/80 text-amber-950"
+                  : "border-slate-200 bg-slate-50 text-slate-800"
+              }`}
+            >
+              {activeDialogue.studentQuery && (
+                <div className="mb-2 rounded-lg bg-blue-50/90 border border-blue-200/80 p-2 text-[11px] text-blue-900">
+                  <span className="font-bold text-blue-700">You asked: </span>
+                  &ldquo;{activeDialogue.studentQuery}&rdquo;
+                </div>
+              )}
+              <div className="flex items-center gap-1.5 font-bold mb-1 text-[11px] text-[#0B104A]">
+                <span>👩‍🏫 {teacherPersona}:</span>
+                {doubtIsSubmitting && (
+                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-600 animate-pulse ml-auto">
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-ping" />
+                    Thinking...
+                  </span>
+                )}
+              </div>
+              <p>{activeDialogue.tutorReply}</p>
+              {activeDialogue.socraticHint && (
+                <div className="mt-2 rounded-lg bg-white/80 p-2 text-[11px] text-slate-600 border border-slate-200/70">
+                  <span className="font-bold text-[#1D4ED8]">Hint: </span>
+                  {activeDialogue.socraticHint}
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-3 text-xs text-slate-600">
+              <div className="font-bold text-[#0B104A] mb-1">
+                {currentSegment?.title}
+              </div>
+              <p>{currentSegment?.noteSummary}</p>
+            </div>
+          )}
+
+          {/* Checkpoint Question (If on step with checkpoint) */}
+          {currentSegment?.checkpoint && (
+            <div className="rounded-xl border border-indigo-200/80 bg-indigo-50/60 p-3 text-xs">
+              <div className="font-bold text-[#0B104A] mb-1.5">
+                Practice Checkpoint:
+              </div>
+              <p className="font-medium text-slate-800 mb-2">
+                {currentSegment.checkpoint.question}
+              </p>
+              <div className="flex flex-col gap-1.5">
+                {currentSegment.checkpoint.options.map((opt, oIdx) => {
+                  const isSelected = selectedCheckpointOption === oIdx;
+                  return (
+                    <button
+                      key={oIdx}
+                      type="button"
+                      onClick={() => handleSelectCheckpointOption(oIdx)}
+                      className={`rounded-lg px-2.5 py-1.5 text-left text-xs font-medium transition border ${
+                        isSelected
+                          ? oIdx === currentSegment.checkpoint?.correctIndex
+                            ? "bg-emerald-100 border-emerald-400 text-emerald-900 font-bold"
+                            : "bg-rose-100 border-rose-400 text-rose-900 font-bold"
+                          : "bg-white border-slate-200 hover:bg-slate-100 text-slate-700"
+                      }`}
+                    >
+                      <span className="font-bold mr-1.5">{String.fromCharCode(65 + oIdx)}.</span>
+                      <span>{opt}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Action Row: Repeat, Doubt, Skip */}
+          <div className="flex items-center gap-1.5 pt-1">
             <button
               type="button"
               onClick={() => {
-                setNotesOpen((o) => !o);
-                setHasUnreadNotes(false);
+                if (currentSegment) {
+                  void playCurrentSegmentAudio(currentSegment, preferences.teachingLanguage);
+                }
               }}
-              aria-pressed={notesOpen}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold transition ${
-                notesOpen
-                  ? "bg-[#EEF2FF] text-[#1D4ED8]"
-                  : "text-slate-700 hover:bg-slate-100"
-              }`}
+              className="flex-1 rounded-lg border border-slate-200 bg-white py-1.5 text-center text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-2xs"
             >
-              <span aria-hidden="true">📝</span>
-              <span>Notes</span>
+              ↺ Repeat
             </button>
-
             <button
               type="button"
-              onClick={() => setMoreMenuOpen((m) => !m)}
-              aria-expanded={moreMenuOpen}
-              aria-haspopup="menu"
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold transition ${
-                moreMenuOpen
-                  ? "bg-slate-100 text-[#0B104A]"
-                  : "text-slate-700 hover:bg-slate-100"
+              onClick={handleStudentInterrupt}
+              className={`flex-1 rounded-lg py-1.5 text-center text-xs font-bold transition shadow-2xs ${
+                isDoubtMode
+                  ? "bg-amber-600 text-white"
+                  : "bg-amber-100 text-amber-900 hover:bg-amber-200 border border-amber-300"
               }`}
             >
-              <span aria-hidden="true">⋯</span>
-              <span>More</span>
+              ✋ Doubt
             </button>
-
-            {/* Anchored More Popover */}
-            {moreMenuOpen ? (
-              <div className="absolute bottom-14 right-0 z-40">
-                <MoreSettingsMenu
-                  preferences={preferences}
-                  onUpdatePreferences={handleUpdatePreferences}
-                  onOpenHomeworkModal={() => setHomeworkModalOpen(true)}
-                  onDownloadNotes={handleDownloadNotes}
-                  onClose={() => setMoreMenuOpen(false)}
-                />
-              </div>
-            ) : null}
-          </div>
-        </div>
-      </div>
-
-      {/* Right-Hand Collapsible Lesson Notes Sidebar */}
-      {notesOpen ? (
-        <div className="fixed inset-y-0 right-0 z-40 flex w-full max-w-[372px] shadow-2xl lg:static lg:z-auto lg:w-auto lg:shadow-none">
-          <LessonNotesPanel
-            notes={notes}
-            isPlanning={phase === "planning"}
-            isListening={isListening}
-            speechSupported={speechSupported}
-            transcriptDraft={transcriptDraft}
-            onAskQuestion={(q) => handleDoubtInteraction("custom", q)}
-            onToggleSpeechInput={handleToggleSpeechInput}
-            onDownloadNotes={handleDownloadNotes}
-            onClose={() => setNotesOpen(false)}
-          />
-        </div>
-      ) : null}
-
-      {/* Homework Upload Modal */}
-      {homeworkModalOpen ? (
-        <HomeworkUploadModal
-          topicTitle={lesson?.displayTitle ?? "this lesson"}
-          onClose={() => setHomeworkModalOpen(false)}
-          onSubmitHomework={handleSubmitHomework}
-        />
-      ) : null}
-
-      {/* End Class Summary Dialog */}
-      {phase === "ended" && lesson ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="end-class-heading"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-xs"
-        >
-          <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl">
-            <div className="flex items-center gap-3">
-              <Go4GuruMark className="h-9 w-9" />
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#059669]">
-                  Class Completed
-                </p>
-                <h2
-                  id="end-class-heading"
-                  className="font-display text-xl font-bold text-[#0B104A]"
-                >
-                  {lesson.displayTitle}
-                </h2>
-              </div>
-            </div>
-
-            <div className="mt-5 grid grid-cols-3 gap-2.5 text-center">
-              <div className="rounded-2xl bg-slate-50 p-3">
-                <p className="text-lg font-bold text-[#0B104A] tabular-nums">
-                  {segmentIndex + 1}/{lesson.segments.length}
-                </p>
-                <p className="text-[11px] text-slate-500">Steps Covered</p>
-              </div>
-              <div className="rounded-2xl bg-slate-50 p-3">
-                <p className="text-lg font-bold text-[#1D4ED8] tabular-nums">
-                  {notes.length}
-                </p>
-                <p className="text-[11px] text-slate-500">Lesson Notes</p>
-              </div>
-              <div className="rounded-2xl bg-slate-50 p-3">
-                <p className="text-lg font-bold text-[#059669] tabular-nums">
-                  {studentAnnotations.length}
-                </p>
-                <p className="text-[11px] text-slate-500">Board Sketches</p>
-              </div>
-            </div>
-
-            <div className="mt-6 flex flex-col gap-2.5">
-              <button
-                type="button"
-                onClick={() =>
-                  router.push(
-                    `/practice?topic=${encodeURIComponent(lesson.topic)}`
-                  )
+            <button
+              type="button"
+              onClick={() => {
+                if (lesson && segmentIndex < lesson.segments.length - 1) {
+                  handleSelectStage(segmentIndex + 1);
                 }
-                className="w-full rounded-xl bg-[#0B104A] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#17217A]"
-              >
-                Start Practice Questions on {lesson.topic} →
-              </button>
-              <button
-                type="button"
-                onClick={handleDownloadNotes}
-                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
-              >
-                ↓ Download Lesson Notes (.md)
-              </button>
-              <div className="flex gap-2">
+              }}
+              className="flex-1 rounded-lg border border-slate-200 bg-white py-1.5 text-center text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-2xs"
+            >
+              Skip ⏭
+            </button>
+          </div>
+
+          {/* Resume Lesson Button (if paused for doubt) */}
+          {isDoubtMode && (
+            <button
+              type="button"
+              onClick={handleResumeLesson}
+              className="w-full rounded-xl bg-emerald-600 py-2 text-xs font-bold text-white shadow-sm hover:bg-emerald-700 transition"
+            >
+              ✓ Resume Lesson Snapshot
+            </button>
+          )}
+        </div>
+
+        {/* Bottom: Multilingual Speech & Text Input Bar (Matching Image 2) */}
+        <div className="mt-3 border-t border-slate-200 pt-3 flex flex-col gap-2">
+          {/* Language Switcher Pill */}
+          <div className="flex items-center justify-between">
+            <span className="text-[10px] font-bold text-slate-500 uppercase">Input Language:</span>
+            <div className="flex items-center gap-1">
+              {(["English", "Hindi", "Tamil"] as WhiteboardTeachingLanguage[]).map((lng) => (
                 <button
+                  key={lng}
                   type="button"
-                  onClick={() => setPhase("picker")}
-                  className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  onClick={() => {
+                    const speechLang = lng === "Hindi" ? "Hindi" : lng === "Tamil" ? "Tamil" : "English";
+                    setPreferences((p) => ({
+                      ...p,
+                      teachingLanguage: lng,
+                      speechInputLanguage: speechLang as any,
+                    }));
+                  }}
+                  className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold transition ${
+                    preferences.teachingLanguage === lng
+                      ? "bg-[#0B104A] text-white"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  }`}
                 >
-                  Explore Another Topic
+                  {lng === "Hindi" ? "हिन्दी" : lng === "Tamil" ? "தமிழ்" : "EN"}
                 </button>
-                <Link
-                  href="/dashboard"
-                  className="flex flex-1 items-center justify-center rounded-xl bg-[#EEF2FF] px-3 py-2 text-xs font-semibold text-[#1D4ED8] hover:bg-[#DBEAFE]"
-                >
-                  Back to Dashboard
-                </Link>
-              </div>
+              ))}
             </div>
           </div>
+
+          {/* Voice Answer / Microphone & Text input */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (doubtInputText.trim()) {
+                void handleSubmitDoubt(doubtInputText.trim());
+              }
+            }}
+            className="flex items-center gap-1.5"
+          >
+            {/* Microphone button */}
+            {speechSupported && (
+              <button
+                type="button"
+                onClick={handleToggleSpeechInput}
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition ${
+                  isListening
+                    ? "bg-rose-500 text-white animate-pulse"
+                    : "bg-amber-500 hover:bg-amber-600 text-white shadow-xs"
+                }`}
+                title={isListening ? "Listening... click to send" : "Speak your answer or doubt in English, हिन्दी, or தமிழ்"}
+                aria-label="Speak doubt"
+              >
+                🎤
+              </button>
+            )}
+
+            {/* Text input */}
+            <input
+              type="text"
+              value={doubtInputText}
+              onChange={(e) => setDoubtInputText(e.target.value)}
+              disabled={doubtIsSubmitting}
+              placeholder={
+                preferences.teachingLanguage === "Hindi"
+                  ? "सवाल पूछें (हिन्दी / English / Hinglish)..."
+                  : preferences.teachingLanguage === "Tamil"
+                    ? "சந்தேகத்தைக் கேளுங்கள் (தமிழ் / English / Tanglish)..."
+                    : "Ask your doubt in English, हिन्दी, or தமிழ்..."
+              }
+              className="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:outline-none"
+            />
+
+            {/* Send button */}
+            <button
+              type="submit"
+              disabled={doubtIsSubmitting || !doubtInputText.trim()}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0B104A] text-white transition hover:bg-[#1D4ED8] disabled:opacity-40"
+              aria-label="Send answer or doubt"
+            >
+              ➤
+            </button>
+          </form>
         </div>
-      ) : null}
+      </section>
+
+      {/* Slide-out Lesson Notes Drawer */}
+      {notesOpen && (
+        <aside className="fixed inset-y-0 right-0 z-40 w-96 border-l border-slate-200 bg-white p-5 shadow-2xl overflow-y-auto">
+          <div className="flex items-center justify-between mb-3 border-b pb-3">
+            <h3 className="font-display text-base font-bold text-[#0B104A]">
+              Lesson Notes &amp; Derivations
+            </h3>
+            <button
+              type="button"
+              onClick={() => setNotesOpen(false)}
+              className="rounded-lg p-1 text-slate-400 hover:text-slate-700"
+            >
+              ✕
+            </button>
+          </div>
+
+          {/* Quick Export Actions */}
+          <div className="flex items-center gap-1.5 mb-4">
+            <button
+              type="button"
+              onClick={() => lesson && exportNotesAsPrintablePdf(lesson, notes)}
+              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0B104A] py-1.5 text-xs font-bold text-white shadow-xs hover:bg-[#1D4ED8] transition"
+              title="Print or Save complete notes as PDF"
+            >
+              📄 Print / PDF
+            </button>
+            <button
+              type="button"
+              onClick={() => lesson && exportNotesAsMarkdown(lesson, notes)}
+              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 transition"
+              title="Download clean Markdown note file"
+            >
+              📝 Markdown
+            </button>
+            <button
+              type="button"
+              onClick={() => exportBoardAsSvg(`${lesson?.topic || "Whiteboard"}_Stage_${segmentIndex + 1}.svg`)}
+              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 transition"
+              title="Download vector SVG of current stage"
+            >
+              🖼️ SVG
+            </button>
+          </div>
+          <div className="flex flex-col gap-3">
+            {notes.map((entry) => (
+              <div
+                key={entry.id}
+                className={`rounded-xl p-3 text-xs leading-relaxed border ${
+                  entry.role === "student"
+                    ? "border-blue-200 bg-blue-50/70 text-blue-900"
+                    : "border-slate-200 bg-slate-50 text-slate-800"
+                }`}
+              >
+                <div className="font-bold text-[10px] text-slate-500 uppercase mb-1">
+                  {entry.role === "student" ? "Your Question" : entry.title || "Go4Guru AI Teacher"}
+                </div>
+                <p>{entry.text}</p>
+                {entry.formulaLatex && (
+                  <div className="mt-1.5 font-mono text-[11px] text-indigo-700 font-semibold">
+                    $${entry.formulaLatex}$$
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </aside>
+      )}
     </div>
   );
 }

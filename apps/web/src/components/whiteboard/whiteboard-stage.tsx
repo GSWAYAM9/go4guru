@@ -217,7 +217,34 @@ export function WhiteboardStage({
       const fontSize = Number(p.fontSize ?? 18);
       const fontWeight = String(p.fontWeight ?? "normal");
       const color = String(p.color ?? "#0B104A");
-      const text = String(p.text ?? "");
+      const rawText = String(p.text ?? "");
+
+      // Split multiline or long text gracefully so board notes wrap naturally
+      const rawLines = rawText.split("\n");
+      const wrappedLines: string[] = [];
+      const charsPerLine = Math.max(30, Math.floor((920 - x) / (fontSize * 0.58)));
+
+      for (const line of rawLines) {
+        if (line.length <= charsPerLine) {
+          wrappedLines.push(line);
+        } else {
+          const words = line.split(" ");
+          let cur = "";
+          for (const w of words) {
+            if ((cur ? cur + " " + w : w).length <= charsPerLine) {
+              cur = cur ? cur + " " + w : w;
+            } else {
+              if (cur) wrappedLines.push(cur);
+              cur = w;
+            }
+          }
+          if (cur) wrappedLines.push(cur);
+        }
+      }
+
+      const maxLineLen = Math.max(...wrappedLines.map((l) => l.length), 10);
+      const totalHeight = fontSize * 1.35 * wrappedLines.length + 8;
+
       return (
         <g
           key={el.id}
@@ -228,9 +255,9 @@ export function WhiteboardStage({
           {el.highlighted || isFocused ? (
             <rect
               x={x - 10}
-              y={y - fontSize - 4}
-              width={Math.min(840, Math.max(180, text.length * fontSize * 0.56))}
-              height={fontSize + 14}
+              y={y - fontSize - 2}
+              width={Math.min(880, Math.max(160, maxLineLen * fontSize * 0.58 + 20))}
+              height={totalHeight}
               rx={8}
               fill={el.highlight_color ?? "#FEF3C7"}
               fillOpacity={0.28}
@@ -247,7 +274,11 @@ export function WhiteboardStage({
             fill={color}
             fontFamily="var(--font-display), system-ui, sans-serif"
           >
-            {text}
+            {wrappedLines.map((line, lIdx) => (
+              <tspan key={lIdx} x={x} dy={lIdx === 0 ? 0 : fontSize * 1.35}>
+                {line}
+              </tspan>
+            ))}
           </text>
         </g>
       );
@@ -662,7 +693,7 @@ export function WhiteboardStage({
   }
 
   return (
-    <div className="relative flex flex-1 flex-col items-center justify-center px-3 pb-36 pt-16 sm:px-6 sm:pb-40 sm:pt-20">
+    <div className="relative flex flex-1 flex-col items-center justify-start overflow-y-auto px-3 py-4 sm:px-6 sm:py-6 pb-24">
       {/* Write Mode Interactive Toolbar — sleek single horizontal strip */}
       {writeMode ? (
         <div
@@ -776,10 +807,10 @@ export function WhiteboardStage({
       ) : null}
 
       {/* Main Interactive SVG Whiteboard Canvas */}
-      <div className="relative w-full max-w-[960px]">
+      <div className="relative w-full max-w-[960px] rounded-3xl border border-slate-200/80 bg-white/70 p-2 shadow-xs sm:p-4 backdrop-blur-xs">
         <svg
           ref={svgRef}
-          viewBox="0 0 960 460"
+          viewBox="0 0 960 480"
           data-testid="whiteboard-stage-svg"
           data-write-mode={writeMode ? "on" : "off"}
           data-annotation-count={studentAnnotations.length}
@@ -797,6 +828,16 @@ export function WhiteboardStage({
           }`}
         >
           <defs>
+            <pattern
+              id="wb-grid-dots"
+              x="0"
+              y="0"
+              width="24"
+              height="24"
+              patternUnits="userSpaceOnUse"
+            >
+              <circle cx="2" cy="2" r="1.1" fill="#E2E8F0" />
+            </pattern>
             <marker
               id="wb-arrowhead"
               markerWidth="10"
@@ -818,6 +859,10 @@ export function WhiteboardStage({
               <polygon points="0 0, 9 3, 0 6" fill="#64748B" />
             </marker>
           </defs>
+
+          {/* Canvas Background Surface */}
+          <rect width="960" height="480" fill="#FDFBF7" rx="20" />
+          <rect width="960" height="480" fill="url(#wb-grid-dots)" rx="20" />
 
           {/* Deterministic Lesson Elements */}
           {visibleScene.map((el) => renderSceneElement(el))}

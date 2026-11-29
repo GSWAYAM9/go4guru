@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node -e \"require('fs').rmSync('.next-dev', {recursive: true, force: true})\" && next dev -p 3000 -H 0.0.0.0",
-    "build": "node -e \"require('fs').rmSync('.next', {recursive: true, force: true})\" && NODE_ENV=production next build && node scripts/prune-build.mjs",
+    "build": "node -e \"require('fs').rmSync('.next', {recursive: true, force: true})\" && next build && node scripts/prune-build.mjs",
     "start": "NODE_ENV=production next start -H 0.0.0.0 -p ${PORT:-3000}",
     "lint": "eslint src tests",
     "typecheck": "tsc --noEmit",
@@ -14,13 +14,14 @@
     "clean": "node -e \"for (const d of ['.next', '.next-dev']) require('fs').rmSync(d, {recursive: true, force: true})\""
   },
   "dependencies": {
-    "@go4guru/contracts": "*",
-    "@go4guru/ui": "*",
-    "@go4guru/whiteboard-schema": "*",
+    "@go4guru/contracts": "workspace:*",
+    "@go4guru/ui": "workspace:*",
+    "@go4guru/whiteboard-schema": "workspace:*",
     "katex": "^0.16.21",
     "next": "^15.2.4",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "simli-client": "^3.2.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",
