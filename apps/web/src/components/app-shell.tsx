@@ -52,6 +52,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           { href: "/assessments", label: t("nav.assessments", "Assessments") },
           { href: "/exams", label: t("nav.exams", "Exam Prep") },
           { href: "/tutor", label: t("nav.tutor", "AI Tutor") },
+          { href: "/whiteboard", label: t("nav.whiteboard", "Whiteboard") },
           { href: "/classroom", label: t("nav.classroom", "Live Classroom") },
           { href: "/homework", label: t("nav.homework", "Homework AI") },
           { href: "/adaptive", label: t("nav.adaptive", "Adaptive Mastery") },
@@ -82,7 +83,13 @@ export function AppShell({ children }: { children: ReactNode }) {
     router.push("/login");
   }
 
-  if (pathname === "/") {
+  if (
+    pathname === "/" ||
+    pathname === "/onboarding" ||
+    pathname === "/dashboard" ||
+    pathname === "/whiteboard" ||
+    pathname === "/account"
+  ) {
     return (
       <div className="flex min-h-screen flex-col" dir={isRtl ? "rtl" : "ltr"}>
         {children}
@@ -143,13 +150,16 @@ export function AppShell({ children }: { children: ReactNode }) {
             </Link>
             {user ? (
               <>
-                <span className="text-slate-700">
-                  {user.display_name}{" "}
+                <Link
+                  href="/account"
+                  className="inline-flex whitespace-nowrap shrink-0 items-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-800 hover:bg-slate-100"
+                >
+                  <span>{user.display_name}</span>
                   <StatusBadge tone={mfaRequired ? "degraded" : "neutral"}>
                     {user.roles[0] ?? "user"}
                     {mfaRequired ? " (MFA Pending)" : ""}
                   </StatusBadge>
-                </span>
+                </Link>
                 <button
                   type="button"
                   onClick={() => void handleLogout()}

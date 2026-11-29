@@ -6,6 +6,13 @@ import { AuthProvider, useAuth } from "@/lib/auth-context";
 const mockRefresh = vi.fn();
 const mockLogout = vi.fn();
 
+vi.mock("@/lib/auth-client", () => ({
+  authClient: {
+    getSession: vi.fn().mockResolvedValue({ data: null }),
+    signOut: vi.fn().mockResolvedValue({ data: null }),
+  },
+}));
+
 vi.mock("@/lib/api-client", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/api-client")>();
   return {

@@ -1,0 +1,13 @@
+.git
+.aistudio
+.playwright-cli
+.next-dev
+apps/web/.next-dev
+apps/web/.next/cache
+apps/web/.next/trace
+playwright-report
+test-results
+docs
+tmp
+quarantine
+*.log

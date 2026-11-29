@@ -54,13 +54,21 @@ export function LandingHeader() {
         {/* Zone 3: Primary CTA (plus quiet Sign in or mobile drawer toggle) */}
         <div className="flex shrink-0 items-center gap-2.5 sm:gap-4">
           {user ? (
-            <Link
-              href="/dashboard"
-              className="inline-flex whitespace-nowrap shrink-0 items-center gap-1.5 rounded-lg bg-[#0B104A] px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#17217A] sm:px-4"
-            >
-              <span>Open Dashboard</span>
-              <span aria-hidden="true">→</span>
-            </Link>
+            <>
+              <Link
+                href="/account"
+                className="hidden whitespace-nowrap shrink-0 text-sm font-medium text-slate-700 transition-colors hover:text-[#0B104A] sm:inline-block"
+              >
+                Account
+              </Link>
+              <Link
+                href="/dashboard"
+                className="inline-flex whitespace-nowrap shrink-0 items-center gap-1.5 rounded-lg bg-[#0B104A] px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#17217A] sm:px-4"
+              >
+                <span>Open Dashboard</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            </>
           ) : (
             <>
               <Link
@@ -115,7 +123,15 @@ export function LandingHeader() {
               >
                 Sign in
               </Link>
-            ) : null}
+            ) : (
+              <Link
+                href="/account"
+                onClick={() => setMenuOpen(false)}
+                className="border-t border-slate-100 pt-3 text-[#0B104A]"
+              >
+                Account &amp; Security
+              </Link>
+            )}
           </div>
         </div>
       ) : null}

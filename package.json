@@ -9,7 +9,7 @@
     "build:packages": "npm run build --workspace=@go4guru/contracts && npm run build --workspace=@go4guru/whiteboard-schema && npm run build --workspace=@go4guru/ui",
     "dev": "npm run build:packages && npm run dev --workspace=@go4guru/web",
     "dev:web": "npm run dev",
-    "start": "npm run start --workspace=@go4guru/web",
+    "start": "node server.mjs",
     "build": "npm run build:packages && npm run build --workspace=@go4guru/web",
     "lint": "npm run lint --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
@@ -19,5 +19,13 @@
   "workspaces": [
     "apps/web",
     "packages/*"
-  ]
+  ],
+  "dependencies": {
+    "@better-auth/infra": "^0.4.31",
+    "better-auth": "^1.7.28",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1"
+  }
 }

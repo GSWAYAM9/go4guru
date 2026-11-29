@@ -1,238 +1,309 @@
 "use client";
 
-import { ErrorBanner, StatusBadge } from "@go4guru/ui";
+import { ErrorBanner } from "@go4guru/ui";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
-import {
-  ApiClientError,
-  loginAccount,
-  setupMfa,
-  verifyMfa,
-} from "@/lib/api-client";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState, type FormEvent } from "react";
+import { GoogleAuthButton } from "@/components/auth/google-auth-button";
+import { authClient } from "@/lib/auth-client";
 import { useAuth } from "@/lib/auth-context";
+import {
+  getDefaultRedirectForRole,
+  sanitizeCallbackUrl,
+} from "@/lib/auth-helpers";
 
-export default function LoginPage() {
+function LoginFormContent() {
   const router = useRouter();
-  const { setSession, token, mfaRequired, user } = useAuth();
+  const searchParams = useSearchParams();
+  const { refreshSession, user } = useAuth();
+
+  const nextParam = searchParams.get("next");
+  const resetSuccess = searchParams.get("reset") === "success";
+  const verifiedSuccess = searchParams.get("verified") === "1";
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [totpCode, setTotpCode] = useState("");
-  const [mfaSecret, setMfaSecret] = useState<string | null>(null);
+  const [rememberMe, setRememberMe] = useState(true);
+  const [googleConfigured, setGoogleConfigured] = useState<boolean | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<{
-    code: string;
-    message: string;
-    requestId?: string;
-  } | null>(null);
+  const [error, setError] = useState<{ code: string; message: string } | null>(
+    null
+  );
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/auth-meta")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { googleConfigured?: boolean } | null) => {
+        if (active && data) {
+          setGoogleConfigured(Boolean(data.googleConfigured));
+        }
+      })
+      .catch(() => {
+        if (active) setGoogleConfigured(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  async function resolvePostSignInDestination(
+    roles: string[] | undefined
+  ): Promise<string> {
+    const defaultDest = roles ? getDefaultRedirectForRole(roles) : "/dashboard";
+    const explicitNext =
+      nextParam && sanitizeCallbackUrl(nextParam, defaultDest) !== "/dashboard"
+        ? sanitizeCallbackUrl(nextParam, defaultDest)
+        : null;
+
+    if (explicitNext) {
+      return explicitNext;
+    }
+
+    const userRoles = roles ?? ["student"];
+    const needsLearnerOnboarding = userRoles.every(
+      (r) => r === "student" || r === "parent"
+    );
+
+    if (needsLearnerOnboarding) {
+      try {
+        const res = await fetch("/api/onboarding", { cache: "no-store" });
+        if (res.ok) {
+          const payload = (await res.json()) as { completed?: boolean };
+          if (!payload.completed) {
+            return "/onboarding";
+          }
+        }
+      } catch {
+        // Fall through to default workspace if check fails
+      }
+    }
+
+    return defaultDest;
+  }
 
   async function handleLogin(e: FormEvent) {
     e.preventDefault();
     setSubmitting(true);
     setError(null);
     try {
-      const resp = await loginAccount({
-        email,
+      const res = await authClient.signIn.email({
+        email: email.trim().toLowerCase(),
         password,
-        totp_code: totpCode.trim() ? totpCode.trim() : null,
+        rememberMe,
       });
-      setSession(resp);
-      if (!resp.mfa_required) {
-        const isAdmin = resp.user.roles.some((r) =>
-          ["content_admin", "academic_reviewer", "platform_admin"].includes(r)
-        );
-        router.push(isAdmin ? "/admin" : "/dashboard");
-      }
-    } catch (err) {
-      if (err instanceof ApiClientError) {
+
+      if (res.error) {
         setError({
-          code: err.code,
-          message: err.message,
-          requestId: err.requestId,
+          code: res.error.code || "INVALID_CREDENTIALS",
+          message:
+            res.error.message ||
+            "Invalid email or password. Please check your credentials and try again.",
         });
-      } else {
-        setError({
-          code: "NETWORK_ERROR",
-          message: "Unable to reach authentication server.",
-        });
+        return;
       }
+
+      const signedInUser = await refreshSession();
+      const destination = await resolvePostSignInDestination(
+        signedInUser?.roles
+      );
+      router.push(destination);
+    } catch {
+      setError({
+        code: "NETWORK_ERROR",
+        message: "Unable to reach the Better Auth server. Please try again.",
+      });
     } finally {
       setSubmitting(false);
     }
   }
 
-  async function handleSetupMfa() {
-    if (!token) return;
-    setError(null);
-    try {
-      const res = await setupMfa(token);
-      setMfaSecret(res.secret);
-    } catch (err) {
-      if (err instanceof ApiClientError) {
-        setError({ code: err.code, message: err.message, requestId: err.requestId });
-      }
-    }
-  }
-
-  async function handleVerifyMfa(e: FormEvent) {
-    e.preventDefault();
-    if (!token) return;
-    setSubmitting(true);
-    setError(null);
-    try {
-      const res = await verifyMfa(token, totpCode.trim());
-      setSession(res);
-      router.push("/admin");
-    } catch (err) {
-      if (err instanceof ApiClientError) {
-        setError({ code: err.code, message: err.message, requestId: err.requestId });
-      }
-    } finally {
-      setSubmitting(false);
-    }
-  }
+  const googleCallback = sanitizeCallbackUrl(nextParam, "/dashboard");
 
   return (
-    <main id="main-content" className="mx-auto max-w-md px-4 py-12">
-      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
-        <h1 className="text-2xl font-bold text-slate-900">Sign In</h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Access your personalized curriculum, practice sessions, and notes.
-        </p>
+    <main id="main-content" className="mx-auto max-w-md px-4 py-12 sm:py-16">
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+        <div className="mb-6">
+          <div className="flex items-center gap-2.5">
+            <img
+              src="/assets/aistudio/image_2e20d262.png"
+              alt="Go4Guru"
+              referrerPolicy="no-referrer"
+              className="h-7 w-16 rounded bg-[#090B46] object-cover object-center"
+            />
+            <span className="font-display text-lg font-bold text-[#0B104A]">
+              Go4Guru
+            </span>
+          </div>
+          <h1 className="mt-4 font-display text-2xl font-bold tracking-tight text-[#0B104A]">
+            Sign in to Go4Guru
+          </h1>
+          <p className="mt-1 text-sm text-slate-600">
+            Access your live whiteboard sessions, exam prep tracks, and saved
+            study progress.
+          </p>
+        </div>
+
+        {resetSuccess ? (
+          <div
+            role="status"
+            className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-900"
+          >
+            Your password has been reset. Sign in with your new password below.
+          </div>
+        ) : null}
+
+        {verifiedSuccess ? (
+          <div
+            role="status"
+            className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-900"
+          >
+            Email verified successfully. You can continue to your account.
+          </div>
+        ) : null}
+
+        {user ? (
+          <div className="mb-4 rounded-lg border border-indigo-200 bg-indigo-50 p-3.5 text-sm text-[#0B104A]">
+            Signed in as <strong>{user.email}</strong>.{" "}
+            <Link
+              href={getDefaultRedirectForRole(user.roles)}
+              className="font-semibold text-[#1D4ED8] underline"
+            >
+              Open workspace
+            </Link>{" "}
+            or{" "}
+            <Link
+              href="/account"
+              className="font-semibold text-[#1D4ED8] underline"
+            >
+              manage sessions
+            </Link>
+            .
+          </div>
+        ) : null}
 
         {error ? (
-          <div className="mt-4">
+          <div className="mb-4">
             <ErrorBanner
               title={`Sign-In Error (${error.code})`}
               message={error.message}
-              requestId={error.requestId}
             />
           </div>
         ) : null}
 
-        {mfaRequired && user ? (
-          <form onSubmit={(e) => void handleVerifyMfa(e)} className="mt-6 space-y-4">
-            <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">
-              <div className="flex items-center justify-between">
-                <span className="font-semibold">TOTP MFA Required</span>
-                <StatusBadge tone="degraded">Privileged Role</StatusBadge>
-              </div>
-              <p className="mt-1">
-                Verify your 6-digit authenticator code to unlock privileged routes.
-              </p>
-              {!user.mfa_enabled && !mfaSecret ? (
-                <button
-                  type="button"
-                  onClick={() => void handleSetupMfa()}
-                  className="mt-2 rounded bg-amber-800 px-3 py-1 text-xs font-medium text-white hover:bg-amber-900"
-                >
-                  Generate TOTP Secret
-                </button>
-              ) : null}
-              {mfaSecret ? (
-                <p className="mt-2 font-mono text-xs break-all">
-                  Authenticator Secret: <strong>{mfaSecret}</strong>
-                </p>
-              ) : null}
-            </div>
+        <GoogleAuthButton
+          mode="signin"
+          callbackURL={googleCallback}
+          googleConfigured={googleConfigured}
+          onSuccess={() => {
+            void refreshSession().then(async (signedInUser) => {
+              const destination = await resolvePostSignInDestination(
+                signedInUser?.roles
+              );
+              router.push(destination);
+            });
+          }}
+          onError={(message) =>
+            setError({ code: "GOOGLE_OAUTH_ERROR", message })
+          }
+        />
 
-            <div>
-              <label
-                htmlFor="mfa-code"
-                className="block text-sm font-medium text-slate-800"
-              >
-                6-Digit TOTP Code
-              </label>
-              <input
-                id="mfa-code"
-                type="text"
-                required
-                value={totpCode}
-                onChange={(e) => setTotpCode(e.target.value)}
-                placeholder="123456"
-                className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
-              />
-            </div>
+        <div className="my-5 flex items-center gap-3 text-xs text-slate-400">
+          <div className="h-px flex-1 bg-slate-200" />
+          <span>or sign in with email</span>
+          <div className="h-px flex-1 bg-slate-200" />
+        </div>
 
-            <button
-              type="submit"
-              disabled={submitting}
-              className="w-full rounded-md bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800 disabled:opacity-60"
+        <form onSubmit={(e) => void handleLogin(e)} className="space-y-4">
+          <div>
+            <label
+              htmlFor="login-email"
+              className="block text-sm font-medium text-slate-800"
             >
-              {submitting ? "Verifying MFA..." : "Verify MFA & Continue"}
-            </button>
-          </form>
-        ) : (
-          <form onSubmit={(e) => void handleLogin(e)} className="mt-6 space-y-4">
-            <div>
-              <label
-                htmlFor="login-email"
-                className="block text-sm font-medium text-slate-800"
-              >
-                Email
-              </label>
-              <input
-                id="login-email"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
-              />
-            </div>
+              Email Address
+            </label>
+            <input
+              id="login-email"
+              type="email"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20"
+            />
+          </div>
 
-            <div>
+          <div>
+            <div className="flex items-center justify-between">
               <label
                 htmlFor="login-password"
                 className="block text-sm font-medium text-slate-800"
               >
                 Password
               </label>
-              <input
-                id="login-password"
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="login-totp"
-                className="block text-sm font-medium text-slate-800"
+              <Link
+                href="/forgot-password"
+                className="text-xs font-medium text-[#1D4ED8] hover:underline"
               >
-                TOTP Code (Optional unless MFA enabled)
-              </label>
-              <input
-                id="login-totp"
-                type="text"
-                value={totpCode}
-                onChange={(e) => setTotpCode(e.target.value)}
-                placeholder="6-digit code"
-                className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
-              />
+                Forgot password?
+              </Link>
             </div>
+            <input
+              id="login-password"
+              type="password"
+              autoComplete="current-password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Enter your password"
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20"
+            />
+          </div>
 
-            <button
-              type="submit"
-              disabled={submitting}
-              className="w-full rounded-md bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800 disabled:opacity-60"
-            >
-              {submitting ? "Signing In..." : "Sign In"}
-            </button>
-          </form>
-        )}
+          <label className="flex items-center gap-2 text-sm text-slate-700">
+            <input
+              type="checkbox"
+              checked={rememberMe}
+              onChange={(e) => setRememberMe(e.target.checked)}
+              className="h-4 w-4 rounded border-slate-300 text-[#0B104A] focus:ring-[#1D4ED8]"
+            />
+            <span>Keep me signed in on this device</span>
+          </label>
 
-        <p className="mt-4 text-center text-sm text-slate-600">
-          New learner?{" "}
-          <Link href="/register" className="font-medium text-indigo-700 underline">
-            Create an account
+          <button
+            type="submit"
+            disabled={submitting}
+            className="w-full rounded-lg bg-[#0B104A] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#17217A] disabled:opacity-60"
+          >
+            {submitting ? "Signing In..." : "Sign In"}
+          </button>
+        </form>
+
+        <p className="mt-6 text-center text-sm text-slate-600">
+          New to Go4Guru?{" "}
+          <Link
+            href="/register"
+            className="font-semibold text-[#1D4ED8] hover:underline"
+          >
+            Start free
           </Link>
         </p>
       </div>
     </main>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="mx-auto max-w-md px-4 py-16 text-center text-sm text-slate-600">
+          Loading sign-in...
+        </main>
+      }
+    >
+      <LoginFormContent />
+    </Suspense>
   );
 }

@@ -25,6 +25,7 @@ build/
 node_modules/
 .pnpm-store/
 .next/
+.next-dev/
 out/
 .turbo/
 tsconfig.tsbuildinfo
