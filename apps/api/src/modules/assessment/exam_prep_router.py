@@ -8,8 +8,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.core.auth_context import AuthenticatedUser, get_current_user
-from src.core.database import get_db_session
+from src.core.auth_context import AuthenticatedUser, get_current_user, get_db_session
 from src.modules.assessment.exam_prep_schemas import (
     AttemptDetailedSolutionsResponse,
     ExamAnalyticsResponse,
