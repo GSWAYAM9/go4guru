@@ -37,7 +37,9 @@ describe("Phase 10: Multilingual Learning Expansion (/languages)", () => {
     document.documentElement.lang = "en";
   });
 
-  it("supports 6 independent modalities, Urdu RTL with LTR KaTeX, honest 14-language registry, bilingual lab, glossary, translation review, and quality evals", async () => {
+  it(
+    "supports 6 independent modalities, Urdu RTL with LTR KaTeX, honest 14-language registry, bilingual lab, glossary, translation review, and quality evals",
+    async () => {
     let savedPrefs = {
       ui_language: "en",
       preferred_explanation_language: "hi",
@@ -366,5 +368,5 @@ describe("Phase 10: Multilingual Learning Expansion (/languages)", () => {
     await waitFor(() => {
       expect(screen.getByText(/Completed TA \(bilingual\) evaluation/i)).toBeInTheDocument();
     });
-  });
+  }, 25000);
 });

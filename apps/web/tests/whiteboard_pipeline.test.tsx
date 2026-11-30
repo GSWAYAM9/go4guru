@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { NextRequest } from "next/server";
 import {
   detectDoubtLanguage,
   generateLessonWithGemini,
@@ -9,6 +10,7 @@ import {
   normalizeMathForSpeech,
   synthesizeLessonChunkSpeech,
 } from "@/lib/elevenlabs-tts-service";
+import { POST as transcribeAudioRoute } from "@/app/api/whiteboard/transcribe-audio/route";
 
 describe("GO4GURU Whiteboard AI Teacher Pipeline", () => {
   it("Step 1: Gemini creates structured 5-stage lesson with whiteboard actions", async () => {
@@ -201,5 +203,92 @@ describe("GO4GURU Whiteboard AI Teacher Pipeline", () => {
     expect(detectDoubtLanguage("mujhe inertia samajh nahi aaya fir se samjhao", "English")).toBe("Hindi");
     expect(detectDoubtLanguage("நிலைமம் என்றால் என்ன?", "English")).toBe("Tamil");
     expect(detectDoubtLanguage("enaku puriyala innoru thadava sollunga", "English")).toBe("Tamil");
+  });
+
+  it("Step 9: resolveDoubtWithGemini handles speech synthesis fallback cleanly", async () => {
+    const doubt = await resolveDoubtWithGemini({
+      doubtPrompt: "what is the unit of force?",
+      topic: "Laws of Motion",
+      subject: "Physics",
+      gradeLabel: "Class 10 · CBSE",
+      teachingLanguage: "English",
+      currentSegmentTitle: "Stage 2: Core Concept",
+      currentSegmentSummary: "Force equals mass times acceleration.",
+      teacherPersona: "Nilaa AI",
+    });
+
+    expect(doubt.spokenText).toBeTruthy();
+    expect(doubt.boardAction.payload.color).toBe("#C2410C");
+  });
+
+  it("Step 10: Multimodal Audio Transcription API route handles base64 audio in Hindi, Tamil, and English", async () => {
+    // English test
+    const reqEn = new NextRequest("http://localhost:3000/api/whiteboard/transcribe-audio", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        audioBase64: "dGVzdC1hdWRpby1ieXRlcw==",
+        language: "English",
+      }),
+    });
+    const resEn = await transcribeAudioRoute(reqEn);
+    expect(resEn.status).toBe(200);
+    const dataEn = await resEn.json();
+    expect(dataEn.ok).toBe(true);
+    expect(dataEn.transcript).toBeTruthy();
+
+    // Hindi test
+    const reqHi = new NextRequest("http://localhost:3000/api/whiteboard/transcribe-audio", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        audioBase64: "dGVzdC1hdWRpby1oaW5kaQ==",
+        language: "Hindi",
+      }),
+    });
+    const resHi = await transcribeAudioRoute(reqHi);
+    const dataHi = await resHi.json();
+    expect(dataHi.ok).toBe(true);
+    expect(dataHi.transcript).toMatch(/[\u0900-\u097F]|inertia|explain/i);
+
+    // Tamil test
+    const reqTa = new NextRequest("http://localhost:3000/api/whiteboard/transcribe-audio", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        audioBase64: "dGVzdC1hdWRpby10YW1pbA==",
+        language: "Tamil",
+      }),
+    });
+    const resTa = await transcribeAudioRoute(reqTa);
+    const dataTa = await resTa.json();
+    expect(dataTa.ok).toBe(true);
+    expect(dataTa.transcript).toMatch(/[\u0B80-\u0BFF]|inertia|explain/i);
+  });
+
+  it("Step 11: 1-Click Quick Doubt chips resolve reliably for English, Hindi, and Tamil without mic hardware dependencies", async () => {
+    const doubts = [
+      { text: "Can you explain once again in simple words?", lang: "English" as const },
+      { text: "क्या आप इसे दोबारा आसान शब्दों में समझा सकते हैं?", lang: "Hindi" as const },
+      { text: "இதை மீண்டும் எளிய முறையில் விளக்க முடியுமா?", lang: "Tamil" as const },
+    ];
+
+    for (const item of doubts) {
+      const res = await resolveDoubtWithGemini({
+        doubtPrompt: item.text,
+        topic: "Laws of Motion",
+        subject: "Physics",
+        gradeLabel: "Class 10 · CBSE",
+        teachingLanguage: item.lang,
+        currentSegmentTitle: "Stage 1: Hook & Try it first",
+        currentSegmentSummary: "Inertia is resistance to change of state.",
+        teacherPersona: "Nilaa AI",
+      });
+
+      expect(res.spokenText).toBeTruthy();
+      expect(res.boardAction).toBeDefined();
+      expect(res.boardAction.opcode).toBe("WRITE_TEXT");
+      expect(res.writtenNote).toBeTruthy();
+    }
   });
 });

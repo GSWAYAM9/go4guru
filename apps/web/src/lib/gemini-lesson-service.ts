@@ -86,17 +86,21 @@ export function detectDoubtLanguage(
   defaultLanguage: WhiteboardTeachingLanguage = "English"
 ): WhiteboardTeachingLanguage {
   const p = (prompt || "").trim();
+  // Devanagari Unicode block (Hindi)
   if (/[\u0900-\u097F]/.test(p)) return "Hindi";
+  // Tamil Unicode block
   if (/[\u0B80-\u0BFF]/.test(p)) return "Tamil";
+  // Romanized Hindi / Hinglish keywords
   if (
-    /\b(kya|kaise|kyun|kyu|samjha|samjhao|samajh|samajhna|nahi|nahin|batao|bataiye|bhaiya|didi|sir|maam|mujhe|mera|meri|hota|hoti|hote|phir|fir|ek\s*baar|kripya|chahiye)\b/i.test(
+    /\b(kya|kaise|kyun|kyu|samjha|samjhao|samajh|samajhna|nahi|nahin|batao|bataiye|bhaiya|didi|sir|maam|mujhe|mera|meri|mere|hota|hoti|hote|phir|fir|ek\s*baar|kripya|chahiye|bolo|thoda|aaya|aayi|aaye|kuch|karein|karo|karna|hai|hain|hoga|hogi|yeh|woh|kaha|kahan|kab|kitna|kitni|samajhayein)\b/i.test(
       p
     )
   ) {
     return "Hindi";
   }
+  // Romanized Tamil / Tanglish keywords
   if (
-    /\b(enna|puriyala|puriyavillai|sollunga|solli|thanga|thadava|innoru|eppadi|yen|vanakkam|theriyala)\b/i.test(
+    /\b(enna|puriyala|puriyavillai|sollunga|solli|thanga|thadava|innoru|eppadi|yen|vanakkam|theriyala|vilakkunga|kelvi|konjam|marubadiyum|oru\s*murai|solla\s*mudiyuma|purithal|illai|aamaam|edhukku|ethukku|enakku|ungalukku|nalla)\b/i.test(
       p
     )
   ) {

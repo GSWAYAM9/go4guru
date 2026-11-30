@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useMemo } from "react";
+import { useEffect, useRef, useState, useMemo, useCallback } from "react";
 import type { CharacterCue } from "@/lib/elevenlabs-tts-service";
 import { decodeAudioDataToSimliChunks } from "@/lib/simli-audio-bridge";
 
@@ -48,7 +48,7 @@ const NILAA_PROFILE: TeacherProfile = {
   visemesSpriteUrl: "/avatars/riya-maam-visemes.png",
   isMale: false,
   title: "Nilaa AI",
-  subtitle: "Simli AI Avatar · CBSE, NEET & JEE Master",
+  subtitle: "",
   mouth: {
     left: 42.19,
     top: 60.27,
@@ -134,6 +134,32 @@ export function AIAvatarTeacher({
   const [isSimliLive, setIsSimliLive] = useState(false);
   const [simliConnecting, setSimliConnecting] = useState(false);
   const [simliError, setSimliError] = useState<string | null>(null);
+  const frameCapturedRef = useRef(false);
+
+  // Capture pristine video frame from live Simli stream so static portrait matches live avatar perfectly
+  const captureCleanFrame = useCallback(() => {
+    if (frameCapturedRef.current) return;
+    const video = simliVideoRef.current;
+    if (!video || video.videoWidth === 0 || video.videoHeight === 0) return;
+    frameCapturedRef.current = true;
+    try {
+      const canvas = document.createElement("canvas");
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.95);
+        fetch("/api/whiteboard/save-avatar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ imageBase64: dataUrl }),
+        }).catch(() => {});
+      }
+    } catch {
+      // Ignore capture errors in constrained contexts
+    }
+  }, []);
 
   // Viseme frame: 0 (closed), 1 (slight/dental), 2 (mid vowel), 3 (round vowel), 4 (open vowel)
   const [visemeFrame, setVisemeFrame] = useState<number>(0);
@@ -525,6 +551,9 @@ export function AIAvatarTeacher({
           ref={simliVideoRef}
           autoPlay
           playsInline
+          onTimeUpdate={captureCleanFrame}
+          onLoadedData={captureCleanFrame}
+          onPlaying={captureCleanFrame}
           className={`absolute inset-0 h-full w-full object-cover z-10 transition-opacity duration-500 ${
             isSimliLive ? "opacity-100" : "opacity-0 pointer-events-none"
           }`}
@@ -549,23 +578,25 @@ export function AIAvatarTeacher({
             draggable={false}
           />
 
-          {/* 2. Seamless Real-Time Lip-to-Lip Viseme Mouth Layer */}
-          <div
-            className="absolute pointer-events-none select-none transition-opacity duration-75"
-            style={{
-              left: `${profile.mouth.left}%`,
-              top: `${profile.mouth.top}%`,
-              width: `${profile.mouth.width}%`,
-              height: `${profile.mouth.height}%`,
-              backgroundImage: `url(${profile.visemesSpriteUrl})`,
-              backgroundSize: "500% 100%",
-              backgroundPosition: `${visemeFrame * 25}% 0%`,
-              opacity: visemeFrame === 0 ? 0 : 1,
-            }}
-          />
+          {/* 2. Seamless Real-Time Lip-to-Lip Viseme Mouth Layer (Only for non-WebRTC avatars) */}
+          {profile.title !== "Nilaa AI" && (
+            <div
+              className="absolute pointer-events-none select-none transition-opacity duration-75"
+              style={{
+                left: `${profile.mouth.left}%`,
+                top: `${profile.mouth.top}%`,
+                width: `${profile.mouth.width}%`,
+                height: `${profile.mouth.height}%`,
+                backgroundImage: `url(${profile.visemesSpriteUrl})`,
+                backgroundSize: "500% 100%",
+                backgroundPosition: `${visemeFrame * 25}% 0%`,
+                opacity: visemeFrame === 0 ? 0 : 1,
+              }}
+            />
+          )}
 
-          {/* 3. Natural Eyelid Blinking */}
-          {blinkProgress > 0.05 && (
+          {/* 3. Natural Eyelid Blinking (Only for non-WebRTC avatars) */}
+          {profile.title !== "Nilaa AI" && blinkProgress > 0.05 && (
             <>
               <div
                 className="absolute pointer-events-none overflow-hidden"
@@ -635,9 +666,6 @@ export function AIAvatarTeacher({
               <span className="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
               LIVE · {teachingLanguage}
             </span>
-            <span className="flex items-center gap-1 rounded-md bg-emerald-950/85 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300 backdrop-blur-md border border-emerald-500/40">
-              {isSimliLive ? "Simli WebRTC" : "Simli AI"}
-            </span>
             <span className="rounded-md bg-indigo-900/80 px-1.5 py-0.5 text-[10px] font-medium text-indigo-200 backdrop-blur-md border border-indigo-700/60">
               {voiceSpeed}x
             </span>
@@ -657,7 +685,7 @@ export function AIAvatarTeacher({
             >
               {state === "speaking" && "🗣️ Speaking..."}
               {state === "listening" && "👂 Listening to doubt..."}
-              {state === "thinking" && "🧠 Gemini thinking..."}
+              {state === "thinking" && "🧠 Thinking..."}
               {state === "idle" && "Ready"}
             </span>
           </div>
@@ -678,7 +706,9 @@ export function AIAvatarTeacher({
               />
               <span className="text-sm font-bold text-white tracking-wide">{profile.title}</span>
             </div>
-            <span className="text-[10px] text-slate-300 font-medium">{profile.subtitle}</span>
+            {profile.subtitle ? (
+              <span className="text-[10px] text-slate-300 font-medium">{profile.subtitle}</span>
+            ) : null}
           </div>
 
           <div className="flex items-center gap-2">

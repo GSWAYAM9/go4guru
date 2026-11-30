@@ -42,6 +42,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   const navItems = [
     { href: "/", label: t("nav.home", "Home") },
+    { href: "/pyq", label: t("nav.pyq", "PYQ & NCERT Bank") },
     { href: "/curriculum", label: t("nav.curriculum", "Curriculum") },
     { href: "/languages", label: t("nav.languages", "Languages") },
     ...(user && !isParentOnly && (isStudent || isPrivileged)

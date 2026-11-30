@@ -20,6 +20,8 @@ interface DashboardSidebarProps {
 
 const NAV_LINKS = [
   { href: "/dashboard", label: "Study Desk" },
+  { href: "/pyq", label: "PYQ & NCERT Bank" },
+  { href: "/exams", label: "Exam Prep" },
   { href: "/analytics", label: "Progress Report" },
   { href: "/parent", label: "Parent Portal" },
   { href: "/revision", label: "Revision & Plan" },
@@ -57,6 +59,20 @@ function NavIcon({ href }: { href: string }) {
       return (
         <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path d="M4.5 10a5.5 5.5 0 0 1 9.5-3.8L16 8M15.5 10a5.5 5.5 0 0 1-9.5 3.8L4 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "/pyq":
+      return (
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" strokeWidth="1.6" />
+          <path d="M7 7h6M7 10h6M7 13h4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      );
+    case "/exams":
+      return (
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="10" cy="10" r="7" stroke="currentColor" strokeWidth="1.6" />
+          <path d="M10 6v4l2.5 2.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
         </svg>
       );
     case "/notes":

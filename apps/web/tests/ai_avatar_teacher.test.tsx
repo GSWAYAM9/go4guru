@@ -16,7 +16,8 @@ describe("AIAvatarTeacher Component", () => {
     expect(img).toBeInTheDocument();
     expect(img).toHaveAttribute("src", "/avatars/nilaa-ai-portrait.jpg");
     expect(screen.getByText("Nilaa AI")).toBeInTheDocument();
-    expect(screen.getByText(/Simli AI Avatar/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Simli AI Avatar/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Simli WebRTC/i)).not.toBeInTheDocument();
     expect(screen.getByText(/LIVE · English/i)).toBeInTheDocument();
   });
 
@@ -84,7 +85,7 @@ describe("AIAvatarTeacher Component", () => {
         teachingLanguage="Tamil"
       />
     );
-    expect(screen.getByText(/Gemini thinking\.\.\./i)).toBeInTheDocument();
+    expect(screen.getByText(/Thinking\.\.\./i)).toBeInTheDocument();
   });
 
   it("renders student activeness score and countdown timer", () => {

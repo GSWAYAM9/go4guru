@@ -40,7 +40,7 @@ interface SpeechRecognitionLike {
   interimResults: boolean;
   continuous: boolean;
   onresult: ((ev: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
-  onerror: (() => void) | null;
+  onerror: ((ev?: any) => void) | null;
   onend: (() => void) | null;
   start: () => void;
   stop: () => void;
@@ -122,12 +122,32 @@ export function WhiteboardStudio() {
   const [downloadMenuOpen, setDownloadMenuOpen] = useState(false);
   const [mobileBoardsOpen, setMobileBoardsOpen] = useState(false);
 
-  // Speech recognition
+  // Speech & Audio capture
   const [isListening, setIsListening] = useState(false);
+  const [isRequestingMic, setIsRequestingMic] = useState(false);
+  const [isTranscribingAudio, setIsTranscribingAudio] = useState(false);
+  const [micPermissionState, setMicPermissionState] = useState<"prompt" | "granted" | "denied">("prompt");
+  const [micErrorDetail, setMicErrorDetail] = useState<{
+    type: "denied" | "not_found" | "generic";
+    message: string;
+  } | null>(null);
   const [transcriptDraft, setTranscriptDraft] = useState("");
   const [speechSupported, setSpeechSupported] = useState(false);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const speechTranscriptRef = useRef<string>("");
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const audioChunksRef = useRef<Blob[]>([]);
+  const mediaStreamRef = useRef<MediaStream | null>(null);
+
+  // PCM WebAudio capture, Live Mic VU Meter, & Voice Activity Detection (VAD)
+  const [liveMicVolume, setLiveMicVolume] = useState<number>(0);
+  const pcmBuffersRef = useRef<Float32Array[]>([]);
+  const audioContextRef = useRef<AudioContext | null>(null);
+  const scriptProcessorRef = useRef<ScriptProcessorNode | null>(null);
+  const sourceNodeRef = useRef<MediaStreamAudioSourceNode | null>(null);
+  const hasSpokenRef = useRef<boolean>(false);
+  const silenceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isListeningRef = useRef<boolean>(false);
 
   // Audio Playback
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -143,7 +163,9 @@ export function WhiteboardStudio() {
         SpeechRecognition?: new () => SpeechRecognitionLike;
         webkitSpeechRecognition?: new () => SpeechRecognitionLike;
       };
-      setSpeechSupported(Boolean(w.SpeechRecognition || w.webkitSpeechRecognition));
+      const hasMedia = typeof navigator !== "undefined" && Boolean(navigator.mediaDevices?.getUserMedia);
+      const hasSpeechRec = Boolean(w.SpeechRecognition || w.webkitSpeechRecognition);
+      setSpeechSupported(hasSpeechRec || hasMedia);
       audioRef.current = new Audio();
     }
   }, []);
@@ -261,19 +283,24 @@ export function WhiteboardStudio() {
 
       const voices = window.speechSynthesis.getVoices();
       if (voices && voices.length > 0) {
+        // Find voices matching the spoken language first (hi-IN, ta-IN, en-IN)
+        const langPrefix = currentLang === "Hindi" ? "hi" : currentLang === "Tamil" ? "ta" : "en";
+        const langVoices = voices.filter((v) => v.lang.toLowerCase().startsWith(langPrefix));
+        const candidatePool = langVoices.length > 0 ? langVoices : voices;
+
         if (isMale) {
-          const maleKeywords = ["david", "george", "mark", "male", "ravi", "rishi", "guy", "man"];
-          const matched = voices.find((v) => maleKeywords.some((k) => v.name.toLowerCase().includes(k)));
+          const maleKeywords = ["david", "george", "mark", "male", "ravi", "rishi", "guy", "man", "valluvar", "hemant"];
+          const matched = candidatePool.find((v) => maleKeywords.some((k) => v.name.toLowerCase().includes(k)));
           if (matched) utter.voice = matched;
         } else {
-          // Strictly avoid male voices (David, George, Mark, etc.) when Riya Ma'am is selected
+          // Strictly avoid male voices (David, George, Mark, etc.) when Nilaa AI / female educator is selected
           const femaleKeywords = ["zira", "heera", "kalpana", "veena", "samantha", "aria", "jenny", "female", "woman", "swara"];
           const maleKeywords = ["david", "george", "mark", "male", "ravi", "rishi", "guy", "man"];
           const matched =
-            voices.find((v) => {
+            candidatePool.find((v) => {
               const n = v.name.toLowerCase();
               return femaleKeywords.some((k) => n.includes(k)) || (!maleKeywords.some((k) => n.includes(k)) && n.includes("female"));
-            }) || voices.find((v) => !maleKeywords.some((k) => v.name.toLowerCase().includes(k)));
+            }) || candidatePool.find((v) => !maleKeywords.some((k) => v.name.toLowerCase().includes(k)));
           if (matched) utter.voice = matched;
         }
       }
@@ -534,82 +561,49 @@ export function WhiteboardStudio() {
     };
   }, [isPlaying, phase]);
 
-  // STEP 4: Student interrupts — Pause playback & save complete lesson snapshot
-  const handleStudentInterrupt = useCallback(() => {
-    ++playbackIdRef.current; // Instantly abort any in-flight lesson audio fetch
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.src = ""; // Clear src so lesson cannot play
-      audioRef.current.ontimeupdate = null;
-    }
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
-    setCurrentAudioUrl(null);
-    setActiveWordCues([]);
-    setActiveCharCues([]);
-    setIsPlaying(false);
-    setTeacherState("listening");
-
-    // Save complete lesson snapshot
-    const snapshot: LessonSnapshot = {
-      segmentIndex,
-      segmentProgressMs,
-      customActions: [...customActions],
-      notes: [...notes],
-      studentAnnotations: [...studentAnnotations],
-    };
-    setLessonSnapshot(snapshot);
-    setIsDoubtMode(true);
-    setActiveDialogue({
-      tutorReply: "I've paused the board for you! Ask your doubt in English, हिन्दी, or தமிழ் — by speaking or typing.",
-      socraticHint: "What part of this stage or formula would you like clarified?",
-    });
-  }, [customActions, notes, segmentIndex, segmentProgressMs, studentAnnotations]);
-
-  // Resume lesson from saved snapshot
-  const handleResumeLesson = useCallback(() => {
-    setIsDoubtMode(false);
-    setActiveDialogue(null);
-    setIsPlaying(true);
-    if (lessonSnapshot) {
-      setSegmentIndex(lessonSnapshot.segmentIndex);
-      setSegmentProgressMs(lessonSnapshot.segmentProgressMs);
-      setCustomActions(lessonSnapshot.customActions);
-      setNotes(lessonSnapshot.notes);
-      setStudentAnnotations(lessonSnapshot.studentAnnotations);
-    }
-    if (lesson && currentSegment) {
-      void playCurrentSegmentAudio(currentSegment, preferences.teachingLanguage);
-    }
-  }, [currentSegment, lesson, lessonSnapshot, playCurrentSegmentAudio, preferences.teachingLanguage]);
-
-  // STEP 5: Gemini Contextual Doubt Processing + ElevenLabs voice answer
+  // STEP 4: Gemini Contextual Doubt Processing + Voice Answer
   const handleSubmitDoubt = useCallback(
     async (doubtText: string) => {
       const clean = doubtText.trim();
       if (!clean || !lesson || !currentSegment) return;
 
-      const currentDoubtId = ++playbackIdRef.current;
-
-      // Immediately clear the input box so the user sees their typed question entered
-      setDoubtInputText("");
-
-      if (!isDoubtMode) {
-        handleStudentInterrupt();
+      // Stop speech recognition if listening
+      if (recognitionRef.current) {
+        try {
+          recognitionRef.current.stop();
+        } catch {}
       }
+      setIsListening(false);
 
-      // Hard stop any playing or queued lesson audio
+      // Hard stop any playing or queued lesson audio & browser speech
       if (audioRef.current) {
         audioRef.current.pause();
         audioRef.current.src = "";
+        audioRef.current.ontimeupdate = null;
       }
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
       setCurrentAudioUrl(null);
       setIsPlaying(false);
-      setIsDoubtMode(true);
+
+      // If not already in doubt mode, enter doubt mode and save lesson snapshot
+      if (!isDoubtMode) {
+        const snapshot: LessonSnapshot = {
+          segmentIndex,
+          segmentProgressMs,
+          customActions: [...customActions],
+          notes: [...notes],
+          studentAnnotations: [...studentAnnotations],
+        };
+        setLessonSnapshot(snapshot);
+        setIsDoubtMode(true);
+      }
+
+      // Increment playback ID strictly AFTER stopping lesson audio to avoid race conditions
+      const currentDoubtId = ++playbackIdRef.current;
+
+      setDoubtInputText("");
       setDoubtIsSubmitting(true);
       setTeacherState("thinking");
 
@@ -638,7 +632,7 @@ export function WhiteboardStudio() {
             subject: lesson.subject,
             gradeLabel: lesson.gradeLabel,
             teachingLanguage: preferences.teachingLanguage,
-            teacherPersona: teacherPersona, // Strictly pass current teacher persona
+            teacherPersona: teacherPersona,
             currentSegmentTitle: currentSegment.title,
             currentSegmentSummary: currentSegment.noteSummary,
             currentFormulaLatex: currentSegment.formulaLatex,
@@ -685,16 +679,11 @@ export function WhiteboardStudio() {
             socraticHint: data.socraticHint || "Notice how this connects to the core rule.",
           });
 
-          // Immediately cancel any lingering speech synthesis to prevent voice overlapping
-          if (typeof window !== "undefined" && "speechSynthesis" in window) {
-            window.speechSynthesis.cancel();
-          }
-
-          // Play ElevenLabs doubt voice
+          // Play synthesized doubt voice
           if (data.audioUrl && audioRef.current) {
             setCurrentAudioUrl(data.audioUrl);
             setTeacherState("speaking");
-            audioRef.current.ontimeupdate = null; // Do not step lesson progress during doubt answer
+            audioRef.current.ontimeupdate = null;
             audioRef.current.src = data.audioUrl;
             audioRef.current.onended = () => {
               setTeacherState("idle");
@@ -704,7 +693,19 @@ export function WhiteboardStudio() {
             try {
               await audioRef.current.play();
             } catch {
-              // ignore playback errors
+              // Fallback to browser TTS if audioRef.play fails
+              const effectiveLang = data.detectedLanguage || preferences.teachingLanguage;
+              speakWithGenderLockedVoice(
+                data.spokenText || data.writtenNote || "",
+                teacherPersona,
+                effectiveLang,
+                preferences.voiceSpeed,
+                () => {
+                  setTeacherState("idle");
+                  setActiveWordCues([]);
+                  setActiveCharCues([]);
+                }
+              );
             }
           } else {
             setTeacherState("speaking");
@@ -742,8 +743,541 @@ export function WhiteboardStudio() {
         setDoubtInputText("");
       }
     },
-    [currentSegment, handleStudentInterrupt, isDoubtMode, lesson, preferences.teachingLanguage, preferences.voiceSpeed, speakWithGenderLockedVoice, teacherPersona]
+    [currentSegment, customActions, isDoubtMode, lesson, notes, preferences.teachingLanguage, preferences.voiceSpeed, segmentIndex, segmentProgressMs, speakWithGenderLockedVoice, studentAnnotations, teacherPersona]
   );
+
+  // Dedicated helper to trigger browser native permission popup
+  const requestMicrophoneStream = useCallback(async (): Promise<MediaStream | null> => {
+    if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
+      setMicPermissionState("denied");
+      setMicErrorDetail({
+        type: "generic",
+        message: "Microphone recording API is not supported in this browser environment.",
+      });
+      return null;
+    }
+    setIsRequestingMic(true);
+    setMicErrorDetail(null);
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+        },
+      });
+      setMicPermissionState("granted");
+      setMicErrorDetail(null);
+      mediaStreamRef.current = stream;
+      return stream;
+    } catch (err: any) {
+      console.warn("getUserMedia failed or was denied:", err);
+      setMicPermissionState("denied");
+      const name = err?.name || "";
+      if (name === "NotAllowedError" || name === "PermissionDeniedError") {
+        setMicErrorDetail({
+          type: "denied",
+          message: "Microphone access was blocked. Please click the lock icon in your browser address bar and set Microphone to Allow.",
+        });
+      } else if (name === "NotFoundError" || name === "DevicesNotFoundError") {
+        setMicErrorDetail({
+          type: "not_found",
+          message: "No microphone hardware detected on this device. You can click any Quick Doubt question below!",
+        });
+      } else {
+        setMicErrorDetail({
+          type: "generic",
+          message: err?.message || "Could not access microphone hardware.",
+        });
+      }
+      return null;
+    } finally {
+      setIsRequestingMic(false);
+    }
+  }, []);
+
+  // Helper: Encode raw PCM float32 buffers into standard 16kHz mono WAV Blob
+  const encodePcmToWav = useCallback((buffers: Float32Array[], inputSampleRate: number): Blob => {
+    let totalLength = 0;
+    for (const b of buffers) totalLength += b.length;
+    const merged = new Float32Array(totalLength);
+    let offset = 0;
+    for (const b of buffers) {
+      merged.set(b, offset);
+      offset += b.length;
+    }
+
+    const targetSampleRate = 16000;
+    let finalSamples = merged;
+    if (inputSampleRate !== targetSampleRate && inputSampleRate > 0) {
+      const ratio = inputSampleRate / targetSampleRate;
+      const newLen = Math.round(totalLength / ratio);
+      finalSamples = new Float32Array(newLen);
+      for (let i = 0; i < newLen; i++) {
+        const srcIdx = Math.floor(i * ratio);
+        finalSamples[i] = merged[srcIdx] || 0;
+      }
+    }
+
+    const byteLength = finalSamples.length * 2;
+    const buffer = new ArrayBuffer(44 + byteLength);
+    const view = new DataView(buffer);
+
+    const writeStr = (v: DataView, off: number, s: string) => {
+      for (let i = 0; i < s.length; i++) {
+        v.setUint8(off + i, s.charCodeAt(i));
+      }
+    };
+
+    writeStr(view, 0, "RIFF");
+    view.setUint32(4, 36 + byteLength, true);
+    writeStr(view, 8, "WAVE");
+    writeStr(view, 12, "fmt ");
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true); // PCM
+    view.setUint16(22, 1, true); // Mono
+    view.setUint32(24, targetSampleRate, true);
+    view.setUint32(28, targetSampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(view, 36, "data");
+    view.setUint32(40, byteLength, true);
+
+    let outOffset = 44;
+    for (let i = 0; i < finalSamples.length; i++, outOffset += 2) {
+      const s = Math.max(-1, Math.min(1, finalSamples[i]));
+      view.setInt16(outOffset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+    }
+
+    return new Blob([buffer], { type: "audio/wav" });
+  }, []);
+
+  // Stop recording, handle STT fallback via Gemini multimodal endpoint if needed, and submit doubt
+  const stopAndSubmitSpeech = useCallback(
+    async (fallbackText?: string) => {
+      isListeningRef.current = false;
+      setIsListening(false);
+
+      if (silenceTimerRef.current) {
+        clearTimeout(silenceTimerRef.current);
+        silenceTimerRef.current = null;
+      }
+      if (scriptProcessorRef.current) {
+        try {
+          scriptProcessorRef.current.disconnect();
+          scriptProcessorRef.current.onaudioprocess = null;
+        } catch {}
+      }
+      if (sourceNodeRef.current) {
+        try {
+          sourceNodeRef.current.disconnect();
+        } catch {}
+      }
+      if (audioContextRef.current) {
+        try {
+          void audioContextRef.current.close();
+        } catch {}
+        audioContextRef.current = null;
+      }
+      setLiveMicVolume(0);
+
+      if (recognitionRef.current) {
+        try {
+          recognitionRef.current.stop();
+        } catch {}
+      }
+
+      const transcribedText = (fallbackText || speechTranscriptRef.current || doubtInputText).trim();
+      speechTranscriptRef.current = "";
+      setTranscriptDraft("");
+
+      // Properly flush and stop MediaRecorder
+      const recorder = mediaRecorderRef.current;
+      if (recorder && recorder.state !== "inactive") {
+        await new Promise<void>((resolve) => {
+          let done = false;
+          const finish = () => {
+            if (!done) {
+              done = true;
+              resolve();
+            }
+          };
+          recorder.addEventListener("stop", finish, { once: true });
+          try {
+            recorder.requestData();
+          } catch {}
+          try {
+            recorder.stop();
+          } catch {
+            finish();
+          }
+          setTimeout(finish, 600);
+        });
+      }
+
+      // If browser SpeechRecognition already captured valid text, submit directly
+      if (transcribedText) {
+        setDoubtInputText(transcribedText);
+        void handleSubmitDoubt(transcribedText);
+        return;
+      }
+
+      // 1. First priority: Use raw PCM audio buffers encoded to standard WAV
+      let audioBlob: Blob | null = null;
+      if (pcmBuffersRef.current.length > 0) {
+        try {
+          audioBlob = encodePcmToWav(pcmBuffersRef.current, 16000);
+        } catch (encErr) {
+          console.warn("PCM to WAV encode notice:", encErr);
+        }
+      }
+      pcmBuffersRef.current = [];
+
+      // 2. Second priority fallback: Use MediaRecorder chunks if PCM was unavailable
+      if (!audioBlob || audioBlob.size < 600) {
+        const chunks = [...audioChunksRef.current];
+        audioChunksRef.current = [];
+        const totalSize = chunks.reduce((acc, c) => acc + c.size, 0);
+        if (chunks.length > 0 && totalSize > 600) {
+          audioBlob = new Blob(chunks, { type: chunks[0]?.type || "audio/webm" });
+        }
+      }
+
+      if (audioBlob && audioBlob.size > 600) {
+        setIsTranscribingAudio(true);
+        setActiveDialogue({
+          tutorReply: "Processing your voice question with Nilaa AI...",
+          socraticHint: "Transcribing your question in English, हिन्दी, or தமிழ்...",
+        });
+
+        try {
+          const finalBlob = audioBlob;
+          const base64Audio = await new Promise<string>((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onloadend = () => resolve(reader.result as string);
+            reader.onerror = reject;
+            reader.readAsDataURL(finalBlob);
+          });
+
+          const currentLang = preferences.speechInputLanguage || preferences.teachingLanguage;
+          const resp = await fetch("/api/whiteboard/transcribe-audio", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              audioBase64: base64Audio,
+              mimeType: finalBlob.type || "audio/wav",
+              language: currentLang,
+              topic: lesson?.topic,
+              currentSegmentTitle: currentSegment?.title,
+            }),
+          });
+
+          if (resp.ok) {
+            const data = await resp.json();
+            const transcript = data?.transcript?.trim();
+            if (transcript) {
+              setDoubtInputText(transcript);
+              void handleSubmitDoubt(transcript);
+              return;
+            }
+          }
+
+          setActiveDialogue({
+            tutorReply: "I couldn't hear your question clearly. Please speak again or type your doubt below!",
+            socraticHint: "Tip: You can also tap one of the Quick Doubt questions below.",
+          });
+        } catch (transcribeErr) {
+          console.error("Audio transcription error:", transcribeErr);
+          setActiveDialogue({
+            tutorReply: "I couldn't hear your question clearly. Please speak again or type your doubt below!",
+            socraticHint: "Tip: You can also tap one of the Quick Doubt questions below.",
+          });
+        } finally {
+          setIsTranscribingAudio(false);
+        }
+      } else {
+        setActiveDialogue({
+          tutorReply: "I'm listening! Please speak your question into your microphone or type it in the box.",
+          socraticHint: "Speak now in English, हिन्दी, or தமிழ், or click any quick question below.",
+        });
+      }
+
+      if (isDoubtMode) {
+        setTeacherState("listening");
+      }
+    },
+    [currentSegment?.title, doubtInputText, encodePcmToWav, handleSubmitDoubt, isDoubtMode, lesson?.topic, preferences.speechInputLanguage, preferences.teachingLanguage]
+  );
+
+  // STEP 5: Start Speech Recognition & Audio Stream in English, Hindi, or Tamil
+  const startSpeechListening = useCallback(
+    async (overrideLang?: WhiteboardTeachingLanguage) => {
+      setIsRequestingMic(true);
+      // 1. First trigger native getUserMedia prompt so browser displays permission popup
+      let stream = mediaStreamRef.current;
+      if (!stream || !stream.active || stream.getAudioTracks().every((t) => t.readyState === "ended")) {
+        stream = await requestMicrophoneStream();
+      }
+
+      const w = typeof window !== "undefined" ? (window as unknown as {
+        SpeechRecognition?: new () => SpeechRecognitionLike;
+        webkitSpeechRecognition?: new () => SpeechRecognitionLike;
+      }) : {};
+      const Ctor = w.SpeechRecognition || w.webkitSpeechRecognition;
+
+      const currentLang = overrideLang || preferences.speechInputLanguage || preferences.teachingLanguage;
+      const bcp47 =
+        currentLang === "Hindi"
+          ? "hi-IN"
+          : currentLang === "Tamil"
+            ? "ta-IN"
+            : "en-IN";
+
+      if (!stream) {
+        // Even if getUserMedia failed (e.g. no hardware or permissions block),
+        // try browser SpeechRecognition as a secondary attempt if available:
+        if (Ctor) {
+          try {
+            if (recognitionRef.current) {
+              try { recognitionRef.current.stop(); } catch {}
+            }
+            const rec = new Ctor();
+            rec.lang = bcp47;
+            rec.interimResults = true;
+            rec.continuous = false;
+            let capturedText = "";
+            rec.onresult = (ev) => {
+              let merged = "";
+              for (let i = 0; i < ev.results.length; i++) {
+                merged += ev.results[i][0]?.transcript ?? "";
+              }
+              const text = merged.trim();
+              capturedText = text;
+              speechTranscriptRef.current = text;
+              setTranscriptDraft(text);
+              setDoubtInputText(text);
+            };
+            rec.onerror = (ev) => {
+              console.warn("Speech recognition notice:", (ev as any)?.error);
+            };
+            rec.onend = () => {
+              const finalSpoken = capturedText.trim() || speechTranscriptRef.current.trim();
+              if (finalSpoken) {
+                void stopAndSubmitSpeech(finalSpoken);
+              }
+            };
+            recognitionRef.current = rec;
+            rec.start();
+            setIsRequestingMic(false);
+            isListeningRef.current = true;
+            setIsListening(true);
+            setTeacherState("listening");
+            setActiveDialogue({
+              tutorReply: "I'm listening to your voice! Ask your doubt now in English, हिन्दी, or தமிழ்...",
+              socraticHint: "Speak into your microphone or tap any Quick Doubt question below.",
+            });
+            return;
+          } catch (speechErr) {
+            console.warn("Web SpeechRecognition also failed:", speechErr);
+          }
+        }
+
+        setIsRequestingMic(false);
+        isListeningRef.current = false;
+        setIsListening(false);
+        setActiveDialogue({
+          tutorReply: "Microphone permission is required to ask doubts by voice. Please allow microphone access in your browser, or tap one of the quick doubt questions below!",
+          socraticHint: "You can click 'Allow Microphone Access' below, or type your question in English, हिन्दी, or தமிழ்.",
+        });
+        return;
+      }
+
+      // 2. Start WebAudio PCM Capture + Live VU Volume Meter + VAD (Auto-Submit on silence)
+      try {
+        const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+        if (AudioCtx) {
+          const actx = new AudioCtx();
+          audioContextRef.current = actx;
+          const src = actx.createMediaStreamSource(stream);
+          sourceNodeRef.current = src;
+          const proc = actx.createScriptProcessor(2048, 1, 1);
+          scriptProcessorRef.current = proc;
+          pcmBuffersRef.current = [];
+          hasSpokenRef.current = false;
+
+          proc.onaudioprocess = (e) => {
+            const channel = e.inputBuffer.getChannelData(0);
+            pcmBuffersRef.current.push(new Float32Array(channel));
+            let sum = 0;
+            for (let i = 0; i < channel.length; i++) {
+              sum += channel[i] * channel[i];
+            }
+            const rms = Math.sqrt(sum / channel.length);
+            const vol = Math.min(100, Math.round(rms * 400));
+            setLiveMicVolume(vol);
+
+            if (rms > 0.02) {
+              hasSpokenRef.current = true;
+              if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
+              silenceTimerRef.current = setTimeout(() => {
+                if (hasSpokenRef.current && isListeningRef.current) {
+                  void stopAndSubmitSpeech();
+                }
+              }, 2200); // 2.2s of silence after speech triggers auto-submit!
+            }
+          };
+
+          src.connect(proc);
+          proc.connect(actx.destination);
+        }
+      } catch (audioErr) {
+        console.warn("PCM WebAudio setup notice:", audioErr);
+      }
+
+      // 3. Start MediaRecorder as guaranteed parallel audio capture pipeline
+      try {
+        if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
+          mediaRecorderRef.current.stop();
+        }
+        audioChunksRef.current = [];
+        let mimeType = "";
+        if (typeof MediaRecorder !== "undefined") {
+          if (MediaRecorder.isTypeSupported("audio/webm;codecs=opus")) {
+            mimeType = "audio/webm;codecs=opus";
+          } else if (MediaRecorder.isTypeSupported("audio/webm")) {
+            mimeType = "audio/webm";
+          } else if (MediaRecorder.isTypeSupported("audio/mp4")) {
+            mimeType = "audio/mp4";
+          }
+          const rec = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+          rec.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) {
+              audioChunksRef.current.push(e.data);
+            }
+          };
+          rec.start(250);
+          mediaRecorderRef.current = rec;
+        }
+      } catch (recErr) {
+        console.warn("MediaRecorder start error:", recErr);
+      }
+
+      // 4. Start Browser SpeechRecognition in parallel if available
+      if (Ctor) {
+        try {
+          if (recognitionRef.current) {
+            try {
+              recognitionRef.current.stop();
+            } catch {}
+          }
+          const rec = new Ctor();
+          rec.lang = bcp47;
+          rec.interimResults = true;
+          rec.continuous = false;
+
+          let capturedText = "";
+
+          rec.onresult = (ev) => {
+            let merged = "";
+            for (let i = 0; i < ev.results.length; i++) {
+              merged += ev.results[i][0]?.transcript ?? "";
+            }
+            const text = merged.trim();
+            capturedText = text;
+            speechTranscriptRef.current = text;
+            setTranscriptDraft(text);
+            setDoubtInputText(text); // Updates visible input box in real time so student SEES their speech!
+          };
+
+          rec.onerror = (ev) => {
+            const errType = (ev as any)?.error;
+            console.warn("Speech recognition notice:", errType);
+            if (errType === "not-allowed") {
+              setMicPermissionState("denied");
+            }
+          };
+
+          rec.onend = () => {
+            const finalSpoken = capturedText.trim() || speechTranscriptRef.current.trim();
+            if (finalSpoken) {
+              void stopAndSubmitSpeech(finalSpoken);
+            }
+          };
+
+          recognitionRef.current = rec;
+          rec.start();
+        } catch (err) {
+          console.warn("Browser SpeechRecognition notice (MediaRecorder STT active):", err);
+        }
+      }
+
+      speechTranscriptRef.current = "";
+      setTranscriptDraft("");
+      isListeningRef.current = true;
+      setIsListening(true);
+      setTeacherState("listening");
+    },
+    [preferences.speechInputLanguage, preferences.teachingLanguage, requestMicrophoneStream, stopAndSubmitSpeech]
+  );
+
+  // STEP 6: Student Interrupts — Pause playback, save lesson snapshot, & activate voice listening
+  const handleStudentInterrupt = useCallback(() => {
+    ++playbackIdRef.current;
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.src = "";
+      audioRef.current.ontimeupdate = null;
+    }
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    setCurrentAudioUrl(null);
+    setActiveWordCues([]);
+    setActiveCharCues([]);
+    setIsPlaying(false);
+    setTeacherState("listening");
+
+    // Save complete lesson snapshot
+    const snapshot: LessonSnapshot = {
+      segmentIndex,
+      segmentProgressMs,
+      customActions: [...customActions],
+      notes: [...notes],
+      studentAnnotations: [...studentAnnotations],
+    };
+    setLessonSnapshot(snapshot);
+    setIsDoubtMode(true);
+    setActiveDialogue({
+      tutorReply: "I've paused the board for you! Ask your doubt in English, हिन्दी, or தமிழ் — by speaking or typing.",
+      socraticHint: "Tap the 🎤 microphone or choose any question chip below to get an instant explanation!",
+    });
+
+    // Automatically trigger native mic permission / listening
+    void startSpeechListening();
+  }, [customActions, notes, segmentIndex, segmentProgressMs, startSpeechListening, studentAnnotations]);
+
+  // Resume lesson from saved snapshot
+  const handleResumeLesson = useCallback(() => {
+    if (recognitionRef.current) {
+      try {
+        recognitionRef.current.stop();
+      } catch {}
+    }
+    setIsListening(false);
+    setIsDoubtMode(false);
+    setActiveDialogue(null);
+    setIsPlaying(true);
+    if (lessonSnapshot) {
+      setSegmentIndex(lessonSnapshot.segmentIndex);
+      setSegmentProgressMs(lessonSnapshot.segmentProgressMs);
+      setCustomActions(lessonSnapshot.customActions);
+      setNotes(lessonSnapshot.notes);
+      setStudentAnnotations(lessonSnapshot.studentAnnotations);
+    }
+    if (lesson && currentSegment) {
+      void playCurrentSegmentAudio(currentSegment, preferences.teachingLanguage);
+    }
+  }, [currentSegment, lesson, lessonSnapshot, playCurrentSegmentAudio, preferences.teachingLanguage]);
 
   // Checkpoint Answer Submission
   const handleSelectCheckpointOption = useCallback(
@@ -792,69 +1326,39 @@ export function WhiteboardStudio() {
     [lesson, playCurrentSegmentAudio, preferences.teachingLanguage, segmentIndex]
   );
 
-  // Speech Recognition toggle for doubt / answering
+  // Speech Recognition & Audio stream toggle for doubt / answering
   const handleToggleSpeechInput = useCallback(() => {
     if (!speechSupported) return;
     if (isListening) {
-      recognitionRef.current?.stop();
-      setIsListening(false);
-      const pendingText = speechTranscriptRef.current.trim();
-      if (pendingText) {
-        void handleSubmitDoubt(pendingText);
-        speechTranscriptRef.current = "";
-        setTranscriptDraft("");
-      }
+      void stopAndSubmitSpeech();
       return;
     }
-    const w = window as unknown as {
-      SpeechRecognition?: new () => SpeechRecognitionLike;
-      webkitSpeechRecognition?: new () => SpeechRecognitionLike;
-    };
-    const Ctor = w.SpeechRecognition || w.webkitSpeechRecognition;
-    if (!Ctor) return;
-    try {
-      const rec = new Ctor();
-      const activeTeachingLang = preferences.teachingLanguage;
-      const speechLangMeta = SPEECH_INPUT_LANGUAGES.find((l) => l.id === preferences.speechInputLanguage);
-      const bcp47 =
-        activeTeachingLang === "Hindi"
-          ? "hi-IN"
-          : activeTeachingLang === "Tamil"
-            ? "ta-IN"
-            : speechLangMeta?.bcp47 ?? "en-IN";
-      rec.lang = bcp47;
-      rec.interimResults = true;
-      rec.continuous = false;
-      rec.onresult = (ev) => {
-        let merged = "";
-        for (let i = 0; i < ev.results.length; i++) {
-          merged += ev.results[i][0]?.transcript ?? "";
-        }
-        const text = merged.trim();
-        speechTranscriptRef.current = text;
-        setTranscriptDraft(text);
-        setDoubtInputText(text); // Updates visible input box in real time
-      };
-      rec.onerror = () => setIsListening(false);
-      rec.onend = () => {
-        setIsListening(false);
-        const finalSpoken = speechTranscriptRef.current.trim();
-        if (finalSpoken) {
-          void handleSubmitDoubt(finalSpoken);
-          speechTranscriptRef.current = "";
-          setTranscriptDraft("");
-        }
-      };
-      recognitionRef.current = rec;
-      speechTranscriptRef.current = "";
-      setTranscriptDraft("");
-      setIsListening(true);
-      setTeacherState("listening");
-      rec.start();
-    } catch {
-      setIsListening(false);
+    void startSpeechListening();
+  }, [isListening, speechSupported, startSpeechListening, stopAndSubmitSpeech]);
+
+  // Quick Doubt Questions tailored to current topic & language
+  const quickDoubtQuestions = useMemo(() => {
+    const lang = preferences.teachingLanguage;
+    if (lang === "Hindi") {
+      return [
+        "क्या आप इसे दोबारा आसान शब्दों में समझा सकते हैं?",
+        "इनर्शिया क्या होता है और यह मास पर कैसे निर्भर करता है?",
+        "दैनिक जीवन का एक आसान उदाहरण दीजिए।",
+      ];
     }
-  }, [handleSubmitDoubt, isListening, preferences.speechInputLanguage, speechSupported]);
+    if (lang === "Tamil") {
+      return [
+        "இதை மீண்டும் எளிய முறையில் விளக்க முடியுமா?",
+        "நிலைமம் என்றால் என்ன? அது நிறையுடன் எப்படி தொடர்புடையது?",
+        "ஒரு எளிய நிஜ வாழ்க்கை உதாரணம் கூறுங்கள்.",
+      ];
+    }
+    return [
+      "Can you explain once again in simple words?",
+      "Why does inertia depend on mass?",
+      "Give a real-life example of this concept.",
+    ];
+  }, [preferences.teachingLanguage]);
 
   // Karaoke caption text
   const captionState = useMemo(() => {
@@ -1062,13 +1566,13 @@ export function WhiteboardStudio() {
                 {segmentIndex + 1}/{lesson?.segments.length || 5}
               </span>
             </button>
-            <div className="flex items-center gap-2">
-              <span className="font-display text-xs font-bold text-[#0B104A]">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="font-display text-xs font-bold text-[#0B104A] truncate">
                 {lesson?.topic}
               </span>
               <span className="hidden text-slate-300 sm:inline">·</span>
-              <span className="hidden text-xs text-slate-500 sm:inline">
-                Stage {segmentIndex + 1}: {currentSegment?.title.replace(/^\d+\.\s*/, "")}
+              <span className="hidden text-xs text-slate-500 sm:inline truncate max-w-xs">
+                Stage {segmentIndex + 1}: {(currentSegment?.title || "").replace(/^Stage\s*\d+:\s*/i, "").replace(/^\d+\.\s*/, "")}
               </span>
             </div>
           </div>
@@ -1170,7 +1674,7 @@ export function WhiteboardStudio() {
               <div className="rounded-3xl border border-slate-200/80 bg-white/95 px-8 py-7 shadow-sm">
                 <Go4GuruMark className="mx-auto h-10 w-10 animate-pulse" />
                 <p className="mt-4 font-display text-lg font-bold text-[#0B104A]">
-                  Gemini is planning your lesson...
+                  Nilaa AI is planning your lesson...
                 </p>
                 <p className="mt-1 text-xs text-slate-500">
                   Formulating structured explanation, vector diagrams, and KaTeX derivations.
@@ -1242,27 +1746,29 @@ export function WhiteboardStudio() {
       {/* COLUMN 3: RIGHT SIDEBAR — AI AVATAR TEACHER + DOUBT & CHECKPOINT INTERACTION (MATCHING IMAGE 2) */}
       <section
         aria-label="Interactive AI Classroom Tutor Panel"
-        className="flex w-80 shrink-0 flex-col border-l border-slate-200/90 bg-white/95 p-3.5 shadow-sm backdrop-blur-md overflow-y-auto"
+        className="flex w-80 shrink-0 flex-col h-full border-l border-slate-200/90 bg-white/95 p-3 shadow-sm backdrop-blur-md"
       >
         {/* Top: AI Avatar Teacher Widget */}
-        <AIAvatarTeacher
-          teacherName={teacherPersona}
-          state={teacherState}
-          teachingLanguage={preferences.teachingLanguage}
-          voiceSpeed={preferences.voiceSpeed}
-          activenessScore={activenessScore}
-          remainingTimeFormatted={`${formatSessionTimer(remainingSeconds)} left`}
-          isMuted={preferences.voiceMuted}
-          onToggleMute={() => setPreferences((p) => ({ ...p, voiceMuted: !p.voiceMuted }))}
-          audioElement={audioRef.current}
-          audioUrl={currentAudioUrl || undefined}
-          wordCues={activeWordCues}
-          charCues={activeCharCues}
-          spokenText={currentSegment?.spokenText}
-        />
+        <div className="shrink-0">
+          <AIAvatarTeacher
+            teacherName={teacherPersona}
+            state={teacherState}
+            teachingLanguage={preferences.teachingLanguage}
+            voiceSpeed={preferences.voiceSpeed}
+            activenessScore={activenessScore}
+            remainingTimeFormatted={`${formatSessionTimer(remainingSeconds)} left`}
+            isMuted={preferences.voiceMuted}
+            onToggleMute={() => setPreferences((p) => ({ ...p, voiceMuted: !p.voiceMuted }))}
+            audioElement={audioRef.current}
+            audioUrl={currentAudioUrl || undefined}
+            wordCues={activeWordCues}
+            charCues={activeCharCues}
+            spokenText={currentSegment?.spokenText}
+          />
+        </div>
 
         {/* Middle: Interactive Checkpoint & Dialogue Area (Matching Image 2) */}
-        <div className="mt-3 flex-1 flex flex-col gap-2.5">
+        <div className="mt-2.5 flex-1 overflow-y-auto min-h-0 flex flex-col gap-2 pr-0.5">
           {/* Active Dialogue / Remediation Card */}
           {activeDialogue ? (
             <div
@@ -1288,6 +1794,126 @@ export function WhiteboardStudio() {
                 )}
               </div>
               <p>{activeDialogue.tutorReply}</p>
+              {(micPermissionState === "denied" || micErrorDetail || activeDialogue.tutorReply.toLowerCase().includes("microphone permission")) && (
+                <div className="mt-2.5 rounded-xl bg-amber-50 border border-amber-300 p-2.5 text-xs text-amber-950 shadow-xs">
+                  <div className="font-bold flex items-center justify-between gap-1.5 mb-1.5 text-amber-900">
+                    <span className="flex items-center gap-1.5">
+                      <span>🎙️</span>
+                      <span>Microphone Access Required</span>
+                    </span>
+                    {isRequestingMic && (
+                      <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-700 animate-pulse">
+                        <span className="h-1.5 w-1.5 rounded-full bg-amber-600 animate-ping" />
+                        Connecting...
+                      </span>
+                    )}
+                  </div>
+
+                  {micErrorDetail?.type === "not_found" ? (
+                    <p className="text-[11px] leading-relaxed text-amber-800 mb-2">
+                      No microphone hardware was detected on this device. You can click any Quick Doubt question below to test voice doubt instantly!
+                    </p>
+                  ) : (
+                    <p className="text-[11px] leading-relaxed text-amber-800 mb-2">
+                      1. In your browser address bar at the top, click the <strong>🔒 lock / tune icon</strong> left of <code>localhost:3000</code>.<br />
+                      2. Toggle <strong>Microphone</strong> to <strong>Allow</strong>.<br />
+                      3. Then click the button below to connect:
+                    </p>
+                  )}
+
+                  <div className="flex flex-col gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => void startSpeechListening()}
+                      disabled={isRequestingMic}
+                      className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 disabled:opacity-50 px-3 py-2 text-xs font-bold text-white shadow-xs transition"
+                    >
+                      {isRequestingMic ? (
+                        <>
+                          <span className="inline-block animate-spin mr-1">🔄</span>
+                          Requesting Microphone Permission...
+                        </>
+                      ) : (
+                        <>🎙️ Allow Microphone &amp; Start Listening</>
+                      )}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const fallbackDoubt = preferences.teachingLanguage === "Hindi"
+                          ? "क्या आप इसे दोबारा आसान शब्दों में समझा सकते हैं?"
+                          : preferences.teachingLanguage === "Tamil"
+                            ? "இதை மீண்டும் எளிய முறையில் விளக்க முடியுமா?"
+                            : "Can you explain once again in simple words?";
+                        setDoubtInputText(fallbackDoubt);
+                        void handleSubmitDoubt(fallbackDoubt);
+                      }}
+                      className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg border border-amber-300 bg-white hover:bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-900 shadow-2xs transition"
+                    >
+                      ⚡ Test Doubt With Nilaa AI (Instant Demo)
+                    </button>
+                  </div>
+                </div>
+              )}
+              {isListening && (
+                <div className="mt-2.5 rounded-xl bg-rose-50 border border-rose-300 p-2.5 shadow-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="flex h-3 w-3 relative">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" />
+                        <span className="relative inline-flex rounded-full h-3 w-3 bg-rose-600" />
+                      </span>
+                      <span className="text-xs font-bold text-rose-900">
+                        {preferences.speechInputLanguage === "Hindi" || preferences.teachingLanguage === "Hindi"
+                          ? "🎙️ सुन रही हूँ... अपना सवाल बोलें (हिन्दी / Hinglish)!"
+                          : preferences.speechInputLanguage === "Tamil" || preferences.teachingLanguage === "Tamil"
+                            ? "🎙️ கேட்கிறேன்... சந்தேகத்தைக் கேளுங்கள் (தமிழ் / Tanglish)!"
+                            : "🎙️ Listening to you... Speak your question now!"}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => void stopAndSubmitSpeech()}
+                      className="rounded-lg bg-rose-600 px-3 py-1 text-xs font-bold text-white hover:bg-rose-700 shadow-xs transition"
+                    >
+                      ⏹️ Submit Doubt
+                    </button>
+                  </div>
+
+                  {/* Real-time VU Waveform Audio Activity */}
+                  <div className="mt-2 flex items-center gap-1 h-5 px-1 bg-white/70 rounded-md border border-rose-200">
+                    <span className="text-[10px] font-bold text-rose-700 mr-1">Mic Level:</span>
+                    {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].map((i) => {
+                      const h = Math.max(3, Math.min(18, Math.round((liveMicVolume / 100) * 18 * (0.3 + 0.7 * Math.sin(i * 0.7)))));
+                      return (
+                        <span
+                          key={i}
+                          className="w-1 rounded-full bg-rose-500 transition-all duration-75"
+                          style={{ height: `${h}px` }}
+                        />
+                      );
+                    })}
+                    <span className="ml-auto text-[9px] text-slate-500">Auto-answers after pause</span>
+                  </div>
+
+                  {transcriptDraft && (
+                    <div className="mt-1.5 rounded bg-white/90 p-1.5 text-xs text-slate-800 border border-rose-200">
+                      <span className="font-bold text-rose-700">Hearing: </span>
+                      <span className="italic font-medium">&ldquo;{transcriptDraft}&rdquo;</span>
+                    </div>
+                  )}
+                </div>
+              )}
+              {isTranscribingAudio && (
+                <div className="mt-2.5 flex items-center gap-2 rounded-xl bg-indigo-50 border border-indigo-200/90 px-3 py-2 text-xs font-semibold text-indigo-900 shadow-2xs">
+                  <span className="flex h-2.5 w-2.5 relative">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-indigo-600" />
+                  </span>
+                  <span>⚡ Nilaa AI is transcribing your voice in {preferences.teachingLanguage}...</span>
+                </div>
+              )}
               {activeDialogue.socraticHint && (
                 <div className="mt-2 rounded-lg bg-white/80 p-2 text-[11px] text-slate-600 border border-slate-200/70">
                   <span className="font-bold text-[#1D4ED8]">Hint: </span>
@@ -1387,8 +2013,33 @@ export function WhiteboardStudio() {
           )}
         </div>
 
-        {/* Bottom: Multilingual Speech & Text Input Bar (Matching Image 2) */}
-        <div className="mt-3 border-t border-slate-200 pt-3 flex flex-col gap-2">
+        {/* Bottom: Multilingual Speech & Text Input Bar (Matching Image 2 - Pinned at bottom) */}
+        <div className="mt-2 shrink-0 border-t border-slate-200 pt-2 flex flex-col gap-1.5">
+          {/* Quick Doubt Question Chips for Instant 1-Click Resolution */}
+          {isDoubtMode && (
+            <div className="flex flex-col gap-1.5 pb-1">
+              <div className="flex items-center justify-between text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                <span>💡 Quick Doubts (Click to Ask):</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {quickDoubtQuestions.map((q, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => {
+                      setDoubtInputText(q);
+                      void handleSubmitDoubt(q);
+                    }}
+                    disabled={doubtIsSubmitting}
+                    className="rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200/80 px-2.5 py-1 text-left text-[11px] font-medium text-amber-900 transition shadow-2xs hover:border-amber-300 disabled:opacity-50"
+                  >
+                    💬 {q}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Language Switcher Pill */}
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold text-slate-500 uppercase">Input Language:</span>
@@ -1404,10 +2055,13 @@ export function WhiteboardStudio() {
                       teachingLanguage: lng,
                       speechInputLanguage: speechLang as any,
                     }));
+                    if (isListening) {
+                      void startSpeechListening(lng);
+                    }
                   }}
                   className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold transition ${
                     preferences.teachingLanguage === lng
-                      ? "bg-[#0B104A] text-white"
+                      ? "bg-[#0B104A] text-white shadow-xs"
                       : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                 >
@@ -1416,6 +2070,24 @@ export function WhiteboardStudio() {
               ))}
             </div>
           </div>
+
+          {/* Prominent Tap to Speak Button in Doubt Mode */}
+          {isDoubtMode && !isListening && (
+            <button
+              type="button"
+              onClick={() => void startSpeechListening()}
+              className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold py-2 px-3 text-xs shadow-xs transition"
+            >
+              <span>🎙️</span>
+              <span>
+                {preferences.teachingLanguage === "Hindi"
+                  ? "🎙️ बोलकर सवाल पूछें (हिन्दी / Hinglish)"
+                  : preferences.teachingLanguage === "Tamil"
+                    ? "🎙️ பேசி சந்தேகம் கேட்க (தமிழ் / Tanglish)"
+                    : "🎙️ Tap to Speak Your Doubt (English)"}
+              </span>
+            </button>
+          )}
 
           {/* Voice Answer / Microphone & Text input */}
           <form
@@ -1434,13 +2106,25 @@ export function WhiteboardStudio() {
                 onClick={handleToggleSpeechInput}
                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition ${
                   isListening
-                    ? "bg-rose-500 text-white animate-pulse"
-                    : "bg-amber-500 hover:bg-amber-600 text-white shadow-xs"
+                    ? "bg-rose-500 text-white animate-pulse shadow-md ring-2 ring-rose-300"
+                    : isTranscribingAudio
+                      ? "bg-indigo-600 text-white animate-pulse"
+                      : "bg-amber-500 hover:bg-amber-600 text-white shadow-xs"
                 }`}
-                title={isListening ? "Listening... click to send" : "Speak your answer or doubt in English, हिन्दी, or தமிழ்"}
+                title={
+                  isListening
+                    ? "Recording voice... Click to stop and submit doubt"
+                    : isTranscribingAudio
+                      ? "Transcribing your voice with Nilaa AI..."
+                      : preferences.teachingLanguage === "Hindi"
+                        ? "हिन्दी या Hinglish में अपना सवाल बोलें"
+                        : preferences.teachingLanguage === "Tamil"
+                          ? "தமிழ் அல்லது Tanglish-ல் உங்கள் சந்தேகத்தைப் பேசுங்கள்"
+                          : "Speak your doubt in English, हिन्दी, or தமிழ்"
+                }
                 aria-label="Speak doubt"
               >
-                🎤
+                {isListening ? "⏹️" : isTranscribingAudio ? "⏳" : "🎤"}
               </button>
             )}
 
@@ -1448,16 +2132,36 @@ export function WhiteboardStudio() {
             <input
               type="text"
               value={doubtInputText}
-              onChange={(e) => setDoubtInputText(e.target.value)}
+              onChange={(e) => {
+                setDoubtInputText(e.target.value);
+                if (isListening) {
+                  if (recognitionRef.current) {
+                    try {
+                      recognitionRef.current.stop();
+                    } catch {}
+                  }
+                  setIsListening(false);
+                }
+              }}
               disabled={doubtIsSubmitting}
               placeholder={
-                preferences.teachingLanguage === "Hindi"
-                  ? "सवाल पूछें (हिन्दी / English / Hinglish)..."
-                  : preferences.teachingLanguage === "Tamil"
-                    ? "சந்தேகத்தைக் கேளுங்கள் (தமிழ் / English / Tanglish)..."
-                    : "Ask your doubt in English, हिन्दी, or தமிழ்..."
+                isListening
+                  ? preferences.speechInputLanguage === "Hindi" || preferences.teachingLanguage === "Hindi"
+                    ? "🎙️ बोलिए, मैं सुन रही हूँ (हिन्दी में पूछें)..."
+                    : preferences.speechInputLanguage === "Tamil" || preferences.teachingLanguage === "Tamil"
+                      ? "🎙️ பேசுங்கள், நான் கேட்கிறேன் (தமிழில் கேளுங்கள்)..."
+                      : "🎙️ Listening to you... Speak now in English"
+                  : isTranscribingAudio
+                    ? "⏳ Transcribing your voice..."
+                    : preferences.teachingLanguage === "Hindi"
+                      ? "सवाल पूछें (हिन्दी / English / Hinglish)..."
+                      : preferences.teachingLanguage === "Tamil"
+                        ? "சந்தேகத்தைக் கேளுங்கள் (தமிழ் / English / Tanglish)..."
+                        : "Ask your doubt in English, हिन्दी, or தமிழ்..."
               }
-              className="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:outline-none"
+              className={`flex-1 rounded-xl border bg-white px-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:outline-none transition ${
+                isListening ? "border-rose-400 ring-2 ring-rose-200" : "border-slate-300"
+              }`}
             />
 
             {/* Send button */}

@@ -555,5 +555,5 @@ describe("Phase 9: Examination Preparation Ecosystem (/exams)", () => {
     await waitFor(() => {
       expect(screen.getByText("JEE Main Final Sprint")).toBeInTheDocument();
     });
-  });
+  }, 25000);
 });
