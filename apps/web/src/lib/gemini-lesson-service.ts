@@ -87,9 +87,11 @@ export function detectDoubtLanguage(
 ): WhiteboardTeachingLanguage {
   const p = (prompt || "").trim();
   if (!p) return defaultLanguage || "English";
-  // Native scripts are unambiguous
-  if (/[\u0900-\u097F]/.test(p)) return "Hindi"; // Devanagari
-  if (/[\u0B80-\u0BFF]/.test(p)) return "Tamil"; // Tamil
+  // Native scripts: go by whichever script most of the question is written in, so a single
+  // loanword in another script (e.g. "बस" inside a Tamil sentence) doesn't flip the language.
+  const devanagari = (p.match(/[\u0900-\u097F]/g) ?? []).length;
+  const tamil = (p.match(/[\u0B80-\u0BFF]/g) ?? []).length;
+  if (devanagari || tamil) return tamil > devanagari ? "Tamil" : "Hindi";
   // Romanized Hindi / Hinglish keywords (avoid words common in Indian English like "sir"/"maam")
   if (
     /\b(kya|kaise|kaisa|kaisi|kyun|kyu|kyunki|samjha|samjhao|samajh|samajhna|samjhaiye|samajhayein|nahi|nahin|batao|bataiye|mujhe|mera|meri|mere|hota|hoti|hote|phir|fir|ek\s*baar|kripya|chahiye|bolo|thoda|kuch|karein|karo|karna|hai|hain|hoga|hogi|yeh|ye|woh|wo|kaha|kahan|kab|kitna|kitni|aur|mein|bhi|toh|matlab|wala|wali|lekin|sakte|sakta|sakti|raha|rahe|rahi|tha|thi|kaun|kis|kisko|iska|uska)\b/i.test(
