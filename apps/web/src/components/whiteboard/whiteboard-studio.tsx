@@ -943,12 +943,10 @@ export function WhiteboardStudio() {
         });
       }
 
-      // If browser SpeechRecognition already captured valid text, submit directly
-      if (transcribedText) {
-        setDoubtInputText(transcribedText);
-        void handleSubmitDoubt(transcribedText);
-        return;
-      }
+      // NOTE: browser SpeechRecognition is locked to ONE language (en-IN / hi-IN / ta-IN), so a
+      // Hindi or Tamil question asked while "EN" is selected comes back as garbled English.
+      // The recorded audio is therefore transcribed by Gemini first (it auto-detects English,
+      // Hindi/Hinglish and Tamil/Tanglish); the browser text is only a fallback.
 
       // 1. First priority: Use raw PCM audio buffers encoded to standard WAV
       let audioBlob: Blob | null = null;
@@ -1016,6 +1014,11 @@ export function WhiteboardStudio() {
             void handleSubmitDoubt(transcript);
             return;
           }
+          if (transcribedText) {
+            setDoubtInputText(transcribedText);
+            void handleSubmitDoubt(transcribedText);
+            return;
+          }
 
           setActiveDialogue({
             tutorReply: "I couldn't hear your question clearly. Please speak again or type your doubt below!",
@@ -1023,6 +1026,11 @@ export function WhiteboardStudio() {
           });
         } catch (transcribeErr) {
           console.error("Audio transcription error:", transcribeErr);
+          if (transcribedText) {
+            setDoubtInputText(transcribedText);
+            void handleSubmitDoubt(transcribedText);
+            return;
+          }
           setActiveDialogue({
             tutorReply: "I couldn't hear your question clearly. Please speak again or type your doubt below!",
             socraticHint: "Tip: You can also tap one of the Quick Doubt questions below.",
@@ -1030,6 +1038,11 @@ export function WhiteboardStudio() {
         } finally {
           setIsTranscribingAudio(false);
         }
+      } else if (transcribedText) {
+        // No usable recording (e.g. WebAudio/MediaRecorder unavailable) — use the browser transcript
+        setDoubtInputText(transcribedText);
+        void handleSubmitDoubt(transcribedText);
+        return;
       } else {
         setActiveDialogue({
           tutorReply: "I'm listening! Please speak your question into your microphone or type it in the box.",

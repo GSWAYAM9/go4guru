@@ -71,13 +71,14 @@ ${contextLine}
 The student may speak their question in English, Hindi (or Hinglish), or Tamil (or Tanglish).
 
 TASK:
-Transcribe the student's exact spoken question or doubt.
+Transcribe the student's exact spoken question or doubt, in the language they ACTUALLY spoke.
+The selected input language is "${language}", but students often switch — always follow what you hear, never the selection.
 Rules:
-1. If the student asked a conceptual question (such as "What is a motion?", "गति क्या है?", "இயக்கம் என்றால் என்ன?"), transcribe it faithfully in the language spoken.
-2. If spoken in Hindi/Hinglish, transcribe accurately in natural Hindi or Hinglish.
-3. If spoken in Tamil/Tanglish, transcribe accurately in natural Tamil or Tanglish.
-4. If spoken in English, transcribe accurately in natural English.
-5. Return ONLY the transcribed question text. Do NOT add preamble, conversational remarks, quotes, or markdown tags.
+1. NEVER translate. Keep the student's own language and wording.
+2. Hindi or Hinglish speech: write it in Devanagari script, keeping English technical terms in English (e.g. "inertia क्या होता है?").
+3. Tamil or Tanglish speech: write it in Tamil script, keeping English technical terms in English (e.g. "inertia என்றால் என்ன?").
+4. English speech: write it in natural English.
+5. Return ONLY the transcribed question text. Do NOT add preamble, conversational remarks, quotes, labels, or markdown.
 6. If the audio is pure background noise or complete silence with no discernible words, return EMPTY.`;
 
     const CANDIDATE_MODELS = Array.from(

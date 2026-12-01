@@ -86,13 +86,13 @@ export function detectDoubtLanguage(
   defaultLanguage: WhiteboardTeachingLanguage = "English"
 ): WhiteboardTeachingLanguage {
   const p = (prompt || "").trim();
-  // Devanagari Unicode block (Hindi)
-  if (/[\u0900-\u097F]/.test(p)) return "Hindi";
-  // Tamil Unicode block
-  if (/[\u0B80-\u0BFF]/.test(p)) return "Tamil";
-  // Romanized Hindi / Hinglish keywords
+  if (!p) return defaultLanguage || "English";
+  // Native scripts are unambiguous
+  if (/[\u0900-\u097F]/.test(p)) return "Hindi"; // Devanagari
+  if (/[\u0B80-\u0BFF]/.test(p)) return "Tamil"; // Tamil
+  // Romanized Hindi / Hinglish keywords (avoid words common in Indian English like "sir"/"maam")
   if (
-    /\b(kya|kaise|kyun|kyu|samjha|samjhao|samajh|samajhna|nahi|nahin|batao|bataiye|bhaiya|didi|sir|maam|mujhe|mera|meri|mere|hota|hoti|hote|phir|fir|ek\s*baar|kripya|chahiye|bolo|thoda|aaya|aayi|aaye|kuch|karein|karo|karna|hai|hain|hoga|hogi|yeh|woh|kaha|kahan|kab|kitna|kitni|samajhayein)\b/i.test(
+    /\b(kya|kaise|kaisa|kaisi|kyun|kyu|kyunki|samjha|samjhao|samajh|samajhna|samjhaiye|samajhayein|nahi|nahin|batao|bataiye|mujhe|mera|meri|mere|hota|hoti|hote|phir|fir|ek\s*baar|kripya|chahiye|bolo|thoda|kuch|karein|karo|karna|hai|hain|hoga|hogi|yeh|ye|woh|wo|kaha|kahan|kab|kitna|kitni|aur|mein|bhi|toh|matlab|wala|wali|lekin|sakte|sakta|sakti|raha|rahe|rahi|tha|thi|kaun|kis|kisko|iska|uska)\b/i.test(
       p
     )
   ) {
@@ -100,12 +100,15 @@ export function detectDoubtLanguage(
   }
   // Romanized Tamil / Tanglish keywords
   if (
-    /\b(enna|puriyala|puriyavillai|sollunga|solli|thanga|thadava|innoru|eppadi|yen|vanakkam|theriyala|vilakkunga|kelvi|konjam|marubadiyum|oru\s*murai|solla\s*mudiyuma|purithal|illai|aamaam|edhukku|ethukku|enakku|ungalukku|nalla)\b/i.test(
+    /\b(enna|ennanu|puriyala|puriyavillai|puriyalai|sollunga|sollu|solli|thadava|innoru|eppadi|epdi|yen|yaen|vanakkam|theriyala|theriyum|vilakkunga|kelvi|konjam|marubadiyum|oru\s*murai|solla\s*mudiyuma|purithal|illai|illa|aamaam|edhukku|ethukku|enakku|ungalukku|pathi|venum|irukku|aagum|pannunga|panna)\b/i.test(
       p
     )
   ) {
     return "Tamil";
   }
+  // Plain Latin-script text with no Hindi/Tamil markers: the student asked in English,
+  // so answer in English even if the lesson itself is being taught in Hindi or Tamil.
+  if (/[A-Za-z]/.test(p)) return "English";
   return defaultLanguage || "English";
 }
 
