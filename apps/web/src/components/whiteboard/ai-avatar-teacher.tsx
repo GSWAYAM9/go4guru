@@ -315,6 +315,27 @@ export function AIAvatarTeacher({
     };
   }, [audioUrl, audioElement?.src, isSimliLive]);
 
+  // 3a. Keep Simli's own audio output PERMANENTLY silent. LiveKit's track.attach() sets
+  // `element.muted = false` whenever the stream carries audio, which un-muted this element after
+  // our mount-time mute and played a delayed second copy of the narration ("two voices") until a
+  // pause stopped it. Re-mute on every attach/play/volume change.
+  useEffect(() => {
+    const els = [simliAudioRef.current, simliVideoRef.current].filter(Boolean) as HTMLMediaElement[];
+    const enforceSilence = (e?: Event) => {
+      const el = (e?.currentTarget as HTMLMediaElement | undefined) ?? null;
+      for (const m of el ? [el] : els) {
+        if (!m.muted) m.muted = true;
+        if (m.volume !== 0) m.volume = 0;
+      }
+    };
+    enforceSilence();
+    const events = ["volumechange", "play", "playing", "loadedmetadata", "emptied"] as const;
+    for (const el of els) for (const ev of events) el.addEventListener(ev, enforceSilence);
+    return () => {
+      for (const el of els) for (const ev of events) el.removeEventListener(ev, enforceSilence);
+    };
+  }, []);
+
   // 3. Single authoritative voice source: local audioElement plays the clean ElevenLabs voice.
   // simliAudioRef is kept muted so Simli WebRTC loopback never doubles or delays the voice.
   useEffect(() => {
@@ -550,6 +571,7 @@ export function AIAvatarTeacher({
         <video
           ref={simliVideoRef}
           autoPlay
+          muted
           playsInline
           onTimeUpdate={captureCleanFrame}
           onLoadedData={captureCleanFrame}
@@ -558,7 +580,7 @@ export function AIAvatarTeacher({
             isSimliLive ? "opacity-100" : "opacity-0 pointer-events-none"
           }`}
         />
-        <audio ref={simliAudioRef} autoPlay />
+        <audio ref={simliAudioRef} autoPlay muted />
 
         {/* Photorealistic High-Fidelity Canvas Layer (Active behind or during connect) */}
         <div
