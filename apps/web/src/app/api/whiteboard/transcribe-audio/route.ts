@@ -67,7 +67,13 @@ export async function POST(request: NextRequest) {
     // than a general LLM for Tamil/Hindi speech. Gemini below is the fallback.
     const scribe = await transcribeWithElevenLabs(rawAudioBytes, mimeType);
     if (scribe) {
-      return NextResponse.json({ ok: true, transcript: scribe.transcript, detectedLanguage: scribe.language, provider: "elevenlabs-scribe" });
+      return NextResponse.json({
+        ok: true,
+        transcript: scribe.transcript,
+        detectedLanguage: scribe.language,
+        provider: "elevenlabs-scribe",
+        diagnostics: scribe.diagnostics,
+      });
     }
 
     const contextLine = topic
@@ -209,27 +215,42 @@ const SCRIBE_LANGUAGE_NAMES: Record<string, string> = {
   hi: "Hindi", hin: "Hindi",
   ta: "Tamil", tam: "Tamil",
 };
+const CLASSROOM_LANGUAGES = ["ta", "hi", "en"] as const;
+// Accept the auto-detected result straight away only when Scribe is confident about both the
+// language and the words; otherwise re-run with each classroom language forced and keep the best.
+const MIN_LANGUAGE_PROBABILITY = 0.85;
+const MIN_AVG_WORD_LOGPROB = -0.35;
 
-/** Transcribe with ElevenLabs Scribe (auto language detection). Returns null on any failure. */
-async function transcribeWithElevenLabs(
+type ScribeResult = {
+  transcript: string;
+  code: string; // normalised 2-letter code when known
+  language?: string;
+  languageProbability: number;
+  avgLogprob: number;
+};
+
+function normaliseCode(code: string): string {
+  const c = code.toLowerCase();
+  return c === "eng" ? "en" : c === "hin" ? "hi" : c === "tam" ? "ta" : c;
+}
+
+async function scribeOnce(
+  apiKey: string,
+  model: string,
   audio: Buffer,
-  mimeType: string
-): Promise<{ transcript: string; language?: string } | null> {
-  const apiKey = process.env.ELEVENLABS_API_KEY?.trim();
-  if (!apiKey) return null;
-  const model = process.env.ELEVENLABS_STT_MODEL?.trim() || "scribe_v2";
-  const cleanMime = mimeType.split(";")[0]?.trim() || "audio/wav";
+  cleanMime: string,
+  forcedLanguage?: string
+): Promise<ScribeResult | null> {
   const ext = cleanMime.includes("wav") ? "wav" : cleanMime.includes("mp4") ? "m4a" : cleanMime.includes("ogg") ? "ogg" : "webm";
-
   const form = new FormData();
   form.append("file", new Blob([new Uint8Array(audio)], { type: cleanMime }), `doubt.${ext}`);
   form.append("model_id", model);
   form.append("tag_audio_events", "false");
+  if (forcedLanguage) form.append("language_code", forcedLanguage);
 
   const ctrl = new AbortController();
   const timeout = setTimeout(() => ctrl.abort(), 12000);
   try {
-    const t0 = Date.now();
     const resp = await fetch("https://api.elevenlabs.io/v1/speech-to-text", {
       method: "POST",
       headers: { "xi-api-key": apiKey },
@@ -238,19 +259,80 @@ async function transcribeWithElevenLabs(
     });
     if (!resp.ok) {
       const err = await resp.text().catch(() => "");
-      console.warn(`[transcribe-audio] ElevenLabs ${model} HTTP ${resp.status}: ${err.slice(0, 300)}`);
+      console.warn(`[transcribe-audio] ElevenLabs ${model}${forcedLanguage ? `/${forcedLanguage}` : ""} HTTP ${resp.status}: ${err.slice(0, 300)}`);
       return null;
     }
-    const data = (await resp.json()) as { text?: string; language_code?: string; language_probability?: number };
+    const data = (await resp.json()) as {
+      text?: string;
+      language_code?: string;
+      language_probability?: number;
+      words?: Array<{ type?: string; logprob?: number }>;
+    };
     const transcript = (data.text ?? "").replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
-    const code = (data.language_code ?? "").toLowerCase();
-    console.log(`[transcribe-audio] ElevenLabs ${model}: lang=${code} p=${data.language_probability ?? "?"} ${Date.now() - t0}ms`);
     if (!transcript) return null;
-    return { transcript, language: SCRIBE_LANGUAGE_NAMES[code] };
+    const lps = (data.words ?? [])
+      .filter((w) => w.type === "word" && typeof w.logprob === "number")
+      .map((w) => w.logprob as number);
+    const avgLogprob = lps.length ? lps.reduce((a, b) => a + b, 0) / lps.length : -1;
+    const code = normaliseCode(data.language_code ?? forcedLanguage ?? "");
+    return {
+      transcript,
+      code,
+      language: SCRIBE_LANGUAGE_NAMES[code],
+      languageProbability: data.language_probability ?? (forcedLanguage ? 1 : 0),
+      avgLogprob,
+    };
   } catch (err) {
-    console.warn("[transcribe-audio] ElevenLabs STT failed, falling back to Gemini:", err);
+    console.warn(`[transcribe-audio] ElevenLabs STT${forcedLanguage ? `/${forcedLanguage}` : ""} failed:`, err);
     return null;
   } finally {
     clearTimeout(timeout);
   }
+}
+
+/**
+ * Transcribe with ElevenLabs Scribe. Auto-detects the language; if Scribe is unsure (low language
+ * probability, low word confidence, or a language outside English/Hindi/Tamil), the audio is
+ * re-transcribed with each classroom language forced and the most confident result wins.
+ * Returns null on failure so the caller can fall back to Gemini.
+ */
+async function transcribeWithElevenLabs(
+  audio: Buffer,
+  mimeType: string
+): Promise<{ transcript: string; language?: string; diagnostics: unknown[] } | null> {
+  const apiKey = process.env.ELEVENLABS_API_KEY?.trim();
+  if (!apiKey) return null;
+  const model = process.env.ELEVENLABS_STT_MODEL?.trim() || "scribe_v2";
+  const cleanMime = mimeType.split(";")[0]?.trim() || "audio/wav";
+  const t0 = Date.now();
+
+  const auto = await scribeOnce(apiKey, model, audio, cleanMime);
+  const describe = (r: ScribeResult, how: string) => ({
+    how,
+    lang: r.code,
+    p: Number(r.languageProbability.toFixed(3)),
+    avgLogprob: Number(r.avgLogprob.toFixed(3)),
+  });
+
+  const confident =
+    auto &&
+    (CLASSROOM_LANGUAGES as readonly string[]).includes(auto.code) &&
+    auto.languageProbability >= MIN_LANGUAGE_PROBABILITY &&
+    auto.avgLogprob >= MIN_AVG_WORD_LOGPROB;
+
+  if (auto && confident) {
+    console.log(`[transcribe-audio] Scribe auto ${JSON.stringify(describe(auto, "auto"))} ${Date.now() - t0}ms`);
+    return { transcript: auto.transcript, language: auto.language, diagnostics: [describe(auto, "auto")] };
+  }
+
+  // Unsure: try each classroom language explicitly (in parallel) and keep the most confident.
+  const forced = await Promise.all(
+    CLASSROOM_LANGUAGES.map((l) => scribeOnce(apiKey, model, audio, cleanMime, l))
+  );
+  const candidates = [auto, ...forced].filter((r): r is ScribeResult => Boolean(r));
+  if (candidates.length === 0) return null;
+  const best = candidates.reduce((a, b) => (b.avgLogprob > a.avgLogprob ? b : a));
+  const diagnostics = candidates.map((c) => describe(c, c === auto ? "auto" : `forced:${c.code}`));
+  console.log(`[transcribe-audio] Scribe re-check chose ${best.code}: ${JSON.stringify(diagnostics)} ${Date.now() - t0}ms`);
+  return { transcript: best.transcript, language: best.language, diagnostics };
 }
