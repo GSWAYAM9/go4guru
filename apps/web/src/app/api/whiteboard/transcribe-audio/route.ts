@@ -78,8 +78,9 @@ Rules:
 2. Hindi or Hinglish speech: write it in Devanagari script, keeping English technical terms in English (e.g. "inertia क्या होता है?").
 3. Tamil or Tanglish speech: write it in Tamil script, keeping English technical terms in English (e.g. "inertia என்றால் என்ன?").
 4. English speech: write it in natural English.
-5. Return ONLY the transcribed question text. Do NOT add preamble, conversational remarks, quotes, labels, or markdown.
-6. If the audio is pure background noise or complete silence with no discernible words, return EMPTY.`;
+5. Write ONLY the words actually spoken. The lesson topic above is context for spelling technical terms — never use it to guess, complete, or replace what the student said. If the student said "இயக்கம்" (motion), write "இயக்கம்", not "inertia".
+6. Return ONLY the transcribed question text. Do NOT add preamble, conversational remarks, quotes, labels, or markdown.
+7. If the audio is pure background noise or complete silence with no discernible words, return EMPTY.`;
 
     const CANDIDATE_MODELS = Array.from(
       new Set(
@@ -121,7 +122,7 @@ Rules:
               },
             ],
             generationConfig: {
-              temperature: 0.1,
+              temperature: 0,
               maxOutputTokens: 250,
             },
           }),
