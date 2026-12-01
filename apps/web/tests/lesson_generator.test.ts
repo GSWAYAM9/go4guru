@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { isValidWhiteboardAction } from "@go4guru/whiteboard-schema";
 import {
   assembleLesson,
+  isMostlyDevanagari,
   isMostlyTamilScript,
   sanitizeLatex,
   validateRawLesson,
@@ -150,5 +151,23 @@ describe("Tamil script enforcement", () => {
     expect(tamil.split(/\s+/).length).toBeLessThan(25);
     l.segments.forEach((s) => (s.spokenText = tamil));
     expect(validateRawLesson(l, "Tamil")).not.toBeNull();
+  });
+});
+
+describe("Hindi Devanagari enforcement", () => {
+  it("accepts Devanagari with English science terms and rejects Romanized Hinglish", () => {
+    expect(isMostlyDevanagari("inertia का मतलब है कि कोई भी चीज़ अपनी अवस्था बदलना नहीं चाहती")).toBe(true);
+    expect(isMostlyDevanagari("Arre, bahut hi badhiya sawal pucha aapne! Newton ka pehla niyam")).toBe(false);
+  });
+
+  it("rejects a Hindi lesson in Latin letters but allows it for the Hinglish option", () => {
+    const hinglish = rawLesson();
+    hinglish.segments.forEach((s) => (s.spokenText = `Arre bahut badhiya sawal hai ${words(40)}`));
+    expect(validateRawLesson(hinglish, "Hindi")).toBeNull();
+    expect(validateRawLesson(hinglish, "Hinglish")).not.toBeNull();
+
+    const hindi = rawLesson();
+    hindi.segments.forEach((s) => (s.spokenText = "आज हम inertia के बारे में पढ़ेंगे और समझेंगे कि चीज़ें क्यों रुकती हैं ".repeat(4)));
+    expect(validateRawLesson(hindi, "Hindi")).not.toBeNull();
   });
 });

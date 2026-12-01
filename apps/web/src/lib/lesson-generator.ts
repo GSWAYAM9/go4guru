@@ -100,9 +100,11 @@ const STAGES = [
 
 export function buildLessonPrompt(r: RobustLessonRequest): string {
   const languageRule =
-    r.language === "Hindi" || r.language === "Hinglish"
-      ? `Narration (spokenText) in natural Hindi/Hinglish written in Latin letters; board text (noteSummary, bullets, keyTakeaway) bilingual: English technical terms + short Hindi explanation.`
-      : r.language === "Tamil"
+    r.language === "Hindi"
+      ? `Write ALL text — narration (spokenText), noteSummary, bullets, keyTakeaway, checkpoint — in natural, simple spoken Hindi using DEVANAGARI SCRIPT (देवनागरी). NEVER write Hindi in English/Latin letters (no "kya", "hota hai", "bahut badhiya"): the narration is spoken by a voice model that pronounces Devanagari most reliably. Keep English science terms, names and symbols in English inside the Hindi sentence (e.g. "inertia का मतलब है…", "force", "DNA", "F = ma"). Use everyday classroom Hindi a Hindi-medium student understands.`
+      : r.language === "Hinglish"
+        ? `Narration (spokenText) in natural Hinglish written in Latin letters; board text bilingual: English technical terms + short Hinglish explanation.`
+        : r.language === "Tamil"
         ? `Write ALL text — narration (spokenText), noteSummary, bullets, keyTakeaway, checkpoint — in natural, standard Tamil using TAMIL SCRIPT (தமிழ் எழுத்து). NEVER write Tamil in English/Latin letters (no "Tanglish" like "romba nalla", "enna"): the narration is spoken by a voice model that mispronounces Romanized Tamil. Keep English science terms, names and symbols in English inside the Tamil sentence (e.g. "inertia என்பது…", "DNA", "F = ma"). Use simple classroom Tamil a Tamil-medium student understands.`
         : `Everything in clear, simple Indian-classroom English.`;
 
@@ -142,9 +144,18 @@ Rules for every segment:
  * only require that at least 40% of the letters are Tamil — Romanized "Tanglish" scores ~0%.
  */
 export function isMostlyTamilScript(text: string): boolean {
-  const tamil = (text.match(/[\u0B80-\u0BFF]/g) ?? []).length;
+  return isMostlyScript(text, /[\u0B80-\u0BFF]/g);
+}
+
+/** Same check for Hindi in Devanagari script (Romanized Hinglish scores ~0%). */
+export function isMostlyDevanagari(text: string): boolean {
+  return isMostlyScript(text, /[\u0900-\u097F]/g);
+}
+
+function isMostlyScript(text: string, script: RegExp): boolean {
+  const native = (text.match(script) ?? []).length;
   const latin = (text.match(/[A-Za-z]/g) ?? []).length;
-  return tamil > 0 && tamil / (tamil + latin) >= 0.4;
+  return native > 0 && native / (native + latin) >= 0.4;
 }
 
 const clip = (s: unknown, max: number) => {
@@ -233,6 +244,10 @@ export function validateRawLesson(
   }
   // Tamil must be in Tamil script: the voice model mispronounces Romanized Tamil ("Tanglish").
   if (language === "Tamil" && segs.some((s) => !isMostlyTamilScript(s.spokenText))) {
+    return null;
+  }
+  // Same for Hindi: narration must be in Devanagari (the "Hinglish" option stays in Latin letters).
+  if (language === "Hindi" && segs.some((s) => !isMostlyDevanagari(s.spokenText))) {
     return null;
   }
   // The checkpoint belongs on stage 5: take the top-level one, else any stage's. A missing
