@@ -71,7 +71,8 @@ ${contextLine}
 The student may speak their question in English, Hindi (or Hinglish), or Tamil (or Tanglish).
 
 TASK:
-Transcribe the student's exact spoken question or doubt, in the language they ACTUALLY spoke.
+Step 1 — Identify which language the student is speaking: English, Hindi (incl. Hinglish) or Tamil (incl. Tanglish).
+Step 2 — Transcribe the student's exact spoken question or doubt, in the language they ACTUALLY spoke.
 The selected input language is "${language}", but students often switch — always follow what you hear, never the selection.
 Rules:
 1. NEVER translate. Keep the student's own language and wording.
@@ -79,28 +80,39 @@ Rules:
 3. Tamil or Tanglish speech: write it in Tamil script, keeping English technical terms in English (e.g. "inertia என்றால் என்ன?").
 4. English speech: write it in natural English.
 5. Write ONLY the words actually spoken. The lesson topic above is context for spelling technical terms — never use it to guess, complete, or replace what the student said. If the student said "இயக்கம்" (motion), write "இயக்கம்", not "inertia".
-6. Return ONLY the transcribed question text. Do NOT add preamble, conversational remarks, quotes, labels, or markdown.
-7. If the audio is pure background noise or complete silence with no discernible words, return EMPTY.`;
+6. Tamil must be written in Tamil script (தமிழ்), never in Latin or Devanagari letters. Hindi must be written in Devanagari, never in Tamil or Latin letters.
+7. Respond with JSON only: {"language": "English" | "Hindi" | "Tamil", "transcript": "<the question>"}.
+8. If the audio is pure background noise or complete silence with no discernible words, respond {"language": "English", "transcript": ""}.`;
 
     const CANDIDATE_MODELS = Array.from(
       new Set(
         [
+          // Full Flash models first: the lite models are noticeably weaker on Tamil/Hindi speech.
+          process.env.GEMINI_TRANSCRIBE_MODEL?.trim(),
+          "gemini-flash-latest",
+          "gemini-3.5-flash",
           process.env.GEMINI_MODEL?.trim(),
           "gemini-flash-lite-latest",
           "gemini-3.1-flash-lite",
-          "gemini-flash-latest",
-          "gemini-3.5-flash",
         ].filter(Boolean) as string[]
       )
     );
 
     const cleanMime = mimeType.split(";")[0]?.trim() || "audio/webm";
 
+    // A transcript must be written in the script of the language the model detected.
+    const scriptMatches = (lang: string, t: string) => {
+      if (lang === "Tamil") return /[\u0B80-\u0BFF]/.test(t);
+      if (lang === "Hindi") return /[\u0900-\u097F]/.test(t);
+      return !/[\u0B80-\u0BFF\u0900-\u097F]/.test(t);
+    };
+    let bestEffort: { transcript: string; language: string } | null = null;
+
     for (const model of CANDIDATE_MODELS) {
       try {
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
         const ctrl = new AbortController();
-        const timeout = setTimeout(() => ctrl.abort(), 10000);
+        const timeout = setTimeout(() => ctrl.abort(), 15000);
 
         const resp = await fetch(url, {
           signal: ctrl.signal,
@@ -123,7 +135,9 @@ Rules:
             ],
             generationConfig: {
               temperature: 0,
-              maxOutputTokens: 250,
+              // Generous: newer Flash models may spend output tokens on internal reasoning.
+              maxOutputTokens: 1024,
+              responseMimeType: "application/json",
             },
           }),
         });
@@ -131,7 +145,17 @@ Rules:
 
         if (resp.ok) {
           const data = await resp.json();
-          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+          const parts: Array<{ text?: string; thought?: boolean }> = data?.candidates?.[0]?.content?.parts ?? [];
+          const raw = parts.filter((p) => !p.thought).map((p) => p.text ?? "").join("").trim();
+          let text = raw;
+          let detected = "";
+          try {
+            const parsed = JSON.parse(raw.replace(/^```(?:json)?\s*|\s*```$/g, ""));
+            text = String(parsed?.transcript ?? "").trim();
+            detected = String(parsed?.language ?? "").trim();
+          } catch {
+            // Model ignored JSON mode — fall back to the raw text
+          }
           const normalized = (text || "").toLowerCase().replace(/[^a-z ]/g, "").trim();
           const isEmptyMarker =
             !text ||
@@ -140,7 +164,12 @@ Rules:
             normalized === "silence" ||
             /^(no speech|silence|empty)( detected)?$/.test(normalized);
           if (!isEmptyMarker) {
-            return NextResponse.json({ ok: true, transcript: text });
+            if (!detected || scriptMatches(detected, text)) {
+              return NextResponse.json({ ok: true, transcript: text, detectedLanguage: detected || undefined });
+            }
+            // Wrong script (e.g. Tamil written in Devanagari) — keep it as a fallback, try the next model
+            console.warn(`[transcribe-audio] Model ${model} returned ${detected} in the wrong script; trying next model`);
+            bestEffort ??= { transcript: text, language: detected };
           }
         } else {
           const errBody = await resp.json().catch(() => ({}));
@@ -149,6 +178,10 @@ Rules:
       } catch (err) {
         console.warn(`[transcribe-audio] Model ${model} failed, trying next candidate:`, err);
       }
+    }
+
+    if (bestEffort) {
+      return NextResponse.json({ ok: true, transcript: bestEffort.transcript, detectedLanguage: bestEffort.language });
     }
 
     return NextResponse.json({
