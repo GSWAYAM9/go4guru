@@ -130,12 +130,14 @@ Rules:
         if (resp.ok) {
           const data = await resp.json();
           const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-          if (
-            text &&
-            text.toUpperCase() !== "EMPTY" &&
-            !text.toLowerCase().includes("no speech") &&
-            !text.toLowerCase().includes("silence")
-          ) {
+          const normalized = (text || "").toLowerCase().replace(/[^a-z ]/g, "").trim();
+          const isEmptyMarker =
+            !text ||
+            normalized === "empty" ||
+            normalized === "no speech" ||
+            normalized === "silence" ||
+            /^(no speech|silence|empty)( detected)?$/.test(normalized);
+          if (!isEmptyMarker) {
             return NextResponse.json({ ok: true, transcript: text });
           }
         } else {

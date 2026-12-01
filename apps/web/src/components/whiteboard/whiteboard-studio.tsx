@@ -148,6 +148,16 @@ export function WhiteboardStudio() {
   const hasSpokenRef = useRef<boolean>(false);
   const silenceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isListeningRef = useRef<boolean>(false);
+  const pcmSampleRateRef = useRef<number>(48000);
+  // Mic health: which input device we use, and whether the current one is actually delivering sound
+  const micDeviceIdRef = useRef<string | null>(null);
+  const triedMicDeviceIdsRef = useRef<Set<string>>(new Set());
+  const micMaxRmsRef = useRef<number>(0);
+  const micFramesRef = useRef<number>(0);
+  const micWatchdogRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const startSpeechListeningRef = useRef<(lang?: WhiteboardTeachingLanguage) => Promise<void>>(async () => {});
+  const isSubmittingSpeechRef = useRef<boolean>(false);
+  const stopAndSubmitSpeechRef = useRef<(fallbackText?: string) => Promise<void>>(async () => {});
 
   // Audio Playback
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -747,7 +757,7 @@ export function WhiteboardStudio() {
   );
 
   // Dedicated helper to trigger browser native permission popup
-  const requestMicrophoneStream = useCallback(async (): Promise<MediaStream | null> => {
+  const requestMicrophoneStream = useCallback(async (deviceId?: string | null): Promise<MediaStream | null> => {
     if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
       setMicPermissionState("denied");
       setMicErrorDetail({
@@ -761,11 +771,14 @@ export function WhiteboardStudio() {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: {
+          ...(deviceId ? { deviceId: { exact: deviceId } } : {}),
           echoCancellation: true,
           noiseSuppression: true,
           autoGainControl: true,
         },
       });
+      const track = stream.getAudioTracks()[0];
+      console.info("[voice] Using microphone:", track?.label || "(unknown)", track?.getSettings?.());
       setMicPermissionState("granted");
       setMicErrorDetail(null);
       mediaStreamRef.current = stream;
@@ -814,8 +827,15 @@ export function WhiteboardStudio() {
       const newLen = Math.round(totalLength / ratio);
       finalSamples = new Float32Array(newLen);
       for (let i = 0; i < newLen; i++) {
-        const srcIdx = Math.floor(i * ratio);
-        finalSamples[i] = merged[srcIdx] || 0;
+        const start = Math.floor(i * ratio);
+        const end = Math.min(totalLength, Math.floor((i + 1) * ratio));
+        let acc = 0;
+        let cnt = 0;
+        for (let j = start; j < end; j++) {
+          acc += merged[j];
+          cnt++;
+        }
+        finalSamples[i] = cnt > 0 ? acc / cnt : merged[start] || 0;
       }
     }
 
@@ -855,8 +875,12 @@ export function WhiteboardStudio() {
   // Stop recording, handle STT fallback via Gemini multimodal endpoint if needed, and submit doubt
   const stopAndSubmitSpeech = useCallback(
     async (fallbackText?: string) => {
+      // Prevent duplicate submissions (SpeechRecognition onend + VAD timer + manual stop can all fire)
+      if (isSubmittingSpeechRef.current) return;
+      isSubmittingSpeechRef.current = true;
       isListeningRef.current = false;
       setIsListening(false);
+      try {
 
       if (silenceTimerRef.current) {
         clearTimeout(silenceTimerRef.current);
@@ -880,6 +904,10 @@ export function WhiteboardStudio() {
         audioContextRef.current = null;
       }
       setLiveMicVolume(0);
+      if (micWatchdogRef.current) {
+        clearTimeout(micWatchdogRef.current);
+        micWatchdogRef.current = null;
+      }
 
       if (recognitionRef.current) {
         try {
@@ -926,7 +954,7 @@ export function WhiteboardStudio() {
       let audioBlob: Blob | null = null;
       if (pcmBuffersRef.current.length > 0) {
         try {
-          audioBlob = encodePcmToWav(pcmBuffersRef.current, 16000);
+          audioBlob = encodePcmToWav(pcmBuffersRef.current, pcmSampleRateRef.current);
         } catch (encErr) {
           console.warn("PCM to WAV encode notice:", encErr);
         }
@@ -934,13 +962,15 @@ export function WhiteboardStudio() {
       pcmBuffersRef.current = [];
 
       // 2. Second priority fallback: Use MediaRecorder chunks if PCM was unavailable
+      const recorderChunks = [...audioChunksRef.current];
+      audioChunksRef.current = [];
+      const recorderSize = recorderChunks.reduce((acc, c) => acc + c.size, 0);
+      const recorderBlob =
+        recorderChunks.length > 0 && recorderSize > 600
+          ? new Blob(recorderChunks, { type: recorderChunks[0]?.type || "audio/webm" })
+          : null;
       if (!audioBlob || audioBlob.size < 600) {
-        const chunks = [...audioChunksRef.current];
-        audioChunksRef.current = [];
-        const totalSize = chunks.reduce((acc, c) => acc + c.size, 0);
-        if (chunks.length > 0 && totalSize > 600) {
-          audioBlob = new Blob(chunks, { type: chunks[0]?.type || "audio/webm" });
-        }
+        audioBlob = recorderBlob;
       }
 
       if (audioBlob && audioBlob.size > 600) {
@@ -951,35 +981,40 @@ export function WhiteboardStudio() {
         });
 
         try {
-          const finalBlob = audioBlob;
-          const base64Audio = await new Promise<string>((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onloadend = () => resolve(reader.result as string);
-            reader.onerror = reject;
-            reader.readAsDataURL(finalBlob);
-          });
-
           const currentLang = preferences.speechInputLanguage || preferences.teachingLanguage;
-          const resp = await fetch("/api/whiteboard/transcribe-audio", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              audioBase64: base64Audio,
-              mimeType: finalBlob.type || "audio/wav",
-              language: currentLang,
-              topic: lesson?.topic,
-              currentSegmentTitle: currentSegment?.title,
-            }),
-          });
+          const transcribeBlob = async (blob: Blob): Promise<string> => {
+            const base64Audio = await new Promise<string>((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onloadend = () => resolve(reader.result as string);
+              reader.onerror = reject;
+              reader.readAsDataURL(blob);
+            });
+            const resp = await fetch("/api/whiteboard/transcribe-audio", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                audioBase64: base64Audio,
+                mimeType: blob.type || "audio/wav",
+                language: currentLang,
+                topic: lesson?.topic,
+                currentSegmentTitle: currentSegment?.title,
+              }),
+            });
+            if (!resp.ok) return "";
+            const data = await resp.json().catch(() => ({}));
+            if (!data?.transcript && data?.error) console.warn("[voice] transcription:", data.error);
+            return (data?.transcript || "").trim();
+          };
 
-          if (resp.ok) {
-            const data = await resp.json();
-            const transcript = data?.transcript?.trim();
-            if (transcript) {
-              setDoubtInputText(transcript);
-              void handleSubmitDoubt(transcript);
-              return;
-            }
+          let transcript = await transcribeBlob(audioBlob);
+          // If the WAV attempt failed, retry once with the compressed MediaRecorder capture
+          if (!transcript && recorderBlob && recorderBlob !== audioBlob) {
+            transcript = await transcribeBlob(recorderBlob);
+          }
+          if (transcript) {
+            setDoubtInputText(transcript);
+            void handleSubmitDoubt(transcript);
+            return;
           }
 
           setActiveDialogue({
@@ -1005,18 +1040,64 @@ export function WhiteboardStudio() {
       if (isDoubtMode) {
         setTeacherState("listening");
       }
+      } finally {
+        isSubmittingSpeechRef.current = false;
+        if (mediaStreamRef.current) {
+          mediaStreamRef.current.getTracks().forEach((t) => t.stop());
+          mediaStreamRef.current = null;
+        }
+      }
     },
     [currentSegment?.title, doubtInputText, encodePcmToWav, handleSubmitDoubt, isDoubtMode, lesson?.topic, preferences.speechInputLanguage, preferences.teachingLanguage]
   );
+
+  useEffect(() => {
+    stopAndSubmitSpeechRef.current = stopAndSubmitSpeech;
+  }, [stopAndSubmitSpeech]);
+
+  // Tear down any previous WebAudio graph so restarts (e.g. language switch) don't leak or double-submit
+  const teardownAudioGraph = useCallback(() => {
+    if (silenceTimerRef.current) {
+      clearTimeout(silenceTimerRef.current);
+      silenceTimerRef.current = null;
+    }
+    if (scriptProcessorRef.current) {
+      try {
+        scriptProcessorRef.current.onaudioprocess = null;
+        scriptProcessorRef.current.disconnect();
+      } catch {}
+      scriptProcessorRef.current = null;
+    }
+    if (sourceNodeRef.current) {
+      try {
+        sourceNodeRef.current.disconnect();
+      } catch {}
+      sourceNodeRef.current = null;
+    }
+    if (audioContextRef.current) {
+      try {
+        void audioContextRef.current.close();
+      } catch {}
+      audioContextRef.current = null;
+    }
+  }, []);
 
   // STEP 5: Start Speech Recognition & Audio Stream in English, Hindi, or Tamil
   const startSpeechListening = useCallback(
     async (overrideLang?: WhiteboardTeachingLanguage) => {
       setIsRequestingMic(true);
       // 1. First trigger native getUserMedia prompt so browser displays permission popup
-      let stream = mediaStreamRef.current;
-      if (!stream || !stream.active || stream.getAudioTracks().every((t) => t.readyState === "ended")) {
-        stream = await requestMicrophoneStream();
+      // Always open a FRESH mic stream for each question. A cached stream can go silent
+      // (track muted by the OS / device switched) while still looking "active".
+      if (mediaStreamRef.current) {
+        mediaStreamRef.current.getTracks().forEach((t) => t.stop());
+        mediaStreamRef.current = null;
+      }
+      let stream = await requestMicrophoneStream(micDeviceIdRef.current);
+      if (!stream && micDeviceIdRef.current) {
+        // Remembered device disappeared — fall back to the system default
+        micDeviceIdRef.current = null;
+        stream = await requestMicrophoneStream(null);
       }
 
       const w = typeof window !== "undefined" ? (window as unknown as {
@@ -1062,8 +1143,8 @@ export function WhiteboardStudio() {
             };
             rec.onend = () => {
               const finalSpoken = capturedText.trim() || speechTranscriptRef.current.trim();
-              if (finalSpoken) {
-                void stopAndSubmitSpeech(finalSpoken);
+              if (finalSpoken && isListeningRef.current) {
+                void stopAndSubmitSpeechRef.current(finalSpoken);
               }
             };
             recognitionRef.current = rec;
@@ -1095,9 +1176,16 @@ export function WhiteboardStudio() {
       // 2. Start WebAudio PCM Capture + Live VU Volume Meter + VAD (Auto-Submit on silence)
       try {
         const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+        teardownAudioGraph();
         if (AudioCtx) {
-          const actx = new AudioCtx();
+          const actx: AudioContext = new AudioCtx();
           audioContextRef.current = actx;
+          if (actx.state === "suspended") {
+            try {
+              await actx.resume();
+            } catch {}
+          }
+          pcmSampleRateRef.current = actx.sampleRate || 48000;
           const src = actx.createMediaStreamSource(stream);
           sourceNodeRef.current = src;
           const proc = actx.createScriptProcessor(2048, 1, 1);
@@ -1113,15 +1201,17 @@ export function WhiteboardStudio() {
               sum += channel[i] * channel[i];
             }
             const rms = Math.sqrt(sum / channel.length);
+            micFramesRef.current += 1;
+            if (rms > micMaxRmsRef.current) micMaxRmsRef.current = rms;
             const vol = Math.min(100, Math.round(rms * 400));
             setLiveMicVolume(vol);
 
-            if (rms > 0.02) {
+            if (rms > 0.012) {
               hasSpokenRef.current = true;
               if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
               silenceTimerRef.current = setTimeout(() => {
                 if (hasSpokenRef.current && isListeningRef.current) {
-                  void stopAndSubmitSpeech();
+                  void stopAndSubmitSpeechRef.current();
                 }
               }, 2200); // 2.2s of silence after speech triggers auto-submit!
             }
@@ -1129,6 +1219,50 @@ export function WhiteboardStudio() {
 
           src.connect(proc);
           proc.connect(actx.destination);
+
+          // Silent-mic watchdog: if this input device delivers no sound for 4s, try the next one
+          micMaxRmsRef.current = 0;
+          micFramesRef.current = 0;
+          if (micWatchdogRef.current) clearTimeout(micWatchdogRef.current);
+          const currentTrack = stream.getAudioTracks()[0];
+          const currentDeviceId = currentTrack?.getSettings?.().deviceId || "default";
+          triedMicDeviceIdsRef.current.add(currentDeviceId);
+          micWatchdogRef.current = setTimeout(async () => {
+            if (!isListeningRef.current || hasSpokenRef.current) return;
+            if (micFramesRef.current === 0) {
+              console.warn("[voice] Audio processing never started (AudioContext state:", actx.state, ")");
+              return;
+            }
+            if (micMaxRmsRef.current >= 0.004) return; // mic is alive, user just hasn't spoken yet
+            console.warn(`[voice] Microphone "${currentTrack?.label}" is silent (max RMS ${micMaxRmsRef.current.toFixed(5)}). Trying another input device...`);
+            try {
+              const devices = (await navigator.mediaDevices.enumerateDevices()).filter(
+                (d) => d.kind === "audioinput" && d.deviceId && d.deviceId !== "default" && d.deviceId !== "communications"
+              );
+              const next = devices.find((d) => !triedMicDeviceIdsRef.current.has(d.deviceId));
+              if (next) {
+                triedMicDeviceIdsRef.current.add(next.deviceId);
+                micDeviceIdRef.current = next.deviceId;
+                setActiveDialogue({
+                  tutorReply: `I can't hear anything from "${currentTrack?.label || "your current mic"}". Switching to "${next.label || "another microphone"}" — please ask again.`,
+                  socraticHint: "If this keeps happening, pick the right microphone in Windows Sound settings → Input.",
+                });
+                await startSpeechListeningRef.current();
+                return;
+              }
+            } catch (enumErr) {
+              console.warn("[voice] enumerateDevices failed:", enumErr);
+            }
+            triedMicDeviceIdsRef.current.clear();
+            setMicErrorDetail({
+              type: "generic",
+              message: `Your microphone ("${currentTrack?.label || "default"}") isn't sending any sound. Check it isn't muted, then choose the correct input in Windows Sound settings or Chrome's site settings (🔒 → Microphone).`,
+            });
+            setActiveDialogue({
+              tutorReply: "I can't hear any sound from your microphone. Please check it isn't muted, or type your doubt below.",
+              socraticHint: `Current mic: ${currentTrack?.label || "default"}. Change it in Windows Sound settings → Input.`,
+            });
+          }, 4000);
         }
       } catch (audioErr) {
         console.warn("PCM WebAudio setup notice:", audioErr);
@@ -1199,8 +1333,15 @@ export function WhiteboardStudio() {
 
           rec.onend = () => {
             const finalSpoken = capturedText.trim() || speechTranscriptRef.current.trim();
-            if (finalSpoken) {
-              void stopAndSubmitSpeech(finalSpoken);
+            if (finalSpoken && isListeningRef.current) {
+              void stopAndSubmitSpeechRef.current(finalSpoken);
+              return;
+            }
+            // Chrome ends recognition after a few seconds of no speech — keep it alive while listening
+            if (isListeningRef.current && recognitionRef.current === rec) {
+              try {
+                rec.start();
+              } catch {}
             }
           };
 
@@ -1213,12 +1354,22 @@ export function WhiteboardStudio() {
 
       speechTranscriptRef.current = "";
       setTranscriptDraft("");
+      isSubmittingSpeechRef.current = false;
       isListeningRef.current = true;
+      setIsRequestingMic(false);
       setIsListening(true);
       setTeacherState("listening");
+      setActiveDialogue({
+        tutorReply: "I'm listening! Ask your doubt now — I'll pick it up when you pause.",
+        socraticHint: "Speak in English, हिन्दी, or தமிழ். Tap ⏹️ when you're done if it doesn't submit automatically.",
+      });
     },
-    [preferences.speechInputLanguage, preferences.teachingLanguage, requestMicrophoneStream, stopAndSubmitSpeech]
+    [preferences.speechInputLanguage, preferences.teachingLanguage, requestMicrophoneStream, teardownAudioGraph]
   );
+
+  useEffect(() => {
+    startSpeechListeningRef.current = startSpeechListening;
+  }, [startSpeechListening]);
 
   // STEP 6: Student Interrupts — Pause playback, save lesson snapshot, & activate voice listening
   const handleStudentInterrupt = useCallback(() => {
