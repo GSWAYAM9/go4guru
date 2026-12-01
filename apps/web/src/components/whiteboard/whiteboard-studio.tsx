@@ -980,6 +980,7 @@ export function WhiteboardStudio() {
 
         try {
           const currentLang = preferences.speechInputLanguage || preferences.teachingLanguage;
+          let unclearAudio = false;
           const transcribeBlob = async (blob: Blob): Promise<string> => {
             const base64Audio = await new Promise<string>((resolve, reject) => {
               const reader = new FileReader();
@@ -1000,6 +1001,7 @@ export function WhiteboardStudio() {
             });
             if (!resp.ok) return "";
             const data = await resp.json().catch(() => ({}));
+            if (data?.unclear) unclearAudio = true;
             if (!data?.transcript && data?.error) console.warn("[voice] transcription:", data.error);
             return (data?.transcript || "").trim();
           };
@@ -1012,6 +1014,15 @@ export function WhiteboardStudio() {
           if (transcript) {
             setDoubtInputText(transcript);
             void handleSubmitDoubt(transcript);
+            return;
+          }
+          if (unclearAudio) {
+            // The recording was too unclear in every language — ask again rather than answer a guess.
+            setActiveDialogue({
+              tutorReply: "I couldn't catch that clearly. Could you ask your question again, a little slower?",
+              socraticHint: "Speak close to the mic in English, हिन्दी, or தமிழ் — or type your doubt below.",
+            });
+            if (isDoubtMode) setTeacherState("listening");
             return;
           }
           if (transcribedText) {

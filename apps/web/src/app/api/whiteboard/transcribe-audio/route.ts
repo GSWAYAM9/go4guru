@@ -66,6 +66,15 @@ export async function POST(request: NextRequest) {
     // language detection (English / Hindi / Tamil and 90+ more). Fast and far more reliable
     // than a general LLM for Tamil/Hindi speech. Gemini below is the fallback.
     const scribe = await transcribeWithElevenLabs(rawAudioBytes, mimeType);
+    if (scribe?.unclear) {
+      // Don't fall back to Gemini here: on unclear audio it tends to invent a question.
+      return NextResponse.json({
+        ok: false,
+        unclear: true,
+        error: "I couldn't catch that clearly. Please ask your question again, a little slower and closer to the mic.",
+        diagnostics: scribe.diagnostics,
+      });
+    }
     if (scribe) {
       return NextResponse.json({
         ok: true,
@@ -220,6 +229,10 @@ const CLASSROOM_LANGUAGES = ["ta", "hi", "en"] as const;
 // language and the words; otherwise re-run with each classroom language forced and keep the best.
 const MIN_LANGUAGE_PROBABILITY = 0.85;
 const MIN_AVG_WORD_LOGPROB = -0.35;
+// If even the best candidate is below this, the recording itself is unclear (live tests: clean
+// speech scores about -0.03; garbled audio scored -0.4 or worse in every language). Ask the
+// student to repeat instead of answering a made-up question.
+const UNCLEAR_AUDIO_LOGPROB = -0.3;
 
 type ScribeResult = {
   transcript: string;
@@ -299,7 +312,7 @@ async function scribeOnce(
 async function transcribeWithElevenLabs(
   audio: Buffer,
   mimeType: string
-): Promise<{ transcript: string; language?: string; diagnostics: unknown[] } | null> {
+): Promise<{ transcript: string; language?: string; diagnostics: unknown[]; unclear?: boolean } | null> {
   const apiKey = process.env.ELEVENLABS_API_KEY?.trim();
   if (!apiKey) return null;
   const model = process.env.ELEVENLABS_STT_MODEL?.trim() || "scribe_v2";
@@ -333,6 +346,7 @@ async function transcribeWithElevenLabs(
   if (candidates.length === 0) return null;
   const best = candidates.reduce((a, b) => (b.avgLogprob > a.avgLogprob ? b : a));
   const diagnostics = candidates.map((c) => describe(c, c === auto ? "auto" : `forced:${c.code}`));
-  console.log(`[transcribe-audio] Scribe re-check chose ${best.code}: ${JSON.stringify(diagnostics)} ${Date.now() - t0}ms`);
-  return { transcript: best.transcript, language: best.language, diagnostics };
+  const unclear = best.avgLogprob < UNCLEAR_AUDIO_LOGPROB;
+  console.log(`[transcribe-audio] Scribe re-check ${unclear ? "found UNCLEAR audio" : `chose ${best.code}`}: ${JSON.stringify(diagnostics)} ${Date.now() - t0}ms`);
+  return { transcript: best.transcript, language: best.language, diagnostics, unclear };
 }
