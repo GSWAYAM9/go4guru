@@ -142,4 +142,13 @@ describe("Tamil script enforcement", () => {
     expect(validateRawLesson(tamil, "Tamil")).not.toBeNull();
     expect(validateRawLesson(tanglish, "English")).not.toBeNull();
   });
+
+  it("accepts a real Tamil narration that has fewer than 25 words", () => {
+    const l = rawLesson();
+    const tamil =
+      "நியூட்டனின் முதல் விதியின்படி, புறவிசை செயல்படாதவரை எந்தப் பொருளும் தனது ஓய்வு நிலையையோ அல்லது சீரான இயக்க நிலையையோ மாற்றிக்கொள்வதில்லை. இதுவே inertia. பேருந்து திடீரென நிற்கும்போது நாம் முன்னோக்கிச் சாய்வது இதனால்தான்.";
+    expect(tamil.split(/\s+/).length).toBeLessThan(25);
+    l.segments.forEach((s) => (s.spokenText = tamil));
+    expect(validateRawLesson(l, "Tamil")).not.toBeNull();
+  });
 });

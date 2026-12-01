@@ -225,7 +225,10 @@ export function validateRawLesson(
   });
 
   // Every stage needs real narration (≥ 25 words) and something to write on the board.
-  if (segs.some((s) => s.spokenText.split(/\s+/).length < 25 || (!s.noteSummary && s.bullets.length === 0))) {
+  // Length check by words OR characters: Tamil/Hindi pack more meaning per word (a full Tamil
+  // narration can be ~20 words), so a pure word count rejects good lessons.
+  const tooShort = (t: string) => t.split(/\s+/).length < 25 && t.length < 140;
+  if (segs.some((s) => tooShort(s.spokenText) || (!s.noteSummary && s.bullets.length === 0))) {
     return null;
   }
   // Tamil must be in Tamil script: the voice model mispronounces Romanized Tamil ("Tanglish").
