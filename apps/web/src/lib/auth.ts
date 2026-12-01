@@ -113,6 +113,7 @@ function createAuthInstance() {
       allowedHosts: [
         "go4guru.ai.studio",
         "*.run.app",
+        "*.vercel.app",
         "go4guru.com",
         "www.go4guru.com",
         "localhost:*",
@@ -131,6 +132,7 @@ function createAuthInstance() {
         "https://dash.better-auth.com",
         "https://api.better-auth.com",
         "https://*.run.app",
+        "https://*.vercel.app",
       ]);
       if (explicitBaseURL) {
         origins.add(explicitBaseURL);
@@ -142,6 +144,7 @@ function createAuthInstance() {
       if (
         originHeader &&
         (originHeader.endsWith(".run.app") ||
+          originHeader.endsWith(".vercel.app") ||
           originHeader.endsWith(".ai.studio") ||
           originHeader === "https://go4guru.com" ||
           originHeader === "https://www.go4guru.com" ||
