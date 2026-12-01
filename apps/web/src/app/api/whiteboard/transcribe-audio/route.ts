@@ -62,6 +62,14 @@ export async function POST(request: NextRequest) {
       });
     }
 
+    // 1st choice: ElevenLabs Scribe — a dedicated speech-recognition model with automatic
+    // language detection (English / Hindi / Tamil and 90+ more). Fast and far more reliable
+    // than a general LLM for Tamil/Hindi speech. Gemini below is the fallback.
+    const scribe = await transcribeWithElevenLabs(rawAudioBytes, mimeType);
+    if (scribe) {
+      return NextResponse.json({ ok: true, transcript: scribe.transcript, detectedLanguage: scribe.language, provider: "elevenlabs-scribe" });
+    }
+
     const contextLine = topic
       ? `The student is in a live interactive lesson on "${topic}"${currentSegmentTitle ? ` (Current stage: "${currentSegmentTitle}")` : ""}.`
       : "The student is asking a doubt in a live interactive classroom lesson.";
@@ -87,13 +95,12 @@ Rules:
     const CANDIDATE_MODELS = Array.from(
       new Set(
         [
-          // Full Flash models first: the lite models are noticeably weaker on Tamil/Hindi speech.
+          // Fallback only (ElevenLabs Scribe is tried first) — fast models first to keep latency low.
           process.env.GEMINI_TRANSCRIBE_MODEL?.trim(),
-          "gemini-flash-latest",
-          "gemini-3.5-flash",
           process.env.GEMINI_MODEL?.trim(),
           "gemini-flash-lite-latest",
           "gemini-3.1-flash-lite",
+          "gemini-flash-latest",
         ].filter(Boolean) as string[]
       )
     );
@@ -112,7 +119,7 @@ Rules:
       try {
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
         const ctrl = new AbortController();
-        const timeout = setTimeout(() => ctrl.abort(), 15000);
+        const timeout = setTimeout(() => ctrl.abort(), 10000);
 
         const resp = await fetch(url, {
           signal: ctrl.signal,
@@ -194,5 +201,56 @@ Rules:
       { error: "Failed to transcribe audio" },
       { status: 500 }
     );
+  }
+}
+
+const SCRIBE_LANGUAGE_NAMES: Record<string, string> = {
+  en: "English", eng: "English",
+  hi: "Hindi", hin: "Hindi",
+  ta: "Tamil", tam: "Tamil",
+};
+
+/** Transcribe with ElevenLabs Scribe (auto language detection). Returns null on any failure. */
+async function transcribeWithElevenLabs(
+  audio: Buffer,
+  mimeType: string
+): Promise<{ transcript: string; language?: string } | null> {
+  const apiKey = process.env.ELEVENLABS_API_KEY?.trim();
+  if (!apiKey) return null;
+  const model = process.env.ELEVENLABS_STT_MODEL?.trim() || "scribe_v2";
+  const cleanMime = mimeType.split(";")[0]?.trim() || "audio/wav";
+  const ext = cleanMime.includes("wav") ? "wav" : cleanMime.includes("mp4") ? "m4a" : cleanMime.includes("ogg") ? "ogg" : "webm";
+
+  const form = new FormData();
+  form.append("file", new Blob([new Uint8Array(audio)], { type: cleanMime }), `doubt.${ext}`);
+  form.append("model_id", model);
+  form.append("tag_audio_events", "false");
+
+  const ctrl = new AbortController();
+  const timeout = setTimeout(() => ctrl.abort(), 12000);
+  try {
+    const t0 = Date.now();
+    const resp = await fetch("https://api.elevenlabs.io/v1/speech-to-text", {
+      method: "POST",
+      headers: { "xi-api-key": apiKey },
+      body: form,
+      signal: ctrl.signal,
+    });
+    if (!resp.ok) {
+      const err = await resp.text().catch(() => "");
+      console.warn(`[transcribe-audio] ElevenLabs ${model} HTTP ${resp.status}: ${err.slice(0, 300)}`);
+      return null;
+    }
+    const data = (await resp.json()) as { text?: string; language_code?: string; language_probability?: number };
+    const transcript = (data.text ?? "").replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
+    const code = (data.language_code ?? "").toLowerCase();
+    console.log(`[transcribe-audio] ElevenLabs ${model}: lang=${code} p=${data.language_probability ?? "?"} ${Date.now() - t0}ms`);
+    if (!transcript) return null;
+    return { transcript, language: SCRIBE_LANGUAGE_NAMES[code] };
+  } catch (err) {
+    console.warn("[transcribe-audio] ElevenLabs STT failed, falling back to Gemini:", err);
+    return null;
+  } finally {
+    clearTimeout(timeout);
   }
 }
