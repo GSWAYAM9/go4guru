@@ -1,0 +1,117 @@
+import { describe, expect, it } from "vitest";
+import { isValidWhiteboardAction } from "@go4guru/whiteboard-schema";
+import {
+  assembleLesson,
+  sanitizeLatex,
+  validateRawLesson,
+  type RobustLessonRequest,
+} from "../src/lib/lesson-generator";
+
+const req: RobustLessonRequest = {
+  topic: "Rotational dynamics",
+  subject: "Physics",
+  targetClass: "JEE Advanced",
+  curriculum: "JEE Advanced",
+  difficultyGuideline: "DIFFICULTY: EXTREME IIT-JEE RIGOR",
+  language: "English",
+  proficiency: "advanced",
+  durationMinutes: 30,
+};
+
+const words = (n: number) => Array.from({ length: n }, (_, i) => `word${i}`).join(" ");
+const long = (n: number) => "Very long board text ".repeat(n).trim();
+
+function rawLesson(overrides: Record<string, unknown> = {}) {
+  const segments = Array.from({ length: 5 }, (_, i) => ({
+    title: `Stage ${i + 1}: Title ${i}`,
+    spokenText: words(90),
+    noteSummary: "Moment of inertia measures how mass is distributed about the axis.",
+    bullets: ["I depends on the axis", "Torque causes angular acceleration", "Parallel axis theorem"],
+    formulaLatex: "\\tau = I\\alpha",
+    diagramNodes: ["Torque", "Angular accel.", "Rotation"],
+    diagramEdgeLabels: ["causes", "changes"],
+    keyTakeaway: "Torque is to rotation what force is to translation.",
+    ...(i === 4
+      ? { checkpoint: { question: "Which quantity is rotational inertia?", options: ["m", "I", "v", "a"], correctIndex: 1, explanation: "I is moment of inertia." } }
+      : {}),
+  }));
+  return { displayTitle: "Rotational dynamics — Master Class", segments, ...overrides };
+}
+
+describe("lesson-generator validation", () => {
+  it("accepts a complete 5-stage lesson", () => {
+    const v = validateRawLesson(rawLesson());
+    expect(v).not.toBeNull();
+    expect(v!.segments).toHaveLength(5);
+    expect(v!.segments[4].checkpoint?.correctIndex).toBe(1);
+  });
+
+  it("rejects fewer than 5 stages, empty narration, or a missing checkpoint", () => {
+    const short = rawLesson();
+    short.segments = short.segments.slice(0, 3);
+    expect(validateRawLesson(short)).toBeNull();
+
+    const thin = rawLesson();
+    thin.segments[2].spokenText = "too short";
+    expect(validateRawLesson(thin)).toBeNull();
+
+    const noCheck = rawLesson();
+    delete (noCheck.segments[4] as Record<string, unknown>).checkpoint;
+    expect(validateRawLesson(noCheck)).toBeNull();
+    expect(validateRawLesson(null)).toBeNull();
+  });
+
+  it("moves a misplaced checkpoint to stage 5", () => {
+    const l = rawLesson();
+    const cp = (l.segments[4] as Record<string, unknown>).checkpoint;
+    delete (l.segments[4] as Record<string, unknown>).checkpoint;
+    (l.segments[1] as Record<string, unknown>).checkpoint = cp;
+    const v = validateRawLesson(l)!;
+    expect(v.segments[4].checkpoint).toBeDefined();
+    expect(v.segments[1].checkpoint).toBeUndefined();
+  });
+});
+
+describe("sanitizeLatex", () => {
+  it("keeps valid KaTeX, strips $ delimiters, drops invalid input", () => {
+    expect(sanitizeLatex("$E = mc^2$")).toBe("E = mc^2");
+    expect(sanitizeLatex("\\int_0^1 x\\,dx = \\frac{1}{2}")).toContain("\\int");
+    expect(sanitizeLatex("\\frac{1}{")).toBe("");
+    expect(sanitizeLatex("")).toBe("");
+    expect(sanitizeLatex(undefined)).toBe("");
+  });
+});
+
+describe("board layout", () => {
+  it("produces valid actions that stay inside the 960x480 board, even for very long content", () => {
+    const l = rawLesson();
+    l.segments.forEach((s) => {
+      s.noteSummary = long(20);
+      s.bullets = [long(10), long(10), long(10)];
+      s.keyTakeaway = long(10);
+      s.diagramNodes = ["A very long node label one", "Another long node label", "Third long label", "Fourth"];
+    });
+    const lesson = assembleLesson(validateRawLesson(l)!, req);
+    expect(lesson.segments).toHaveLength(5);
+    for (const seg of lesson.segments) {
+      expect(seg.actions.length).toBeGreaterThanOrEqual(4);
+      for (const a of seg.actions) {
+        expect(isValidWhiteboardAction(a)).toBe(true);
+        const y = Number((a.payload as Record<string, unknown>).y ?? 0);
+        const h = Number((a.payload as Record<string, unknown>).height ?? 0);
+        expect(y + h).toBeLessThanOrEqual(480);
+      }
+      const times = seg.actions.map((a) => a.at_ms);
+      expect([...times].sort((x, y) => x - y)).toEqual(times);
+    }
+    expect(lesson.segments[4].checkpoint).toBeDefined();
+  });
+
+  it("omits formulas for non-quantitative topics and keeps notes", () => {
+    const l = rawLesson();
+    l.segments.forEach((s) => (s.formulaLatex = ""));
+    const lesson = assembleLesson(validateRawLesson(l)!, { ...req, topic: "French Revolution", subject: "Social Science" });
+    expect(lesson.segments.every((s) => !s.actions.some((a) => a.opcode === "INSERT_FORMULA"))).toBe(true);
+    expect(lesson.segments[0].noteSummary).toContain("•");
+  });
+});

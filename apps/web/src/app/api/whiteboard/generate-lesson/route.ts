@@ -6,6 +6,8 @@ import {
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+// Lesson generation retries several models within a ~52s budget; allow the function to finish.
+export const maxDuration = 60;
 
 export async function POST(request: NextRequest) {
   try {

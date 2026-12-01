@@ -9,6 +9,7 @@ import {
   type WhiteboardLesson,
   type WhiteboardTeachingLanguage,
 } from "./whiteboard-engine";
+import { generateRobustLesson } from "./lesson-generator";
 
 const CANDIDATE_MODELS = [
   process.env.GEMINI_MODEL?.trim(),
@@ -187,288 +188,26 @@ export async function generateLessonWithGemini(
     difficultyGuideline = `DIFFICULTY: SECONDARY / CBSE BOARD (Classes 9-10). Thorough conceptual clarity, NCERT theorem proofs, standard formulas, and typical board exam numericals.`;
   }
 
-  const prompt = `Create an interactive whiteboard lesson for:
-- Class & Track: ${targetClass} (${curriculum})
-- Subject: ${subject}
-- Topic: ${topic}
-- Learning Objective: ${req.learningObjective || "Master core concepts, visual intuition, and exam numericals"}
-- Pedagogical Rigor: ${difficultyGuideline}
-- Student Proficiency: ${proficiency}
-- Teaching Language: ${language}
-- Lesson Duration: ${duration} minutes
-- Previous Learning Context: ${req.previousContext || "Standard syllabus progression"}
-
-CRITICAL REQUIREMENT:
-All explanation segments, spoken voice narration, board notes, vector diagrams, KaTeX formulas, and practice checkpoint questions MUST strictly be about the requested topic: "${topic}" (${subject}).
-DO NOT substitute, mention, or mix in unrelated topics (e.g. if the topic is Real Numbers in Mathematics, do NOT produce physics, inertia, or motion content).
-
-WHITEBOARD VISUAL NOTES REQUIREMENT (Write rich chalkboard notes just like an elite teacher!):
-In EACH segment's "actions" array, output 4 to 7 actions that write the lesson out visually:
-1. Header: WRITE_TEXT (fontSize: 24, fontWeight: "bold", text: "Topic: ...")
-2. Definition Box: DRAW_SHAPE (shape: "rect", x: 56, y: 110, width: 520, height: 60, fill: "#EEF2FF", stroke: "#1D4ED8", rx: 10) + WRITE_TEXT (x: 72, y: 145, fontSize: 15, text: "Core definition...")
-3. Structured Note Bullets: 2 to 3 WRITE_TEXT actions formatted as "• Bullet 1...", "• Bullet 2..." spaced vertically (y: 200, 235, 270)
-4. Key Formula / Equation (if math/science): INSERT_FORMULA (x: 56, y: 310, latex: "...")
-5. Visual Diagram: DRAW_DIAGRAM (nodes: [...], edges: [...]) or DRAW_SHAPE
-6. Takeaway Callout: DRAW_SHAPE (shape: "rect", x: 56, y: 390, width: 520, height: 50, fill: "#ECFDF5", stroke: "#059669", rx: 10) + WRITE_TEXT (x: 72, y: 420, fontSize: 14, text: "Key Takeaway: ...")
-
-Required JSON Structure:
-{
-  "id": "lesson_${Date.now()}",
-  "topic": "${topic}",
-  "displayTitle": "${topic} — Master Class",
-  "subject": "${subject}",
-  "gradeLabel": "${targetClass} · ${curriculum}",
-  "estimatedMinutes": ${duration},
-  "mode": "guided_ai",
-  "segments": [
+  // Gemini writes compact teaching content; lesson-generator lays it out on the board and
+  // validates it strictly (5 stages, real narration, valid KaTeX, checkpoint) with retries.
+  const lesson = await generateRobustLesson(
     {
-      "id": "seg_1",
-      "stepNumber": 1,
-      "title": "Stage 1: Try it first",
-      "spokenText": "Engaging conversational spoken narration for ElevenLabs chunk 1",
-      "durationMs": 14000,
-      "noteSummary": "Concise summary for student notebook",
-      "formulaLatex": "optional formula",
-      "keyTakeaway": "Single core sentence takeaway",
-      "actions": [
-        {
-          "id": "act_1_1",
-          "opcode": "WRITE_TEXT",
-          "sequence": 1,
-          "at_ms": 0,
-          "aria_summary": "Lesson title",
-          "payload": { "x": 56, "y": 62, "text": "Topic: ${topic}", "fontSize": 26, "fontWeight": "bold", "color": "#0B104A" }
-        },
-        {
-          "id": "act_1_2",
-          "opcode": "DRAW_SHAPE",
-          "sequence": 2,
-          "at_ms": 1200,
-          "aria_summary": "Definition Card",
-          "payload": { "shape": "rect", "x": 56, "y": 100, "width": 540, "height": 65, "fill": "#EEF2FF", "stroke": "#1D4ED8", "rx": 10 }
-        },
-        {
-          "id": "act_1_3",
-          "opcode": "WRITE_TEXT",
-          "sequence": 3,
-          "at_ms": 2000,
-          "aria_summary": "Core definition",
-          "payload": { "x": 72, "y": 138, "text": "Definition & Mental Model", "fontSize": 15, "fontWeight": "bold", "color": "#1E3A8A" }
-        },
-        {
-          "id": "act_1_4",
-          "opcode": "WRITE_TEXT",
-          "sequence": 4,
-          "at_ms": 3500,
-          "aria_summary": "Bullet point 1",
-          "payload": { "x": 56, "y": 195, "text": "• First key observation or rule", "fontSize": 16, "color": "#334155" }
-        },
-        {
-          "id": "act_1_5",
-          "opcode": "WRITE_TEXT",
-          "sequence": 5,
-          "at_ms": 4500,
-          "aria_summary": "Bullet point 2",
-          "payload": { "x": 56, "y": 230, "text": "• Second key observation or rule", "fontSize": 16, "color": "#334155" }
-        }
-      ]
+      topic,
+      subject,
+      targetClass,
+      curriculum,
+      difficultyGuideline,
+      language,
+      proficiency,
+      durationMinutes: duration,
+      learningObjective: req.learningObjective,
+      previousContext: req.previousContext,
     },
-    ... (total 5 segments for the 5 stages)
-    segment 5 must have a "checkpoint": {
-      "question": "Practice question prompt",
-      "options": ["A", "B", "C", "D"],
-      "correctIndex": 1,
-      "explanation": "Why B is correct and common pitfall"
-    }
-  ]
-}`;
+    apiKey
+  );
+  if (lesson) return lesson;
 
-  for (const model of CANDIDATE_MODELS) {
-    try {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-      const resp = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: GEMINI_SYSTEM_PROMPT }] },
-          contents: [{ role: "user", parts: [{ text: prompt }] }],
-          generationConfig: {
-            temperature: 0.25,
-            responseMimeType: "application/json",
-          },
-        }),
-      });
-
-      if (!resp.ok) {
-        console.warn(`Gemini model ${model} HTTP ${resp.status}, attempting next candidate...`);
-        continue;
-      }
-
-      const data = await resp.json();
-      const candidateText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (!candidateText) continue;
-
-      const parsed = parseGeminiJsonResponse<WhiteboardLesson>(candidateText);
-      if (parsed && Array.isArray(parsed.segments) && parsed.segments.length > 0) {
-        parsed.topic = topic;
-        parsed.subject = subject;
-        parsed.segments.forEach((seg, sIdx) => {
-          seg.actions = (seg.actions || []).filter((act) => isValidWhiteboardAction(act));
-          if (seg.actions.length < 3) {
-            const enrichedActions: WhiteboardAction[] = [];
-            // 1. Header (y: 54)
-            enrichedActions.push(
-              makeAction(
-                `gemini_title_${sIdx}`,
-                "WRITE_TEXT",
-                sIdx * 10 + 1,
-                0,
-                seg.title,
-                {
-                  x: 56,
-                  y: 54,
-                  text: `${seg.title} — ${topic}`,
-                  fontSize: 23,
-                  fontWeight: "bold",
-                  color: "#0B104A",
-                }
-              )
-            );
-            // 2. Definition Box (y: 86, height: 56, width: 848)
-            enrichedActions.push(
-              makeAction(
-                `gemini_box_${sIdx}`,
-                "DRAW_SHAPE",
-                sIdx * 10 + 2,
-                1000,
-                "Definition Box",
-                {
-                  shape: "rect",
-                  x: 56,
-                  y: 86,
-                  width: 848,
-                  height: 56,
-                  fill: "#EEF2FF",
-                  stroke: "#1D4ED8",
-                  rx: 10,
-                }
-              )
-            );
-            enrichedActions.push(
-              makeAction(
-                `gemini_box_txt_${sIdx}`,
-                "WRITE_TEXT",
-                sIdx * 10 + 3,
-                1800,
-                "Core Concept Definition",
-                {
-                  x: 74,
-                  y: 120,
-                  text: seg.noteSummary.slice(0, 110),
-                  fontSize: 15,
-                  fontWeight: "bold",
-                  color: "#1E3A8A",
-                }
-              )
-            );
-            // 3. Bullet Points (y: 175, 215)
-            enrichedActions.push(
-              makeAction(
-                `gemini_bullet1_${sIdx}`,
-                "WRITE_TEXT",
-                sIdx * 10 + 4,
-                3000,
-                "Key Principle 1",
-                {
-                  x: 56,
-                  y: 175,
-                  text: `• Core Concept: ${seg.keyTakeaway || seg.noteSummary.slice(0, 80)}`,
-                  fontSize: 15,
-                  color: "#334155",
-                }
-              )
-            );
-            enrichedActions.push(
-              makeAction(
-                `gemini_bullet2_${sIdx}`,
-                "WRITE_TEXT",
-                sIdx * 10 + 5,
-                4200,
-                "Key Principle 2",
-                {
-                  x: 56,
-                  y: 215,
-                  text: `• Exam Focus: Always check units, boundary conditions, and formal theorem steps.`,
-                  fontSize: 15,
-                  color: "#334155",
-                }
-              )
-            );
-            // 4. Formula if available (y: 265)
-            if (seg.formulaLatex) {
-              enrichedActions.push(
-                makeAction(
-                  `gemini_formula_${sIdx}`,
-                  "INSERT_FORMULA",
-                  sIdx * 10 + 6,
-                  5400,
-                  "Governing formula",
-                  {
-                    x: 56,
-                    y: 265,
-                    latex: seg.formulaLatex,
-                  }
-                )
-              );
-            }
-            // 5. Takeaway card (y: 375 or 290)
-            const takeawayY = seg.formulaLatex ? 375 : 290;
-            enrichedActions.push(
-              makeAction(
-                `gemini_takeaway_${sIdx}`,
-                "DRAW_SHAPE",
-                sIdx * 10 + 7,
-                6600,
-                "Takeaway Card",
-                {
-                  shape: "rect",
-                  x: 56,
-                  y: takeawayY,
-                  width: 848,
-                  height: 48,
-                  fill: "#ECFDF5",
-                  stroke: "#059669",
-                  rx: 10,
-                }
-              )
-            );
-            enrichedActions.push(
-              makeAction(
-                `gemini_takeaway_txt_${sIdx}`,
-                "WRITE_TEXT",
-                sIdx * 10 + 8,
-                7200,
-                "Takeaway Summary",
-                {
-                  x: 74,
-                  y: takeawayY + 30,
-                  text: `💡 Key Takeaway: ${seg.keyTakeaway || "Master this core step before proceeding"}`,
-                  fontSize: 14,
-                  fontWeight: "bold",
-                  color: "#065F46",
-                }
-              )
-            );
-            seg.actions = enrichedActions;
-          }
-        });
-        return parsed;
-      }
-    } catch (err) {
-      console.warn(`Gemini model ${model} generation failed, trying next candidate:`, err);
-    }
-  }
-
+  console.error(`[lesson] All Gemini attempts failed for "${topic}"; serving offline lesson plan.`);
   return buildDeterministicFallbackLesson({ ...req, topic, subject });
 }
 

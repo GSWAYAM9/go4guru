@@ -1213,33 +1213,32 @@ export function inferSubjectFromTopic(
   fallbackSubject: string = "Science"
 ): string {
   const lower = topic.trim().toLowerCase();
-  if (
-    /number|real|euclid|prime|factor|rational|irrational|hcf|lcm|quadrat|polynomial|trigon|geometr|algebra|calculus|statist|probab|triangle|circle|matrix|determinant|arithmetic|progression/.test(
-      lower
-    )
-  ) {
-    return "Mathematics";
-  }
-  if (
-    /motion|force|newton|inertia|gravity|light|optic|current|electric|circuit|magnet|wave|energy|work|kinematic|thermodynamic|sound|ray/.test(
-      lower
-    )
-  ) {
-    return "Physics";
-  }
-  if (
-    /chemical|reaction|acid|base|salt|metal|non-metal|carbon|atom|molecule|periodic|bond|mole|solution|electrochem|organic/.test(
-      lower
-    )
-  ) {
-    return "Chemistry";
-  }
-  if (
-    /photosynth|cell|life process|reproduction|heredity|evolution|respiration|circulation|digest|heart|brain|eye|plant|ecology|organism/.test(
-      lower
-    )
-  ) {
-    return "Biology";
+  // Keywords match at the START of a word only, so e.g. "rotational" is not read as "rational".
+  // Checked most-specific first: Chemistry → Biology → Physics → Mathematics → Social Science.
+  const rules: Array<[string, RegExp]> = [
+    [
+      "Chemistry",
+      /\b(chemical|reaction|acid|bases?\b|salt|metals?\b|non-metal|carbon|atom|molecul|periodic|bond|mole\b|moles\b|solution|electrochem|organic|inorganic|sn1|sn2|alkane|alkene|alkyne|alcohol|aldehyde|ketone|carboxyl|amine|polymer|isomer|stoichiometr|equilibri|thermochem|redox|hydrocarbon|coordination compound|biomolecul|haloalkane|haloarene|p-block|d-block|s-block|chemical kinetics|surface chemistry)/,
+    ],
+    [
+      "Biology",
+      /\b(photosynth|cells?\b|life process|reproduc|heredit|inherit|mendel|genetic|genes?\b|dna|rna|evolution|respiration|circulation|digest|heart|brain|eyes?\b|plant|ecolog|ecosystem|organism|nutrition|excret|kidney|hormon|neur|tissue|biodivers|microb|blood|immun|biotech|human health|enzyme)/,
+    ],
+    [
+      "Physics",
+      /\b(motion|force|newton|inertia|gravit|light|optic|current|electric|circuit|magnet|wave|energy|work\b|kinematic|thermodynamic|sound|rays?\b|rotation|torque|momentum|induction|capacitor|semiconductor|fluid|pressure|oscillat|friction|projectile|relativity|nuclear|nucle|photoelectric|heat|temperature|electrostatic|alternating current|dual nature)/,
+    ],
+    [
+      "Mathematics",
+      /\b(numbers?\b|real\b|euclid|prime|factor|rational|irrational|hcf|lcm|quadrat|polynomial|trigon|geometr|algebra|calculus|statist|probab|triangle|circle|matri|determinant|arithmetic|progression|integra|derivat|differentia|vector|logarithm|binomial|permutation|combination|complex number|conic|parabola|ellipse|hyperbola|mensuration|fraction|decimal|ratio|percent|linear equation|coordinate geometry|sequences?\b|3d geometry|limits?\b)/,
+    ],
+    [
+      "Social Science",
+      /\b(revolution|history|war\b|empire|democra|constitution|parliament|econom|climate|resource|agricultur|nationalism|globali|federalism|civics|geograph|freedom struggle|mughal|colonial)/,
+    ],
+  ];
+  for (const [subject, re] of rules) {
+    if (re.test(lower)) return subject;
   }
   return fallbackSubject;
 }
