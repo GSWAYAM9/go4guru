@@ -7,6 +7,8 @@ export default function nextConfig(phase) {
   return {
     distDir: isDev ? ".next-dev" : ".next",
     reactStrictMode: true,
+    // Lint runs separately (`npm run lint`); don't block production deploys on lint findings.
+    eslint: { ignoreDuringBuilds: true },
     productionBrowserSourceMaps: false,
     serverExternalPackages: ["pg", "node:sqlite"],
     transpilePackages: [

@@ -1945,7 +1945,7 @@ export function WhiteboardStudio() {
                 )}
               </div>
               <p>{activeDialogue.tutorReply}</p>
-              {(micPermissionState === "denied" || micErrorDetail || activeDialogue.tutorReply.toLowerCase().includes("microphone permission")) && (
+              {(micPermissionState === "denied" || micErrorDetail || (activeDialogue.tutorReply ?? "").toLowerCase().includes("microphone permission")) && (
                 <div className="mt-2.5 rounded-xl bg-amber-50 border border-amber-300 p-2.5 text-xs text-amber-950 shadow-xs">
                   <div className="font-bold flex items-center justify-between gap-1.5 mb-1.5 text-amber-900">
                     <span className="flex items-center gap-1.5">
