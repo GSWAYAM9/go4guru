@@ -103,7 +103,7 @@ export function buildLessonPrompt(r: RobustLessonRequest): string {
     r.language === "Hindi" || r.language === "Hinglish"
       ? `Narration (spokenText) in natural Hindi/Hinglish written in Latin letters; board text (noteSummary, bullets, keyTakeaway) bilingual: English technical terms + short Hindi explanation.`
       : r.language === "Tamil"
-        ? `Narration (spokenText) in natural Tamil/Tanglish written in Latin letters; board text bilingual: English technical terms + short Tamil explanation.`
+        ? `Write ALL text — narration (spokenText), noteSummary, bullets, keyTakeaway, checkpoint — in natural, standard Tamil using TAMIL SCRIPT (தமிழ் எழுத்து). NEVER write Tamil in English/Latin letters (no "Tanglish" like "romba nalla", "enna"): the narration is spoken by a voice model that mispronounces Romanized Tamil. Keep English science terms, names and symbols in English inside the Tamil sentence (e.g. "inertia என்பது…", "DNA", "F = ma"). Use simple classroom Tamil a Tamil-medium student understands.`
         : `Everything in clear, simple Indian-classroom English.`;
 
   return `You are GO4GURU's master teacher for Indian students (Classes 6–12, CBSE/NCERT, NEET, JEE Main & Advanced), teaching live at a whiteboard.
@@ -136,6 +136,16 @@ Rules for every segment:
 }
 
 /* ───────────────────────────── Validation ───────────────────────────── */
+
+/**
+ * True when text is written mainly in Tamil script. English technical terms are allowed, so we
+ * only require that at least 40% of the letters are Tamil — Romanized "Tanglish" scores ~0%.
+ */
+export function isMostlyTamilScript(text: string): boolean {
+  const tamil = (text.match(/[\u0B80-\u0BFF]/g) ?? []).length;
+  const latin = (text.match(/[A-Za-z]/g) ?? []).length;
+  return tamil > 0 && tamil / (tamil + latin) >= 0.4;
+}
 
 const clip = (s: unknown, max: number) => {
   const t = typeof s === "string" ? s.replace(/<\s*script|javascript:|onerror=|onload=/gi, "").replace(/\s+/g, " ").trim() : "";
@@ -187,7 +197,10 @@ function validCheckpoint(c: RawCheckpoint | undefined) {
  * Strictly validates the model output. Returns null (→ try the next model) when anything a
  * student would notice is missing: fewer than 5 real stages, empty narration, no checkpoint.
  */
-export function validateRawLesson(raw: RawLesson | null | undefined): { displayTitle: string; segments: ValidatedSegment[] } | null {
+export function validateRawLesson(
+  raw: RawLesson | null | undefined,
+  language?: WhiteboardTeachingLanguage
+): { displayTitle: string; segments: ValidatedSegment[] } | null {
   if (!raw || !Array.isArray(raw.segments) || raw.segments.length < 5) return null;
   const segs = raw.segments.slice(0, 5).map((s, i) => {
     const spokenText = clip(s.spokenText, 1400);
@@ -213,6 +226,10 @@ export function validateRawLesson(raw: RawLesson | null | undefined): { displayT
 
   // Every stage needs real narration (≥ 25 words) and something to write on the board.
   if (segs.some((s) => s.spokenText.split(/\s+/).length < 25 || (!s.noteSummary && s.bullets.length === 0))) {
+    return null;
+  }
+  // Tamil must be in Tamil script: the voice model mispronounces Romanized Tamil ("Tanglish").
+  if (language === "Tamil" && segs.some((s) => !isMostlyTamilScript(s.spokenText))) {
     return null;
   }
   // The checkpoint belongs on stage 5: take the top-level one, else any stage's. A missing
@@ -480,7 +497,7 @@ export async function generateRobustLesson(
           break; // e.g. 404 model not available → next model
         }
         const parsedRaw = parseJsonLoose(res.text);
-        const validated = validateRawLesson(parsedRaw);
+        const validated = validateRawLesson(parsedRaw, r.language);
         if (validated) {
           console.log(`[lesson] ${model} ok in ${Date.now() - t0}ms for "${r.topic}"`);
           return assembleLesson(validated, r);

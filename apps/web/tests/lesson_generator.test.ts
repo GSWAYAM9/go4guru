@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { isValidWhiteboardAction } from "@go4guru/whiteboard-schema";
 import {
   assembleLesson,
+  isMostlyTamilScript,
   sanitizeLatex,
   validateRawLesson,
   type RobustLessonRequest,
@@ -121,5 +122,24 @@ describe("board layout", () => {
     const lesson = assembleLesson(validateRawLesson(l)!, { ...req, topic: "French Revolution", subject: "Social Science" });
     expect(lesson.segments.every((s) => !s.actions.some((a) => a.opcode === "INSERT_FORMULA"))).toBe(true);
     expect(lesson.segments[0].noteSummary).toContain("•");
+  });
+});
+
+describe("Tamil script enforcement", () => {
+  it("accepts Tamil script with English science terms and rejects Romanized Tanglish", () => {
+    expect(isMostlyTamilScript("inertia என்பது ஒரு பொருள் தன் நிலையை மாற்ற மறுக்கும் தன்மை ஆகும்")).toBe(true);
+    expect(isMostlyTamilScript("Vanakkam nanba! Romba nalla question kettenga. Bus oru speed-la poogum pothu")).toBe(false);
+    expect(isMostlyTamilScript("What is inertia?")).toBe(false);
+  });
+
+  it("rejects a Tamil lesson whose narration is in Latin letters", () => {
+    const tanglish = rawLesson();
+    tanglish.segments.forEach((s) => (s.spokenText = `Vanakkam nanba ${words(40)}`));
+    expect(validateRawLesson(tanglish, "Tamil")).toBeNull();
+
+    const tamil = rawLesson();
+    tamil.segments.forEach((s) => (s.spokenText = "வணக்கம் மாணவர்களே இன்று நாம் inertia பற்றி படிக்கப் போகிறோம் ".repeat(6)));
+    expect(validateRawLesson(tamil, "Tamil")).not.toBeNull();
+    expect(validateRawLesson(tanglish, "English")).not.toBeNull();
   });
 });

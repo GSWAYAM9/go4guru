@@ -9,7 +9,7 @@ import {
   type WhiteboardLesson,
   type WhiteboardTeachingLanguage,
 } from "./whiteboard-engine";
-import { generateRobustLesson } from "./lesson-generator";
+import { generateRobustLesson, isMostlyTamilScript } from "./lesson-generator";
 
 const CANDIDATE_MODELS = [
   process.env.GEMINI_MODEL?.trim(),
@@ -152,7 +152,7 @@ Each lesson contains exactly 5 pedagogical stages (chunks):
 Rules:
 - Output valid JSON only, no markdown wrapping, matching the schema.
 - For teachingLanguage = "Hindi", provide narration in clear Hindi / Hinglish and board notes in bilingual (English technical terms + Hindi explanation).
-- For teachingLanguage = "Tamil", provide narration in natural Tamil / Tanglish and board notes in bilingual (English technical terms + Tamil explanation).
+- For teachingLanguage = "Tamil", write narration and board notes in standard Tamil using Tamil script (தமிழ்), never Romanized "Tanglish"; keep English technical terms in English.
 - Whiteboard actions must use only valid opcodes: WRITE_TEXT, INSERT_FORMULA, DRAW_DIAGRAM, DRAW_SHAPE, DRAW_LINE, DRAW_ARROW, HIGHLIGHT.
 - LaTeX formulas must be valid KaTeX syntax without single dollar signs (e.g. "a^2 + b^2 = c^2").
 - Diagram nodes must have numeric x, y, width, height, label, fill, stroke.`;
@@ -243,10 +243,11 @@ MULTILINGUAL INSTRUCTION RULES:
   * boardAction: WRITE_TEXT action containing a crisp Hindi/English note.
   * socraticHint & followUpQuestion: in natural Hindi.
 - If ${effectiveLanguage} is "Tamil":
-  * spokenText: conversational, friendly Tamil/Tanglish (30-45 seconds, clear and reassuring) for ElevenLabs TTS. Use natural Tamil while retaining standard English terms (like "Inertia", "Force", "Mass", "Acceleration").
-  * writtenNote: concise 1-2 sentence bilingual Tamil/English note for the student's study notebook.
-  * boardAction: WRITE_TEXT action containing a crisp Tamil/English note.
-  * socraticHint & followUpQuestion: in natural Tamil.
+  * ALL Tamil text MUST be written in TAMIL SCRIPT (தமிழ் எழுத்து). NEVER write Tamil in English/Latin letters ("Tanglish" like "romba nalla question", "enna") — the voice model mispronounces Romanized Tamil. Keep English science terms in English inside the Tamil sentence (e.g. "inertia என்பது…", "force", "acceleration").
+  * spokenText: conversational, friendly spoken Tamil in Tamil script (30-45 seconds, clear and reassuring) for ElevenLabs TTS.
+  * writtenNote: concise 1-2 sentence note in Tamil script (English technical terms allowed).
+  * boardAction: WRITE_TEXT action containing a crisp note in Tamil script.
+  * socraticHint & followUpQuestion: in Tamil script.
 - If ${effectiveLanguage} is "English":
   * spokenText: articulate, encouraging English explanation (30-45 seconds).
   * writtenNote: concise 1-2 sentence English note.
@@ -302,6 +303,11 @@ Respond strictly in JSON:
       if (!text) continue;
 
       const parsed = parseGeminiJsonResponse<DoubtResolutionResponse>(text);
+      if (effectiveLanguage === "Tamil" && parsed.spokenText && !isMostlyTamilScript(parsed.spokenText)) {
+        // Romanized Tamil is mispronounced by the voice model — ask the next model instead.
+        console.warn(`[doubt] ${model} answered Tamil in Latin letters; trying next model`);
+        continue;
+      }
       if (parsed.spokenText && parsed.boardAction) {
         parsed.detectedLanguage = effectiveLanguage;
         if (!isValidWhiteboardAction(parsed.boardAction)) {
