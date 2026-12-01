@@ -228,11 +228,13 @@ const CLASSROOM_LANGUAGES = ["ta", "hi", "en"] as const;
 // Accept the auto-detected result straight away only when Scribe is confident about both the
 // language and the words; otherwise re-run with each classroom language forced and keep the best.
 const MIN_LANGUAGE_PROBABILITY = 0.85;
-const MIN_AVG_WORD_LOGPROB = -0.35;
-// If even the best candidate is below this, the recording itself is unclear (live tests: clean
-// speech scores about -0.03; garbled audio scored -0.4 or worse in every language). Ask the
-// student to repeat instead of answering a made-up question.
-const UNCLEAR_AUDIO_LOGPROB = -0.3;
+// Live tests (Dec 2026): every correct transcript scored an average word logprob between 0.00 and
+// -0.11; every garbled/invented one scored -0.16 or worse. Below this threshold the result is
+// re-checked across ta/hi/en, and if the best candidate is still below it the student is asked to
+// repeat. Tune per classroom with VOICE_MIN_WORD_LOGPROB (closer to 0 = stricter).
+const envThreshold = Number(process.env.VOICE_MIN_WORD_LOGPROB);
+const MIN_AVG_WORD_LOGPROB = Number.isFinite(envThreshold) && envThreshold < 0 ? envThreshold : -0.13;
+const UNCLEAR_AUDIO_LOGPROB = MIN_AVG_WORD_LOGPROB;
 
 type ScribeResult = {
   transcript: string;
