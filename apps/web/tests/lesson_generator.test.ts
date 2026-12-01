@@ -55,10 +55,18 @@ describe("lesson-generator validation", () => {
     thin.segments[2].spokenText = "too short";
     expect(validateRawLesson(thin)).toBeNull();
 
+    expect(validateRawLesson(null)).toBeNull();
+  });
+
+  it("keeps a good lesson even without a checkpoint, and uses a top-level checkpoint", () => {
     const noCheck = rawLesson();
     delete (noCheck.segments[4] as Record<string, unknown>).checkpoint;
-    expect(validateRawLesson(noCheck)).toBeNull();
-    expect(validateRawLesson(null)).toBeNull();
+    const v = validateRawLesson(noCheck);
+    expect(v).not.toBeNull();
+    expect(v!.segments[4].checkpoint).toBeUndefined();
+
+    const top = { ...noCheck, checkpoint: { question: "Q?", options: ["a", "b", "c", "d"], correctIndex: 2, explanation: "c" } };
+    expect(validateRawLesson(top)!.segments[4].checkpoint?.correctIndex).toBe(2);
   });
 
   it("moves a misplaced checkpoint to stage 5", () => {

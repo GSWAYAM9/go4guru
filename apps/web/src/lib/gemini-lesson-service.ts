@@ -190,6 +190,7 @@ export async function generateLessonWithGemini(
 
   // Gemini writes compact teaching content; lesson-generator lays it out on the board and
   // validates it strictly (5 stages, real narration, valid KaTeX, checkpoint) with retries.
+  const generationLog: string[] = [];
   const lesson = await generateRobustLesson(
     {
       topic,
@@ -203,12 +204,15 @@ export async function generateLessonWithGemini(
       learningObjective: req.learningObjective,
       previousContext: req.previousContext,
     },
-    apiKey
+    apiKey,
+    52000,
+    generationLog
   );
   if (lesson) return lesson;
 
-  console.error(`[lesson] All Gemini attempts failed for "${topic}"; serving offline lesson plan.`);
-  return buildDeterministicFallbackLesson({ ...req, topic, subject });
+  console.error(`[lesson] All Gemini attempts failed for "${topic}"; serving offline lesson plan.`, generationLog);
+  // Keep the reasons on the response (no secrets) so failures can be diagnosed from the browser.
+  return Object.assign(buildDeterministicFallbackLesson({ ...req, topic, subject }), { generationLog });
 }
 
 export async function resolveDoubtWithGemini(

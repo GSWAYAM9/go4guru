@@ -50,6 +50,7 @@ interface RawSegment {
 interface RawLesson {
   displayTitle?: string;
   segments?: RawSegment[];
+  checkpoint?: RawCheckpoint;
 }
 
 /** Gemini responseSchema (OpenAPI subset) — keeps every model on the exact compact shape. */
@@ -70,21 +71,23 @@ export const LESSON_RESPONSE_SCHEMA = {
           diagramNodes: { type: "ARRAY", items: { type: "STRING" } },
           diagramEdgeLabels: { type: "ARRAY", items: { type: "STRING" } },
           keyTakeaway: { type: "STRING" },
-          checkpoint: {
-            type: "OBJECT",
-            properties: {
-              question: { type: "STRING" },
-              options: { type: "ARRAY", items: { type: "STRING" } },
-              correctIndex: { type: "INTEGER" },
-              explanation: { type: "STRING" },
-            },
-          },
         },
         required: ["title", "spokenText", "noteSummary", "bullets", "keyTakeaway"],
       },
     },
+    // Top-level and REQUIRED: models in schema mode tend to omit optional nested objects.
+    checkpoint: {
+      type: "OBJECT",
+      properties: {
+        question: { type: "STRING" },
+        options: { type: "ARRAY", items: { type: "STRING" } },
+        correctIndex: { type: "INTEGER" },
+        explanation: { type: "STRING" },
+      },
+      required: ["question", "options", "correctIndex", "explanation"],
+    },
   },
-  required: ["displayTitle", "segments"],
+  required: ["displayTitle", "segments", "checkpoint"],
 } as const;
 
 const STAGES = [
@@ -128,7 +131,7 @@ Rules for every segment:
 - "diagramNodes": 0–4 very short labels (max 22 characters each) for a left-to-right flow/structure diagram (e.g. a process, cause → effect, classification). Empty array if not useful.
 - "diagramEdgeLabels": labels for the arrows between consecutive nodes (length = nodes − 1, may be empty strings, max 14 characters).
 - "keyTakeaway": one memorable sentence, max 110 characters.
-- Segment 5 MUST include "checkpoint": { "question", "options": exactly 4 options, "correctIndex": 0–3, "explanation": why it is correct + the common trap }. Other segments omit it.
+- Top-level "checkpoint" (for stage 5): { "question", "options": exactly 4 options, "correctIndex": 0–3, "explanation": why it is correct + the common trap }.
 - "displayTitle": "${r.topic} — Master Class" (or a crisper title for the same topic).`;
 }
 
@@ -212,12 +215,10 @@ export function validateRawLesson(raw: RawLesson | null | undefined): { displayT
   if (segs.some((s) => s.spokenText.split(/\s+/).length < 25 || (!s.noteSummary && s.bullets.length === 0))) {
     return null;
   }
-  // The checkpoint belongs on stage 5; accept it from another stage if the model misplaced it.
-  if (!segs[4].checkpoint) {
-    const donor = segs.find((s) => s.checkpoint);
-    if (!donor) return null;
-    segs[4].checkpoint = donor.checkpoint;
-  }
+  // The checkpoint belongs on stage 5: take the top-level one, else any stage's. A missing
+  // checkpoint is NOT a reason to discard an otherwise good lesson.
+  const checkpoint = validCheckpoint(raw.checkpoint) ?? segs[4].checkpoint ?? segs.find((s) => s.checkpoint)?.checkpoint;
+  if (checkpoint) segs[4].checkpoint = checkpoint;
   segs.forEach((s, i) => {
     if (i !== 4) delete s.checkpoint;
   });
@@ -441,15 +442,24 @@ async function callGemini(model: string, apiKey: string, prompt: string, useSche
  * Generates a validated 5-stage lesson, trying models in order (with one retry on rate limits /
  * overload) within an overall time budget. Returns null only if every attempt failed.
  */
-export async function generateRobustLesson(r: RobustLessonRequest, apiKey: string, budgetMs = 52000): Promise<WhiteboardLesson | null> {
+export async function generateRobustLesson(
+  r: RobustLessonRequest,
+  apiKey: string,
+  budgetMs = 52000,
+  log: string[] = []
+): Promise<WhiteboardLesson | null> {
   const prompt = buildLessonPrompt(r);
   const deadline = Date.now() + budgetMs;
+  const note = (m: string) => {
+    log.push(m);
+    console.warn(`[lesson] ${m}`);
+  };
 
   for (const model of LESSON_MODELS()) {
     for (let attempt = 0; attempt < 2; attempt++) {
       const remaining = deadline - Date.now();
       if (remaining < 6000) {
-        console.warn("[lesson] time budget exhausted");
+        note("time budget exhausted");
         return null;
       }
       const t0 = Date.now();
@@ -457,25 +467,29 @@ export async function generateRobustLesson(r: RobustLessonRequest, apiKey: strin
         let res = await callGemini(model, apiKey, prompt, true, Math.min(40000, remaining));
         if (res.status === 400) {
           // Some models reject responseSchema — retry the same model without it.
+          note(`${model} rejected schema (400): ${res.error ?? ""}`.slice(0, 220));
           res = await callGemini(model, apiKey, prompt, false, Math.min(40000, deadline - Date.now()));
         }
         if (res.status === 429 || res.status === 500 || res.status === 503) {
-          console.warn(`[lesson] ${model} HTTP ${res.status}; ${attempt === 0 ? "retrying" : "next model"}`);
+          note(`${model} HTTP ${res.status}; ${attempt === 0 ? "retrying" : "next model"}`);
           await new Promise((ok) => setTimeout(ok, 1200));
           continue;
         }
         if (res.status !== 200 || !res.text) {
-          console.warn(`[lesson] ${model} HTTP ${res.status} ${res.error ?? ""}`);
+          note(`${model} HTTP ${res.status} ${res.error ?? ""}`.slice(0, 220));
           break; // e.g. 404 model not available → next model
         }
-        const validated = validateRawLesson(parseJsonLoose(res.text));
+        const parsedRaw = parseJsonLoose(res.text);
+        const validated = validateRawLesson(parsedRaw);
         if (validated) {
           console.log(`[lesson] ${model} ok in ${Date.now() - t0}ms for "${r.topic}"`);
           return assembleLesson(validated, r);
         }
-        console.warn(`[lesson] ${model} returned an incomplete lesson (finish=${res.finishReason}); retrying`);
+        note(
+          `${model} incomplete lesson (finish=${res.finishReason}, parsed=${Boolean(parsedRaw)}, segments=${parsedRaw?.segments?.length ?? 0}, words=${(parsedRaw?.segments ?? []).map((sg) => String(sg.spokenText ?? "").split(/\s+/).length).join("/")}, ${Date.now() - t0}ms)`
+        );
       } catch (err) {
-        console.warn(`[lesson] ${model} failed:`, err instanceof Error ? err.message : err);
+        note(`${model} failed: ${err instanceof Error ? err.message : String(err)}`.slice(0, 220));
         break;
       }
     }
