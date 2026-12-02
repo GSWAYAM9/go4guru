@@ -150,6 +150,41 @@ def _examiner_prompt(questions: list[GeneratedQuestion]) -> str:
     )
 
 
+_INVALID_ESCAPE = re.compile(r'\\(?!["\\/bfnrtu])')
+_LATEX_CONTROL = {"\f": "\\f", "\b": "\\b", "\t": "\\t", "\r": "\\r", "\v": "\\v"}
+
+
+def _restore_latex(value: Any) -> Any:
+    """\\frac, \\theta, \\beta written with ONE backslash decode to control characters."""
+    if isinstance(value, str):
+        for ch, latex in _LATEX_CONTROL.items():
+            value = value.replace(ch, latex)
+        return value
+    if isinstance(value, list):
+        return [_restore_latex(v) for v in value]
+    if isinstance(value, dict):
+        return {k: _restore_latex(v) for k, v in value.items()}
+    return value
+
+
+def parse_model_json(raw: str) -> Any:
+    """Parse a model's JSON reply, repairing single-backslash LaTeX (\\omega, \\frac)."""
+    text = raw.strip()
+    if text.startswith("```"):
+        text = text.split("\n", 1)[1] if "\n" in text else ""
+        text = text.rsplit("```", 1)[0]
+    start = min((i for i in (text.find("{"), text.find("[")) if i >= 0), default=-1)
+    if start < 0:
+        return None
+    text = text[start:]
+    for candidate in (text, _INVALID_ESCAPE.sub(r"\\\\", text)):
+        try:
+            return _restore_latex(json.loads(candidate))
+        except ValueError:
+            continue
+    return None
+
+
 def _parse_examiner_answers(verdicts: dict[str, Any] | None) -> dict[int, dict[str, Any]]:
     out: dict[int, dict[str, Any]] = {}
     raw = (verdicts or {}).get("answers") or (verdicts or {}).get("results") or []
@@ -294,12 +329,13 @@ async def _call_json(
     )
     if res is None:
         return None, None, "; ".join(str(e) for e in errors)[:300] or "provider unavailable"
-    parsed: Any = res.parsed_json
-    if parsed is None:
-        try:  # bare JSON arrays are not accepted by the provider's dict-only parser
-            parsed = json.loads(res.raw_text.strip().removeprefix("```json").strip("`\n "))
-        except ValueError:
-            parsed = None
+    # Even valid JSON can hide LaTeX damage ("\\frac" decoded as a form feed), so always
+    # restore; and repair replies that only fail because of single-backslash LaTeX.
+    parsed: Any = (
+        _restore_latex(res.parsed_json)
+        if res.parsed_json is not None
+        else parse_model_json(res.raw_text)
+    )
     if isinstance(parsed, list):
         parsed = {"answers": parsed}
     if not isinstance(parsed, dict):

@@ -117,3 +117,18 @@ def test_examiner_answers_accept_missing_or_string_indexes() -> None:
     assert set(got) == {0, 1}
     assert _parse_examiner_answers({"results": [{"index": 0, "choice": "C"}]})[0]["choice"] == "C"
     assert _parse_examiner_answers(None) == {}
+
+
+def test_model_json_repair_handles_single_backslash_latex() -> None:
+    from src.modules.question_bank.generator import parse_model_json
+
+    broken = (
+        '```json\n{"stem": "EMF $\\frac{1}{2} B \\omega L^2$, $\\theta$", "note": "a\\nb"}\n```'
+    )
+    assert parse_model_json(broken) == {
+        "stem": "EMF $\\frac{1}{2} B \\omega L^2$, $\\theta$",
+        "note": "a\nb",
+    }
+    assert parse_model_json('{"s": "$\\\\frac{1}{2}$"}') == {"s": "$\\frac{1}{2}$"}
+    assert parse_model_json('[{"index": 0}]') == [{"index": 0}]
+    assert parse_model_json("no json") is None
