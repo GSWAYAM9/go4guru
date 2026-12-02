@@ -92,3 +92,28 @@ def test_structural_checks() -> None:
     assert structural_problem(_q(["a", "b", "c"], 0, None))
     assert structural_problem(_q(["a", "b", "c", "d"], 4, None)) == "invalid correct_index"
     assert structural_problem(_q(["a", "b", "c", "d"], 2, None)) is None
+
+
+def test_symbolic_answer_expression_is_left_to_the_examiner() -> None:
+    q = _q(["B w L^2 / 2", "B w L^2", "2 B w L^2", "zero"], 0, "B*omega*L^2/2")
+    assert numeric_problem(q) is None
+    assert q.answer_expression is None  # not stored as a numeric check
+
+
+@pytest.mark.parametrize(
+    ("raw", "letter"),
+    [("B", "B"), ("b", "B"), ("Option C", "C"), ("D)", "D"), (1, "B"), ("(a)", "A"), ("none", "")],
+)
+def test_examiner_choice_parsing(raw: object, letter: str) -> None:
+    from src.modules.question_bank.generator import _choice_letter
+
+    assert _choice_letter(raw) == letter
+
+
+def test_examiner_answers_accept_missing_or_string_indexes() -> None:
+    from src.modules.question_bank.generator import _parse_examiner_answers
+
+    got = _parse_examiner_answers({"answers": [{"choice": "A"}, {"index": "1", "choice": "B"}]})
+    assert set(got) == {0, 1}
+    assert _parse_examiner_answers({"results": [{"index": 0, "choice": "C"}]})[0]["choice"] == "C"
+    assert _parse_examiner_answers(None) == {}

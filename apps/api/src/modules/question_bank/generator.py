@@ -145,6 +145,27 @@ def _examiner_prompt(questions: list[GeneratedQuestion]) -> str:
     )
 
 
+def _parse_examiner_answers(verdicts: dict[str, Any] | None) -> dict[int, dict[str, Any]]:
+    out: dict[int, dict[str, Any]] = {}
+    raw = (verdicts or {}).get("answers") or (verdicts or {}).get("results") or []
+    for pos, a in enumerate(raw if isinstance(raw, list) else []):
+        if not isinstance(a, dict):
+            continue
+        try:
+            out[int(a.get("index", pos))] = a
+        except (TypeError, ValueError):
+            continue
+    return out
+
+
+def _choice_letter(value: Any) -> str:
+    """'B', 'b', 'Option B', 'B)', 1 (0-based index) -> 'B'; anything else -> ''."""
+    if isinstance(value, int) and not isinstance(value, bool) and 0 <= value <= 3:
+        return OPTION_KEYS[value]
+    m = re.search(r"\b([ABCD])\b", str(value or "").upper().replace("OPTION", " "))
+    return m.group(1) if m else ""
+
+
 def _parse_questions(payload: dict[str, Any] | None) -> tuple[list[str], list[GeneratedQuestion]]:
     if not isinstance(payload, dict):
         return [], []
@@ -222,8 +243,16 @@ def numeric_problem(q: GeneratedQuestion) -> str | None:
     if not result.verified or not result.computed_value:
         return f"answer_expression not computable: {q.answer_expression[:60]}"
     try:
-        value = float(sympy.N(sympy.sympify(result.computed_value)))
+        expr = sympy.sympify(result.computed_value)
     except (sympy.SympifyError, TypeError, ValueError):
+        return "answer_expression is not a number"
+    if getattr(expr, "free_symbols", None):
+        # Symbolic answer (e.g. B*omega*L**2/2): no number to check; the examiner verifies it.
+        q.answer_expression = None
+        return None
+    try:
+        value = float(sympy.N(expr))
+    except (TypeError, ValueError):
         return "answer_expression is not a number"
     keyed = option_number(q.options[q.correct_index])
     if keyed is None:
@@ -240,8 +269,9 @@ def numeric_problem(q: GeneratedQuestion) -> str | None:
 
 async def _call_json(
     gateway: AIRouterGateway, system: str, prompt: str, *, temperature: float, max_tokens: int
-) -> tuple[dict[str, Any] | None, str | None]:
-    res, _errors = await gateway.invoke_or_fallback(
+) -> tuple[dict[str, Any] | None, str | None, str]:
+    """Returns (parsed JSON object, model id, diagnostic note when nothing usable came back)."""
+    res, errors = await gateway.invoke_or_fallback(
         ProviderInvocationRequest(
             system_instruction=system,
             user_prompt=prompt,
@@ -252,8 +282,19 @@ async def _call_json(
         )
     )
     if res is None:
-        return None, None
-    return res.parsed_json, res.model_id
+        return None, None, "; ".join(str(e) for e in errors)[:300] or "provider unavailable"
+    parsed: Any = res.parsed_json
+    if parsed is None:
+        try:  # bare JSON arrays are not accepted by the provider's dict-only parser
+            parsed = json.loads(res.raw_text.strip().removeprefix("```json").strip("`\n "))
+        except ValueError:
+            parsed = None
+    if isinstance(parsed, list):
+        parsed = {"answers": parsed}
+    if not isinstance(parsed, dict):
+        note = f"unparsable reply ({len(res.raw_text)} chars, {res.tokens_out} tokens)"
+        return None, res.model_id, note
+    return parsed, res.model_id, ""
 
 
 async def count_published_for_chapter(db: AsyncSession, chapter_id: UUID) -> int:
@@ -302,18 +343,18 @@ async def generate_chapter_questions(
         ).all()
     )
 
-    payload, report.writer_model = await _call_json(
+    payload, report.writer_model, writer_note = await _call_json(
         gw,
         WRITER_SYSTEM,
         _writer_prompt(ctx, count, existing_stems),
         temperature=0.5,
-        max_tokens=12000,
+        max_tokens=16000,
     )
     topics, drafts = _parse_questions(payload)
     report.written = len(drafts)
     report.topics = topics
     if not drafts:
-        report.error = "writer returned no usable questions (AI provider unavailable or bad JSON)"
+        report.error = f"writer returned no usable questions: {writer_note or 'empty list'}"
         return report
 
     survivors: list[GeneratedQuestion] = []
@@ -326,22 +367,27 @@ async def generate_chapter_questions(
     if not survivors:
         return report
 
-    verdicts, report.examiner_model = await _call_json(
-        gw, EXAMINER_SYSTEM, _examiner_prompt(survivors), temperature=0.0, max_tokens=4000
-    )
-    answers = {}
-    for a in (verdicts or {}).get("answers") or []:
-        if isinstance(a, dict) and isinstance(a.get("index"), int):
-            answers[a["index"]] = a
+    # Thinking models spend output tokens on reasoning first, so the examiner needs room.
+    answers: dict[int, dict[str, Any]] = {}
+    examiner_note = ""
+    for _attempt in range(2):
+        verdicts, report.examiner_model, examiner_note = await _call_json(
+            gw, EXAMINER_SYSTEM, _examiner_prompt(survivors), temperature=0.0, max_tokens=12000
+        )
+        answers = _parse_examiner_answers(verdicts)
+        if answers:
+            break
     if not answers:
-        report.error = "examiner unavailable: nothing published (no unverified answer keys)"
+        report.error = "examiner unavailable: nothing published (no unverified answer keys)" + (
+            f" [{examiner_note}]" if examiner_note else ""
+        )
         report.rejected.extend(f"unverified: {q.stem[:50]}" for q in survivors)
         return report
 
     verified: list[GeneratedQuestion] = []
     for i, q in enumerate(survivors):
         a = answers.get(i)
-        choice = str((a or {}).get("choice", "")).strip().upper()[:1]
+        choice = _choice_letter((a or {}).get("choice"))
         if a is None or a.get("valid") is False:
             report.rejected.append(f"examiner flagged invalid: {q.stem[:50]}")
         elif choice != OPTION_KEYS[q.correct_index]:
