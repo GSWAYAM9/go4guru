@@ -128,20 +128,48 @@ describe("lesson verification pipeline", () => {
     expect(lesson.segments[4].checkpoint?.correctIndex).toBe(0);
   });
 
-  it("removes the practice question if its answer key is still disputed after repair", async () => {
-    mockGemini(
-      [lessonJson({ emf: 100, correctIndex: 2 }), lessonJson({ emf: 100, correctIndex: 2 })],
+  it("removes the practice question (and its stage-5 formula) if still disputed after two repairs", async () => {
+    const calls = mockGemini(
+      [lessonJson({ emf: 100, correctIndex: 2 }), lessonJson({ emf: 100, correctIndex: 2 }), lessonJson({ emf: 100, correctIndex: 2 })],
       [
+        { checkpointAnswerIndex: 0, errors: [] },
         { checkpointAnswerIndex: 0, errors: [] },
         { checkpointAnswerIndex: 0, errors: [] },
       ]
     );
     const lesson = (await generateRobustLesson(req, "test-key")) as unknown as {
-      segments: { checkpoint?: unknown }[];
+      segments: { checkpoint?: unknown; formulaLatex?: string }[];
       quality: { checkpointDropped: boolean };
     };
+    expect(calls).toEqual(["generate", "verify", "repair", "verify", "repair", "verify"]);
     expect(lesson.quality.checkpointDropped).toBe(true);
     expect(lesson.segments[4].checkpoint).toBeUndefined();
+    expect(lesson.segments[4].formulaLatex).toBeUndefined();
+  });
+
+  it("uses a second repair round when the first one leaves the arithmetic wrong (live rotating-rod case)", async () => {
+    const calls = mockGemini(
+      [lessonJson({ emf: 50, correctIndex: 0 }), lessonJson({ emf: 50, correctIndex: 0 }), lessonJson({ emf: 100, correctIndex: 0 })],
+      [
+        { checkpointAnswerIndex: 0, errors: [] },
+        { checkpointAnswerIndex: 0, errors: [] },
+        { checkpointAnswerIndex: 0, errors: [] },
+      ]
+    );
+    const lesson = (await generateRobustLesson(req, "test-key")) as unknown as { quality: { issuesRemaining: string[] } };
+    expect(calls).toEqual(["generate", "verify", "repair", "verify", "repair", "verify"]);
+    expect(lesson.quality.issuesRemaining).toEqual([]);
+  });
+
+  it("ignores examiner 'errors' whose correction says there is no error", async () => {
+    const calls = mockGemini(
+      [lessonJson({ emf: 100, correctIndex: 0 })],
+      [{ checkpointAnswerIndex: 0, errors: [{ stage: 4, problem: "Let's check the numbers…", correction: "No error in Stage 4." }] }]
+    );
+    const lesson = (await generateRobustLesson(req, "test-key")) as unknown as { quality: { repaired: boolean; issuesFound: string[] } };
+    expect(calls).toEqual(["generate", "verify"]);
+    expect(lesson.quality.repaired).toBe(false);
+    expect(lesson.quality.issuesFound).toEqual([]);
   });
 
   it("skips the examiner for non-rigorous lessons but still fixes arithmetic", async () => {

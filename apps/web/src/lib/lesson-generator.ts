@@ -718,6 +718,8 @@ async function generateValidated(
   return null;
 }
 
+const NOT_AN_ERROR = /^\s*(no (error|errors|issue|issues|change|correction)s?\b|none\b|n\/a\b|not an error|the lesson is correct|this is correct)/i;
+
 interface VerifierVerdict {
   checkpointAnswerIndex: number;
   errors: { stage: number; problem: string; correction: string }[];
@@ -750,6 +752,8 @@ async function verifyLesson(
         checkpointAnswerIndex: Number.isInteger(idx) ? idx : -2,
         errors: (Array.isArray(parsed.errors) ? parsed.errors : [])
           .filter((e) => e && typeof e.problem === "string" && e.problem.trim())
+          // Live tests: the examiner sometimes "reports" an error and then concludes there is none.
+          .filter((e) => !NOT_AN_ERROR.test(String(e.correction ?? "")))
           .slice(0, 8)
           .map((e) => ({ stage: Number(e.stage) || 0, problem: clip(e.problem, 300), correction: clip(e.correction, 300) })),
       };
@@ -790,8 +794,10 @@ function collectIssues(v: ValidatedLesson, verdict: VerifierVerdict | null): { i
  *  2. deterministic arithmetic check of every declared calculation (all lessons)
  *  3. independent examiner pass for rigorous lessons (Class 11–12 / JEE / NEET): re-solves the
  *     checkpoint without the answer key and lists factual/maths errors
- *  4. if anything was found: ONE regeneration with the corrections, then re-check
- *  5. a checkpoint still disputed after repair is removed rather than shown with a wrong key
+ *  4. if anything was found: up to TWO regenerations with the corrections, each re-checked
+ *     (≤ 3 examiner calls); the version with the fewest remaining issues is kept
+ *  5. a checkpoint still disputed after repair is removed (with stage 5's formula) rather than
+ *     shown with a wrong key
  * Returns null only if no lesson could be generated at all.
  */
 export async function generateRobustLesson(
@@ -825,17 +831,25 @@ export async function generateRobustLesson(
   };
 
   let { issues, checkpointDisputed } = await check(lesson);
-  quality.issuesFound = issues;
+  quality.issuesFound = [...issues];
+  // Keep the best version seen (fewest issues; later wins ties because it had more corrections).
+  let best = { lesson, issues, checkpointDisputed };
 
-  if (issues.length > 0 && deadline - Date.now() > reserve + 10000) {
-    note(`found ${issues.length} issue(s); regenerating with corrections`);
-    const repaired = await generateValidated(r, apiKey, buildLessonPrompt(r, issues), deadline - reserve, note);
-    if (repaired) {
-      lesson = repaired;
-      quality.repaired = true;
-      ({ issues, checkpointDisputed } = await check(lesson));
+  // Up to two repair rounds, each re-checked: ≤ 3 examiner calls in total (AGENTS.md: max 2 retries).
+  for (let round = 1; round <= 2 && best.issues.length > 0; round++) {
+    if (deadline - Date.now() <= reserve + 10000) {
+      note(`no time for repair round ${round}`);
+      break;
     }
+    note(`repair round ${round}: ${best.issues.length} issue(s)`);
+    const repaired = await generateValidated(r, apiKey, buildLessonPrompt(r, best.issues), deadline - reserve, note);
+    if (!repaired) break;
+    quality.repaired = true;
+    const result = await check(repaired);
+    for (const i of result.issues) if (!quality.issuesFound.includes(i)) quality.issuesFound.push(i);
+    if (result.issues.length <= best.issues.length) best = { lesson: repaired, ...result };
   }
+  ({ lesson, issues, checkpointDisputed } = best);
 
   if (r.rigorous && !quality.verified && lesson.segments[4].checkpoint) {
     // No examiner could run: an unverified JEE/NEET answer key is too risky to show.
@@ -843,10 +857,12 @@ export async function generateRobustLesson(
     checkpointDisputed = true;
   }
   if (checkpointDisputed && lesson.segments[4].checkpoint) {
-    // Better no practice question than one with a wrong answer key.
+    // Better no practice question than one with a wrong answer key. Stage 5's formula usually
+    // belongs to that question, so it goes too.
     delete lesson.segments[4].checkpoint;
+    lesson.segments[4].formulaLatex = "";
     quality.checkpointDropped = true;
-    issues = issues.filter((i) => !i.startsWith("Stage 5 practice question"));
+    issues = issues.filter((i) => !i.startsWith("Stage 5"));
   }
   quality.issuesRemaining = issues;
   if (issues.length) note(`issues remaining after repair: ${issues.join(" || ")}`.slice(0, 600));
