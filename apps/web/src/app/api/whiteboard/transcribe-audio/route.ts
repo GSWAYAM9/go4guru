@@ -132,14 +132,14 @@ Rules:
 
     for (const model of CANDIDATE_MODELS) {
       try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
         const ctrl = new AbortController();
         const timeout = setTimeout(() => ctrl.abort(), 10000);
 
         const resp = await fetch(url, {
           signal: ctrl.signal,
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
           body: JSON.stringify({
             contents: [
               {

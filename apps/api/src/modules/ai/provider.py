@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import json
 import time
@@ -139,10 +140,9 @@ class GeminiProvider(LLMProvider):
         if not self._api_key:
             raise ProviderCallError(self.name, "GEMINI_API_KEY not configured.")
         model = self.reasoning_model if req.complexity == "reasoning" else self.fast_model
-        url = (
-            f"https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{model}:generateContent?key={self._api_key}"
-        )
+        # The key travels in a header, never in the URL: URLs end up in HTTP client and
+        # platform request logs.
+        headers = {"x-goog-api-key": self._api_key}
         gen_cfg: dict[str, Any] = {
             "temperature": req.temperature,
             "maxOutputTokens": req.max_tokens,
@@ -168,13 +168,7 @@ class GeminiProvider(LLMProvider):
         owns_client = self._client is None
         client = self._client or httpx.AsyncClient(timeout=self._timeout)
         try:
-            resp = await client.post(url, json=body)
-            if resp.status_code >= 400:
-                raise ProviderCallError(
-                    self.name,
-                    f"HTTP {resp.status_code}: {resp.text[:240]}",
-                    status_code=resp.status_code,
-                )
+            resp, model = await self._post_with_retry(client, model, body, headers)
             data = resp.json()
             candidates = data.get("candidates") or []
             parts = candidates[0].get("content", {}).get("parts", []) if candidates else []
@@ -200,6 +194,41 @@ class GeminiProvider(LLMProvider):
         finally:
             if owns_client:
                 await client.aclose()
+
+
+    # Google returns 429/500/503 when a model is overloaded. Retry briefly, then try the lighter
+    # fallback model once (same chain the web lesson generator uses).
+    _RETRYABLE = frozenset({429, 500, 502, 503, 504})
+    _FALLBACK_MODEL = "gemini-flash-lite-latest"
+    # Seconds to wait before retry 1 and retry 2 (tests set these to zero).
+    RETRY_BACKOFF_SECONDS: tuple[float, ...] = (1.5, 6.0)
+
+    async def _post_with_retry(
+        self,
+        client: httpx.AsyncClient,
+        model: str,
+        body: dict[str, Any],
+        headers: dict[str, str],
+    ) -> tuple[httpx.Response, str]:
+        models = [model] + ([self._FALLBACK_MODEL] if model != self._FALLBACK_MODEL else [])
+        last: ProviderCallError | None = None
+        for m in models:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
+            for attempt in range(len(self.RETRY_BACKOFF_SECONDS) + 1):
+                resp = await client.post(url, json=body, headers=headers)
+                if resp.status_code < 400:
+                    return resp, m
+                last = ProviderCallError(
+                    self.name,
+                    f"HTTP {resp.status_code} from {m}: {resp.text[:200]}",
+                    status_code=resp.status_code,
+                )
+                if resp.status_code not in self._RETRYABLE:
+                    raise last
+                if attempt < len(self.RETRY_BACKOFF_SECONDS):
+                    await asyncio.sleep(self.RETRY_BACKOFF_SECONDS[attempt])
+        assert last is not None
+        raise last
 
 
 class OpenAIProvider(LLMProvider):

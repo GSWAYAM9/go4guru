@@ -69,5 +69,6 @@ def configure_logging(*, level: str = "INFO", log_format: str = "json") -> None:
         )
     root_logger.addHandler(handler)
 
-    for noisy in ("uvicorn.access",):
+    # httpx/httpcore log every outbound request URL at INFO; keep them quiet (ADR-013).
+    for noisy in ("uvicorn.access", "httpx", "httpcore"):
         logging.getLogger(noisy).setLevel(logging.WARNING)

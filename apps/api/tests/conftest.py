@@ -52,3 +52,11 @@ async def async_client(api_app) -> AsyncClient:
     transport = ASGITransport(app=api_app)
     async with AsyncClient(transport=transport, base_url="http://testserver") as client:
         yield client
+
+
+@pytest.fixture(autouse=True)
+def _no_gemini_retry_backoff(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Gemini retries back off for seconds in production; tests should not wait."""
+    from src.modules.ai.provider import GeminiProvider
+
+    monkeypatch.setattr(GeminiProvider, "RETRY_BACKOFF_SECONDS", (0.0, 0.0))
