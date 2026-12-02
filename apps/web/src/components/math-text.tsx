@@ -16,8 +16,21 @@ interface Segment {
  * - Explicit LaTeX macros like \frac{a}{b}, \sqrt{x}, \alpha, \pm, \int, \sum, etc.
  * - Common STEM equations with powers like x^2, x² - 2x - 8 = 0, 10^8
  */
+/**
+ * A short string with LaTeX commands but no math delimiters and no prose words (an MCQ option
+ * like "\frac{1}{2} B \omega L^2") is one formula: render it whole, not command by command.
+ */
+export function isBareFormula(input: string): boolean {
+  const t = input.trim();
+  if (t.length === 0 || t.length > 120 || /\$|\\[([]/.test(t)) return false;
+  if (!/\\[a-zA-Z]+/.test(t)) return false;
+  const words = t.replace(/\\[a-zA-Z]+/g, " ").match(/[A-Za-z]{4,}/g) ?? [];
+  return words.length === 0;
+}
+
 function tokenizeMath(input: string): Segment[] {
   if (!input) return [];
+  if (isBareFormula(input)) return [{ kind: "inline", content: input.trim() }];
 
   // Pre-normalize common math syntax if not wrapped
   // 1. Matches $$...$$, \[...\], $...$, \(...\)

@@ -185,6 +185,18 @@ def parse_model_json(raw: str) -> Any:
     return None
 
 
+_LATEX_CMD = re.compile(r"\\[a-zA-Z]+")
+
+
+def _delimit_math(text: str) -> str:
+    """Wrap a delimiter-free formula option ("\\frac{1}{2} B \\omega L^2") in $...$."""
+    t = text.strip()
+    if not t or "$" in t or "\\(" in t or "\\[" in t or not _LATEX_CMD.search(t):
+        return text
+    prose = re.findall(r"[A-Za-z]{4,}", _LATEX_CMD.sub(" ", t))
+    return f"${t}$" if not prose and len(t) <= 120 else text
+
+
 def _parse_examiner_answers(verdicts: dict[str, Any] | None) -> dict[int, dict[str, Any]]:
     out: dict[int, dict[str, Any]] = {}
     raw = (verdicts or {}).get("answers") or (verdicts or {}).get("results") or []
@@ -215,7 +227,7 @@ def _parse_questions(payload: dict[str, Any] | None) -> tuple[list[str], list[Ge
         if not isinstance(raw, dict):
             continue
         try:
-            options = [str(o).strip() for o in raw.get("options") or []]
+            options = [_delimit_math(str(o).strip()) for o in raw.get("options") or []]
             out.append(
                 GeneratedQuestion(
                     topic=str(raw.get("topic") or "").strip(),

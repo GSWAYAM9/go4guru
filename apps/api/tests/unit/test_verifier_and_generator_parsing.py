@@ -132,3 +132,12 @@ def test_model_json_repair_handles_single_backslash_latex() -> None:
     assert parse_model_json('{"s": "$\\\\frac{1}{2}$"}') == {"s": "$\\frac{1}{2}$"}
     assert parse_model_json('[{"index": 0}]') == [{"index": 0}]
     assert parse_model_json("no json") is None
+
+
+def test_formula_options_get_math_delimiters() -> None:
+    from src.modules.question_bank.generator import _delimit_math
+
+    assert _delimit_math("\\frac{1}{2} B \\omega L^2") == "$\\frac{1}{2} B \\omega L^2$"
+    assert _delimit_math("$\\frac{1}{2}$") == "$\\frac{1}{2}$"
+    assert _delimit_math("Dead-beat galvanometer") == "Dead-beat galvanometer"
+    assert _delimit_math("44 V") == "44 V"
