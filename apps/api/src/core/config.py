@@ -86,6 +86,9 @@ class Settings(BaseSettings):
     # Target verified questions per chapter for bulk generation; on-demand fills below this.
     content_target_per_chapter: int = Field(default=10, ge=1, le=100)
     content_student_daily_generations: int = Field(default=3, ge=0, le=50)
+    # Question writer model: a fast non-thinking model (long JSON output). The examiner uses
+    # ai_gemini_reasoning_model, a different model (ADR-014).
+    content_writer_model: str = Field(default="gemini-flash-lite-latest")
     openai_api_key: SecretStr = Field(default=SecretStr(""))
     anthropic_api_key: SecretStr = Field(default=SecretStr(""))
     ai_primary_provider: Literal["gemini", "openai", "anthropic", "auto"] = Field(default="auto")
@@ -155,7 +158,9 @@ class Settings(BaseSettings):
             if h
         ]
         default("trusted_hosts", hosts or ["localhost"])
-        web = [o.strip() for o in os.getenv("WEB_APP_ORIGINS", "https://go4guru.vercel.app").split(",")]
+        web = [
+            o.strip() for o in os.getenv("WEB_APP_ORIGINS", "https://go4guru.vercel.app").split(",")
+        ]
         default("cors_allowed_origins", [o for o in web if o])
         return data
 

@@ -72,3 +72,30 @@ async def test_non_retryable_error_fails_fast() -> None:
         await provider.generate(REQ)
     assert len(seen) == 1 and err.value.status_code == 400
     assert KEY not in str(err.value)
+
+
+async def test_model_override_and_truncation_note() -> None:
+    def handler(r: httpx.Request, n: int) -> httpx.Response:
+        body = {
+            "candidates": [
+                {
+                    "finishReason": "MAX_TOKENS",
+                    "content": {
+                        "parts": [{"text": "thinking...", "thought": True}, {"text": '{"a": '}]
+                    },
+                }
+            ]
+        }
+        return httpx.Response(200, json=body)
+
+    provider, seen = _provider(handler)
+    req = ProviderInvocationRequest(
+        system_instruction="s",
+        user_prompt="u",
+        response_json_schema={"type": "object"},
+        model_override="gemini-flash-lite-latest",
+    )
+    res = await provider.generate(req)
+    assert str(seen[0].url).endswith("gemini-flash-lite-latest:generateContent")
+    assert res.raw_text == '{"a": '  # thought parts are not part of the answer
+    assert res.parsed_json is None and res.error_note == "finish=MAX_TOKENS"

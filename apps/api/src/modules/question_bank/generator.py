@@ -315,6 +315,7 @@ async def _call_json(
     temperature: float,
     max_tokens: int,
     complexity: Literal["light", "reasoning"] = "light",
+    model: str | None = None,
 ) -> tuple[dict[str, Any] | None, str | None, str]:
     """Returns (parsed JSON object, model id, diagnostic note when nothing usable came back)."""
     res, errors = await gateway.invoke_or_fallback(
@@ -322,6 +323,7 @@ async def _call_json(
             system_instruction=system,
             user_prompt=prompt,
             complexity=complexity,
+            model_override=model,
             response_json_schema={"type": "object"},
             max_tokens=max_tokens,
             temperature=temperature,
@@ -339,7 +341,11 @@ async def _call_json(
     if isinstance(parsed, list):
         parsed = {"answers": parsed}
     if not isinstance(parsed, dict):
-        note = f"unparsable reply ({len(res.raw_text)} chars, {res.tokens_out} tokens)"
+        note = (
+            f"unparsable reply ({len(res.raw_text)} chars, {res.tokens_out} tokens"
+            + (f", {res.error_note}" if res.error_note else "")
+            + ")"
+        )
         return None, res.model_id, note
     return parsed, res.model_id, ""
 
@@ -396,6 +402,7 @@ async def generate_chapter_questions(
         _writer_prompt(ctx, count, existing_stems),
         temperature=0.5,
         max_tokens=16000,
+        model=settings.content_writer_model,
     )
     topics, drafts = _parse_questions(payload)
     report.written = len(drafts)

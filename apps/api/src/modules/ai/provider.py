@@ -28,6 +28,8 @@ class ProviderInvocationRequest:
     max_tokens: int = 1200
     temperature: float = 0.2
     inline_media: tuple[tuple[str, bytes], ...] = ()
+    # Ask a provider for a specific model (still falls back on 404/overload).
+    model_override: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -139,7 +141,9 @@ class GeminiProvider(LLMProvider):
     async def generate(self, req: ProviderInvocationRequest) -> ProviderInvocationResult:
         if not self._api_key:
             raise ProviderCallError(self.name, "GEMINI_API_KEY not configured.")
-        model = self.reasoning_model if req.complexity == "reasoning" else self.fast_model
+        model = req.model_override or (
+            self.reasoning_model if req.complexity == "reasoning" else self.fast_model
+        )
         # The key travels in a header, never in the URL: URLs end up in HTTP client and
         # platform request logs.
         headers = {"x-goog-api-key": self._api_key}
@@ -172,7 +176,8 @@ class GeminiProvider(LLMProvider):
             data = resp.json()
             candidates = data.get("candidates") or []
             parts = candidates[0].get("content", {}).get("parts", []) if candidates else []
-            text_out = "".join(str(p.get("text", "")) for p in parts)
+            text_out = "".join(str(p.get("text", "")) for p in parts if not p.get("thought"))
+            finish = str(candidates[0].get("finishReason") or "") if candidates else "NO_CANDIDATES"
             usage = data.get("usageMetadata", {})
             tin = int(usage.get("promptTokenCount") or max(1, len(req.user_prompt.split())))
             tout = int(usage.get("candidatesTokenCount") or max(1, len(text_out.split())))
@@ -186,6 +191,8 @@ class GeminiProvider(LLMProvider):
                 tokens_out=tout,
                 latency_ms=latency,
                 is_fallback=False,
+                # e.g. MAX_TOKENS when thinking used up the output budget and the reply is cut.
+                error_note=None if finish in ("", "STOP") else f"finish={finish}",
             )
         except ProviderCallError:
             raise
@@ -194,7 +201,6 @@ class GeminiProvider(LLMProvider):
         finally:
             if owns_client:
                 await client.aclose()
-
 
     # Google returns 429/500/503 when a model is overloaded. Retry briefly, then try the lighter
     # fallback model once (same chain the web lesson generator uses).
