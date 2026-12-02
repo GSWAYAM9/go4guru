@@ -18,7 +18,7 @@ async def test_liveness_endpoints_return_200_and_security_headers(
         assert response.status_code == 200
         body = response.json()
         assert body["status"] == "ok"
-        assert body["phase"] == "phase_5_adaptive_learning_and_revision"
+        assert body["phase"] == "phase_11_production_readiness"
         assert response.headers["X-Request-ID"] == "trace-live-1"
         assert response.headers["X-Content-Type-Options"] == "nosniff"
         assert response.headers["X-Frame-Options"] == "DENY"

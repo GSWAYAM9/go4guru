@@ -1,0 +1,94 @@
+"""Regression tests for maths parsing used by homework checking and question generation."""
+
+from __future__ import annotations
+
+import pytest
+from src.modules.ai.verifier import verify_math_expression
+from src.modules.homework.evaluator import _extract_primary_math_equation
+from src.modules.question_bank.generator import (
+    GeneratedQuestion,
+    numeric_problem,
+    option_number,
+    structural_problem,
+)
+
+
+@pytest.mark.parametrize(
+    ("expr", "expected"),
+    [
+        ("2x = 14", "x = [7]"),
+        ("2x + 4 = 10", "x = [3]"),
+        ("3(x+1) = 12", "x = [3]"),
+        ("(x+1)(x-1) = 0", "x = [-1, 1]"),
+        ("9e9*2e-6*3e-6/0.3^2", "0.600000000000000"),  # scientific notation is not Euler's e
+        ("1.6e+3*2", "3200.00000000000"),
+    ],
+)
+def test_verifier_parses_implicit_products_and_scientific_notation(
+    expr: str, expected: str
+) -> None:
+    r = verify_math_expression(expr)
+    assert r.verified and r.computed_value == expected
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Solve x + 5 = 0", "x + 5 = 0"),
+        ("Find x if 2x + 3 = 11", "2x + 3 = 11"),
+        ("sin(x) = 0", "sin(x) = 0"),
+        ("x = 5", "x = 5"),
+    ],
+)
+def test_homework_equation_extraction_drops_instruction_words(text: str, expected: str) -> None:
+    assert _extract_primary_math_equation(text) == expected
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        ("14 m/s", 14.0),
+        ("3.2 \u00d7 10^-19 J", 3.2e-19),
+        ("1.6e-19 C", 1.6e-19),
+        ("\u22122.5 N", -2.5),
+        ("1,200 J", 1200.0),
+        ("Velocity", None),
+    ],
+)
+def test_option_number(text: str, value: float | None) -> None:
+    got = option_number(text)
+    assert (got is None and value is None) or (
+        got is not None and value is not None and abs(got - value) <= 1e-12 * max(1, abs(value))
+    )
+
+
+def _q(options: list[str], key: int, expr: str | None) -> GeneratedQuestion:
+    return GeneratedQuestion(
+        topic="t",
+        stem="A sufficiently long question stem?",
+        options=options,
+        correct_index=key,
+        difficulty="medium",
+        explanation="An explanation that is long enough.",
+        steps=[],
+        hint="",
+        common_mistake="",
+        answer_expression=expr,
+    )
+
+
+def test_numeric_check_accepts_correct_key_and_rejects_wrong_or_ambiguous() -> None:
+    assert (
+        numeric_problem(_q(["0.6 N", "0.2 N", "6 N", "0.06 N"], 0, "9e9*2e-6*3e-6/0.3^2")) is None
+    )
+    assert "!=" in (numeric_problem(_q(["9 m", "18 m", "6 m", "3 m"], 1, "0.5*2*3^2")) or "")
+    assert "distractor" in (numeric_problem(_q(["9 m", "9.0 m", "6 m", "3 m"], 0, "9")) or "")
+    assert numeric_problem(_q(["a", "b", "c", "d"], 0, None)) is None  # conceptual
+
+
+def test_structural_checks() -> None:
+    assert structural_problem(_q(["a", "b", "c", "All of the above"], 3, None))
+    assert structural_problem(_q(["a", "a", "c", "d"], 0, None)) == "duplicate options"
+    assert structural_problem(_q(["a", "b", "c"], 0, None))
+    assert structural_problem(_q(["a", "b", "c", "d"], 4, None)) == "invalid correct_index"
+    assert structural_problem(_q(["a", "b", "c", "d"], 2, None)) is None

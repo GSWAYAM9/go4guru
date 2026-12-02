@@ -97,11 +97,12 @@ class _StubGateway:
                 ProviderInvocationResult(
                     provider="gemini",
                     model_id="gemini-2.5-flash",
-                    text="{}",
+                    raw_text="{}",
                     parsed_json=self.vision_payload,
                     tokens_in=100,
                     tokens_out=60,
                     latency_ms=42,
+                    is_fallback=False,
                 ),
                 [],
             )
@@ -110,11 +111,12 @@ class _StubGateway:
                 ProviderInvocationResult(
                     provider="gemini",
                     model_id="gemini-2.5-pro",
-                    text="{}",
+                    raw_text="{}",
                     parsed_json=self.llm_payload,
                     tokens_in=200,
                     tokens_out=150,
                     latency_ms=55,
+                    is_fallback=False,
                 ),
                 [],
             )

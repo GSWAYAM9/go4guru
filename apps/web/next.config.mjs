@@ -22,6 +22,16 @@ export default function nextConfig(phase) {
       }
       return config;
     },
+    // ADR-013: the FastAPI backend is a separate Vercel project. API_ORIGIN (server-side env var,
+    // e.g. https://go4guru-api.vercel.app) makes the browser's same-origin /api/v1/* calls reach it.
+    // Next.js's own /api/* routes (auth, whiteboard, ...) are matched first and are unaffected.
+    async rewrites() {
+      const apiOrigin = process.env.API_ORIGIN?.trim().replace(/\/+$/, "");
+      if (!apiOrigin) return [];
+      return [
+        { source: "/api/v1/:path*", destination: `${apiOrigin}/api/v1/:path*` },
+      ];
+    },
     async headers() {
       return [
         {

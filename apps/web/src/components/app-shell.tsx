@@ -4,6 +4,7 @@ import { StatusBadge } from "@go4guru/ui";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { fetchMeProfile } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-context";
 import { useLanguage } from "@/lib/language-context";
 
@@ -48,7 +49,26 @@ function Chevron({ open }: { open: boolean }) {
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, mfaRequired, clearSession } = useAuth();
+  const { user, token, mfaRequired, clearSession } = useAuth();
+  // Roles the API actually grants this session (ADR-013). A Google/Better Auth account marked
+  // platform_admin is a student in the API until it signs in with TOTP MFA, so workspace menus
+  // follow these effective roles rather than offering pages that would answer 403.
+  const [apiRoles, setApiRoles] = useState<string[] | null>(null);
+  useEffect(() => {
+    let active = true;
+    setApiRoles(null);
+    if (!token) return;
+    fetchMeProfile(token)
+      .then((me) => {
+        if (active) setApiRoles(me.roles);
+      })
+      .catch(() => {
+        if (active) setApiRoles([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, [token]);
   const { preferences, capabilities, isRtl, t } = useLanguage();
 
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -89,20 +109,24 @@ export function AppShell({ children }: { children: ReactNode }) {
     : preferences.ui_language.toUpperCase();
 
   const roles = user?.roles ?? [];
-  const isPrivileged = roles.some((r) => PRIVILEGED_ROLES.has(r));
-  const isTeacher = roles.some((r) =>
+  const workspaceRoles = apiRoles ?? [];
+  const isPrivileged = workspaceRoles.some((r) => PRIVILEGED_ROLES.has(r));
+  const isTeacher = workspaceRoles.some((r) =>
     ["teacher", "school_admin", "platform_admin"].includes(r)
   );
-  const isMentor = roles.some((r) =>
+  const isMentor = workspaceRoles.some((r) =>
     ["mentor", "school_admin", "platform_admin"].includes(r)
   );
-  const isParent = roles.some((r) => ["parent", "platform_admin"].includes(r));
-  const isOrgAdmin = roles.some((r) =>
+  const isParent = workspaceRoles.some((r) => ["parent", "platform_admin"].includes(r));
+  const isOrgAdmin = workspaceRoles.some((r) =>
     ["school_admin", "platform_admin"].includes(r)
   );
   const isParentOnly = roles.length === 1 && roles[0] === "parent";
   const isStudent = roles.includes("student");
-  const isLearner = Boolean(user) && !isParentOnly && (isStudent || isPrivileged);
+  const isLearner =
+    Boolean(user) &&
+    !isParentOnly &&
+    (isStudent || isPrivileged || roles.some((r) => PRIVILEGED_ROLES.has(r)));
 
   // ── Information architecture ────────────────────────────────────────────
   const learnGroup: NavGroup = {
@@ -146,6 +170,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     ...(isParent && !isParentOnly ? [{ href: "/parent", label: t("nav.parent", "Parent Portal"), description: t("nav.desc.parent", "Your child's progress summary") }] : []),
     ...(isOrgAdmin ? [{ href: "/institution", label: t("nav.institution", "Institution"), description: t("nav.desc.institution", "Manage school, staff and students") }] : []),
     ...(isPrivileged ? [{ href: "/admin", label: t("nav.admin", "Admin Studio"), description: t("nav.desc.admin", "Content and platform administration") }] : []),
+    ...(isPrivileged ? [{ href: "/content-studio", label: t("nav.contentStudio", "Content Studio"), description: t("nav.desc.contentStudio", "Generate verified practice questions") }] : []),
   ];
 
   const entries: NavEntry[] = [];

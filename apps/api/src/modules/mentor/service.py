@@ -272,9 +272,9 @@ async def get_student_review_for_mentor(
         recommendations.append(
             f"Prioritize targeted remediation on {len(weak_rows)} low-mastery concept(s) below 60%."
         )
-    if revision.due_flashcards_count > 0:
+    if revision.due_flashcards > 0:
         recommendations.append(
-            f"Clear {revision.due_flashcards_count} overdue spaced-repetition flashcard(s) this week."
+            f"Clear {revision.due_flashcards} overdue spaced-repetition flashcard(s) this week."
         )
     if progress.total_attempts > 0 and accuracy < 65.0:
         recommendations.append(
@@ -324,10 +324,10 @@ async def get_student_review_for_mentor(
             )
             for w in weak_rows[:10]
         ],
-        due_flashcards_count=revision.due_flashcards_count,
-        active_study_plans_count=revision.active_study_plans_count,
-        completed_plan_items_count=revision.completed_plan_items_count,
-        homework_evaluated_count=homework.evaluated_submissions,
+        due_flashcards_count=revision.due_flashcards,
+        active_study_plans_count=revision.active_study_plans,
+        completed_plan_items_count=revision.completed_plan_items,
+        homework_evaluated_count=homework.completed_submissions,
         recommended_interventions=recommendations,
         goals=[_to_goal(g) for g in goals],
         sessions=[_to_session(s) for s in sessions],

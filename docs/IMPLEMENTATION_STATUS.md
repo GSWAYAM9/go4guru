@@ -1,7 +1,11 @@
 # Implementation Status (`docs/IMPLEMENTATION_STATUS.md`)
 
-**Last Updated:** 2026-11-26  
+**Last Updated:** 2026-12-02  
 **Current Phase:** `Phase 11 (Production Readiness & Release Hardening)` (**AUDITED & PARTIALLY HARDENED — NOT READY FOR PRODUCTION**; full 34-domain audit report published in [docs/PHASE_11_PRODUCTION_READINESS_REPORT.md](PHASE_11_PRODUCTION_READINESS_REPORT.md), 8 in-scope security/hardening fixes applied & verified, and 6 Critical infrastructure/database/legal/scale blockers honestly documented as Open)
+
+> **2026-12-02 — Backend hosting & real-database verification (ADR-013):** `apps/api` is prepared for deployment as a second Vercel project with a Better Auth session bridge. All PostgreSQL integration suites ran for the first time against a real PostgreSQL (16, local) and now pass: phases 1–10 plus the new bridge test (12/12 files); unit/API suite 91 passed, 13 skipped. Fixed in the process: Alembic version-column length, `exam_practice` quiz type (migration `0012`), parent/mentor contract field names, homework maths equation extraction and implicit multiplication (`2x`), unverifiable final answers no longer marked correct, and broken integration fixtures. Remaining: curriculum and question content is not yet seeded; homework file storage is ephemeral on Vercel.
+
+> **2026-12-02 — Content and end-to-end verification (ADR-014):** Published NCERT curriculum skeleton (Class 11–12 PCMB, 106 chapters) and 277 exam-syllabus mappings are seeded on deploy; verified AI question generation (Content Studio + on-demand per chapter) and a Practice chapter picker were added. Exam mocks now respect the track syllabus and section subjects. Full stack verified locally (Next.js + FastAPI + PostgreSQL + Better Auth email sign-up): every learner page loaded with zero failing API calls, and practice grading, notes, flashcards, study plans, mastery recompute, quiz creation, JEE/NEET timed mocks, tutor (deterministic fallback without keys), classroom lesson, homework evaluation and teacher class creation all worked. Tests after final edit: API unit/API 109 passed, 14 skipped; PostgreSQL integration 13/13 files; web 79 passed. Open: Class 6–10 chapter seed, homework object storage, exam-syllabus audit.
 
 ---
 

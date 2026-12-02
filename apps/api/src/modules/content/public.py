@@ -84,11 +84,50 @@ async def get_source_by_name(db: AsyncSession, name: str) -> tuple[UUID, UUID] |
     return src.id, lic.id
 
 
+AI_GENERATED_SOURCE_NAME = "Go4Guru AI-generated practice questions"
+
+
+async def ensure_ai_generated_source(db: AsyncSession) -> tuple[UUID, UUID]:
+    """Find or create the platform-owned source + license for AI-authored questions (ADR-014).
+
+    Original questions written by the platform's own AI pipeline (no third-party text), so the
+    platform holds the rights. Not a PYQ source: questions under it are never labelled PYQ.
+    """
+    existing = await get_source_by_name(db, AI_GENERATED_SOURCE_NAME)
+    if existing is not None:
+        return existing
+    src = await db.scalar(
+        select(ContentSource).where(ContentSource.name == AI_GENERATED_SOURCE_NAME)
+    )
+    if src is None:
+        src = ContentSource(
+            name=AI_GENERATED_SOURCE_NAME, owner_name="Go4Guru", source_category="ai_generated"
+        )
+        db.add(src)
+        await db.flush()
+    lic = ContentLicense(
+        source_id=src.id,
+        license_name="Platform-owned original content (AI-generated, verified)",
+        commercial_use_allowed=True,
+        distribution_allowed=True,
+        hosting_allowed=True,
+        embedding_allowed=True,
+        attribution_required=False,
+        legal_review_status="approved",
+        reviewed_at=datetime.now(UTC),
+    )
+    db.add(lic)
+    await db.flush()
+    return src.id, lic.id
+
+
 __all__ = [
+    "AI_GENERATED_SOURCE_NAME",
     "MODULE_NAME",
     "MODULE_PHASE",
     "MODULE_STATUS",
     "assert_license_usable",
+    "ensure_ai_generated_source",
     "get_source_by_name",
     "rights_router",
 ]

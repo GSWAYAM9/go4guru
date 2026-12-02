@@ -20,6 +20,8 @@ depends_on: str | Sequence[str] | None = None
 
 
 def upgrade() -> None:
+    # Later revision ids exceed Alembic's default varchar(32) version column.
+    op.execute("ALTER TABLE alembic_version ALTER COLUMN version_num TYPE varchar(128)")
     op.create_table(
         "audit_logs",
         sa.Column(

@@ -52,6 +52,10 @@ from src.modules.learning.public import dashboard_router, learning_router
 from src.modules.mentor.public import mentor_router
 from src.modules.notifications.public import notifications_router
 from src.modules.organization.public import organization_router
+
+# Imported directly (not via public.py): the generator depends on the AI module, and exporting it
+# from question_bank.public would create an import cycle ai -> assessment -> question_bank -> ai.
+from src.modules.question_bank.generation_router import content_studio_router
 from src.modules.question_bank.public import imports_router, questions_router
 from src.modules.revision.public import revision_router
 from src.modules.teacher.public import teacher_router
@@ -143,6 +147,7 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
     application.include_router(curriculum_router)
     application.include_router(questions_router)
     application.include_router(imports_router)
+    application.include_router(content_studio_router)
     application.include_router(practice_router)
     application.include_router(quizzes_router)
     application.include_router(assessments_router)

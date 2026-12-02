@@ -12,6 +12,10 @@ from fastapi import Depends, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from src.core.better_auth_bridge import (
+    looks_like_better_auth_token,
+    resolve_better_auth_identity,
+)
 from src.core.config import Settings, get_settings
 from src.core.errors import AppError
 from src.core.logging import request_id_ctx_var
@@ -104,8 +108,36 @@ async def get_current_user(
             code="UNAUTHENTICATED",
             message="Authentication credentials are required.",
         )
+    return await _resolve_user(request, credentials.credentials)
+
+
+async def _resolve_user(request: Request, token: str) -> AuthenticatedUser:
+    """Verify an API JWT, or a Better Auth session token from the web app (ADR-013)."""
     settings: Settings = getattr(request.app.state, "settings", get_settings())
-    return _extract_user_from_token(credentials.credentials, settings)
+    if looks_like_better_auth_token(token):
+        db_manager = getattr(request.app.state, "db", None)
+        ident = (
+            await resolve_better_auth_identity(db_manager.session_factory, token)
+            if db_manager is not None
+            else None
+        )
+        if ident is None:
+            raise AppError(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                code="INVALID_TOKEN",
+                message="Invalid or expired access token.",
+            )
+        return AuthenticatedUser(
+            id=ident["user_id"],
+            email=ident["email"],
+            roles=tuple(ident["roles"]),
+            permissions=frozenset(ident["perms"]),
+            tenant_id=ident["tenant_id"],
+            session_id=ident["session_id"],
+            mfa_verified=False,
+            is_minor=ident["is_minor"],
+        )
+    return _extract_user_from_token(token, settings)
 
 
 async def get_optional_user(
@@ -115,8 +147,7 @@ async def get_optional_user(
     """Resolve authenticated caller if Bearer header is present, else None."""
     if credentials is None or not credentials.credentials:
         return None
-    settings: Settings = getattr(request.app.state, "settings", get_settings())
-    return _extract_user_from_token(credentials.credentials, settings)
+    return await _resolve_user(request, credentials.credentials)
 
 
 def require_permissions(

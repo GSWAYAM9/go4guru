@@ -1,0 +1,1025 @@
+{
+ "_about": "Chapter list of the rationalised NCERT textbooks (2023-24 onward, unchanged for 2026-27). Exam-track mappings are derived from subject coverage and are NOT yet audited against the official NTA/CBSE syllabus documents (audit_verified=false). Chapter titles only; no NCERT text is copied.",
+ "board": {
+  "code": "CBSE",
+  "name": "Central Board of Secondary Education (NCERT textbooks)",
+  "country": "IN"
+ },
+ "academic_session": {
+  "code": "2026-27",
+  "starts_on": "2026-04-01",
+  "ends_on": "2027-03-31"
+ },
+ "curriculum_version": {
+  "version_tag": "ncert-rationalised-2026"
+ },
+ "subjects": [
+  {
+   "code": "PHY",
+   "name": "Physics",
+   "discipline": "science"
+  },
+  {
+   "code": "CHE",
+   "name": "Chemistry",
+   "discipline": "science"
+  },
+  {
+   "code": "MAT",
+   "name": "Mathematics",
+   "discipline": "mathematics"
+  },
+  {
+   "code": "BIO",
+   "name": "Biology",
+   "discipline": "science"
+  }
+ ],
+ "books": [
+  {
+   "subject_code": "PHY",
+   "grade": 11,
+   "title": "NCERT Physics Class 11",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "PHY11-01",
+     "title": "Units and Measurements",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET"
+     ]
+    },
+    {
+     "code": "PHY11-02",
+     "title": "Motion in a Straight Line",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET"
+     ]
+    },
+    {
+     "code": "PHY11-03",
+     "title": "Motion in a Plane",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET"
+     ]
+    },
+    {
+     "code": "PHY11-04",
+     "title": "Laws of Motion",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET"
+     ]
+    },
+    {
+     "code": "PHY11-05",
+     "title": "Work, Energy and Power",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET"
+     ]
+    },
+    {
+     "code": "PHY11-06",
+     "title": "System of Particles and Rotational Motion",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET"
+     ]
+    },
+    {
+     "code": "PHY11-07",
+     "title": "Gravitation",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET"
+     ]
+    },
+    {
+     "code": "PHY11-08",
+     "title": "Mechanical Properties of Solids",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET"
+     ]
+    },
+    {
+     "code": "PHY11-09",
+     "title": "Mechanical Properties of Fluids",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET"
+     ]
+    },
+    {
+     "code": "PHY11-10",
+     "title": "Thermal Properties of Matter",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET"
+     ]
+    },
+    {
+     "code": "PHY11-11",
+     "title": "Thermodynamics",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET"
+     ]
+    },
+    {
+     "code": "PHY11-12",
+     "title": "Kinetic Theory",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET"
+     ]
+    },
+    {
+     "code": "PHY11-13",
+     "title": "Oscillations",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET"
+     ]
+    },
+    {
+     "code": "PHY11-14",
+     "title": "Waves",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET"
+     ]
+    }
+   ]
+  },
+  {
+   "subject_code": "PHY",
+   "grade": 12,
+   "title": "NCERT Physics Class 12",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "PHY12-01",
+     "title": "Electric Charges and Fields",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "PHY12-02",
+     "title": "Electrostatic Potential and Capacitance",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "PHY12-03",
+     "title": "Current Electricity",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "PHY12-04",
+     "title": "Moving Charges and Magnetism",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "PHY12-05",
+     "title": "Magnetism and Matter",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "PHY12-06",
+     "title": "Electromagnetic Induction",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "PHY12-07",
+     "title": "Alternating Current",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "PHY12-08",
+     "title": "Electromagnetic Waves",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "PHY12-09",
+     "title": "Ray Optics and Optical Instruments",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "PHY12-10",
+     "title": "Wave Optics",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "PHY12-11",
+     "title": "Dual Nature of Radiation and Matter",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "PHY12-12",
+     "title": "Atoms",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "PHY12-13",
+     "title": "Nuclei",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "PHY12-14",
+     "title": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    }
+   ]
+  },
+  {
+   "subject_code": "CHE",
+   "grade": 11,
+   "title": "NCERT Chemistry Class 11",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "CHE11-01",
+     "title": "Some Basic Concepts of Chemistry",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET"
+     ]
+    },
+    {
+     "code": "CHE11-02",
+     "title": "Structure of Atom",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET"
+     ]
+    },
+    {
+     "code": "CHE11-03",
+     "title": "Classification of Elements and Periodicity in Properties",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET"
+     ]
+    },
+    {
+     "code": "CHE11-04",
+     "title": "Chemical Bonding and Molecular Structure",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET"
+     ]
+    },
+    {
+     "code": "CHE11-05",
+     "title": "Thermodynamics",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET"
+     ]
+    },
+    {
+     "code": "CHE11-06",
+     "title": "Equilibrium",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET"
+     ]
+    },
+    {
+     "code": "CHE11-07",
+     "title": "Redox Reactions",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET"
+     ]
+    },
+    {
+     "code": "CHE11-08",
+     "title": "Organic Chemistry: Some Basic Principles and Techniques",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET"
+     ]
+    },
+    {
+     "code": "CHE11-09",
+     "title": "Hydrocarbons",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET"
+     ]
+    }
+   ]
+  },
+  {
+   "subject_code": "CHE",
+   "grade": 12,
+   "title": "NCERT Chemistry Class 12",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "CHE12-01",
+     "title": "Solutions",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "CHE12-02",
+     "title": "Electrochemistry",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "CHE12-03",
+     "title": "Chemical Kinetics",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "CHE12-04",
+     "title": "The d- and f-Block Elements",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "CHE12-05",
+     "title": "Coordination Compounds",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "CHE12-06",
+     "title": "Haloalkanes and Haloarenes",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "CHE12-07",
+     "title": "Alcohols, Phenols and Ethers",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "CHE12-08",
+     "title": "Aldehydes, Ketones and Carboxylic Acids",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "CHE12-09",
+     "title": "Amines",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "CHE12-10",
+     "title": "Biomolecules",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    }
+   ]
+  },
+  {
+   "subject_code": "MAT",
+   "grade": 11,
+   "title": "NCERT Mathematics Class 11",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "MAT11-01",
+     "title": "Sets",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED"
+     ]
+    },
+    {
+     "code": "MAT11-02",
+     "title": "Relations and Functions",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED"
+     ]
+    },
+    {
+     "code": "MAT11-03",
+     "title": "Trigonometric Functions",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED"
+     ]
+    },
+    {
+     "code": "MAT11-04",
+     "title": "Complex Numbers and Quadratic Equations",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED"
+     ]
+    },
+    {
+     "code": "MAT11-05",
+     "title": "Linear Inequalities",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED"
+     ]
+    },
+    {
+     "code": "MAT11-06",
+     "title": "Permutations and Combinations",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED"
+     ]
+    },
+    {
+     "code": "MAT11-07",
+     "title": "Binomial Theorem",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED"
+     ]
+    },
+    {
+     "code": "MAT11-08",
+     "title": "Sequences and Series",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED"
+     ]
+    },
+    {
+     "code": "MAT11-09",
+     "title": "Straight Lines",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED"
+     ]
+    },
+    {
+     "code": "MAT11-10",
+     "title": "Conic Sections",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED"
+     ]
+    },
+    {
+     "code": "MAT11-11",
+     "title": "Introduction to Three Dimensional Geometry",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED"
+     ]
+    },
+    {
+     "code": "MAT11-12",
+     "title": "Limits and Derivatives",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED"
+     ]
+    },
+    {
+     "code": "MAT11-13",
+     "title": "Statistics",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED"
+     ]
+    },
+    {
+     "code": "MAT11-14",
+     "title": "Probability",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED"
+     ]
+    }
+   ]
+  },
+  {
+   "subject_code": "MAT",
+   "grade": 12,
+   "title": "NCERT Mathematics Class 12",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "MAT12-01",
+     "title": "Relations and Functions",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "MAT12-02",
+     "title": "Inverse Trigonometric Functions",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "MAT12-03",
+     "title": "Matrices",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "MAT12-04",
+     "title": "Determinants",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "MAT12-05",
+     "title": "Continuity and Differentiability",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "MAT12-06",
+     "title": "Application of Derivatives",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "MAT12-07",
+     "title": "Integrals",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "MAT12-08",
+     "title": "Application of Integrals",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "MAT12-09",
+     "title": "Differential Equations",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "MAT12-10",
+     "title": "Vector Algebra",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "MAT12-11",
+     "title": "Three Dimensional Geometry",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "MAT12-12",
+     "title": "Linear Programming",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "MAT12-13",
+     "title": "Probability",
+     "exam_tracks": [
+      "JEE_MAIN",
+      "JEE_ADVANCED",
+      "CBSE_BOARD"
+     ]
+    }
+   ]
+  },
+  {
+   "subject_code": "BIO",
+   "grade": 11,
+   "title": "NCERT Biology Class 11",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "BIO11-01",
+     "title": "The Living World",
+     "exam_tracks": [
+      "NEET"
+     ]
+    },
+    {
+     "code": "BIO11-02",
+     "title": "Biological Classification",
+     "exam_tracks": [
+      "NEET"
+     ]
+    },
+    {
+     "code": "BIO11-03",
+     "title": "Plant Kingdom",
+     "exam_tracks": [
+      "NEET"
+     ]
+    },
+    {
+     "code": "BIO11-04",
+     "title": "Animal Kingdom",
+     "exam_tracks": [
+      "NEET"
+     ]
+    },
+    {
+     "code": "BIO11-05",
+     "title": "Morphology of Flowering Plants",
+     "exam_tracks": [
+      "NEET"
+     ]
+    },
+    {
+     "code": "BIO11-06",
+     "title": "Anatomy of Flowering Plants",
+     "exam_tracks": [
+      "NEET"
+     ]
+    },
+    {
+     "code": "BIO11-07",
+     "title": "Structural Organisation in Animals",
+     "exam_tracks": [
+      "NEET"
+     ]
+    },
+    {
+     "code": "BIO11-08",
+     "title": "Cell: The Unit of Life",
+     "exam_tracks": [
+      "NEET"
+     ]
+    },
+    {
+     "code": "BIO11-09",
+     "title": "Biomolecules",
+     "exam_tracks": [
+      "NEET"
+     ]
+    },
+    {
+     "code": "BIO11-10",
+     "title": "Cell Cycle and Cell Division",
+     "exam_tracks": [
+      "NEET"
+     ]
+    },
+    {
+     "code": "BIO11-11",
+     "title": "Photosynthesis in Higher Plants",
+     "exam_tracks": [
+      "NEET"
+     ]
+    },
+    {
+     "code": "BIO11-12",
+     "title": "Respiration in Plants",
+     "exam_tracks": [
+      "NEET"
+     ]
+    },
+    {
+     "code": "BIO11-13",
+     "title": "Plant Growth and Development",
+     "exam_tracks": [
+      "NEET"
+     ]
+    },
+    {
+     "code": "BIO11-14",
+     "title": "Breathing and Exchange of Gases",
+     "exam_tracks": [
+      "NEET"
+     ]
+    },
+    {
+     "code": "BIO11-15",
+     "title": "Body Fluids and Circulation",
+     "exam_tracks": [
+      "NEET"
+     ]
+    },
+    {
+     "code": "BIO11-16",
+     "title": "Excretory Products and their Elimination",
+     "exam_tracks": [
+      "NEET"
+     ]
+    },
+    {
+     "code": "BIO11-17",
+     "title": "Locomotion and Movement",
+     "exam_tracks": [
+      "NEET"
+     ]
+    },
+    {
+     "code": "BIO11-18",
+     "title": "Neural Control and Coordination",
+     "exam_tracks": [
+      "NEET"
+     ]
+    },
+    {
+     "code": "BIO11-19",
+     "title": "Chemical Coordination and Integration",
+     "exam_tracks": [
+      "NEET"
+     ]
+    }
+   ]
+  },
+  {
+   "subject_code": "BIO",
+   "grade": 12,
+   "title": "NCERT Biology Class 12",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "BIO12-01",
+     "title": "Sexual Reproduction in Flowering Plants",
+     "exam_tracks": [
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "BIO12-02",
+     "title": "Human Reproduction",
+     "exam_tracks": [
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "BIO12-03",
+     "title": "Reproductive Health",
+     "exam_tracks": [
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "BIO12-04",
+     "title": "Principles of Inheritance and Variation",
+     "exam_tracks": [
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "BIO12-05",
+     "title": "Molecular Basis of Inheritance",
+     "exam_tracks": [
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "BIO12-06",
+     "title": "Evolution",
+     "exam_tracks": [
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "BIO12-07",
+     "title": "Human Health and Disease",
+     "exam_tracks": [
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "BIO12-08",
+     "title": "Microbes in Human Welfare",
+     "exam_tracks": [
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "BIO12-09",
+     "title": "Biotechnology: Principles and Processes",
+     "exam_tracks": [
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "BIO12-10",
+     "title": "Biotechnology and its Applications",
+     "exam_tracks": [
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "BIO12-11",
+     "title": "Organisms and Populations",
+     "exam_tracks": [
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "BIO12-12",
+     "title": "Ecosystem",
+     "exam_tracks": [
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    },
+    {
+     "code": "BIO12-13",
+     "title": "Biodiversity and Conservation",
+     "exam_tracks": [
+      "NEET",
+      "CBSE_BOARD"
+     ]
+    }
+   ]
+  }
+ ]
+}

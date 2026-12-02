@@ -55,7 +55,7 @@ async def test_phase6_homework_end_to_end_security_hints_ocr_and_retry(
     transport = ASGITransport(app=app)
 
     async with app.router.lifespan_context(app):
-        app.state.redis = StubCheck()  # type: ignore[assignment]
+        app.state.redis = StubCheck(healthy=True)  # type: ignore[assignment]
         async with AsyncClient(transport=transport, base_url="http://test") as client:
             student_token = await _register_and_token(
                 client,

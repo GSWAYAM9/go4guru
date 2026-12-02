@@ -62,7 +62,7 @@ async def test_phase8_multitenant_onboarding_and_cross_tenant_isolation(
     transport = ASGITransport(app=app)
 
     async with app.router.lifespan_context(app):
-        app.state.redis = StubCheck()  # type: ignore[assignment]
+        app.state.redis = StubCheck(healthy=True)  # type: ignore[assignment]
         async with AsyncClient(transport=transport, base_url="http://test") as client:
             admin_a = await _create_mfa_school_admin(
                 app,

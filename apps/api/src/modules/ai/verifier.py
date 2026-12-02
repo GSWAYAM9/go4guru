@@ -58,6 +58,11 @@ def _safe_normalize_math(raw: str) -> str:
         raise ValueError("Expression exceeds maximum safe length (200 chars).")
     if "__" in cleaned:
         raise ValueError("Dunder syntax is disallowed.")
+    # Students write implicit products ("2x", "3(x+1)", "(x+1)(x-1)"); make them explicit so the
+    # AST safety check below and SymPy parse the same text. Exponents like 1e5 are not touched
+    # because "e" followed by an optionally signed digit (1e5, 2e-6) is left alone.
+    cleaned = re.sub(r"(\d)\s*(?=[A-Za-df-z(]|e(?![-+]?\d))", r"\1*", cleaned)
+    cleaned = re.sub(r"\)\s*(?=[A-Za-z0-9(])", ")*", cleaned)
     tree = ast.parse(cleaned.replace("^", "**"), mode="eval")
     for node in ast.walk(tree):
         if isinstance(node, _UNSAFE_AST_NODES):

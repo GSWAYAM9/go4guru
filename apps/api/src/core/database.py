@@ -15,6 +15,7 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.pool import NullPool
 
 from src.core.config import Settings, get_settings
 
@@ -64,6 +65,14 @@ def create_db_engine(settings: Settings | None = None) -> AsyncEngine:
     connect_args: dict[str, Any] = {}
     if cfg.database_url.startswith("postgresql+asyncpg"):
         connect_args["timeout"] = cfg.database_connect_timeout_seconds
+    if cfg.database_null_pool:
+        # Serverless: no pool survives between invocations / event loops (ADR-013).
+        return create_async_engine(
+            cfg.database_url,
+            echo=cfg.database_echo,
+            poolclass=NullPool,
+            connect_args=connect_args,
+        )
     return create_async_engine(
         cfg.database_url,
         echo=cfg.database_echo,

@@ -17,7 +17,7 @@ router = APIRouter(tags=["health"])
 class DependencyStatus(BaseModel):
     """Observed status of a single runtime dependency."""
 
-    status: Literal["up", "down"]
+    status: Literal["up", "down", "disabled"]
     error: str | None = None
 
 
@@ -66,7 +66,14 @@ async def evaluate_readiness(request: Request) -> tuple[int, ReadinessResponse]:
         phase=PLATFORM_PHASE,
         checks={
             "postgres": DependencyStatus(status="up" if db_ok else "down", error=db_err),
-            "redis": DependencyStatus(status="up" if redis_ok else "down", error=redis_err),
+            "redis": DependencyStatus(
+                status=(
+                    "disabled"
+                    if getattr(redis, "enabled", True) is False
+                    else ("up" if redis_ok else "down")
+                ),
+                error=redis_err,
+            ),
         },
         timestamp=_utc_now_iso(),
     )

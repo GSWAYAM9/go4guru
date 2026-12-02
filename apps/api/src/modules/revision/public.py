@@ -35,7 +35,7 @@ async def get_student_revision_summary(
     now = datetime.now(UTC)
     total_cards = int(
         await db.scalar(
-            select(func.count(StudentFlashcard.id)).where(
+            select(func.count(StudentFlashcard.flashcard_id)).where(
                 StudentFlashcard.student_id == student_id
             )
         )
@@ -43,7 +43,7 @@ async def get_student_revision_summary(
     )
     due_cards = int(
         await db.scalar(
-            select(func.count(StudentFlashcard.id)).where(
+            select(func.count(StudentFlashcard.flashcard_id)).where(
                 StudentFlashcard.student_id == student_id,
                 StudentFlashcard.due_at <= now,
             )

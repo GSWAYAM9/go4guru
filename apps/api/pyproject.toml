@@ -38,6 +38,14 @@ dev = [
   "types-openpyxl>=3.1.5",
 ]
 
+# Vercel (ADR-013): this directory is deployed as its own Vercel project (Root Directory
+# "apps/api"). Migrations run during the build; the FastAPI app is the function entrypoint.
+[tool.vercel]
+entrypoint = "src.main:app"
+
+[tool.vercel.scripts]
+build = "python -m src.deploy"
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["src*"]

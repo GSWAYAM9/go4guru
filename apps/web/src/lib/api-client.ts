@@ -477,6 +477,64 @@ export async function rollbackImportBatch(
   });
 }
 
+// ------------------------------------------------------------------
+// Content Studio: verified AI question generation (ADR-014)
+// ------------------------------------------------------------------
+export interface ContentChapterProgress {
+  chapter_id: string;
+  title: string;
+  subject: string;
+  grade: number;
+  published: number;
+}
+
+export interface ContentStudioStatus {
+  target_per_chapter: number;
+  chapters_total: number;
+  chapters_complete: number;
+  questions_published: number;
+  can_generate: boolean;
+  chapters: ContentChapterProgress[];
+}
+
+export interface QuestionGenerationReport {
+  chapter_id: string;
+  chapter_title: string;
+  requested: number;
+  written: number;
+  published: number;
+  rejected: string[];
+  topics: string[];
+  error: string | null;
+}
+
+export async function fetchContentStudioStatus(
+  token: string
+): Promise<ContentStudioStatus> {
+  return apiFetch<ContentStudioStatus>("/api/v1/content-studio/status", { token });
+}
+
+export async function generateNextChapterQuestions(
+  token: string,
+  body: { grades?: number[]; subject_names?: string[] } = {}
+): Promise<{ done: boolean; report: QuestionGenerationReport | null; remaining_chapters: number }> {
+  return apiFetch("/api/v1/content-studio/generate-next", {
+    token,
+    method: "POST",
+    body: JSON.stringify(body),
+  });
+}
+
+export async function generateChapterQuestions(
+  token: string,
+  chapterId: string
+): Promise<QuestionGenerationReport> {
+  return apiFetch<QuestionGenerationReport>(
+    `/api/v1/content-studio/chapters/${encodeURIComponent(chapterId)}/generate`,
+    { token, method: "POST" }
+  );
+}
+
 export async function startPracticeSession(
   token: string,
   payload: {

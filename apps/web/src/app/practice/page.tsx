@@ -14,9 +14,13 @@ import {
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { MathText } from "@/components/math-text";
+import { ChapterPicker } from "@/components/practice/chapter-picker";
 import {
   ApiClientError,
+  type ContentStudioStatus,
   createStudentNote,
+  fetchContentStudioStatus,
+  generateChapterQuestions,
   revealPracticeHint,
   saveBookmark,
   searchQuestionsApi,
@@ -54,6 +58,17 @@ function PracticeContent() {
   const [actionMsg, setActionMsg] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [catalog, setCatalog] = useState<ContentStudioStatus | null>(null);
+  const [generating, setGenerating] = useState(false);
+  const [generationNote, setGenerationNote] = useState<string | null>(null);
+
+  const selectChapter = useCallback(
+    (chapterId: string) => {
+      setGenerationNote(null);
+      router.push(`/practice?chapterId=${encodeURIComponent(chapterId)}`);
+    },
+    [router]
+  );
 
   const runSearch = useCallback(
     async (authToken: string, text: string) => {
@@ -106,7 +121,42 @@ function PracticeContent() {
     }
     void launchSession(token);
     void runSearch(token, "");
+    fetchContentStudioStatus(token)
+      .then(setCatalog)
+      .catch(() => setCatalog(null));
   }, [initializing, token, router, launchSession, runSearch]);
+
+  async function handleGenerate() {
+    if (!token || !initialChapterId) return;
+    setGenerating(true);
+    setError(null);
+    setGenerationNote(null);
+    try {
+      const rep = await generateChapterQuestions(token, initialChapterId);
+      if (rep.published > 0) {
+        setGenerationNote(
+          `${rep.published} new question${rep.published === 1 ? "" : "s"} passed every check and ` +
+            `${rep.published === 1 ? "is" : "are"} ready. ` +
+            (rep.rejected.length
+              ? `${rep.rejected.length} draft${rep.rejected.length === 1 ? " was" : "s were"} discarded by the checks.`
+              : "")
+        );
+        await launchSession(token);
+        setCatalog(await fetchContentStudioStatus(token).catch(() => catalog));
+      } else {
+        setError(
+          rep.error ??
+            "No draft passed verification this time, so nothing was published. Please try again."
+        );
+      }
+    } catch (err) {
+      setError(err instanceof ApiClientError ? err.message : "Could not generate questions.");
+    } finally {
+      setGenerating(false);
+    }
+  }
+
+  const selectedChapter = catalog?.chapters.find((c) => c.chapter_id === initialChapterId);
 
   const activeQuestion = session?.questions[currentIndex] ?? null;
   const activeAttempt = activeQuestion
@@ -239,13 +289,59 @@ function PracticeContent() {
         </div>
       ) : null}
 
-      {loading ? <LoadingCard message="Starting practice session..." /> : null}
-
-      {!loading && session && session.questions.length === 0 ? (
-        <EmptyState
-          title="No Published Questions Available Yet"
-          description="Only reviewer-approved PUBLISHED questions appear in student practice sessions. Publish questions or commit & approve an Excel import in Admin Studio."
+      {catalog ? (
+        <ChapterPicker
+          chapters={catalog.chapters}
+          selectedChapterId={initialChapterId}
+          onSelect={selectChapter}
         />
+      ) : null}
+      {catalog?.can_generate ? (
+        <p className="text-right text-xs">
+          <a href="/content-studio" className="font-medium text-indigo-700 hover:underline">
+            Open Content Studio →
+          </a>
+        </p>
+      ) : null}
+      {generationNote ? (
+        <div
+          role="status"
+          className="rounded-md border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm text-emerald-900"
+        >
+          {generationNote}
+        </div>
+      ) : null}
+
+      {loading ? <LoadingCard message="Starting practice session..." /> : null}
+      {generating ? (
+        <LoadingCard message="Writing and checking new questions (usually 30–60 seconds)…" />
+      ) : null}
+
+      {!loading && !generating && session && session.questions.length === 0 ? (
+        initialChapterId ? (
+          <section className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center">
+            <h2 className="text-base font-semibold text-slate-900">
+              No questions for {selectedChapter ? `“${selectedChapter.title}”` : "this chapter"} yet
+            </h2>
+            <p className="mx-auto mt-1 max-w-xl text-sm text-slate-600">
+              Go4Guru can write a fresh set now. Every question is re-solved by an independent AI
+              examiner and, for numericals, recomputed exactly; any question that fails is
+              discarded. These are AI-generated practice questions, not previous-year questions.
+            </p>
+            <button
+              type="button"
+              onClick={() => void handleGenerate()}
+              className="mt-4 rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+            >
+              Generate verified practice questions
+            </button>
+          </section>
+        ) : (
+          <EmptyState
+            title="Pick a chapter to start practising"
+            description="Choose your class, subject and chapter above."
+          />
+        )
       ) : null}
 
       {!loading && activeQuestion ? (

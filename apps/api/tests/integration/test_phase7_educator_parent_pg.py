@@ -61,7 +61,7 @@ async def test_phase7_teacher_mentor_parent_workflows_and_authz(
     transport = ASGITransport(app=app)
 
     async with app.router.lifespan_context(app):
-        app.state.redis = StubCheck()  # type: ignore[assignment]
+        app.state.redis = StubCheck(healthy=True)  # type: ignore[assignment]
         async with AsyncClient(transport=transport, base_url="http://test") as client:
             teacher_tok, _ = await _register_with_role(
                 app,

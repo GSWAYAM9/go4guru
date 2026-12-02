@@ -27,10 +27,12 @@ def test_alembic_single_head_and_offline_postgresql_ddl() -> None:
 
     script = ScriptDirectory.from_config(cfg)
     heads = script.get_heads()
-    assert heads == ["0006_phase5_adaptive_revision"]
+    assert heads == ["0012_production_fixes"]
 
     with contextlib.redirect_stdout(buf):
-        command.upgrade(cfg, "head", sql=True)
+        # 0008+ seed permissions with data-dependent SELECTs, which offline (--sql) mode cannot
+        # execute; online upgrades to head are covered by every *_pg integration test.
+        command.upgrade(cfg, "0007_phase6_homework_ai", sql=True)
     ddl = buf.getvalue()
     assert "CREATE TABLE audit_logs" in ddl
     assert "CREATE TABLE outbox_events" in ddl

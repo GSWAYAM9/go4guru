@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import os
 from functools import lru_cache
-from typing import Literal
+from typing import Any, Literal
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -42,9 +44,13 @@ class Settings(BaseSettings):
     database_pool_size: int = Field(default=10, ge=1, le=100)
     database_max_overflow: int = Field(default=10, ge=0, le=100)
     database_echo: bool = Field(default=False)
+    # Serverless (Vercel): open a fresh connection per request instead of keeping a pool that
+    # would be shared across event loops / frozen instances. Defaults to true on Vercel.
+    database_null_pool: bool = Field(default=False)
     database_connect_timeout_seconds: float = Field(default=2.0, gt=0.0, le=30.0)
 
     # Cache, Queue & PubSub (Redis)
+    # Empty string disables Redis (rate limits then use the in-process fallback).
     redis_url: str = Field(default="redis://127.0.0.1:6379/0")
     redis_connect_timeout_seconds: float = Field(default=2.0, gt=0.0, le=30.0)
 
@@ -74,6 +80,12 @@ class Settings(BaseSettings):
 
     # Phase 3 AI Providers, Routing, Quotas & Circuit Breaker (Backend Secrets Only)
     gemini_api_key: SecretStr = Field(default=SecretStr(""))
+    # ADR-014: Google/Better Auth accounts allowed to run the Content Studio generator without an
+    # MFA content-admin login. Comma-separated emails (CONTENT_ADMIN_EMAILS). Empty = nobody.
+    content_admin_emails: str = Field(default="")
+    # Target verified questions per chapter for bulk generation; on-demand fills below this.
+    content_target_per_chapter: int = Field(default=10, ge=1, le=100)
+    content_student_daily_generations: int = Field(default=3, ge=0, le=50)
     openai_api_key: SecretStr = Field(default=SecretStr(""))
     anthropic_api_key: SecretStr = Field(default=SecretStr(""))
     ai_primary_provider: Literal["gemini", "openai", "anthropic", "auto"] = Field(default="auto")
@@ -102,6 +114,73 @@ class Settings(BaseSettings):
         "auto", "gemini_vision", "openai_vision", "tesseract", "builtin"
     ] = Field(default="auto")
     homework_ocr_min_confidence: float = Field(default=0.65, ge=0.0, le=1.0)
+
+    @model_validator(mode="before")
+    @classmethod
+    def apply_vercel_defaults(cls, data: Any) -> Any:
+        """On Vercel, derive safe production defaults from the platform's own env vars.
+
+        Explicit environment variables always win; only unset values are filled in. JWT_SECRET_KEY
+        is never derived: it must be set explicitly (enforced by the production invariants).
+        """
+        if not os.getenv("VERCEL") or not isinstance(data, dict):
+            return data
+        env = {k.lower() for k in os.environ}
+        given = {str(k).lower() for k in data} | env
+
+        def default(key: str, value: Any) -> None:
+            if key not in given:
+                data[key] = value
+
+        vercel_env = os.getenv("VERCEL_ENV", "production")
+        default("app_env", "production" if vercel_env == "production" else "staging")
+        default("cookie_secure", True)
+        default("database_null_pool", True)
+        default("database_connect_timeout_seconds", 10.0)  # Neon wakes from scale-to-zero
+        default("redis_url", "")  # optional on Vercel; rate limits fall back in-process
+        # Model names known to work with Google AI Studio keys (override with AI_GEMINI_*).
+        default("ai_gemini_fast_model", "gemini-flash-latest")
+        default("ai_gemini_reasoning_model", "gemini-flash-latest")
+        default("log_format", "json")
+        default("storage_local_dir", "/tmp/go4guru-storage")  # noqa: S108 - only writable dir
+        hosts = [
+            h
+            for h in (
+                os.getenv("VERCEL_URL"),
+                os.getenv("VERCEL_BRANCH_URL"),
+                os.getenv("VERCEL_PROJECT_PRODUCTION_URL"),
+            )
+            if h
+        ]
+        default("trusted_hosts", hosts or ["localhost"])
+        web = [o.strip() for o in os.getenv("WEB_APP_ORIGINS", "https://go4guru.vercel.app").split(",")]
+        default("cors_allowed_origins", [o for o in web if o])
+        return data
+
+    @field_validator("database_url")
+    @classmethod
+    def normalize_database_url(cls, url: str) -> str:
+        """Accept provider URLs (Neon/Vercel: postgres://...?sslmode=require&channel_binding=...).
+
+        asyncpg understands neither libpq's `sslmode` nor `channel_binding`; translate to `ssl` and
+        disable prepared-statement caching behind PgBouncer-style poolers (Neon "-pooler" hosts).
+        """
+        raw = url.strip()
+        for prefix in ("postgres://", "postgresql://"):
+            if raw.startswith(prefix):
+                raw = "postgresql+asyncpg://" + raw[len(prefix) :]
+                break
+        if not raw.startswith("postgresql+asyncpg://"):
+            return raw
+        parts = urlsplit(raw)
+        query = dict(parse_qsl(parts.query, keep_blank_values=True))
+        sslmode = query.pop("sslmode", None)
+        query.pop("channel_binding", None)
+        if sslmode and "ssl" not in query and sslmode != "disable":
+            query["ssl"] = "require" if sslmode in {"require", "prefer", "allow"} else sslmode
+        if "-pooler" in (parts.hostname or ""):
+            query.setdefault("prepared_statement_cache_size", "0")
+        return urlunsplit(parts._replace(query=urlencode(query)))
 
     @field_validator("cors_allowed_origins")
     @classmethod

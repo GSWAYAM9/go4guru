@@ -42,7 +42,12 @@ def pg18_database_url() -> str:
     """Provide a real PostgreSQL 18 database (CI URL or isolated ephemeral local cluster)."""
     explicit = os.getenv("GO4GURU_TEST_DATABASE_URL")
     if explicit:
-        return explicit
+        cfg = Config(str(API_ROOT / "alembic.ini"))
+        cfg.set_main_option("script_location", str(API_ROOT / "alembic"))
+        cfg.set_main_option("sqlalchemy.url", explicit)
+        command.upgrade(cfg, "head")
+        yield explicit
+        return
 
     initdb_exe = PG_BIN / "initdb.exe"
     pg_ctl_exe = PG_BIN / "pg_ctl.exe"

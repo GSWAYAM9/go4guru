@@ -680,7 +680,31 @@ class ExamPrepService:
             else f"{track.name} Timed Mock ({pattern.version_label})"
         )
 
-        # Assemble sections strictly from PUBLISHED questions honoring section question types
+        # Assemble sections strictly from PUBLISHED questions honoring section question types,
+        # restricted to this track's syllabus chapters (a JEE mock must never pull Biology), and
+        # to the subject a section is named after ("Physics MCQ", "Biology (Botany + Zoology)").
+        syllabus_scope: set[UUID] | None = None
+        if payload.chapter_id is None:
+            syl_chapter_ids = set(
+                (
+                    await self.db.scalars(
+                        select(ExamSyllabusChapter.chapter_id).where(
+                            ExamSyllabusChapter.exam_track_id == track.id,
+                            ExamSyllabusChapter.syllabus_status != "excluded",
+                        )
+                    )
+                ).all()
+            )
+            syllabus_scope = syl_chapter_ids or None
+        catalog = await get_curriculum_catalog_maps(self.db)
+        subject_by_name = {name.strip().lower(): sid for sid, name in catalog.subjects.items()}
+
+        def section_subject(section_name: str) -> UUID | None:
+            if payload.subject_id is not None:
+                return payload.subject_id
+            first = section_name.strip().split(" ", 1)[0].strip("()").lower()
+            return subject_by_name.get(first)
+
         used_question_ids: set[UUID] = set()
         assembled_sections: list[tuple[Any, list[Any]]] = []
         total_marks = Decimal("0.00")
@@ -696,8 +720,9 @@ class ExamPrepService:
                         exam_code=track.code,
                         verified_pyq_only=payload.verified_pyq_only,
                         question_type=qtype,
-                        subject_id=payload.subject_id,
+                        subject_id=section_subject(sec_rule.name),
                         chapter_id=payload.chapter_id,
+                        chapter_ids_scope=syllabus_scope,
                         limit=sec_rule.question_count + len(used_question_ids),
                     )
                     for item in found:
@@ -713,8 +738,9 @@ class ExamPrepService:
                     self.db,
                     exam_code=track.code,
                     verified_pyq_only=payload.verified_pyq_only,
-                    subject_id=payload.subject_id,
+                    subject_id=section_subject(sec_rule.name),
                     chapter_id=payload.chapter_id,
+                    chapter_ids_scope=syllabus_scope,
                     limit=sec_rule.question_count + len(used_question_ids),
                 )
                 for item in found:

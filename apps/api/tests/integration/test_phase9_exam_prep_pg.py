@@ -34,6 +34,7 @@ from src.modules.curriculum.models import (
     Subject,
     Topic,
 )
+from src.modules.content.models import ContentLicense, ContentSource
 from src.modules.question_bank.models import (
     Question,
     QuestionOption,
@@ -41,7 +42,7 @@ from src.modules.question_bank.models import (
     QuestionSolution,
     QuestionVersion,
 )
-from tests.conftest import register_and_login
+from tests.integration.conftest import register_and_login
 
 
 async def _seed_exam_question_fixture(
@@ -61,7 +62,9 @@ async def _seed_exam_question_fixture(
         await db.flush()
     session = (await db.scalars(select(AcademicSession).limit(1))).first()
     if session is None:
-        session = AcademicSession(label="2026-27", start_year=2026, end_year=2027)
+        session = AcademicSession(
+            code="2026-27", starts_on=date(2026, 4, 1), ends_on=date(2027, 3, 31)
+        )
         db.add(session)
         await db.flush()
     grade = (await db.scalars(select(Grade).limit(1))).first()
@@ -74,8 +77,8 @@ async def _seed_exam_question_fixture(
         cv = CurriculumVersion(
             board_id=board.id,
             academic_session_id=session.id,
-            version_label="2026-v1",
-            status="PUBLISHED",
+            version_tag="2026-v1",
+            status="published",
         )
         db.add(cv)
         await db.flush()
@@ -87,6 +90,7 @@ async def _seed_exam_question_fixture(
         grade_id=grade.id,
         subject_id=subject.id,
         title="NCERT Physics XII",
+        publisher="NCERT",
     )
     db.add(book)
     await db.flush()
@@ -109,6 +113,7 @@ async def _seed_exam_question_fixture(
         question_type=question_type,
         status="PUBLISHED",
         canonical_hash=uuid4().hex,
+        created_by=reviewer_id,
     )
     db.add(q)
     await db.flush()
@@ -144,12 +149,24 @@ async def _seed_exam_question_fixture(
             common_mistakes_markdown="Do not multiply by $4\\pi r^2$ again when using total enclosed charge.",
         )
     )
+    source = ContentSource(
+        name=f"{exam_name} {exam_year} paper {uuid4().hex[:6]}",
+        owner_name="NTA",
+        source_category="official_link",
+    )
+    db.add(source)
+    await db.flush()
+    lic = ContentLicense(
+        source_id=source.id, license_name="Official paper citation", legal_review_status="approved"
+    )
+    db.add(lic)
+    await db.flush()
     db.add(
         QuestionProvenance(
             question_id=q.id,
-            source_id=uuid4(),
-            license_id=uuid4(),
-            source_type="OFFICIAL_EXAM_PAPER",
+            source_id=source.id,
+            license_id=lic.id,
+            source_type="ai_generated" if ai_generated else "verified_pyq",
             is_pyq=True,
             exam_name=exam_name,
             exam_year=exam_year,

@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.modules.assessment.exam_prep_router import exam_prep_router
 from src.modules.assessment.exam_router import assessments_router, quizzes_router
+from src.modules.assessment.exam_seed import seed_exam_syllabi
 from src.modules.assessment.models import (
     AssessmentAttempt,
     AttemptAnswer,
@@ -152,6 +153,7 @@ __all__ = [
     "notes_router",
     "practice_router",
     "quizzes_router",
+    "seed_exam_syllabi",
 ]
 
 
