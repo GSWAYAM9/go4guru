@@ -203,9 +203,13 @@ export async function generateLessonWithGemini(
       durationMinutes: duration,
       learningObjective: req.learningObjective,
       previousContext: req.previousContext,
+      // Class 11–12 / JEE / NEET: stronger model first + independent examiner pass.
+      rigorous:
+        ["extreme_jee", "competitive_neet", "senior_rigor"].includes(String(req.difficultyLevel)) ||
+        /class\s*1[12]\b|jee|neet|iit/i.test(`${targetClass} ${curriculum}`),
     },
     apiKey,
-    52000,
+    80000,
     generationLog
   );
   if (lesson) return lesson;

@@ -1218,11 +1218,11 @@ export function inferSubjectFromTopic(
   const rules: Array<[string, RegExp]> = [
     [
       "Chemistry",
-      /\b(chemical|reaction|acid|bases?\b|salt|metals?\b|non-metal|carbon|atom|molecul|periodic|bond|mole\b|moles\b|solution|electrochem|organic|inorganic|sn1|sn2|alkane|alkene|alkyne|alcohol|aldehyde|ketone|carboxyl|amine|polymer|isomer|stoichiometr|equilibri|thermochem|redox|hydrocarbon|coordination compound|biomolecul|haloalkane|haloarene|p-block|d-block|s-block|chemical kinetics|surface chemistry)/,
+      /\b(crystal field|ligand|octahedral|tetrahedral|cfse|hybridi[sz]ation|vsepr|chemical|reaction|acid|bases?\b|salt|metals?\b|non-metal|carbon|atom|molecul|periodic|bond|mole\b|moles\b|solution|electrochem|organic|inorganic|sn1|sn2|alkane|alkene|alkyne|alcohol|aldehyde|ketone|carboxyl|amine|polymer|isomer|stoichiometr|equilibri|thermochem|redox|hydrocarbon|coordination compound|biomolecul|haloalkane|haloarene|p-block|d-block|s-block|chemical kinetics|surface chemistry)/,
     ],
     [
       "Biology",
-      /\b(photosynth|cells?\b|life process|reproduc|heredit|inherit|mendel|genetic|genes?\b|dna|rna|evolution|respiration|circulation|digest|heart|brain|eyes?\b|plant|ecolog|ecosystem|organism|nutrition|excret|kidney|hormon|neur|tissue|biodivers|microb|blood|immun|biotech|human health|enzyme)/,
+      /\b(hardy|allele|population genetic|cardiac|ecg|pulmonary|nephron|renal|neural|synap|photosynth|cells?\b|life process|reproduc|heredit|inherit|mendel|genetic|genes?\b|dna|rna|evolution|respiration|circulation|digest|heart|brain|eyes?\b|plant|ecolog|ecosystem|organism|nutrition|excret|kidney|hormon|neur|tissue|biodivers|microb|blood|immun|biotech|human health|enzyme)/,
     ],
     [
       "Physics",

@@ -6,8 +6,8 @@ import {
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-// Lesson generation retries several models within a ~52s budget; allow the function to finish.
-export const maxDuration = 60;
+// Lesson generation (+ verification and one repair pass for JEE/NEET) runs within an ~80s budget.
+export const maxDuration = 90;
 
 export async function POST(request: NextRequest) {
   try {
