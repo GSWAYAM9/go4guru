@@ -13,6 +13,7 @@ dependencies = [
   "asyncpg>=0.30.0",
   "email-validator>=2.2.0",
   "fastapi>=0.115.0",
+  "httpx>=0.27.0",
   "openpyxl>=3.1.5",
   "pint>=0.26.0",
   "pydantic>=2.9.0",
