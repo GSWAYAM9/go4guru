@@ -38,6 +38,8 @@ interface RawCheckpoint {
   options?: string[];
   correctIndex?: number;
   explanation?: string;
+  answerExpression?: string;
+  answerValue?: number;
 }
 interface RawWorkedStep {
   expression?: string;
@@ -104,6 +106,8 @@ export const LESSON_RESPONSE_SCHEMA = {
         options: { type: "ARRAY", items: { type: "STRING" } },
         correctIndex: { type: "INTEGER" },
         explanation: { type: "STRING" },
+        answerExpression: { type: "STRING" },
+        answerValue: { type: "NUMBER" },
       },
       required: ["question", "options", "correctIndex", "explanation"],
     },
@@ -161,7 +165,7 @@ Accuracy rules (these lessons are checked by an independent examiner before stud
 - Worked examples must be well-posed: integrals must converge, physical set-ups must be possible, given data must be consistent and sufficient.
 - For vector/direction questions (e.g. v × B, torque, induced current), state the geometry explicitly and check it.
 - The checkpoint must have exactly one correct option; recompute it independently before choosing "correctIndex".
-- Top-level "checkpoint" (for stage 5): { "question", "options": exactly 4 options, "correctIndex": 0–3, "explanation": why it is correct + the common trap }.
+- Top-level "checkpoint" (for stage 5): { "question", "options": exactly 4 options, "correctIndex": 0–3, "explanation": why it is correct + the common trap }. If the correct option is a NUMBER, also give "answerExpression" (plain arithmetic, same rules as workedSteps) and "answerValue" (its result); the correct option must show exactly that value (same unit/percentage). Solve the question fully BEFORE writing the options. The explanation must be a clean final solution — never "wait", "let's recompute" or second-guessing.
 - "displayTitle": "${r.topic} — Master Class" (or a crisper title for the same topic).${
     feedback.length
       ? `
@@ -227,6 +231,12 @@ export interface ValidatedSegment {
   checkpoint?: { question: string; options: string[]; correctIndex: number; explanation: string };
 }
 
+/** Server-only data used to verify the checkpoint's answer key (never sent to students). */
+export interface CheckpointCheck {
+  answerExpression?: string;
+  answerValue?: number;
+}
+
 function validCheckpoint(c: RawCheckpoint | undefined) {
   if (!c || typeof c.question !== "string" || !c.question.trim()) return undefined;
   const options = Array.isArray(c.options) ? c.options.map((o) => clip(o, 120)).filter(Boolean) : [];
@@ -247,7 +257,7 @@ function validCheckpoint(c: RawCheckpoint | undefined) {
 export function validateRawLesson(
   raw: RawLesson | null | undefined,
   language?: WhiteboardTeachingLanguage
-): { displayTitle: string; segments: ValidatedSegment[] } | null {
+): { displayTitle: string; segments: ValidatedSegment[]; checkpointCheck?: CheckpointCheck } | null {
   if (!raw || !Array.isArray(raw.segments) || raw.segments.length < 5) return null;
   const segs = raw.segments.slice(0, 5).map((s, i) => {
     const spokenText = clip(s.spokenText, 1400);
@@ -297,12 +307,20 @@ export function validateRawLesson(
   segs.forEach((s, i) => {
     if (i !== 4) delete s.checkpoint;
   });
-  return { displayTitle: clip(raw.displayTitle, 90), segments: segs };
+  const rawCp = raw.checkpoint ?? raw.segments.find((s) => s.checkpoint)?.checkpoint;
+  const checkpointCheck: CheckpointCheck | undefined =
+    rawCp && (typeof rawCp.answerExpression === "string" || Number.isFinite(Number(rawCp.answerValue)))
+      ? {
+          answerExpression: typeof rawCp.answerExpression === "string" ? clip(rawCp.answerExpression, 160) : undefined,
+          answerValue: Number.isFinite(Number(rawCp.answerValue)) ? Number(rawCp.answerValue) : undefined,
+        }
+      : undefined;
+  return { displayTitle: clip(raw.displayTitle, 90), segments: segs, checkpointCheck };
 }
 
 /* ───────────────────────────── Verification ───────────────────────────── */
 
-type ValidatedLesson = { displayTitle: string; segments: ValidatedSegment[] };
+type ValidatedLesson = { displayTitle: string; segments: ValidatedSegment[]; checkpointCheck?: CheckpointCheck };
 
 /** Deterministically re-computes every declared calculation; returns human-readable issues. */
 export function arithmeticIssues(v: ValidatedLesson): string[] {
@@ -318,6 +336,38 @@ export function arithmeticIssues(v: ValidatedLesson): string[] {
       }
     }
   });
+  return issues;
+}
+
+const SELF_DOUBT = /\bwait\b|let'?s re-?(compute|check|calculate)|let me re|\bhmm\b|\?\s*wait|on second thought|actually,? (?:the|that|this) (?:is|was) wrong/i;
+
+function firstNumber(text: string): number | null {
+  const m = /-?\d+(?:\.\d+)?/.exec(text.replace(/,/g, ""));
+  return m ? parseFloat(m[0]) : null;
+}
+
+/** Deterministic checks on the practice question's answer key. */
+export function checkpointIssues(v: ValidatedLesson): string[] {
+  const cp = v.segments[4]?.checkpoint;
+  if (!cp) return [];
+  const issues: string[] = [];
+  if (SELF_DOUBT.test(cp.explanation)) {
+    issues.push(
+      `Stage 5 practice question: the explanation second-guesses itself ("${cp.explanation.slice(0, 120)}…"), so the answer key is unreliable. Re-solve the question and write options where exactly one is correct, with a clean explanation.`
+    );
+  }
+  const check = v.checkpointCheck;
+  if (check?.answerExpression) {
+    const computed = evaluateArithmetic(check.answerExpression);
+    if (computed !== null) {
+      const keyed = firstNumber(cp.options[cp.correctIndex] ?? "");
+      if (keyed !== null && !numbersAgree(keyed, computed)) {
+        issues.push(
+          `Stage 5 practice question: the answer computes to ${Number(computed.toPrecision(6))} (${check.answerExpression}) but the option marked correct is "${cp.options[cp.correctIndex]}". Make the correct option equal the computed answer and keep exactly one correct option.`
+        );
+      }
+    }
+  }
   return issues;
 }
 
@@ -360,7 +410,7 @@ TASK 1 — Solve this multiple-choice question yourself, from first principles, 
 Question: ${cp ? cp.question : "(no question)"}
 ${cp ? cp.options.map((o, i) => `${i}. ${o}`).join("\n") : ""}
 
-TASK 2 — Find every genuine error a ${r.targetClass} student could be misled by: wrong facts, wrong formulas, sign/direction mistakes, wrong arithmetic, wrong units, ill-posed or impossible worked examples (e.g. a divergent integral presented as convergent, inconsistent data), or statements that contradict the syllabus. Do NOT report style issues or simplifications that are correct at this level. For each error give the stage number, the problem, and the exact correction.
+TASK 2 — Find every genuine error a ${r.targetClass} student could be misled by: wrong facts, wrong formulas, sign/direction mistakes, wrong arithmetic, wrong units, ill-posed or impossible worked examples (e.g. a divergent integral presented as convergent, inconsistent data), or statements that contradict the syllabus. Do NOT report style issues or simplifications that are correct at this level. Before reporting an error, recompute it yourself; if your recomputation agrees with the lesson, it is NOT an error — leave it out. Report only errors you are certain of. For each error give the stage number, the problem, and the exact correction.
 
 LESSON:
 ${stages}
@@ -521,15 +571,18 @@ export function assembleLesson(
 
 const uniq = (xs: Array<string | undefined>) => Array.from(new Set(xs.filter(Boolean) as string[]));
 
-/** Rigorous (Class 11–12 / JEE / NEET) lessons try the stronger Flash model first. */
+/**
+ * The fast model writes (≈5 s); the stronger model checks (see VERIFIER_MODELS). Live tests showed
+ * the stronger model writing took up to ~75 s, leaving no time for verification.
+ */
 const LESSON_MODELS = (rigorous?: boolean) =>
   rigorous
     ? uniq([
         process.env.GEMINI_LESSON_MODEL_RIGOROUS?.trim(),
-        "gemini-flash-latest",
         process.env.GEMINI_LESSON_MODEL?.trim(),
         process.env.GEMINI_MODEL?.trim(),
         "gemini-flash-lite-latest",
+        "gemini-flash-latest",
         "gemini-3.5-flash",
       ])
     : uniq([
@@ -627,7 +680,7 @@ async function generateValidated(
       }
       const t0 = Date.now();
       try {
-        let res = await callGemini(model, apiKey, prompt, true, Math.min(40000, remaining));
+        let res = await callGemini(model, apiKey, prompt, true, Math.min(r.rigorous ? 25000 : 40000, remaining));
         if (res.status === 400) {
           // Some models reject responseSchema — retry the same model without it.
           note(`${model} rejected schema (400): ${res.error ?? ""}`.slice(0, 220));
@@ -686,7 +739,7 @@ async function verifyLesson(
       return null;
     }
     try {
-      const res = await callGemini(model, apiKey, prompt, true, Math.min(30000, remaining), VERIFIER_RESPONSE_SCHEMA, 0);
+      const res = await callGemini(model, apiKey, prompt, true, Math.min(22000, remaining), VERIFIER_RESPONSE_SCHEMA, 0);
       if (res.status !== 200 || !res.text) {
         note(`verifier ${model} HTTP ${res.status}`);
         continue;
@@ -710,7 +763,9 @@ async function verifyLesson(
 /** Collects every problem the deterministic checks and the examiner found. */
 function collectIssues(v: ValidatedLesson, verdict: VerifierVerdict | null): { issues: string[]; checkpointDisputed: boolean } {
   const issues = arithmeticIssues(v);
-  let checkpointDisputed = false;
+  const cpIssues = checkpointIssues(v);
+  issues.push(...cpIssues);
+  let checkpointDisputed = cpIssues.length > 0;
   const cp = v.segments[4].checkpoint;
   if (verdict) {
     if (cp && verdict.checkpointAnswerIndex !== cp.correctIndex) {
@@ -758,7 +813,9 @@ export async function generateRobustLesson(
     issuesRemaining: [],
   };
 
-  let lesson = await generateValidated(r, apiKey, buildLessonPrompt(r), deadline, note);
+  // Rigorous lessons always keep 30 s in reserve so the examiner can run.
+  const reserve = r.rigorous ? 30000 : 0;
+  let lesson = await generateValidated(r, apiKey, buildLessonPrompt(r), deadline - reserve, note);
   if (!lesson) return null;
 
   const check = async (l: ValidatedLesson) => {
@@ -770,9 +827,9 @@ export async function generateRobustLesson(
   let { issues, checkpointDisputed } = await check(lesson);
   quality.issuesFound = issues;
 
-  if (issues.length > 0 && deadline - Date.now() > 20000) {
+  if (issues.length > 0 && deadline - Date.now() > reserve + 10000) {
     note(`found ${issues.length} issue(s); regenerating with corrections`);
-    const repaired = await generateValidated(r, apiKey, buildLessonPrompt(r, issues), deadline, note);
+    const repaired = await generateValidated(r, apiKey, buildLessonPrompt(r, issues), deadline - reserve, note);
     if (repaired) {
       lesson = repaired;
       quality.repaired = true;
@@ -780,6 +837,11 @@ export async function generateRobustLesson(
     }
   }
 
+  if (r.rigorous && !quality.verified && lesson.segments[4].checkpoint) {
+    // No examiner could run: an unverified JEE/NEET answer key is too risky to show.
+    note("examiner unavailable; removing unverified practice question");
+    checkpointDisputed = true;
+  }
   if (checkpointDisputed && lesson.segments[4].checkpoint) {
     // Better no practice question than one with a wrong answer key.
     delete lesson.segments[4].checkpoint;

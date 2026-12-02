@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { evaluateArithmetic, numbersAgree } from "../src/lib/safe-arithmetic";
 import {
   arithmeticIssues,
+  checkpointIssues,
   generateRobustLesson,
   validateRawLesson,
   type RobustLessonRequest,
@@ -159,5 +160,53 @@ describe("lesson verification pipeline", () => {
     const lesson = (await generateRobustLesson(req, "test-key")) as unknown as { quality: { verified: boolean; repaired: boolean } };
     expect(calls).toEqual(["generate", "verify"]);
     expect(lesson.quality).toMatchObject({ verified: true, repaired: false });
+  });
+});
+
+function carnotLesson(cp: Record<string, unknown>) {
+  const l = lessonJson({ emf: 100, correctIndex: 0 }) as Record<string, unknown>;
+  l.checkpoint = {
+    question: "Source raised from 500 K to 600 K, sink 300 K. Percentage change in efficiency?",
+    options: ["14.3%", "20.0%", "25.0%", "33.3%"],
+    explanation: "Efficiency rises from 0.40 to 0.50, a 25% increase.",
+    ...cp,
+  };
+  return validateRawLesson(l)!;
+}
+
+describe("practice-question answer-key checks (Carnot case from the live test)", () => {
+  it("flags an answer key that does not match its own computed answer", () => {
+    const v = carnotLesson({ correctIndex: 0, answerExpression: "(0.5-0.4)/0.4*100", answerValue: 25 });
+    const issues = checkpointIssues(v);
+    expect(issues).toHaveLength(1);
+    expect(issues[0]).toContain("computes to 25");
+  });
+
+  it("accepts a key whose option equals the computed answer", () => {
+    const v = carnotLesson({ correctIndex: 2, answerExpression: "(0.5-0.4)/0.4*100", answerValue: 25 });
+    expect(checkpointIssues(v)).toEqual([]);
+  });
+
+  it("flags an explanation that second-guesses itself", () => {
+    const v = carnotLesson({ correctIndex: 2, explanation: "The change is 25%? Wait, let's recompute: option A is 14.3%..." });
+    expect(checkpointIssues(v)[0]).toContain("second-guesses");
+  });
+
+  it("removes the practice question of a JEE lesson when no examiner is reachable", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url: string, init: RequestInit) => {
+        const prompt: string = JSON.parse(String(init.body)).contents[0].parts[0].text;
+        if (prompt.includes("strict senior examiner")) return new Response("overloaded", { status: 503 });
+        return geminiReply(lessonJson({ emf: 100, correctIndex: 0 }));
+      })
+    );
+    const lesson = (await generateRobustLesson(req, "test-key")) as unknown as {
+      segments: { checkpoint?: unknown }[];
+      quality: { verified: boolean; checkpointDropped: boolean };
+    };
+    expect(lesson.quality.verified).toBe(false);
+    expect(lesson.quality.checkpointDropped).toBe(true);
+    expect(lesson.segments[4].checkpoint).toBeUndefined();
   });
 });
