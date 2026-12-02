@@ -535,6 +535,38 @@ export async function generateChapterQuestions(
   );
 }
 
+export interface ReviewQuestion {
+  question_id: string;
+  status: string;
+  stem: string;
+  difficulty: string;
+  options: { key: string; text: string; is_correct: boolean }[];
+  explanation: string | null;
+  checks: string[];
+  created_at: string;
+}
+
+export async function fetchChapterReviewQuestions(
+  token: string,
+  chapterId: string
+): Promise<ReviewQuestion[]> {
+  return apiFetch<ReviewQuestion[]>(
+    `/api/v1/content-studio/chapters/${encodeURIComponent(chapterId)}/questions`,
+    { token }
+  );
+}
+
+export async function withdrawGeneratedQuestion(
+  token: string,
+  questionId: string,
+  reason: string
+): Promise<ReviewQuestion> {
+  return apiFetch<ReviewQuestion>(
+    `/api/v1/content-studio/questions/${encodeURIComponent(questionId)}/withdraw`,
+    { token, method: "POST", body: JSON.stringify({ reason }) }
+  );
+}
+
 export async function startPracticeSession(
   token: string,
   payload: {

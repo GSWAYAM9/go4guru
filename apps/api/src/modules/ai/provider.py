@@ -210,7 +210,9 @@ class GeminiProvider(LLMProvider):
         body: dict[str, Any],
         headers: dict[str, str],
     ) -> tuple[httpx.Response, str]:
-        models = [model] + ([self._FALLBACK_MODEL] if model != self._FALLBACK_MODEL else [])
+        # Chain: requested model -> fast model -> lite model (deduplicated). A model the key
+        # cannot use (404) or that stays overloaded moves on to the next one.
+        models = list(dict.fromkeys([model, self.fast_model, self._FALLBACK_MODEL]))
         last: ProviderCallError | None = None
         for m in models:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
@@ -223,6 +225,8 @@ class GeminiProvider(LLMProvider):
                     f"HTTP {resp.status_code} from {m}: {resp.text[:200]}",
                     status_code=resp.status_code,
                 )
+                if resp.status_code == 404:
+                    break  # model not available for this key: try the next model
                 if resp.status_code not in self._RETRYABLE:
                     raise last
                 if attempt < len(self.RETRY_BACKOFF_SECONDS):

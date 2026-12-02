@@ -20,7 +20,7 @@ import re
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from decimal import Decimal
-from typing import Any
+from typing import Any, Literal
 from uuid import UUID
 
 import sympy
@@ -59,8 +59,12 @@ WRITER_SYSTEM = (
     "must have exactly one correct option. Use $...$ LaTeX for maths. Output JSON only."
 )
 EXAMINER_SYSTEM = (
-    "You are an independent examiner. Solve each multiple-choice question yourself, carefully, "
-    "step by step in your head, and pick the single best option. Output JSON only."
+    "You are an independent senior examiner for JEE/NEET/CBSE. Solve each multiple-choice "
+    "question yourself from first principles; do not trust the wording of any option. Check "
+    "the physical setup carefully (directions of vectors, what is parallel or perpendicular, "
+    "units, signs). Write brief working, then pick the single correct option. If the question "
+    "is ambiguous, physically ill-posed, or has zero or several correct options, mark it "
+    "invalid. Output JSON only."
 )
 
 
@@ -141,7 +145,8 @@ def _examiner_prompt(questions: list[GeneratedQuestion]) -> str:
         "Solve every question below independently. If a question is ambiguous, has no correct "
         "option, or has more than one correct option, mark it invalid.\n\n"
         f"{json.dumps(items, ensure_ascii=False)}\n\n"
-        'Return JSON: {"answers": [{"index": 0, "choice": "A|B|C|D", "valid": true}]}'
+        'Return JSON: {"answers": [{"index": 0, "working": "<= 60 words", '
+        '"choice": "A|B|C|D", "valid": true}]}'
     )
 
 
@@ -268,14 +273,20 @@ def numeric_problem(q: GeneratedQuestion) -> str | None:
 
 
 async def _call_json(
-    gateway: AIRouterGateway, system: str, prompt: str, *, temperature: float, max_tokens: int
+    gateway: AIRouterGateway,
+    system: str,
+    prompt: str,
+    *,
+    temperature: float,
+    max_tokens: int,
+    complexity: Literal["light", "reasoning"] = "light",
 ) -> tuple[dict[str, Any] | None, str | None, str]:
     """Returns (parsed JSON object, model id, diagnostic note when nothing usable came back)."""
     res, errors = await gateway.invoke_or_fallback(
         ProviderInvocationRequest(
             system_instruction=system,
             user_prompt=prompt,
-            complexity="light",
+            complexity=complexity,
             response_json_schema={"type": "object"},
             max_tokens=max_tokens,
             temperature=temperature,
@@ -372,7 +383,12 @@ async def generate_chapter_questions(
     examiner_note = ""
     for _attempt in range(2):
         verdicts, report.examiner_model, examiner_note = await _call_json(
-            gw, EXAMINER_SYSTEM, _examiner_prompt(survivors), temperature=0.0, max_tokens=12000
+            gw,
+            EXAMINER_SYSTEM,
+            _examiner_prompt(survivors),
+            temperature=0.0,
+            max_tokens=12000,
+            complexity="reasoning",  # a different model from the writer (ADR-014)
         )
         answers = _parse_examiner_answers(verdicts)
         if answers:

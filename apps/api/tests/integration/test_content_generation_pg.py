@@ -238,3 +238,86 @@ async def test_seed_generate_and_practice(client: AsyncClient, db_session: Any) 
     neet = await client.post("/api/v1/exam-prep/NEET/mocks/generate", headers=headers, json={})
     assert neet.status_code == 201, neet.text
     assert neet.json()["question_count"] == 3  # Physics + Biology
+
+
+async def test_admin_review_and_withdraw(client: AsyncClient, db_session: Any) -> None:
+    result = await seed_ncert_curriculum(db_session)
+    chapter = next(c for c in result.chapters if c.code == "PHY11-03")
+    student_headers, student = await register_and_login(client, "student")
+    admin_headers, admin = await register_and_login(client, "student")
+    client.app_state.settings.content_admin_emails = admin["email"]  # type: ignore[attr-defined]
+
+    reworded = {
+        "topics": WRITER["topics"],
+        "questions": [{**q, "stem": "(Review set) " + q["stem"]} for q in WRITER["questions"]],
+    }
+
+    class ReviewGateway(FakeGateway):
+        async def invoke_or_fallback(
+            self, req: ProviderInvocationRequest, preferred_provider: str = "auto"
+        ):
+            if "paper setter" in req.system_instruction:
+                return (
+                    ProviderInvocationResult(
+                        provider="gemini",
+                        model_id="fake",
+                        raw_text="{}",
+                        parsed_json=reworded,
+                        tokens_in=1,
+                        tokens_out=1,
+                        latency_ms=1,
+                        is_fallback=False,
+                    ),
+                    [],
+                )
+            return await super().invoke_or_fallback(req, preferred_provider)
+
+    gw = ReviewGateway(
+        examiner={
+            "answers": [
+                {"index": 0, "working": "v = 2 + 12", "choice": "B", "valid": True},
+                {"index": 1, "working": "speed", "choice": "C", "valid": True},
+                {"index": 2, "working": "slope of x-t", "choice": "Option B", "valid": True},
+            ]
+        }
+    )
+    rep = await generate_chapter_questions(
+        db_session, Settings(), chapter.chapter_id, created_by=admin["id"], gateway=gw
+    )
+    assert rep.published == 2
+
+    url = f"/api/v1/content-studio/chapters/{chapter.chapter_id}/questions"
+    assert (await client.get(url, headers=student_headers)).status_code == 403
+    listed = await client.get(url, headers=admin_headers)
+    assert listed.status_code == 200, listed.text
+    items = listed.json()
+    assert len(items) == 2 and all(any(o["is_correct"] for o in i["options"]) for i in items)
+    target = items[0]["question_id"]
+
+    denied = await client.post(
+        f"/api/v1/content-studio/questions/{target}/withdraw",
+        headers=student_headers,
+        json={"reason": "wrong key"},
+    )
+    assert denied.status_code == 403
+    w = await client.post(
+        f"/api/v1/content-studio/questions/{target}/withdraw",
+        headers=admin_headers,
+        json={"reason": "Answer key is wrong"},
+    )
+    assert w.status_code == 200, w.text
+    assert w.json()["status"] == "ARCHIVED"
+
+    s = await client.post(
+        "/api/v1/practice/sessions",
+        headers=student_headers,
+        json={"chapter_id": str(chapter.chapter_id), "limit": 10},
+    )
+    assert s.status_code == 201
+    assert [q["question_id"] for q in s.json()["questions"]] == [items[1]["question_id"]]
+    audit = (
+        await db_session.execute(
+            text("SELECT count(*) FROM audit_logs WHERE action = 'question.withdrawn'")
+        )
+    ).scalar()
+    assert audit == 1

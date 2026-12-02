@@ -140,7 +140,9 @@ class Settings(BaseSettings):
         default("redis_url", "")  # optional on Vercel; rate limits fall back in-process
         # Model names known to work with Google AI Studio keys (override with AI_GEMINI_*).
         default("ai_gemini_fast_model", "gemini-flash-latest")
-        default("ai_gemini_reasoning_model", "gemini-flash-latest")
+        # ADR-014: the question examiner runs on the reasoning model, a different model from the
+        # writer, so the two do not share the same blind spots. Falls back on 404/overload.
+        default("ai_gemini_reasoning_model", "gemini-3.5-flash")
         default("log_format", "json")
         default("storage_local_dir", "/tmp/go4guru-storage")  # noqa: S108 - only writable dir
         hosts = [

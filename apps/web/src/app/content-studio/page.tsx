@@ -10,6 +10,7 @@ import {
   generateNextChapterQuestions,
   type QuestionGenerationReport,
 } from "@/lib/api-client";
+import { ChapterReview } from "@/components/content-studio/chapter-review";
 import { useAuth } from "@/lib/auth-context";
 
 const GRADE_SETS: { label: string; grades: number[] }[] = [
@@ -30,6 +31,7 @@ export default function ContentStudioPage() {
   const [gradeSet, setGradeSet] = useState(0);
   const [log, setLog] = useState<QuestionGenerationReport[]>([]);
   const stopRef = useRef(false);
+  const [reviewing, setReviewing] = useState<{ id: string; title: string } | null>(null);
 
   const refresh = useCallback(async (authToken: string) => {
     setStatus(await fetchContentStudioStatus(authToken));
@@ -205,6 +207,16 @@ export default function ContentStudioPage() {
         </section>
       ) : null}
 
+      {reviewing && token && status?.can_generate ? (
+        <ChapterReview
+          token={token}
+          chapterId={reviewing.id}
+          chapterTitle={reviewing.title}
+          onClose={() => setReviewing(null)}
+          onChanged={() => void refresh(token)}
+        />
+      ) : null}
+
       <section className="space-y-4">
         {groups.map(([group, chapters]) => (
           <div key={group} className="rounded-xl border border-slate-200 bg-white p-4">
@@ -212,7 +224,18 @@ export default function ContentStudioPage() {
             <ul className="mt-2 grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
               {chapters.map((c) => (
                 <li key={c.chapter_id} className="flex items-center justify-between gap-2 text-sm">
-                  <span className="truncate text-slate-700">{c.title}</span>
+                  {status?.can_generate && c.published > 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => setReviewing({ id: c.chapter_id, title: c.title })}
+                      className="truncate text-left text-indigo-700 hover:underline"
+                      title="Review this chapter's questions"
+                    >
+                      {c.title}
+                    </button>
+                  ) : (
+                    <span className="truncate text-slate-700">{c.title}</span>
+                  )}
                   <span
                     className={`shrink-0 text-xs font-medium ${
                       status && c.published >= status.target_per_chapter

@@ -14,7 +14,12 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.core.auth_context import AuthenticatedUser, get_current_user, get_db_session
+from src.core.auth_context import (
+    AuthenticatedUser,
+    get_current_user,
+    get_db_session,
+    write_audit_log,
+)
 from src.core.config import Settings, get_settings
 from src.core.errors import AppError
 from src.modules.curriculum.public import list_published_chapters_for_generation
@@ -23,7 +28,12 @@ from src.modules.question_bank.generator import (
     count_published_for_chapter,
     generate_chapter_questions,
 )
-from src.modules.question_bank.models import Question, QuestionVersion
+from src.modules.question_bank.models import (
+    Question,
+    QuestionOption,
+    QuestionSolution,
+    QuestionVersion,
+)
 
 content_studio_router = APIRouter(prefix="/api/v1/content-studio", tags=["content-studio"])
 
@@ -225,3 +235,138 @@ async def generate_for_chapter(
             message="Chapter not found.",
         )
     return _out(report)
+
+
+class ReviewOptionOut(BaseModel):
+    key: str
+    text: str
+    is_correct: bool
+
+
+class ReviewQuestionOut(BaseModel):
+    question_id: UUID
+    status: str
+    stem: str
+    difficulty: str
+    options: list[ReviewOptionOut]
+    explanation: str | None
+    checks: list[str]
+    created_at: datetime
+
+
+class WithdrawRequest(BaseModel):
+    reason: str = Field(min_length=3, max_length=500)
+
+
+def _require_content_admin(user: AuthenticatedUser, settings: Settings) -> None:
+    if not _is_content_admin(user, settings):
+        raise AppError(
+            status_code=status.HTTP_403_FORBIDDEN,
+            code="CONTENT_ADMIN_REQUIRED",
+            message="Only content admins can review generated questions.",
+        )
+
+
+async def _to_review(db: AsyncSession, q: Question, qv: QuestionVersion) -> ReviewQuestionOut:
+    opts = (
+        await db.scalars(
+            select(QuestionOption)
+            .where(QuestionOption.question_version_id == qv.id)
+            .order_by(QuestionOption.option_key)
+        )
+    ).all()
+    sol = await db.scalar(
+        select(QuestionSolution.explanation_markdown).where(
+            QuestionSolution.question_version_id == qv.id
+        )
+    )
+    meta = qv.ai_metadata_jsonb or {}
+    return ReviewQuestionOut(
+        question_id=q.id,
+        status=q.status,
+        stem=qv.stem_markdown,
+        difficulty=qv.difficulty,
+        options=[
+            ReviewOptionOut(key=o.option_key, text=o.content_markdown, is_correct=o.is_correct)
+            for o in opts
+        ],
+        explanation=sol,
+        checks=[str(c) for c in meta.get("checks", [])],
+        created_at=q.created_at,
+    )
+
+
+@content_studio_router.get(
+    "/chapters/{chapter_id}/questions", response_model=list[ReviewQuestionOut]
+)
+async def review_chapter_questions(
+    chapter_id: UUID,
+    request: Request,
+    user: AuthenticatedUser = Depends(get_current_user),  # noqa: B008
+    db: AsyncSession = Depends(get_db_session),  # noqa: B008
+) -> list[ReviewQuestionOut]:
+    """Admin review: AI-generated questions of a chapter WITH keys (never a student route)."""
+    _require_content_admin(user, _settings(request))
+    rows = (
+        await db.execute(
+            select(Question, QuestionVersion)
+            .join(QuestionVersion, QuestionVersion.id == Question.current_version_id)
+            .where(
+                QuestionVersion.chapter_id == chapter_id,
+                QuestionVersion.ai_generated.is_(True),
+                Question.deleted_at.is_(None),
+            )
+            .order_by(Question.created_at.desc())
+        )
+    ).all()
+    out = [await _to_review(db, q, qv) for q, qv in rows]
+    return out
+
+
+@content_studio_router.post("/questions/{question_id}/withdraw", response_model=ReviewQuestionOut)
+async def withdraw_question(
+    question_id: UUID,
+    payload: WithdrawRequest,
+    request: Request,
+    user: AuthenticatedUser = Depends(get_current_user),  # noqa: B008
+    db: AsyncSession = Depends(get_db_session),  # noqa: B008
+) -> ReviewQuestionOut:
+    """Archive an AI-generated question: it disappears from practice, quizzes and new mocks.
+
+    Attempts and assessments that already pinned this version keep their history.
+    """
+    _require_content_admin(user, _settings(request))
+    row = (
+        await db.execute(
+            select(Question, QuestionVersion)
+            .join(QuestionVersion, QuestionVersion.id == Question.current_version_id)
+            .where(Question.id == question_id, Question.deleted_at.is_(None))
+        )
+    ).first()
+    if row is None or not row[1].ai_generated:
+        raise AppError(
+            status_code=status.HTTP_404_NOT_FOUND,
+            code="QUESTION_NOT_FOUND",
+            message="AI-generated question not found.",
+        )
+    q, qv = row
+    previous = q.status
+    q.status = "ARCHIVED"
+    meta = dict(qv.ai_metadata_jsonb or {})
+    meta["withdrawn"] = {
+        "by": str(user.id),
+        "reason": payload.reason,
+        "at": datetime.now(UTC).isoformat(),
+    }
+    qv.ai_metadata_jsonb = meta
+    write_audit_log(
+        db,
+        actor_id=user.id,
+        actor_role=",".join(user.roles) or "student",
+        action="question.withdrawn",
+        resource_type="question",
+        resource_id=str(q.id),
+        metadata={"previous_status": previous, "reason": payload.reason},
+    )
+    await db.commit()
+    return await _to_review(db, q, qv)
