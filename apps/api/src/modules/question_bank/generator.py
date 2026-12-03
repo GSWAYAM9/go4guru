@@ -159,11 +159,27 @@ def _examiner_prompt(questions: list[GeneratedQuestion]) -> str:
     )
 
 
-# A backslash that is not a JSON escape, or \u not followed by 4 hex digits (\uparrow,
-# \underline in chemistry/maths LaTeX), is a LaTeX command: double it.
-_INVALID_ESCAPE = re.compile(r'\\(?!["\\/bfnrt]|u[0-9a-fA-F]{4})')
-# \nu, \neq, \nabla... written with one backslash decode to newline + letters.
-_NEWLINE_LATEX = re.compile(r"\\n(?=(?:u|eq|e|abla|eg|ot|ewline)(?![A-Za-z]))")
+# One escape sequence at a time, so an already-doubled backslash ("\\\\left") is never split.
+# \nu, \neq, \nabla... written with one backslash would decode to newline + letters;
+# \uparrow, \underline are invalid \u escapes; \left, \vec, \sqrt are invalid escapes.
+_ESCAPE = re.compile(
+    r"\\(\\|u[0-9a-fA-F]{4}|.)",
+    re.DOTALL,
+)
+_NEWLINE_LATEX_TAIL = re.compile(r"(?:u|eq|e|abla|eg|ot|otin|ewline)(?![A-Za-z])")
+
+
+def _repair_escape(m: re.Match[str]) -> str:
+    seq = m.group(1)
+    if seq == "\\" or (seq.startswith("u") and len(seq) == 5):
+        return m.group(0)
+    if seq == "n" and _NEWLINE_LATEX_TAIL.match(m.string, m.end()):
+        return "\\\\n"  # LaTeX command such as \nu
+    if seq in '"/bfnrt':
+        return m.group(0)
+    return "\\\\" + seq
+
+
 _LATEX_CONTROL = {"\f": "\\f", "\b": "\\b", "\t": "\\t", "\r": "\\r", "\v": "\\v"}
 
 
@@ -190,10 +206,9 @@ def parse_model_json(raw: str) -> Any:
     if start < 0:
         return None
     text = text[start:]
-    text = _NEWLINE_LATEX.sub(r"\\\\n", text)
-    repaired = _INVALID_ESCAPE.sub(r"\\\\", text)
+    repaired = _ESCAPE.sub(_repair_escape, text)
     decoder = json.JSONDecoder()
-    for candidate in (text, repaired):
+    for candidate in (repaired, text):
         try:
             # raw_decode tolerates prose or a second object after the JSON.
             return _restore_latex(decoder.raw_decode(candidate)[0])

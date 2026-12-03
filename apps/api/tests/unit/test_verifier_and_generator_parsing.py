@@ -156,3 +156,12 @@ def test_parse_model_json_salvages_cut_off_question_list() -> None:
 
     raw = r'{"topics": ["T"], "questions": [{"stem": "x \frac{1}{2}"}, {"stem": "half'
     assert parse_model_json(raw) == {"topics": ["T"], "questions": [{"stem": "x \\frac{1}{2}"}]}
+
+
+def test_parse_model_json_mixed_single_and_double_backslashes() -> None:
+    from src.modules.question_bank.generator import parse_model_json
+
+    raw = r'{"a": "\\left( \frac{1}{2} \right) \\vec{a} \vec{b} \sqrt{2} \\\\ row"}'
+    assert parse_model_json(raw) == {
+        "a": "\\left( \\frac{1}{2} \\right) \\vec{a} \\vec{b} \\sqrt{2} \\\\ row"
+    }
