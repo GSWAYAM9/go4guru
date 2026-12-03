@@ -141,3 +141,18 @@ def test_formula_options_get_math_delimiters() -> None:
     assert _delimit_math("$\\frac{1}{2}$") == "$\\frac{1}{2}$"
     assert _delimit_math("Dead-beat galvanometer") == "Dead-beat galvanometer"
     assert _delimit_math("44 V") == "44 V"
+
+
+def test_parse_model_json_chemistry_latex_and_trailing_text() -> None:
+    from src.modules.question_bank.generator import parse_model_json
+
+    assert parse_model_json(r'{"a": "gas \uparrow and °C"}') == {"a": "gas \\uparrow and °C"}
+    assert parse_model_json('{"a": 1}\nThat is all.') == {"a": 1}
+    assert parse_model_json(r'{"a": "\nu = 5\nNext"}') == {"a": "\\nu = 5\nNext"}
+
+
+def test_parse_model_json_salvages_cut_off_question_list() -> None:
+    from src.modules.question_bank.generator import parse_model_json
+
+    raw = r'{"topics": ["T"], "questions": [{"stem": "x \frac{1}{2}"}, {"stem": "half'
+    assert parse_model_json(raw) == {"topics": ["T"], "questions": [{"stem": "x \\frac{1}{2}"}]}

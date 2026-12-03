@@ -159,7 +159,11 @@ def _examiner_prompt(questions: list[GeneratedQuestion]) -> str:
     )
 
 
-_INVALID_ESCAPE = re.compile(r'\\(?!["\\/bfnrtu])')
+# A backslash that is not a JSON escape, or \u not followed by 4 hex digits (\uparrow,
+# \underline in chemistry/maths LaTeX), is a LaTeX command: double it.
+_INVALID_ESCAPE = re.compile(r'\\(?!["\\/bfnrt]|u[0-9a-fA-F]{4})')
+# \nu, \neq, \nabla... written with one backslash decode to newline + letters.
+_NEWLINE_LATEX = re.compile(r"\\n(?=(?:u|eq|e|abla|eg|ot|ewline)(?![A-Za-z]))")
 _LATEX_CONTROL = {"\f": "\\f", "\b": "\\b", "\t": "\\t", "\r": "\\r", "\v": "\\v"}
 
 
@@ -186,12 +190,50 @@ def parse_model_json(raw: str) -> Any:
     if start < 0:
         return None
     text = text[start:]
-    for candidate in (text, _INVALID_ESCAPE.sub(r"\\\\", text)):
+    text = _NEWLINE_LATEX.sub(r"\\\\n", text)
+    repaired = _INVALID_ESCAPE.sub(r"\\\\", text)
+    decoder = json.JSONDecoder()
+    for candidate in (text, repaired):
         try:
-            return _restore_latex(json.loads(candidate))
+            # raw_decode tolerates prose or a second object after the JSON.
+            return _restore_latex(decoder.raw_decode(candidate)[0])
         except ValueError:
             continue
-    return None
+    return _salvage_questions(repaired)
+
+
+def _salvage_questions(text: str) -> dict[str, Any] | None:
+    """Keep the complete question objects of a reply that was cut off mid-array."""
+    decoder = json.JSONDecoder()
+    key = text.find('"questions"')
+    if key < 0:
+        return None
+    pos = text.find("[", key)
+    if pos < 0:
+        return None
+    questions: list[Any] = []
+    pos += 1
+    while True:
+        nxt = text.find("{", pos)
+        if nxt < 0:
+            break
+        try:
+            obj, end = decoder.raw_decode(text, nxt)
+        except ValueError:
+            break
+        questions.append(obj)
+        pos = end
+    if not questions:
+        return None
+    topics: list[Any] = []
+    t = text.find('"topics"')
+    if 0 <= t < key:
+        try:
+            topics = decoder.raw_decode(text, text.find("[", t))[0]
+        except ValueError:
+            topics = []
+    salvaged: dict[str, Any] = _restore_latex({"topics": topics, "questions": questions})
+    return salvaged
 
 
 _LATEX_CMD = re.compile(r"\\[a-zA-Z]+")
