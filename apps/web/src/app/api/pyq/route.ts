@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getPyqOverview, queryPyqQuestions } from "@/lib/pyq-db";
+import { getPyqFacets, getPyqOverview, queryPyqQuestions } from "@/lib/pyq-db";
 
 export async function GET(request: NextRequest) {
   try {
@@ -12,6 +12,10 @@ export async function GET(request: NextRequest) {
 
     const track = searchParams.get("track") || undefined;
     const subject = searchParams.get("subject") || undefined;
+
+    if (searchParams.get("facets") === "true") {
+      return NextResponse.json(getPyqFacets({ track, subject }));
+    }
     const chapter = searchParams.get("chapter") || undefined;
     const difficulty = searchParams.get("difficulty") || undefined;
     const questionType = searchParams.get("questionType") || undefined;

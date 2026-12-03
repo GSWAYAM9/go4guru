@@ -10,10 +10,10 @@ import { PyqSimilarVariantsModal } from "@/components/pyq/PyqSimilarVariantsModa
 import { PyqPracticeModal } from "@/components/pyq/PyqPracticeModal";
 import { PyqExportModal } from "@/components/pyq/PyqExportModal";
 import type {
+  PyqFacetsResponse,
   PyqOverviewResponse,
   PyqQuestion,
   PyqQueryResponse,
-  PyqTrackOverview,
 } from "@/lib/pyq-db";
 
 export default function PyqDashboardPage() {
@@ -91,36 +91,31 @@ export default function PyqDashboardPage() {
     void fetchOverview();
   }, []);
 
-  // Dynamic available subjects and chapters based on selected track
-  const currentTrackData = useMemo(() => {
-    if (!overview) return null;
-    if (selectedTrack === "all") {
-      // Aggregate all subjects & chapters
-      const subMap = new Map<string, number>();
-      const chMap = new Map<string, number>();
-      const yrMap = new Map<string, number>();
-
-      overview.tracks.forEach((t) => {
-        t.subjects.forEach((s) => subMap.set(s.name, (subMap.get(s.name) || 0) + s.count));
-        t.chapters.forEach((c) => chMap.set(c.name, (chMap.get(c.name) || 0) + c.count));
-        t.years.forEach((y) => yrMap.set(y.year, (yrMap.get(y.year) || 0) + y.count));
-      });
-
-      return {
-        subjects: Array.from(subMap.entries())
-          .map(([name, count]) => ({ name, count }))
-          .sort((a, b) => b.count - a.count),
-        chapters: Array.from(chMap.entries())
-          .map(([name, count]) => ({ name, count }))
-          .sort((a, b) => b.count - a.count),
-        years: Array.from(yrMap.entries())
-          .map(([year, count]) => ({ year, count }))
-          .sort((a, b) => b.year.localeCompare(a.year)),
-      };
+  // Filter options for the selected track and subject: the chapter list only offers
+  // chapters of the chosen subject, with counts that match the result list.
+  const [facets, setFacets] = useState<PyqFacetsResponse | null>(null);
+  const [loadingFacets, setLoadingFacets] = useState(true);
+  useEffect(() => {
+    let cancelled = false;
+    async function fetchFacets() {
+      setLoadingFacets(true);
+      try {
+        const params = new URLSearchParams({ facets: "true" });
+        if (selectedTrack !== "all") params.set("track", selectedTrack);
+        if (selectedSubject !== "all") params.set("subject", selectedSubject);
+        const res = await fetch(`/api/pyq?${params.toString()}`);
+        if (res.ok && !cancelled) setFacets((await res.json()) as PyqFacetsResponse);
+      } catch (err) {
+        console.error("Failed to load PYQ filters:", err);
+      } finally {
+        if (!cancelled) setLoadingFacets(false);
+      }
     }
-    const t = overview.tracks.find((item) => item.trackKey === selectedTrack);
-    return t ? { subjects: t.subjects, chapters: t.chapters, years: t.years } : null;
-  }, [overview, selectedTrack]);
+    void fetchFacets();
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedTrack, selectedSubject]);
 
   // Fetch questions when filters change
   const fetchQuestions = useCallback(async () => {
@@ -199,23 +194,26 @@ export default function PyqDashboardPage() {
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <span className="rounded-full bg-indigo-50 border border-indigo-200 px-3 py-1 text-xs font-bold text-[#0B104A]">
-                    🏛️ Official Question Bank
+                    Previous-year question bank
                   </span>
-                  <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-bold text-emerald-800">
-                    37,254 Authentic Questions
-                  </span>
-                  <span className="rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-xs font-bold text-amber-900">
-                    1,000 Exam Archetype Variants
-                  </span>
+                  {overview ? (
+                    <>
+                      <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-bold text-emerald-800">
+                        {overview.totalQuestions.toLocaleString()} questions
+                      </span>
+                      <span className="rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-xs font-bold text-amber-900">
+                        {overview.totalVariants.toLocaleString()} practice variants
+                      </span>
+                    </>
+                  ) : null}
                 </div>
 
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B104A] font-display tracking-tight">
-                  PYQ &amp; NCERT Solutions Master Dashboard
+                  Previous-Year Questions &amp; NCERT Solutions
                 </h1>
                 <p className="text-sm text-slate-600 max-w-3xl leading-relaxed">
-                  Instant, searchable access across <strong>Classes 6–10</strong> (Science, Maths, English, Social Science), 
-                  <strong> Classes 11–12</strong> (Physics, Chemistry, Maths, Biology, English), 
-                  <strong> CBSE Board 10 &amp; 12 PYQs</strong>, <strong>JEE Main (10,000)</strong>, and <strong>NEET UG (10,000)</strong>.
+                  Pick an exam or class, then a subject and chapter. Covers Classes 6–12, CBSE Board
+                  Class 10 &amp; 12 papers, JEE Main and NEET UG. Not affiliated with CBSE, NCERT or NTA.
                 </p>
               </div>
 
@@ -278,7 +276,7 @@ export default function PyqDashboardPage() {
               <PyqTrackSelector
                 selectedTrack={selectedTrack}
                 tracks={overview?.tracks || []}
-                totalAllQuestions={overview?.totalQuestions || 37254}
+                totalAllQuestions={overview?.totalQuestions || 0}
                 onSelectTrack={(trackKey) => {
                   setSelectedTrack(trackKey);
                   setSelectedSubject("all");
@@ -294,9 +292,12 @@ export default function PyqDashboardPage() {
         <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 space-y-6">
           {/* Filter Bar */}
           <PyqFilterBar
-            subjects={currentTrackData?.subjects || []}
-            chapters={currentTrackData?.chapters || []}
-            years={currentTrackData?.years || []}
+            subjects={facets?.subjects || []}
+            chapters={facets?.chapters || []}
+            years={facets?.years || []}
+            questionTypes={facets?.questionTypes || []}
+            loadingFacets={loadingFacets}
+            loadingResults={loadingQuestions}
             selectedSubject={selectedSubject}
             selectedChapter={selectedChapter}
             selectedDifficulty={selectedDifficulty}
@@ -307,9 +308,14 @@ export default function PyqDashboardPage() {
             totalResults={queryResult?.total || 0}
             onSubjectChange={(s) => {
               setSelectedSubject(s);
+              // A chapter belongs to one subject: clear it when the subject changes.
+              setSelectedChapter("all");
               setCurrentPage(1);
             }}
-            onChapterChange={(ch) => {
+            selectedTrack={selectedTrack}
+            onChapterChange={(ch, track) => {
+              // Picking a chapter from a class/exam group also selects that class/exam.
+              if (track && track !== selectedTrack) setSelectedTrack(track);
               setSelectedChapter(ch);
               setCurrentPage(1);
             }}
@@ -342,7 +348,7 @@ export default function PyqDashboardPage() {
               <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center space-y-3 shadow-xs">
                 <div className="mx-auto h-8 w-8 animate-spin rounded-full border-3 border-indigo-600 border-t-transparent" />
                 <p className="text-sm font-semibold text-slate-700">
-                  Retrieving authentic examination questions...
+                  Loading questions…
                 </p>
               </div>
             ) : displayedQuestions.length === 0 ? (

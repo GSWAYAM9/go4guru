@@ -249,7 +249,7 @@ export function queryPyqQuestions(params: PyqQueryParams): PyqQueryResponse {
   }
 
   if (params.chapter && params.chapter !== "all") {
-    conditions.push("chapter = ?");
+    conditions.push("LOWER(TRIM(chapter)) = LOWER(TRIM(?))");
     args.push(params.chapter);
   }
 
@@ -335,5 +335,117 @@ export function getPyqQuestionById(id: string): PyqQuestion | null {
   } catch (err) {
     console.error("[pyq-db] Error getting question by id:", err);
     return null;
+  }
+}
+
+const TRACK_ORDER = ["class_6", "class_7", "class_8", "class_9", "class_10", "class_11", "class_12", "jee_main", "neet_ug"];
+
+function trackRank(track: string): number {
+  const i = TRACK_ORDER.indexOf(track);
+  return i < 0 ? TRACK_ORDER.length : i;
+}
+
+/** Chapter labels the import used for questions it could not place in a real chapter. */
+const UNTAGGED_CHAPTER = /^(curriculum focus|official curriculum chapter|core medical curriculum|aiims core curriculum|(physics|chemistry|mathematics|biology) core)$/i;
+
+export function isUntaggedChapter(name: string): boolean {
+  return !name.trim() || UNTAGGED_CHAPTER.test(name.trim());
+}
+
+type FacetRow = Record<string, string | number | null>;
+
+export interface PyqFacetChapter {
+  track: string;
+  trackLabel: string;
+  subject: string;
+  name: string;
+  count: number;
+  untagged: boolean;
+}
+
+export interface PyqFacetsResponse {
+  subjects: Array<{ name: string; count: number }>;
+  chapters: PyqFacetChapter[];
+  years: Array<{ year: string; count: number }>;
+  questionTypes: Array<{ name: string; count: number }>;
+}
+
+/**
+ * Filter options for the current track and subject, so the chapter list only offers
+ * chapters that exist for the chosen subject (and the counts match what the list returns).
+ */
+export function getPyqFacets(params: { track?: string; subject?: string }): PyqFacetsResponse {
+  const empty: PyqFacetsResponse = { subjects: [], chapters: [], years: [], questionTypes: [] };
+  const db = getDb();
+  if (!db) return empty;
+
+  const trackWhere: string[] = [];
+  const trackArgs: string[] = [];
+  if (params.track && params.track !== "all") {
+    trackWhere.push("exam_track = ?");
+    trackArgs.push(params.track);
+  }
+  const scopedWhere = [...trackWhere];
+  const scopedArgs = [...trackArgs];
+  if (params.subject && params.subject !== "all") {
+    scopedWhere.push("subject = ?");
+    scopedArgs.push(params.subject);
+  }
+  const where = (parts: string[]) => (parts.length ? `WHERE ${parts.join(" AND ")}` : "");
+
+  try {
+    const subjects: FacetRow[] = db
+      .prepare(
+        `SELECT subject AS name, COUNT(*) AS count FROM questions ${where([...trackWhere, "subject != ''"])}
+         GROUP BY subject ORDER BY count DESC`
+      )
+      .all(...trackArgs);
+    const chapters: FacetRow[] = db
+      .prepare(
+        `SELECT exam_track AS track, MIN(exam_track_label) AS trackLabel, subject,
+                MIN(chapter) AS name, COUNT(*) AS count
+         FROM questions ${where(scopedWhere)}
+         GROUP BY exam_track, subject, LOWER(TRIM(chapter))`
+      )
+      .all(...scopedArgs);
+    const years: FacetRow[] = db
+      .prepare(
+        `SELECT exam_year AS year, COUNT(*) AS count FROM questions ${where([...scopedWhere, "exam_year != ''"])}
+         GROUP BY exam_year ORDER BY exam_year DESC`
+      )
+      .all(...scopedArgs);
+    const questionTypes: FacetRow[] = db
+      .prepare(
+        `SELECT question_type AS name, COUNT(*) AS count FROM questions ${where(scopedWhere)}
+         GROUP BY question_type ORDER BY count DESC`
+      )
+      .all(...scopedArgs);
+
+    return {
+      subjects: subjects.map((s) => ({ name: String(s.name), count: Number(s.count) })),
+      chapters: chapters
+        .map((c) => ({
+          track: String(c.track),
+          trackLabel: String(c.trackLabel),
+          subject: String(c.subject),
+          name: String(c.name),
+          count: Number(c.count),
+          untagged: isUntaggedChapter(String(c.name)),
+        }))
+        .sort(
+          (a, b) =>
+            trackRank(a.track) - trackRank(b.track) ||
+            a.subject.localeCompare(b.subject) ||
+            Number(a.untagged) - Number(b.untagged) ||
+            a.name.localeCompare(b.name, "en", { sensitivity: "base" })
+        ),
+      years: years.map((y) => ({ year: String(y.year), count: Number(y.count) })),
+      questionTypes: questionTypes
+        .filter((t) => t.name)
+        .map((t) => ({ name: String(t.name), count: Number(t.count) })),
+    };
+  } catch (err) {
+    console.error("[pyq-db] Error getting facets:", err);
+    return empty;
   }
 }

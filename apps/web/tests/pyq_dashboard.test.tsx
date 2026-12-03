@@ -119,3 +119,30 @@ describe("Go4Guru PYQ & NCERT Master Question Bank", () => {
     expect(container.textContent).toContain("Find the roots of");
   });
 });
+
+describe("PYQ filter facets", () => {
+  it("offers only the selected subject's chapters, with untagged buckets last", async () => {
+    const { getPyqFacets } = await import("@/lib/pyq-db");
+    const maths = getPyqFacets({ track: "jee_main", subject: "Mathematics" });
+    expect(maths.chapters.length).toBeGreaterThan(0);
+    expect(maths.chapters.every((c) => c.subject === "Mathematics" && c.track === "jee_main")).toBe(true);
+    expect(maths.chapters.some((c) => c.name === "Some Basic Concepts Of Chemistry")).toBe(false);
+    const firstUntagged = maths.chapters.findIndex((c) => c.untagged);
+    if (firstUntagged >= 0) {
+      expect(maths.chapters.slice(firstUntagged).every((c) => c.untagged)).toBe(true);
+    }
+    // Chapter counts add up to the subject's question count for the track.
+    const total = queryPyqQuestions({ track: "jee_main", subject: "Mathematics", limit: 1 }).total;
+    expect(maths.chapters.reduce((n, c) => n + c.count, 0)).toBe(total);
+    // Subjects stay listed for the whole track so the user can switch.
+    expect(maths.subjects.map((s) => s.name)).toEqual(expect.arrayContaining(["Physics", "Chemistry"]));
+    expect(maths.questionTypes.length).toBeGreaterThan(0);
+  });
+
+  it("flags import buckets that are not real chapters", async () => {
+    const { isUntaggedChapter } = await import("@/lib/pyq-db");
+    expect(isUntaggedChapter("Curriculum Focus")).toBe(true);
+    expect(isUntaggedChapter("Chemistry Core")).toBe(true);
+    expect(isUntaggedChapter("Relations and Functions")).toBe(false);
+  });
+});
