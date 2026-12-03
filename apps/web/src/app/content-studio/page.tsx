@@ -7,7 +7,7 @@ import {
   ApiClientError,
   type ContentStudioStatus,
   fetchContentStudioStatus,
-  generateNextChapterQuestions,
+  generateChapterQuestions,
   type QuestionGenerationReport,
 } from "@/lib/api-client";
 import { ChapterReview } from "@/components/content-studio/chapter-review";
@@ -21,6 +21,10 @@ const GRADE_SETS: { label: string; grades: number[] }[] = [
   { label: "Class 6–8", grades: [6, 7, 8] },
   { label: "All available classes", grades: [6, 7, 8, 9, 10, 11, 12] },
 ];
+
+/** Chapters generated at the same time; each request is one chapter (about 1-3 minutes). */
+const PARALLEL_CHAPTERS = 4;
+const MAX_ATTEMPTS = 2;
 
 /** Admin tool: fill every chapter with verified AI-generated MCQs, one chapter per request. */
 export default function ContentStudioPage() {
@@ -57,35 +61,70 @@ export default function ContentStudioPage() {
     stopRef.current = false;
     setRunning(true);
     setError(null);
-    let failuresInARow = 0;
+    const grades = new Set(GRADE_SETS[gradeSet].grades);
+    // Each chapter gets at most MAX_ATTEMPTS generation runs per session, so a chapter the
+    // model keeps failing on cannot stall the batch.
+    const attempts = new Map<string, number>();
+    let consecutiveFailures = 0;
+    let fatal: string | null = null;
+
+    const nextQueue = async () => {
+      const fresh = await fetchContentStudioStatus(token);
+      setStatus(fresh);
+      return fresh.chapters
+        .filter(
+          (c) =>
+            grades.has(c.grade) &&
+            c.published < fresh.target_per_chapter &&
+            (attempts.get(c.chapter_id) ?? 0) < MAX_ATTEMPTS
+        )
+        .map((c) => c.chapter_id);
+    };
+
     try {
-      while (!stopRef.current) {
-        try {
-          const res = await generateNextChapterQuestions(token, {
-            grades: GRADE_SETS[gradeSet].grades,
-          });
-          failuresInARow = 0;
-          if (res.report) setLog((l) => [res.report as QuestionGenerationReport, ...l].slice(0, 60));
-          await refresh(token);
-          if (res.done) break;
-          if (res.report && res.report.published === 0) {
-            // Provider busy or every draft failed: back off before the next chapter.
-            await new Promise((r) => setTimeout(r, 8000));
+      let queue = await nextQueue();
+      while (queue.length > 0 && !stopRef.current && !fatal) {
+        const worker = async () => {
+          while (!stopRef.current && !fatal) {
+            const chapterId = queue.shift();
+            if (!chapterId) return;
+            attempts.set(chapterId, (attempts.get(chapterId) ?? 0) + 1);
+            try {
+              const report = await generateChapterQuestions(token, chapterId);
+              consecutiveFailures = 0;
+              setLog((l) => [report, ...l].slice(0, 60));
+              if (report.published === 0) {
+                // Provider busy or every draft failed: back off a little.
+                await new Promise((r) => setTimeout(r, 8000));
+              }
+            } catch (err) {
+              const msg = err instanceof ApiClientError ? err.message : "Request failed.";
+              if (err instanceof ApiClientError && err.statusCode === 403) {
+                fatal = msg;
+                return;
+              }
+              consecutiveFailures += 1;
+              if (consecutiveFailures >= 8) {
+                fatal = `${msg} Stopped after repeated failures; press Start to resume.`;
+                return;
+              }
+              await new Promise((r) => setTimeout(r, 15000));
+            }
+            try {
+              setStatus(await fetchContentStudioStatus(token));
+            } catch {
+              /* progress display only */
+            }
           }
-        } catch (err) {
-          failuresInARow += 1;
-          const msg = err instanceof ApiClientError ? err.message : "Request failed.";
-          if (err instanceof ApiClientError && err.statusCode === 403) {
-            setError(msg);
-            break;
-          }
-          if (failuresInARow >= 3) {
-            setError(`${msg} Stopped after 3 failures in a row; press Start to resume.`);
-            break;
-          }
-          await new Promise((r) => setTimeout(r, 15000));
-        }
+        };
+        await Promise.all(Array.from({ length: PARALLEL_CHAPTERS }, () => worker()));
+        if (stopRef.current || fatal) break;
+        // Second pass for chapters that published fewer than the target.
+        queue = await nextQueue();
       }
+      if (fatal) setError(fatal);
+    } catch (err) {
+      setError(err instanceof ApiClientError ? err.message : "Could not load Content Studio.");
     } finally {
       setRunning(false);
     }
@@ -159,7 +198,7 @@ export default function ContentStudioPage() {
               }}
               className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-900"
             >
-              Stop after this chapter
+              Stop after current chapters
             </button>
           ) : (
             <button
@@ -172,8 +211,8 @@ export default function ContentStudioPage() {
           )}
           <span className="text-xs text-slate-500" aria-live="polite">
             {running
-              ? "Working… about 40–90 s per chapter. Keep this tab open."
-              : "Runs one chapter per request until every chapter reaches the target."}
+              ? `Working on ${PARALLEL_CHAPTERS} chapters at a time (1–3 min each). Keep this tab open.`
+              : "Fills every chapter below the target, several at a time."}
           </span>
         </section>
       ) : null}
