@@ -31,7 +31,7 @@ describe("Phase 3 Grounded AI Tutor UI", () => {
     vi.restoreAllMocks();
   });
 
-  it("displays provider capabilities without secrets, verified turn badges, and citations", async () => {
+  it("hides model routing details and shows verified turn badges and citations", async () => {
     const fetchMock = vi.spyOn(globalThis, "fetch");
     fetchMock
       // listAiSessions
@@ -167,7 +167,6 @@ describe("Phase 3 Grounded AI Tutor UI", () => {
     render(<TutorPage />);
 
     await waitFor(() => {
-      expect(screen.getByText(/gemini: key not set/i)).toBeInTheDocument();
       expect(screen.getByText("verified")).toBeInTheDocument();
       expect(screen.getByText("Grounded Fallback")).toBeInTheDocument();
       expect(
@@ -175,6 +174,9 @@ describe("Phase 3 Grounded AI Tutor UI", () => {
       ).toBeInTheDocument();
       expect(screen.getByText("Try a quadratic?")).toBeInTheDocument();
     });
+    // Internal model-routing details are not shown to learners.
+    expect(screen.queryByText(/Model Routing Status/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/key not set/i)).not.toBeInTheDocument();
   });
 
   it("renders structured 403 parent isolation or network error banner", async () => {

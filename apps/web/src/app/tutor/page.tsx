@@ -284,30 +284,6 @@ export default function TutorPage() {
         </p>
       ) : null}
 
-      {modelsCatalog ? (
-        <section
-          aria-label="Provider Capabilities & Limitations"
-          className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-700"
-        >
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-semibold text-slate-900">
-              Model Routing Status:
-            </span>
-            {modelsCatalog.providers.map((p) => (
-              <StatusBadge
-                key={p.provider}
-                tone={p.configured ? "healthy" : "neutral"}
-              >
-                {p.provider}: {p.configured ? p.fast_model : "key not set"}
-              </StatusBadge>
-            ))}
-          </div>
-          <p className="mt-2 text-slate-600">
-            {modelsCatalog.known_limitations[0]}{" "}
-            {modelsCatalog.known_limitations[1]}
-          </p>
-        </section>
-      ) : null}
 
       {loading ? <LoadingCard message="Loading AI Tutor sessions..." /> : null}
 
