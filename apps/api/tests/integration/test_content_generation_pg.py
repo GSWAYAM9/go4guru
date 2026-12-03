@@ -101,11 +101,15 @@ class FakeGateway:
 
 async def test_seed_generate_and_practice(client: AsyncClient, db_session: Any) -> None:
     result = await seed_ncert_curriculum(db_session)
-    assert len(result.chapters) == 106
+    assert len(result.chapters) == 315
     rows = await seed_exam_syllabi(
         db_session, [(c.chapter_id, c.subject_id, c.exam_tracks) for c in result.chapters]
     )
-    assert rows == 277
+    assert rows == 277  # Classes 6-10 carry no exam track yet
+    by_code = {c.code: c for c in result.chapters}
+    assert by_code["SCI06-01"].grade_number == 6 and by_code["SCI06-01"].exam_tracks == ()
+    assert by_code["MAT07-09"].grade_number == 7  # Ganita Prakash Part 2 continues the numbering
+    assert by_code["SST10-21"].grade_number == 10
     again = await seed_ncert_curriculum(db_session)
     assert again.created_rows == 0
 
@@ -243,7 +247,7 @@ async def test_seed_generate_and_practice(client: AsyncClient, db_session: Any) 
 async def test_admin_review_and_withdraw(client: AsyncClient, db_session: Any) -> None:
     result = await seed_ncert_curriculum(db_session)
     chapter = next(c for c in result.chapters if c.code == "PHY11-03")
-    student_headers, student = await register_and_login(client, "student")
+    student_headers, _student = await register_and_login(client, "student")
     admin_headers, admin = await register_and_login(client, "student")
     client.app_state.settings.content_admin_emails = admin["email"]  # type: ignore[attr-defined]
 

@@ -98,11 +98,18 @@ class GenerationReport:
 
 
 def _writer_prompt(ctx: ChapterGenerationContext, n: int, avoid: list[str]) -> str:
-    level = (
-        "JEE Main/Advanced and NEET level where the chapter is in those syllabi; also CBSE board"
-        if ctx.grade_number >= 11
-        else "CBSE school level with some olympiad-style reasoning"
-    )
+    if ctx.grade_number >= 11:
+        level = (
+            "JEE Main/Advanced and NEET level where the chapter is in those syllabi; "
+            "also CBSE board"
+        )
+    elif ctx.grade_number >= 9:
+        level = "CBSE Class 9-10 school and board level, with some olympiad/NTSE-style reasoning"
+    else:
+        level = (
+            "CBSE middle-school level in simple, age-appropriate language, with some "
+            "olympiad-style reasoning"
+        )
     avoid_block = "\n".join(f"- {a[:140]}" for a in avoid[:25]) or "- (none yet)"
     return f"""Subject: {ctx.subject_name}
 Class: {ctx.grade_number}
@@ -115,6 +122,8 @@ paraphrase these existing questions:
 {avoid_block}
 
 Rules:
+- Test the concepts this chapter teaches at this class level. Do not refer to textbook pages,
+  figures, activities or "the passage"; every question must stand on its own.
 - Exactly 4 options, all different, all plausible; exactly one correct. Never use "all of the
   above", "none of the above" or "both of these".
 - For a numerical question, give "answer_expression": a plain arithmetic expression (numbers,

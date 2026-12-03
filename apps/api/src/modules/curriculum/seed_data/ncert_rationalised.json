@@ -1,5 +1,5 @@
 {
- "_about": "Chapter list of the rationalised NCERT textbooks (2023-24 onward, unchanged for 2026-27). Exam-track mappings are derived from subject coverage and are NOT yet audited against the official NTA/CBSE syllabus documents (audit_verified=false). Chapter titles only; no NCERT text is copied.",
+ "_about": "Chapter lists of the NCERT textbooks in use for 2026-27: the new NCF-SE 2023 books for Classes 6-9 (Curiosity, Ganita Prakash, Exploring Society: India and Beyond, Exploration, Ganita Manjari, Understanding Society: India and Beyond) and the rationalised books for Classes 10-12. Exam-track mappings (Classes 11-12 only) are derived from subject coverage and are NOT yet audited against the official NTA/CBSE syllabus documents (audit_verified=false). Chapter titles only; no NCERT text is copied.",
  "board": {
   "code": "CBSE",
   "name": "Central Board of Secondary Education (NCERT textbooks)",
@@ -33,9 +33,1271 @@
    "code": "BIO",
    "name": "Biology",
    "discipline": "science"
+  },
+  {
+   "code": "SCI",
+   "name": "Science",
+   "discipline": "science"
+  },
+  {
+   "code": "SST",
+   "name": "Social Science",
+   "discipline": "social_science"
   }
  ],
  "books": [
+  {
+   "subject_code": "SCI",
+   "grade": 6,
+   "title": "NCERT Science Class 6 - Curiosity",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "SCI06-01",
+     "title": "The Wonderful World of Science",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI06-02",
+     "title": "Diversity in the Living World",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI06-03",
+     "title": "Mindful Eating: A Path to a Healthy Body",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI06-04",
+     "title": "Exploring Magnets",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI06-05",
+     "title": "Measurement of Length and Motion",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI06-06",
+     "title": "Materials Around Us",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI06-07",
+     "title": "Temperature and its Measurement",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI06-08",
+     "title": "A Journey through States of Water",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI06-09",
+     "title": "Methods of Separation in Everyday Life",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI06-10",
+     "title": "Living Creatures: Exploring their Characteristics",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI06-11",
+     "title": "Nature's Treasures",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI06-12",
+     "title": "Beyond Earth",
+     "exam_tracks": []
+    }
+   ]
+  },
+  {
+   "subject_code": "MAT",
+   "grade": 6,
+   "title": "NCERT Mathematics Class 6 - Ganita Prakash",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "MAT06-01",
+     "title": "Patterns in Mathematics",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT06-02",
+     "title": "Lines and Angles",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT06-03",
+     "title": "Number Play",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT06-04",
+     "title": "Data Handling and Presentation",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT06-05",
+     "title": "Prime Time",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT06-06",
+     "title": "Perimeter and Area",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT06-07",
+     "title": "Fractions",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT06-08",
+     "title": "Playing with Constructions",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT06-09",
+     "title": "Symmetry",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT06-10",
+     "title": "The Other Side of Zero",
+     "exam_tracks": []
+    }
+   ]
+  },
+  {
+   "subject_code": "SST",
+   "grade": 6,
+   "title": "NCERT Social Science Class 6 - Exploring Society: India and Beyond",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "SST06-01",
+     "title": "Why Social Science?",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST06-02",
+     "title": "Oceans and Continents",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST06-03",
+     "title": "Landforms and Life",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST06-04",
+     "title": "Timeline and Sources of History",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST06-05",
+     "title": "India, That Is Bharat",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST06-06",
+     "title": "The Beginnings of Indian Civilisation",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST06-07",
+     "title": "India's Cultural Roots",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST06-08",
+     "title": "Unity in Diversity, or 'Many in the One'",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST06-09",
+     "title": "Family and Community",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST06-10",
+     "title": "Grassroots Democracy - Part 1: Governance",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST06-11",
+     "title": "Grassroots Democracy - Part 2: Local Government in Rural Areas",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST06-12",
+     "title": "Grassroots Democracy - Part 3: Local Government in Urban Areas",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST06-13",
+     "title": "The Value of Work",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST06-14",
+     "title": "Economic Activities Around Us",
+     "exam_tracks": []
+    }
+   ]
+  },
+  {
+   "subject_code": "SCI",
+   "grade": 7,
+   "title": "NCERT Science Class 7 - Curiosity",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "SCI07-01",
+     "title": "The Ever-Evolving World of Science",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI07-02",
+     "title": "Exploring Substances: Acidic, Basic, and Neutral",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI07-03",
+     "title": "Electricity: Circuits and their Components",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI07-04",
+     "title": "The World of Metals and Non-metals",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI07-05",
+     "title": "Changes Around Us: Physical and Chemical",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI07-06",
+     "title": "Adolescence: A Stage of Growth and Change",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI07-07",
+     "title": "Heat Transfer in Nature",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI07-08",
+     "title": "Measurement of Time and Motion",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI07-09",
+     "title": "Life Processes in Animals",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI07-10",
+     "title": "Life Processes in Plants",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI07-11",
+     "title": "Light: Shadows and Reflections",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI07-12",
+     "title": "Earth, Moon, and the Sun",
+     "exam_tracks": []
+    }
+   ]
+  },
+  {
+   "subject_code": "MAT",
+   "grade": 7,
+   "title": "NCERT Mathematics Class 7 - Ganita Prakash Part 1",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "MAT07-01",
+     "title": "Large Numbers Around Us",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT07-02",
+     "title": "Arithmetic Expressions",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT07-03",
+     "title": "A Peek Beyond the Point",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT07-04",
+     "title": "Expressions using Letter-Numbers",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT07-05",
+     "title": "Parallel and Intersecting Lines",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT07-06",
+     "title": "Number Play",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT07-07",
+     "title": "A Tale of Three Intersecting Lines",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT07-08",
+     "title": "Working with Fractions",
+     "exam_tracks": []
+    }
+   ]
+  },
+  {
+   "subject_code": "MAT",
+   "grade": 7,
+   "title": "NCERT Mathematics Class 7 - Ganita Prakash Part 2",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "MAT07-09",
+     "title": "Geometric Twins",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT07-10",
+     "title": "Operations with Integers",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT07-11",
+     "title": "Finding Common Ground",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT07-12",
+     "title": "Another Peek Beyond the Point",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT07-13",
+     "title": "Connecting the Dots",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT07-14",
+     "title": "Constructions and Tilings",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT07-15",
+     "title": "Finding the Unknown",
+     "exam_tracks": []
+    }
+   ]
+  },
+  {
+   "subject_code": "SST",
+   "grade": 7,
+   "title": "NCERT Social Science Class 7 - Exploring Society: India and Beyond Part 1",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "SST07-01",
+     "title": "Geographical Diversity of India",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST07-02",
+     "title": "Understanding the Weather",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST07-03",
+     "title": "Climates of India",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST07-04",
+     "title": "New Beginnings: Cities and States",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST07-05",
+     "title": "The Rise of Empires",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST07-06",
+     "title": "The Age of Reorganisation",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST07-07",
+     "title": "The Gupta Era: An Age of Tireless Creativity",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST07-08",
+     "title": "How the Land Becomes Sacred",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST07-09",
+     "title": "From the Rulers to the Ruled: Types of Governments",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST07-10",
+     "title": "The Constitution of India - An Introduction",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST07-11",
+     "title": "From Barter to Money",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST07-12",
+     "title": "Understanding Markets",
+     "exam_tracks": []
+    }
+   ]
+  },
+  {
+   "subject_code": "SST",
+   "grade": 7,
+   "title": "NCERT Social Science Class 7 - Exploring Society: India and Beyond Part 2",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "SST07-13",
+     "title": "The Story of Indian Farming",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST07-14",
+     "title": "India and Her Neighbours",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST07-15",
+     "title": "Empires and Kingdoms: 6th to 10th Centuries",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST07-16",
+     "title": "Turning Tides: 11th and 12th Centuries",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST07-17",
+     "title": "India, a Home to Many",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST07-18",
+     "title": "The State, the Government, and You",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST07-19",
+     "title": "Infrastructure: Engine of India's Development",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST07-20",
+     "title": "Banks and the Magic of Finance",
+     "exam_tracks": []
+    }
+   ]
+  },
+  {
+   "subject_code": "SCI",
+   "grade": 8,
+   "title": "NCERT Science Class 8 - Curiosity",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "SCI08-01",
+     "title": "Exploring the Investigative World of Science",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI08-02",
+     "title": "The Invisible Living World: Beyond Our Naked Eye",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI08-03",
+     "title": "Health: The Ultimate Treasure",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI08-04",
+     "title": "Electricity: Magnetic and Heating Effects",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI08-05",
+     "title": "Exploring Forces",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI08-06",
+     "title": "Pressure, Winds, Storms, and Cyclones",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI08-07",
+     "title": "Particulate Nature of Matter",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI08-08",
+     "title": "Nature of Matter: Elements, Compounds, and Mixtures",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI08-09",
+     "title": "The Amazing World of Solutes, Solvents, and Solutions",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI08-10",
+     "title": "Light: Mirrors and Lenses",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI08-11",
+     "title": "Keeping Time with the Skies",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI08-12",
+     "title": "How Nature Works in Harmony",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI08-13",
+     "title": "Our Home: Earth, a Unique Life Sustaining Planet",
+     "exam_tracks": []
+    }
+   ]
+  },
+  {
+   "subject_code": "MAT",
+   "grade": 8,
+   "title": "NCERT Mathematics Class 8 - Ganita Prakash Part 1",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "MAT08-01",
+     "title": "A Square and a Cube",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT08-02",
+     "title": "Power Play",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT08-03",
+     "title": "A Story of Numbers",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT08-04",
+     "title": "Quadrilaterals",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT08-05",
+     "title": "Number Play",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT08-06",
+     "title": "We Distribute, Yet Things Multiply",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT08-07",
+     "title": "Proportional Reasoning-1",
+     "exam_tracks": []
+    }
+   ]
+  },
+  {
+   "subject_code": "MAT",
+   "grade": 8,
+   "title": "NCERT Mathematics Class 8 - Ganita Prakash Part 2",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "MAT08-08",
+     "title": "Fractions in Disguise",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT08-09",
+     "title": "The Baudhayana-Pythagoras Theorem",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT08-10",
+     "title": "Proportional Reasoning-2",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT08-11",
+     "title": "Exploring Some Geometric Themes",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT08-12",
+     "title": "Tales by Dots and Lines",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT08-13",
+     "title": "Algebra Play",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT08-14",
+     "title": "Area",
+     "exam_tracks": []
+    }
+   ]
+  },
+  {
+   "subject_code": "SST",
+   "grade": 8,
+   "title": "NCERT Social Science Class 8 - Exploring Society: India and Beyond Part 1",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "SST08-01",
+     "title": "Natural Resources and Their Use",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST08-02",
+     "title": "Reshaping India's Political Map",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST08-03",
+     "title": "The Rise of the Marathas",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST08-04",
+     "title": "The Colonial Era in India",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST08-05",
+     "title": "Universal Franchise and India's Electoral System",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST08-06",
+     "title": "The Parliamentary System: Legislature and Executive",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST08-07",
+     "title": "Factors of Production",
+     "exam_tracks": []
+    }
+   ]
+  },
+  {
+   "subject_code": "SST",
+   "grade": 8,
+   "title": "NCERT Social Science Class 8 - Exploring Society: India and Beyond Part 2",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "SST08-08",
+     "title": "World Geography: Some Glimpses",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST08-09",
+     "title": "India's Long Road to Independence",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST08-10",
+     "title": "A Journey Through Indian Architecture",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST08-11",
+     "title": "The Role of the Judiciary in Our Society",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST08-12",
+     "title": "Citizenship: Rights and Duties",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST08-13",
+     "title": "Dynamics of Population",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST08-14",
+     "title": "India's Urban Landscape",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST08-15",
+     "title": "Cultural Currents: 13th to 17th Centuries",
+     "exam_tracks": []
+    }
+   ]
+  },
+  {
+   "subject_code": "SCI",
+   "grade": 9,
+   "title": "NCERT Science Class 9 - Exploration",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "SCI09-01",
+     "title": "Exploration: Entering the World of Secondary Science",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI09-02",
+     "title": "Cell: The Building Block of Life",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI09-03",
+     "title": "Tissues in Action",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI09-04",
+     "title": "Describing Motion Around Us",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI09-05",
+     "title": "Exploring Mixtures and their Separation",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI09-06",
+     "title": "How Forces Affect Motion",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI09-07",
+     "title": "Work, Energy, and Simple Machines",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI09-08",
+     "title": "Journey Inside the Atom",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI09-09",
+     "title": "Atomic Foundations of Matter",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI09-10",
+     "title": "Sound Waves: Characteristics and Applications",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI09-11",
+     "title": "Reproduction: How Life Continues",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI09-12",
+     "title": "Patterns in Life: Diversity and Classification",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI09-13",
+     "title": "Earth as a System: Energy, Matter, and Life",
+     "exam_tracks": []
+    }
+   ]
+  },
+  {
+   "subject_code": "MAT",
+   "grade": 9,
+   "title": "NCERT Mathematics Class 9 - Ganita Manjari Part 1",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "MAT09-01",
+     "title": "Orienting Yourself: The Use of Coordinates",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT09-02",
+     "title": "Introduction to Linear Polynomials",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT09-03",
+     "title": "The World of Numbers",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT09-04",
+     "title": "Exploring Algebraic Identities",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT09-05",
+     "title": "I'm Up and Down, and Round and Round",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT09-06",
+     "title": "Measuring Space: Perimeter and Area",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT09-07",
+     "title": "The Mathematics of Maybe: Introduction to Probability",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT09-08",
+     "title": "Predicting What Comes Next: Exploring Sequences and Progressions",
+     "exam_tracks": []
+    }
+   ]
+  },
+  {
+   "subject_code": "MAT",
+   "grade": 9,
+   "title": "NCERT Mathematics Class 9 - Ganita Manjari Part 2",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "MAT09-09",
+     "title": "Propositions and their Converses",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT09-10",
+     "title": "How Quantities Combine: Understanding Data",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT09-11",
+     "title": "The World of Algorithms",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT09-12",
+     "title": "Quadrilaterals",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT09-13",
+     "title": "Two Variables, One Line",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT09-14",
+     "title": "Math of Space: Surface Area and Volume",
+     "exam_tracks": []
+    }
+   ]
+  },
+  {
+   "subject_code": "SST",
+   "grade": 9,
+   "title": "NCERT Social Science Class 9 - Understanding Society: India and Beyond",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "SST09-01",
+     "title": "Understanding Social Science",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST09-02",
+     "title": "Shaping of the Earth's Surface",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST09-03",
+     "title": "Atmosphere and Climate",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST09-04",
+     "title": "Early Humans and Beginning of Civilisation",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST09-05",
+     "title": "State and Society up to 1000 CE",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST09-06",
+     "title": "Democracy",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST09-07",
+     "title": "Elections",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST09-08",
+     "title": "Building Blocks in Economics: The Problem of Choice",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST09-09",
+     "title": "The Price Puzzle: What Drives the Market",
+     "exam_tracks": []
+    }
+   ]
+  },
+  {
+   "subject_code": "SCI",
+   "grade": 10,
+   "title": "NCERT Science Class 10",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "SCI10-01",
+     "title": "Chemical Reactions and Equations",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI10-02",
+     "title": "Acids, Bases and Salts",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI10-03",
+     "title": "Metals and Non-metals",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI10-04",
+     "title": "Carbon and its Compounds",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI10-05",
+     "title": "Life Processes",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI10-06",
+     "title": "Control and Coordination",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI10-07",
+     "title": "How do Organisms Reproduce?",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI10-08",
+     "title": "Heredity",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI10-09",
+     "title": "Light - Reflection and Refraction",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI10-10",
+     "title": "The Human Eye and the Colourful World",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI10-11",
+     "title": "Electricity",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI10-12",
+     "title": "Magnetic Effects of Electric Current",
+     "exam_tracks": []
+    },
+    {
+     "code": "SCI10-13",
+     "title": "Our Environment",
+     "exam_tracks": []
+    }
+   ]
+  },
+  {
+   "subject_code": "MAT",
+   "grade": 10,
+   "title": "NCERT Mathematics Class 10",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "MAT10-01",
+     "title": "Real Numbers",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT10-02",
+     "title": "Polynomials",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT10-03",
+     "title": "Pair of Linear Equations in Two Variables",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT10-04",
+     "title": "Quadratic Equations",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT10-05",
+     "title": "Arithmetic Progressions",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT10-06",
+     "title": "Triangles",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT10-07",
+     "title": "Coordinate Geometry",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT10-08",
+     "title": "Introduction to Trigonometry",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT10-09",
+     "title": "Some Applications of Trigonometry",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT10-10",
+     "title": "Circles",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT10-11",
+     "title": "Areas Related to Circles",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT10-12",
+     "title": "Surface Areas and Volumes",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT10-13",
+     "title": "Statistics",
+     "exam_tracks": []
+    },
+    {
+     "code": "MAT10-14",
+     "title": "Probability",
+     "exam_tracks": []
+    }
+   ]
+  },
+  {
+   "subject_code": "SST",
+   "grade": 10,
+   "title": "NCERT History Class 10 - India and the Contemporary World II",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "SST10-01",
+     "title": "The Rise of Nationalism in Europe",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST10-02",
+     "title": "Nationalism in India",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST10-03",
+     "title": "The Making of a Global World",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST10-04",
+     "title": "The Age of Industrialisation",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST10-05",
+     "title": "Print Culture and the Modern World",
+     "exam_tracks": []
+    }
+   ]
+  },
+  {
+   "subject_code": "SST",
+   "grade": 10,
+   "title": "NCERT Geography Class 10 - Contemporary India II",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "SST10-06",
+     "title": "Resources and Development",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST10-07",
+     "title": "Forest and Wildlife Resources",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST10-08",
+     "title": "Water Resources",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST10-09",
+     "title": "Agriculture",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST10-10",
+     "title": "Minerals and Energy Resources",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST10-11",
+     "title": "Manufacturing Industries",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST10-12",
+     "title": "Lifelines of National Economy",
+     "exam_tracks": []
+    }
+   ]
+  },
+  {
+   "subject_code": "SST",
+   "grade": 10,
+   "title": "NCERT Political Science Class 10 - Democratic Politics II",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "SST10-13",
+     "title": "Power Sharing",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST10-14",
+     "title": "Federalism",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST10-15",
+     "title": "Gender, Religion and Caste",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST10-16",
+     "title": "Political Parties",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST10-17",
+     "title": "Outcomes of Democracy",
+     "exam_tracks": []
+    }
+   ]
+  },
+  {
+   "subject_code": "SST",
+   "grade": 10,
+   "title": "NCERT Economics Class 10 - Understanding Economic Development",
+   "publisher": "NCERT",
+   "official_source_url": "https://ncert.nic.in/textbook.php",
+   "chapters": [
+    {
+     "code": "SST10-18",
+     "title": "Development",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST10-19",
+     "title": "Sectors of the Indian Economy",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST10-20",
+     "title": "Money and Credit",
+     "exam_tracks": []
+    },
+    {
+     "code": "SST10-21",
+     "title": "Globalisation and the Indian Economy",
+     "exam_tracks": []
+    }
+   ]
+  },
   {
    "subject_code": "PHY",
    "grade": 11,

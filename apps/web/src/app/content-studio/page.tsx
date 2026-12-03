@@ -17,6 +17,8 @@ const GRADE_SETS: { label: string; grades: number[] }[] = [
   { label: "Class 11–12 (JEE / NEET / Boards)", grades: [11, 12] },
   { label: "Class 12 only", grades: [12] },
   { label: "Class 11 only", grades: [11] },
+  { label: "Class 9–10", grades: [9, 10] },
+  { label: "Class 6–8", grades: [6, 7, 8] },
   { label: "All available classes", grades: [6, 7, 8, 9, 10, 11, 12] },
 ];
 
