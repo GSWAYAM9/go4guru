@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.core.auth_context import AuthenticatedUser
 from src.core.config import Settings
 from src.modules.ai.evals import run_golden_evaluation_suite
+from src.modules.ai.json_repair import parse_model_json
 from src.modules.ai.pedagogy import (
     build_pedagogical_plan,
     run_deterministic_verification_for_query,
@@ -129,6 +130,7 @@ __all__ = [
     "check_algebraic_equivalence",
     "evaluate_input_safety",
     "evaluate_output_safety",
+    "parse_model_json",
     "resolve_classroom_doubt_answer",
     "run_golden_evaluation_suite",
     "scrub_pii_text",

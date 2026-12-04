@@ -165,3 +165,20 @@ def test_parse_model_json_mixed_single_and_double_backslashes() -> None:
     assert parse_model_json(raw) == {
         "a": "\\left( \\frac{1}{2} \\right) \\vec{a} \\vec{b} \\sqrt{2} \\\\ row"
     }
+
+
+def test_tutor_reply_with_single_backslash_latex_is_parsed_not_shown_raw() -> None:
+    from src.modules.ai.orchestrator import _structured_from_llm
+    from src.modules.ai.provider import _try_parse_json
+
+    raw = (
+        '{"answer_markdown": "$\\text{F} = m \\times a$ so $a = \\frac{10}{2}$", '
+        '"follow_up_questions": []}'
+    )
+    out = _structured_from_llm(_try_parse_json(raw), raw)
+    assert out.answer_markdown == "$\\text{F} = m \\times a$ so $a = \\frac{10}{2}$"
+
+    cut_off = '{"answer_markdown": "### Steps\\n\\nUse $F = ma$ and'
+    out = _structured_from_llm(_try_parse_json(cut_off), cut_off)
+    assert out.answer_markdown == "### Steps\n\nUse $F = ma$ and"
+    assert not out.answer_markdown.startswith("{")

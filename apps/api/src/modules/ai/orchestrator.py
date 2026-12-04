@@ -16,6 +16,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.core.auth_context import AuthenticatedUser
 from src.core.config import Settings
 from src.core.errors import AppError
+from src.modules.ai.json_repair import extract_string_field
 from src.modules.ai.models import (
     AiCostEvent,
     AiMessage,
@@ -64,6 +65,21 @@ from src.modules.ai.schemas import (
 
 # Shared process circuit breaker tracks provider stability across requests
 _SHARED_BREAKER = CircuitBreaker()
+
+
+def _structured_from_llm(parsed: dict[str, Any] | None, raw_text: str) -> StructuredTutorOutput:
+    """Build the tutor output; never show the student raw JSON if the reply was malformed."""
+    if parsed:
+        try:
+            return StructuredTutorOutput.model_validate(parsed)
+        except Exception:
+            if isinstance(parsed.get("answer_markdown"), str):
+                return StructuredTutorOutput(answer_markdown=parsed["answer_markdown"])
+    if raw_text.lstrip().startswith(("{", "```")):
+        answer = extract_string_field(raw_text, "answer_markdown")
+        if answer:
+            return StructuredTutorOutput(answer_markdown=answer)
+    return StructuredTutorOutput(answer_markdown=raw_text)
 
 
 class AIOrchestratorService:
@@ -464,13 +480,7 @@ class AIOrchestratorService:
             is_fallback = False
             tokens_in += llm_res.tokens_in
             tokens_out += llm_res.tokens_out
-            try:
-                if llm_res.parsed_json:
-                    structured = StructuredTutorOutput.model_validate(llm_res.parsed_json)
-                else:
-                    structured = StructuredTutorOutput(answer_markdown=llm_res.raw_text)
-            except Exception:
-                structured = StructuredTutorOutput(answer_markdown=llm_res.raw_text)
+            structured = _structured_from_llm(llm_res.parsed_json, llm_res.raw_text)
 
         t_ver = time.perf_counter()
         verif_res = run_deterministic_verification_for_query(
@@ -515,10 +525,7 @@ class AIOrchestratorService:
                 break
             tokens_in += retry_res.tokens_in
             tokens_out += retry_res.tokens_out
-            if retry_res.parsed_json:
-                structured = StructuredTutorOutput.model_validate(retry_res.parsed_json)
-            else:
-                structured = StructuredTutorOutput(answer_markdown=retry_res.raw_text)
+            structured = _structured_from_llm(retry_res.parsed_json, retry_res.raw_text)
             verif_res = run_deterministic_verification_for_query(
                 query=raw_msg,
                 intent=intent_res,

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import asyncio
 import base64
-import json
 import time
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
@@ -13,6 +12,7 @@ from typing import Any, Literal
 import httpx
 
 from src.core.config import Settings
+from src.modules.ai.json_repair import parse_model_json
 
 TaskComplexity = Literal["light", "reasoning"]
 
@@ -100,11 +100,12 @@ def _strip_json_fences(raw: str) -> str:
 
 
 def _try_parse_json(raw: str) -> dict[str, Any] | None:
+    # Tolerates single-backslash LaTeX, code fences and trailing prose (see json_repair).
     try:
-        data = json.loads(_strip_json_fences(raw))
-        return data if isinstance(data, dict) else None
+        data = parse_model_json(_strip_json_fences(raw))
     except Exception:
         return None
+    return data if isinstance(data, dict) else None
 
 
 class LLMProvider(ABC):
