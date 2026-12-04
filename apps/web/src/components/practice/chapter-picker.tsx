@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 
-import type { ContentChapterProgress } from "@/lib/api-client";
+import type { PracticeChapter } from "@/lib/api-client";
 
 /** Class → subject → chapter picker driven by the published curriculum (ADR-014). */
 export function ChapterPicker({
@@ -10,7 +10,7 @@ export function ChapterPicker({
   selectedChapterId,
   onSelect,
 }: {
-  chapters: ContentChapterProgress[];
+  chapters: PracticeChapter[];
   selectedChapterId: string;
   onSelect: (chapterId: string) => void;
 }) {

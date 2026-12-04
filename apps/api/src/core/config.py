@@ -82,15 +82,6 @@ class Settings(BaseSettings):
 
     # Phase 3 AI Providers, Routing, Quotas & Circuit Breaker (Backend Secrets Only)
     gemini_api_key: SecretStr = Field(default=SecretStr(""))
-    # ADR-014: Google/Better Auth accounts allowed to run the Content Studio generator without an
-    # MFA content-admin login. Comma-separated emails (CONTENT_ADMIN_EMAILS). Empty = nobody.
-    content_admin_emails: str = Field(default="")
-    # Target verified questions per chapter for bulk generation; on-demand fills below this.
-    content_target_per_chapter: int = Field(default=10, ge=1, le=100)
-    content_student_daily_generations: int = Field(default=3, ge=0, le=50)
-    # Question writer model: a fast non-thinking model (long JSON output). The examiner uses
-    # ai_gemini_reasoning_model, a different model (ADR-014).
-    content_writer_model: str = Field(default="gemini-flash-lite-latest")
     openai_api_key: SecretStr = Field(default=SecretStr(""))
     anthropic_api_key: SecretStr = Field(default=SecretStr(""))
     ai_primary_provider: Literal["gemini", "openai", "anthropic", "auto"] = Field(default="auto")

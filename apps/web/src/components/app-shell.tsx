@@ -170,7 +170,6 @@ export function AppShell({ children }: { children: ReactNode }) {
     ...(isParent && !isParentOnly ? [{ href: "/parent", label: t("nav.parent", "Parent Portal"), description: t("nav.desc.parent", "Your child's progress summary") }] : []),
     ...(isOrgAdmin ? [{ href: "/institution", label: t("nav.institution", "Institution"), description: t("nav.desc.institution", "Manage school, staff and students") }] : []),
     ...(isPrivileged ? [{ href: "/admin", label: t("nav.admin", "Admin Studio"), description: t("nav.desc.admin", "Content and platform administration") }] : []),
-    ...(isPrivileged ? [{ href: "/content-studio", label: t("nav.contentStudio", "Content Studio"), description: t("nav.desc.contentStudio", "Generate verified practice questions") }] : []),
   ];
 
   const entries: NavEntry[] = [];

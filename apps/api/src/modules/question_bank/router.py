@@ -5,7 +5,8 @@ from __future__ import annotations
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, File, Request, Response, UploadFile, status
-from sqlalchemy import select
+from pydantic import BaseModel
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.core.auth_context import (
@@ -16,8 +17,14 @@ from src.core.auth_context import (
 )
 from src.core.config import Settings, get_settings
 from src.core.errors import AppError
+from src.modules.curriculum.public import list_published_chapters
 from src.modules.question_bank.importer import serialize_import_report_csv
-from src.modules.question_bank.models import ImportBatch, ImportStagingRow
+from src.modules.question_bank.models import (
+    ImportBatch,
+    ImportStagingRow,
+    Question,
+    QuestionVersion,
+)
 from src.modules.question_bank.schemas import (
     ColumnMappingRequest,
     ImportBatchOut,
@@ -75,6 +82,41 @@ async def search_questions(
         limit=max(1, min(limit, 100)),
         offset=max(0, offset),
     )
+
+
+class PracticeChapterOut(BaseModel):
+    chapter_id: UUID
+    title: str
+    subject: str
+    grade: int
+    published: int
+
+
+# Declared before "/{question_id}" so "chapters" is not parsed as a question id.
+@questions_router.get("/chapters", response_model=list[PracticeChapterOut])
+async def list_practice_chapters(
+    caller: AuthenticatedUser = Depends(_READ_QUESTION_DEP),  # noqa: B008
+    db: AsyncSession = Depends(get_db_session),  # noqa: B008
+) -> list[PracticeChapterOut]:
+    """Curriculum chapters with their published question counts (practice chapter picker)."""
+    chapters = await list_published_chapters(db)
+    rows = await db.execute(
+        select(QuestionVersion.chapter_id, func.count(Question.id))
+        .join(Question, Question.current_version_id == QuestionVersion.id)
+        .where(Question.status == "PUBLISHED", Question.deleted_at.is_(None))
+        .group_by(QuestionVersion.chapter_id)
+    )
+    counts = {cid: int(n) for cid, n in rows.all()}
+    return [
+        PracticeChapterOut(
+            chapter_id=c.chapter_id,
+            title=c.chapter_title,
+            subject=c.subject_name,
+            grade=c.grade_number,
+            published=counts.get(c.chapter_id, 0),
+        )
+        for c in chapters
+    ]
 
 
 @questions_router.get("/{question_id}", response_model=QuestionOut)

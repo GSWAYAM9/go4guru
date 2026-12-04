@@ -2,7 +2,7 @@
 
 Data lives in seed_data/ncert_rationalised.json (chapter titles only; no NCERT text). Running the
 seed again only adds what is missing, so it is safe on every deploy. Topics are not seeded here:
-they are proposed per chapter by the question generator and stored via ensure_chapter_topics().
+they are added by content authors or importers.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import func, select
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.modules.curriculum.models import (
@@ -25,7 +25,6 @@ from src.modules.curriculum.models import (
     CurriculumVersion,
     Grade,
     Subject,
-    Topic,
 )
 
 SEED_FILE = Path(__file__).parent / "seed_data" / "ncert_rationalised.json"
@@ -167,36 +166,8 @@ async def seed_ncert_curriculum(
     )
 
 
-async def ensure_chapter_topics(
-    db: AsyncSession, chapter_id: UUID, titles: list[str]
-) -> dict[str, UUID]:
-    """Return {normalised title: topic_id}, creating missing topics (max 12 per chapter)."""
-    rows = (await db.scalars(select(Topic).where(Topic.chapter_id == chapter_id))).all()
-    by_key = {t.title.strip().lower(): t for t in rows}
-    next_seq = int(
-        await db.scalar(
-            select(func.coalesce(func.max(Topic.sequence_no), 0)).where(
-                Topic.chapter_id == chapter_id
-            )
-        )
-        or 0
-    )
-    out: dict[str, UUID] = {k: t.id for k, t in by_key.items()}
-    for raw in titles:
-        title = " ".join(str(raw).split())[:200]
-        key = title.lower()
-        if not title or key in out or len(out) >= 12:
-            continue
-        next_seq += 1
-        topic = Topic(chapter_id=chapter_id, sequence_no=next_seq, title=title)
-        db.add(topic)
-        await db.flush()
-        out[key] = topic.id
-    return out
-
-
 @dataclass(frozen=True, slots=True)
-class ChapterGenerationContext:
+class PublishedChapter:
     chapter_id: UUID
     chapter_title: str
     chapter_code: str
@@ -204,45 +175,32 @@ class ChapterGenerationContext:
     subject_name: str
     grade_id: UUID
     grade_number: int
-    curriculum_version_id: UUID
 
 
-def _ctx_stmt() -> Any:
-    return (
-        select(Chapter, Book, Subject, Grade)
+async def list_published_chapters(
+    db: AsyncSession, grades: tuple[int, ...] | None = None
+) -> list[PublishedChapter]:
+    """Chapters of the published curriculum, ordered grade (high first), subject, sequence."""
+    stmt = (
+        select(Chapter, Subject, Grade)
         .join(Book, Book.id == Chapter.book_id)
         .join(Subject, Subject.id == Book.subject_id)
         .join(Grade, Grade.id == Book.grade_id)
         .join(CurriculumVersion, CurriculumVersion.id == Book.curriculum_version_id)
         .where(CurriculumVersion.status == "published")
+        .order_by(Grade.number.desc(), Subject.code, Chapter.sequence_no)
     )
-
-
-def _to_ctx(row: Any) -> ChapterGenerationContext:
-    ch, book, subj, grade = row
-    return ChapterGenerationContext(
-        chapter_id=ch.id,
-        chapter_title=ch.title,
-        chapter_code=ch.code,
-        subject_id=subj.id,
-        subject_name=subj.name,
-        grade_id=grade.id,
-        grade_number=grade.number,
-        curriculum_version_id=book.curriculum_version_id,
-    )
-
-
-async def get_chapter_generation_context(
-    db: AsyncSession, chapter_id: UUID
-) -> ChapterGenerationContext | None:
-    row = (await db.execute(_ctx_stmt().where(Chapter.id == chapter_id))).first()
-    return _to_ctx(row) if row else None
-
-
-async def list_published_chapters_for_generation(
-    db: AsyncSession, grades: tuple[int, ...] | None = None
-) -> list[ChapterGenerationContext]:
-    stmt = _ctx_stmt().order_by(Grade.number.desc(), Subject.code, Chapter.sequence_no)
     if grades:
         stmt = stmt.where(Grade.number.in_(grades))
-    return [_to_ctx(r) for r in (await db.execute(stmt)).all()]
+    return [
+        PublishedChapter(
+            chapter_id=ch.id,
+            chapter_title=ch.title,
+            chapter_code=ch.code,
+            subject_id=subj.id,
+            subject_name=subj.name,
+            grade_id=grade.id,
+            grade_number=grade.number,
+        )
+        for ch, subj, grade in (await db.execute(stmt)).all()
+    ]

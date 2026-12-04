@@ -3,7 +3,7 @@
 Models often write ``\\frac``, ``\\theta`` or ``\\left`` with ONE backslash inside a JSON
 string. Some of those are invalid escapes (the whole reply fails to parse) and some are valid
 escapes that silently decode to control characters (``\\t`` + "ext"). Shared by the tutor
-orchestrator and the question generator.
+orchestrator.
 """
 
 from __future__ import annotations

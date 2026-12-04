@@ -119,3 +119,13 @@ Records significant architectural, security, legal, cost, and data decisions wit
 **Also.** Vercel caps request bodies at ~4.5 MB while the homework form allowed 10 MB per file. The web app now re-encodes photos above ~0.9 MB as JPEG with the longest side at 2000 px (EXIF orientation respected) and refuses uploads still above 4 MB with a clear message. Server-side limits and file sanitisation are unchanged.
 
 **Consequences.** Requires a private Blob store connected to the `go4guru-api` Vercel project (Storage → Create → Blob → Private). Existing files written to `/tmp` before this change are not migrated (they were not durable). Blob usage is billed per Vercel's Blob pricing. Satisfies AGENTS.md §3/§7 intent (private bucket, access only through authorised routes); S3/R2 remains a possible third backend behind the same interface.
+
+### ADR-016 — Content Studio removed (2026-12-04)
+
+**Decision (owner request).** The Content Studio feature from ADR-014 is removed end to end: the `/content-studio` page and chapter-review panel, its menu entry, the Practice "Generate verified practice questions" button and Content Studio link, the five `/api/v1/content-studio/*` endpoints, the AI question generator (`question_bank/generator.py`), the student on-demand generation quota, the `CONTENT_ADMIN_EMAILS` / `CONTENT_TARGET_PER_CHAPTER` / `CONTENT_STUDENT_DAILY_GENERATIONS` / `CONTENT_WRITER_MODEL` settings, the generator-only curriculum and content helpers, and their tests. ADR-014's generation, review and withdraw parts are superseded; its curriculum seed and exam-syllabus mapping stay.
+
+**Kept, by owner decision.** The ~2,400 questions Content Studio already published stay in the question bank (still `ai_generated=true`, `is_pyq=false`, `needs_human_review`), so Practice, Quizzes and mocks keep working. Their audit-log entries and chapter topics stay. Content Studio never had its own tables, so there is no migration and no schema change (expand-only rule respected).
+
+**Replacement.** Practice's chapter picker used the Content Studio status endpoint; it now uses `GET /api/v1/questions/chapters` (any caller with question read permission), which returns published chapters with their published question counts. The shared LaTeX-tolerant JSON parser (`ai/json_repair.py`, ADR-015 era) stays because the AI Tutor uses it.
+
+**Consequences.** New questions now come only from the Excel importer or other authoring paths; chapters without questions show a plain empty state. Leftover `CONTENT_*` environment variables in Vercel are ignored (settings use `extra="ignore"`) and can be deleted from the project at any time.

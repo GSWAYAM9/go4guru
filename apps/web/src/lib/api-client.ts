@@ -478,9 +478,8 @@ export async function rollbackImportBatch(
 }
 
 // ------------------------------------------------------------------
-// Content Studio: verified AI question generation (ADR-014)
-// ------------------------------------------------------------------
-export interface ContentChapterProgress {
+/** A curriculum chapter with its published question count (practice chapter picker). */
+export interface PracticeChapter {
   chapter_id: string;
   title: string;
   subject: string;
@@ -488,83 +487,8 @@ export interface ContentChapterProgress {
   published: number;
 }
 
-export interface ContentStudioStatus {
-  target_per_chapter: number;
-  chapters_total: number;
-  chapters_complete: number;
-  questions_published: number;
-  can_generate: boolean;
-  chapters: ContentChapterProgress[];
-}
-
-export interface QuestionGenerationReport {
-  chapter_id: string;
-  chapter_title: string;
-  requested: number;
-  written: number;
-  published: number;
-  rejected: string[];
-  topics: string[];
-  error: string | null;
-}
-
-export async function fetchContentStudioStatus(
-  token: string
-): Promise<ContentStudioStatus> {
-  return apiFetch<ContentStudioStatus>("/api/v1/content-studio/status", { token });
-}
-
-export async function generateNextChapterQuestions(
-  token: string,
-  body: { grades?: number[]; subject_names?: string[] } = {}
-): Promise<{ done: boolean; report: QuestionGenerationReport | null; remaining_chapters: number }> {
-  return apiFetch("/api/v1/content-studio/generate-next", {
-    token,
-    method: "POST",
-    body: JSON.stringify(body),
-  });
-}
-
-export async function generateChapterQuestions(
-  token: string,
-  chapterId: string
-): Promise<QuestionGenerationReport> {
-  return apiFetch<QuestionGenerationReport>(
-    `/api/v1/content-studio/chapters/${encodeURIComponent(chapterId)}/generate`,
-    { token, method: "POST" }
-  );
-}
-
-export interface ReviewQuestion {
-  question_id: string;
-  status: string;
-  stem: string;
-  difficulty: string;
-  options: { key: string; text: string; is_correct: boolean }[];
-  explanation: string | null;
-  checks: string[];
-  created_at: string;
-}
-
-export async function fetchChapterReviewQuestions(
-  token: string,
-  chapterId: string
-): Promise<ReviewQuestion[]> {
-  return apiFetch<ReviewQuestion[]>(
-    `/api/v1/content-studio/chapters/${encodeURIComponent(chapterId)}/questions`,
-    { token }
-  );
-}
-
-export async function withdrawGeneratedQuestion(
-  token: string,
-  questionId: string,
-  reason: string
-): Promise<ReviewQuestion> {
-  return apiFetch<ReviewQuestion>(
-    `/api/v1/content-studio/questions/${encodeURIComponent(questionId)}/withdraw`,
-    { token, method: "POST", body: JSON.stringify({ reason }) }
-  );
+export async function fetchPracticeChapters(token: string): Promise<PracticeChapter[]> {
+  return apiFetch<PracticeChapter[]>("/api/v1/questions/chapters", { token });
 }
 
 export async function startPracticeSession(
