@@ -191,7 +191,7 @@ export function HomeworkUploaderPanel({
             Drop notebook photos or PDF pages here
           </p>
           <p className="mt-1 text-xs text-slate-500">
-            Max 10 MB per file · 25 MB total · Multi-page order preserved
+            Photos are resized automatically · about 4 MB per upload · page order preserved
           </p>
           <button
             type="button"

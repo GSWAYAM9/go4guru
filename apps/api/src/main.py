@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -17,7 +18,10 @@ from src.core.errors import register_exception_handlers
 from src.core.hardening import PLATFORM_PHASE
 from src.core.health import router as health_router
 from src.core.logging import configure_logging
-from src.core.middleware import RequestContextAndSecurityMiddleware
+from src.core.middleware import (
+    RequestContextAndSecurityMiddleware,
+    VercelRequestHeadersMiddleware,
+)
 from src.core.redis_client import RedisManager
 from src.modules import DOMAIN_MODULES
 from src.modules.ai.public import ai_admin_router, ai_router
@@ -100,7 +104,9 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     finally:
         await redis.close()
         await db.dispose()
-        logger.info("Go4Guru API lifespan stopped", extra={"event": "shutdown", "phase": PLATFORM_PHASE})
+        logger.info(
+            "Go4Guru API lifespan stopped", extra={"event": "shutdown", "phase": PLATFORM_PHASE}
+        )
 
 
 def create_app(settings_override: Settings | None = None) -> FastAPI:
@@ -137,6 +143,9 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         expose_headers=["X-Request-ID", "Retry-After"],
     )
     application.add_middleware(RequestContextAndSecurityMiddleware)
+    if os.environ.get("VERCEL"):
+        # Lets the Vercel Blob SDK use the per-request OIDC token (private homework storage).
+        application.add_middleware(VercelRequestHeadersMiddleware)
     register_exception_handlers(application)
 
     application.include_router(health_router)

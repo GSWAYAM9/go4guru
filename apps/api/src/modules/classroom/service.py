@@ -854,7 +854,7 @@ class ClassroomService:
             limitation_notice=res.limitation_notice,
         )
 
-    def read_cached_audio_bytes(self, filename: str) -> bytes:
+    async def read_cached_audio_bytes(self, filename: str) -> bytes:
         from src.core.hardening import is_safe_audio_cache_filename
 
         if not is_safe_audio_cache_filename(filename):
@@ -864,7 +864,7 @@ class ClassroomService:
                 message="Requested cached audio filename is invalid.",
             )
         try:
-            return self.voice_adapter.read_cached_audio(f"voice_cache/{filename}")
+            return await self.voice_adapter.read_cached_audio(f"voice_cache/{filename}")
         except (FileNotFoundError, ValueError) as exc:
             raise AppError(
                 status_code=status.HTTP_404_NOT_FOUND,

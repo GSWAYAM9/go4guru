@@ -15,7 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.core.auth_context import AuthenticatedUser, write_audit_log
 from src.core.config import Settings
 from src.core.errors import AppError
-from src.core.storage import LocalPrivateStorage
+from src.core.storage import get_private_storage
 from src.modules.content.public import assert_license_usable
 from src.modules.curriculum.public import resolve_hierarchy_by_names
 from src.modules.question_bank.importer import (
@@ -631,8 +631,8 @@ class QuestionBankService:
 
         batch_id = uuid4()
         storage_key = f"imports/raw/{batch_id}/{file_sha}.{file_format}"
-        LocalPrivateStorage(self.settings.storage_local_dir).put_immutable_bytes(
-            storage_key, file_bytes
+        await get_private_storage(self.settings).put_immutable(
+            storage_key, file_bytes, "application/octet-stream"
         )
 
         default_sheet = sheets_meta[0]["sheet_name"] if sheets_meta else None

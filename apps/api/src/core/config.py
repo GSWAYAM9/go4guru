@@ -61,6 +61,8 @@ class Settings(BaseSettings):
     s3_secret_access_key: SecretStr = Field(default=SecretStr(""))
     s3_private_bucket: str = Field(default="go4guru-private")
     storage_local_dir: str = Field(default="./.local/storage")
+    # auto: private Vercel Blob when on Vercel with a Blob store connected, else storage_local_dir
+    storage_backend: Literal["auto", "local", "vercel_blob"] = Field(default="auto")
     max_import_file_bytes: int = Field(default=15 * 1024 * 1024, ge=1024)
 
     # Security & Auth Baseline

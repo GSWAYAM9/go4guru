@@ -23,6 +23,7 @@ import {
 } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-context";
 import { formatOverallStatus, SUBJECT_LABELS } from "@/lib/homework-helpers";
+import { prepareHomeworkUpload } from "@/lib/homework-image";
 
 export default function HomeworkPage() {
   const router = useRouter();
@@ -130,8 +131,13 @@ export default function HomeworkPage() {
     setErrorMsg(null);
     setStatusNotice(null);
     try {
+      const upload = await prepareHomeworkUpload(payload.files);
+      if (upload.error) {
+        setErrorMsg(upload.error);
+        return false;
+      }
       const created = await uploadHomeworkSubmission(accessToken, {
-        files: payload.files,
+        files: upload.files,
         title: payload.title,
         selected_subject: payload.selected_subject,
         manual_transcript: payload.manual_transcript || undefined,

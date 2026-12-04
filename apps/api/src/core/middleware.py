@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import re
 import time
+from typing import Any
 from uuid import uuid4
 
 from fastapi import Request, Response
@@ -53,3 +54,24 @@ class RequestContextAndSecurityMiddleware(BaseHTTPMiddleware):
             },
         )
         return response
+
+
+class VercelRequestHeadersMiddleware:
+    """Expose the current request's headers to the Vercel SDK (``vercel.headers``) so the Blob
+    client can read the per-request ``x-vercel-oidc-token``. Pure ASGI; headers are only placed
+    in a context variable for the duration of the request and never logged."""
+
+    def __init__(self, app: Any) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Any, receive: Any, send: Any) -> None:
+        if scope.get("type") != "http":
+            await self.app(scope, receive, send)
+            return
+        try:
+            from vercel.headers import HeadersContext, headers_from_asgi_scope
+        except ImportError:
+            await self.app(scope, receive, send)
+            return
+        with HeadersContext(headers_from_asgi_scope(scope)).use():
+            await self.app(scope, receive, send)

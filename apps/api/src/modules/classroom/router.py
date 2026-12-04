@@ -228,7 +228,7 @@ async def fetch_cached_voice_audio(
     settings: Settings = Depends(get_runtime_settings),  # noqa: B008
 ) -> Response:
     _ = caller
-    audio = ClassroomService(db, settings).read_cached_audio_bytes(filename)
+    audio = await ClassroomService(db, settings).read_cached_audio_bytes(filename)
     return Response(content=audio, media_type="audio/mpeg")
 
 
@@ -238,6 +238,7 @@ async def fetch_cached_voice_audio(
 @classroom_ws_router.websocket("/ws/v1/classroom/{session_id}")
 async def classroom_live_ws(websocket: WebSocket, session_id: UUID) -> None:
     import asyncio
+
     from src.core.hardening import is_origin_allowed
 
     settings: Settings = getattr(websocket.app.state, "settings", get_settings())

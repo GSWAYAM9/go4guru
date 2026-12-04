@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
-from typing import Any
 from uuid import UUID, uuid4
 
 from fastapi import status
@@ -14,7 +13,7 @@ from src.core.auth_context import AuthenticatedUser, write_audit_log
 from src.core.config import Settings
 from src.core.errors import AppError
 from src.core.outbox import OutboxEvent
-from src.core.storage import LocalPrivateStorage
+from src.core.storage import get_private_storage
 from src.modules.ai.public import AIRouterGateway, scrub_pii_text
 from src.modules.homework.evaluator import (
     EvaluationDraft,
@@ -43,10 +42,9 @@ from src.modules.homework.schemas import (
     HomeworkFileOut,
     HomeworkOcrPageOut,
     HomeworkRetryRequest,
+    HomeworkSubjectSelection,
     HomeworkSubmissionDetailOut,
     HomeworkSubmissionSummaryOut,
-    HomeworkSubjectArea,
-    HomeworkSubjectSelection,
     OcrCorrectionRequest,
     RevisionRecommendationOut,
     StepEvaluationOut,
@@ -172,7 +170,9 @@ def _serialize_evaluation(row: HomeworkEvaluation) -> HomeworkEvaluationOut:
         max_hint_level=max_level,
         has_more_hints=unlocked_level < max_level,
         solution_revealed=bool(row.solution_revealed),
-        complete_solution_markdown=row.complete_solution_markdown if row.solution_revealed else None,
+        complete_solution_markdown=row.complete_solution_markdown
+        if row.solution_revealed
+        else None,
         verifier_results=dict(row.verifier_results_jsonb or {}),
         validation_report=FeedbackValidationReportOut.model_validate(validation_raw),
         revision_recommendations=[
@@ -206,7 +206,9 @@ def _persist_evaluation_row(
         student_work_summary=draft.student_work_summary,
         extracted_steps_jsonb=[s.model_dump(mode="json") for s in draft.extracted_steps],
         step_evaluations_jsonb=[s.model_dump(mode="json") for s in draft.step_evaluations],
-        error_classifications_jsonb=[e.model_dump(mode="json") for e in draft.error_classifications],
+        error_classifications_jsonb=[
+            e.model_dump(mode="json") for e in draft.error_classifications
+        ],
         overall_status=draft.overall_status,
         feedback_summary=draft.feedback_summary,
         strengths_jsonb=list(draft.strengths),
@@ -377,7 +379,7 @@ async def create_submission_and_evaluate(
     db.add(submission)
     await db.flush()
 
-    storage = LocalPrivateStorage(settings.storage_local_dir)
+    storage = get_private_storage(settings)
     gateway = ai_gateway or AIRouterGateway(settings)
     ocr_pipeline = HomeworkOcrPipeline(settings, ai_gateway=gateway)
 
@@ -393,7 +395,7 @@ async def create_submission_and_evaluate(
             sha256=vf.sha256,
             detected_format=vf.detected_format,
         )
-        storage.put_immutable_bytes(storage_key, vf.sanitized_bytes)
+        await storage.put_immutable(storage_key, vf.sanitized_bytes, vf.mime_type)
 
         file_row = HomeworkFile(
             submission_id=submission_id,
@@ -445,9 +447,7 @@ async def create_submission_and_evaluate(
             any_needs_review = True
 
     combined_text = "\n\n".join(ocr_texts).strip()
-    avg_ocr_conf = (
-        round(sum(ocr_confidences) / len(ocr_confidences), 3) if ocr_confidences else 0.0
-    )
+    avg_ocr_conf = round(sum(ocr_confidences) / len(ocr_confidences), 3) if ocr_confidences else 0.0
 
     draft, validation_report, detected_subject, subject_conf = await evaluate_homework_submission(
         combined_text=combined_text,
@@ -637,9 +637,9 @@ async def get_submission_file_payload(
             message="Homework file page not found.",
         )
 
-    storage = LocalPrivateStorage(settings.storage_local_dir)
+    storage = get_private_storage(settings)
     try:
-        data = storage.read_bytes(file_row.storage_key)
+        data = await storage.read(file_row.storage_key)
     except FileNotFoundError as exc:
         raise AppError(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -716,15 +716,18 @@ async def correct_ocr_and_reevaluate(
         )
         next_attempt = (existing_evals[0].attempt_no + 1) if existing_evals else 1
 
-        draft, validation_report, detected_subject, subject_conf = (
-            await evaluate_homework_submission(
-                combined_text=combined_text,
-                selected_subject=submission.selected_subject,  # type: ignore[arg-type]
-                ocr_avg_confidence=avg_conf,
-                settings=settings,
-                is_minor=caller.is_minor,
-                ai_gateway=ai_gateway,
-            )
+        (
+            draft,
+            validation_report,
+            detected_subject,
+            subject_conf,
+        ) = await evaluate_homework_submission(
+            combined_text=combined_text,
+            selected_subject=submission.selected_subject,  # type: ignore[arg-type]
+            ocr_avg_confidence=avg_conf,
+            settings=settings,
+            is_minor=caller.is_minor,
+            ai_gateway=ai_gateway,
         )
         submission.detected_subject = detected_subject
         submission.subject_confidence = subject_conf
@@ -784,10 +787,14 @@ async def submit_student_retry(
     latest_eval = existing_evals[0] if existing_evals else None
     next_attempt = (latest_eval.attempt_no + 1) if latest_eval else 1
 
-    previous_errors = [
-        f"{e.get('category', 'error')}: {e.get('summary', '')}"
-        for e in (latest_eval.error_classifications_jsonb or [])
-    ] if latest_eval else []
+    previous_errors = (
+        [
+            f"{e.get('category', 'error')}: {e.get('summary', '')}"
+            for e in (latest_eval.error_classifications_jsonb or [])
+        ]
+        if latest_eval
+        else []
+    )
 
     revised_clean = scrub_pii_text(payload.revised_work_text.strip())
     question_prefix = (
@@ -825,11 +832,10 @@ async def submit_student_retry(
         "previous_error_count": prev_error_count,
         "current_error_count": curr_error_count,
         "errors_resolved": max(0, prev_error_count - curr_error_count),
-        "improved": (
-            draft.overall_status == "correct"
-            or curr_error_count < prev_error_count
+        "improved": (draft.overall_status == "correct" or curr_error_count < prev_error_count),
+        "student_reflection_present": bool(
+            payload.student_reflection and payload.student_reflection.strip()
         ),
-        "student_reflection_present": bool(payload.student_reflection and payload.student_reflection.strip()),
     }
 
     submission.retry_count += 1

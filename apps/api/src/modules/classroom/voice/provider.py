@@ -15,7 +15,7 @@ import httpx
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.core.config import Settings
-from src.core.storage import LocalPrivateStorage
+from src.core.storage import get_private_storage
 from src.modules.classroom.models import VoiceUsageLog
 
 _POW_RE = re.compile(r"([A-Za-z0-9\)]+)\^([0-9]+|[A-Za-z]+)")
@@ -137,7 +137,7 @@ class ElevenLabsVoiceAdapter:
         self.default_voice_id = settings.elevenlabs_default_voice_id
         self.model_id = settings.elevenlabs_model_id
         self._timeout = settings.voice_request_timeout_seconds
-        self._storage = LocalPrivateStorage(settings.storage_local_dir)
+        self._storage = get_private_storage(settings)
         self._client = http_client
 
     def is_configured(self) -> bool:
@@ -166,7 +166,7 @@ class ElevenLabsVoiceAdapter:
 
         # Check local private SHA-256 cache first (even if key unset, replay cached clips cleanly)
         try:
-            cached = self._storage.read_bytes(cache_key)
+            cached = await self._storage.read(cache_key)
             if cached:
                 return VoiceSynthesisResult(
                     audio_available=True,
@@ -239,7 +239,7 @@ class ElevenLabsVoiceAdapter:
                     limitation_notice=f"ElevenLabs HTTP {resp.status_code}; degraded to subtitles.",
                 )
             audio = resp.content
-            self._storage.put_immutable_bytes(cache_key, audio)
+            await self._storage.put_immutable(cache_key, audio, "audio/mpeg")
             return VoiceSynthesisResult(
                 audio_available=True,
                 cache_key=cache_key,
@@ -395,8 +395,8 @@ class ElevenLabsVoiceAdapter:
             if owns_client:
                 await client.aclose()
 
-    def read_cached_audio(self, cache_key: str) -> bytes:
-        return self._storage.read_bytes(cache_key)
+    async def read_cached_audio(self, cache_key: str) -> bytes:
+        return await self._storage.read(cache_key)
 
 
 async def log_voice_usage(
