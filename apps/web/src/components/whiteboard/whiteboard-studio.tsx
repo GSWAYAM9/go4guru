@@ -1551,7 +1551,7 @@ export function WhiteboardStudio() {
     return (
       <WhiteboardLaunchCard
         studentName={studentName}
-        initialTopic={initialTopicParam || "Laws of Motion"}
+        initialTopic={initialTopicParam}
         starterTopics={starterChips}
         activeSession={persistedState.activeSession}
         recentSessions={persistedState.recentSessions}

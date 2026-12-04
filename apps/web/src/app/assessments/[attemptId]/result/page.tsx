@@ -11,6 +11,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MathText } from "@/components/math-text";
 import { ApiClientError, getAttemptResult } from "@/lib/api-client";
+import { formatAnswerPayload } from "@/lib/exam-prep-helpers";
 import { useAuth } from "@/lib/auth-context";
 
 export default function AttemptResultPage() {
@@ -239,17 +240,21 @@ export default function AttemptResultPage() {
                     <span className="font-semibold text-slate-700">
                       Your Response:
                     </span>{" "}
-                    <code className="text-slate-900">
-                      {JSON.stringify(item.student_response_jsonb)}
-                    </code>
+                    <span className="font-medium text-slate-900">
+                      {formatAnswerPayload(
+                        item.student_response_jsonb as Record<string, unknown> | null
+                      )}
+                    </span>
                   </div>
                   <div>
                     <span className="font-semibold text-emerald-800">
                       Correct Answer:
                     </span>{" "}
-                    <code className="text-emerald-900">
-                      {JSON.stringify(item.correct_answer_jsonb)}
-                    </code>
+                    <span className="font-medium text-emerald-900">
+                      {formatAnswerPayload(
+                        item.correct_answer_jsonb as Record<string, unknown> | null
+                      )}
+                    </span>
                   </div>
                 </div>
 
