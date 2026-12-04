@@ -52,11 +52,6 @@ function Chevron() {
   );
 }
 
-/** "Class 12 CBSE Board & NCERT" -> "Class 12"; "JEE Main (Engineering PYQ)" -> "JEE Main". */
-function shortTrackLabel(label: string): string {
-  return label.split(/\s+/).slice(0, 2).join(" ");
-}
-
 function Field({ label, children, className = "" }: { label: string; children: React.ReactNode; className?: string }) {
   return (
     <label className={`block ${className}`}>
@@ -109,7 +104,7 @@ export function PyqFilterBar({
     const groups = new Map<string, { label: string; tagged: PyqFacetChapter[]; untagged: PyqFacetChapter[] }>();
     for (const ch of chapters) {
       const key = singleSubject ? ch.track : ch.subject;
-      const label = singleSubject ? shortTrackLabel(ch.trackLabel) : ch.subject;
+      const label = singleSubject ? ch.trackLabel : ch.subject;
       const g = groups.get(key) ?? { label, tagged: [], untagged: [] };
       (ch.untagged ? g.untagged : g.tagged).push(ch);
       groups.set(key, g);

@@ -7,6 +7,16 @@
 
 > **2026-12-02 — Content and end-to-end verification (ADR-014):** Published NCERT curriculum skeleton (Class 11–12 PCMB, 106 chapters) and 277 exam-syllabus mappings are seeded on deploy; verified AI question generation (Content Studio + on-demand per chapter) and a Practice chapter picker were added. Exam mocks now respect the track syllabus and section subjects. Full stack verified locally (Next.js + FastAPI + PostgreSQL + Better Auth email sign-up): every learner page loaded with zero failing API calls, and practice grading, notes, flashcards, study plans, mastery recompute, quiz creation, JEE/NEET timed mocks, tutor (deterministic fallback without keys), classroom lesson, homework evaluation and teacher class creation all worked. Tests after final edit: API unit/API 109 passed, 14 skipped; PostgreSQL integration 13/13 files; web 79 passed. Open: homework object storage, exam-syllabus audit, a Class 10 CBSE board track.
 
+> **2026-12-05 — Publisher names hidden (ADR-019):**
+> - No ALLEN, Vedantu or examside name reaches students: source labels, solution intros, print-module page footers, ids and figure URLs were cleaned. Figures are now served through `/api/pyq/figure`.
+> - 64 publisher marketing rows that were not questions were removed, leaving 46,224 questions. NCERT Solutions: Class 12 3,837, Class 11 3,055, Class 9 1,142, Class 6 1,126.
+> - Provenance is kept in the internal `source_provider` column.
+> - Web tests: 100 passed.
+
+> **2026-12-05 — PYQ sections (ADR-018):** 12 sections: JEE Main 10,003, JEE Advanced 3,670, NEET UG 10,002; CBSE Board PYQ Class 12 5,029 / Class 10 5,028; NCERT Solutions Class 12 3,881, 11 3,070, 10 1,471, 9 1,143, 8 1,054, 7 807, 6 1,130 (46,288 total; 1,256 ALLEN NCERT solutions added under the owner's licence). Bank stored as `data/pyq_master.db.br` (12.2 MB). Web tests: 93 passed.
+
+> **2026-12-04 — PYQ bank: NCERT Class 10/12 (ADR-017):** 4,110 new rows from the owner's Class 10 and Class 12 workbooks (Class 10 now 6,454, Class 12 now 7,701); ALLEN rows skipped; 2,164 pre-existing ALLEN rows in Classes 6–9/11 flagged for an owner decision. New JEE Advanced track: 3,670 official-paper questions (2006–2026); diagram placeholders now render as images. PYQ bank total 45,032. Web tests: 92 passed.
+
 > **2026-12-04 — Content Studio removed (ADR-016):** Page, menu entry, Practice generate button, `/api/v1/content-studio/*`, the question generator and its settings are deleted. The ~2,400 published AI questions are kept. Practice's chapter picker now uses `GET /api/v1/questions/chapters`. Tests after final edit: API 120 passed, 1 skipped; PostgreSQL integration 12/12 files; web 89 passed; web type-check clean.
 
 > **2026-12-04 — Durable private storage (ADR-015):** Homework pages, import originals and lesson-audio cache now use a private Vercel Blob store on Vercel (local directory elsewhere) behind one async storage interface; photos are shrunk in the browser to fit Vercel's ~4.5 MB request limit. Pending: connect a private Blob store to the `go4guru-api` project (until then storage stays in non-durable /tmp, logged once). Tests: API 138 passed + 12/12 PostgreSQL integration files; web 89 passed.

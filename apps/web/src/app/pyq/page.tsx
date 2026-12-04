@@ -1,5 +1,6 @@
 "use client";
 
+import { currentPyqId } from "@/lib/pyq-ids";
 import { useEffect, useState, useCallback, useMemo } from "react";
 import Link from "next/link";
 import "katex/dist/katex.min.css";
@@ -50,7 +51,9 @@ export default function PyqDashboardPage() {
     try {
       const saved = localStorage.getItem("go4guru_pyq_bookmarks");
       if (saved) {
-        setBookmarks(JSON.parse(saved));
+        // Older bookmarks may hold pre-rename ids; map them to the current ones.
+        const ids = (JSON.parse(saved) as string[]).map(currentPyqId);
+        setBookmarks([...new Set(ids)]);
       }
     } catch {
       // Ignore storage errors
@@ -212,8 +215,9 @@ export default function PyqDashboardPage() {
                   Previous-Year Questions &amp; NCERT Solutions
                 </h1>
                 <p className="text-sm text-slate-600 max-w-3xl leading-relaxed">
-                  Pick an exam or class, then a subject and chapter. Covers Classes 6–12, CBSE Board
-                  Class 10 &amp; 12 papers, JEE Main and NEET UG. Not affiliated with CBSE, NCERT or NTA.
+                  Pick a section, then a subject and chapter: JEE Main, JEE Advanced and NEET UG papers,
+                  CBSE Board PYQs for Class 10 and 12, and NCERT Solutions for Classes 6–12. Not
+                  affiliated with CBSE, NCERT or NTA.
                 </p>
               </div>
 

@@ -10,6 +10,8 @@ export default defineConfig({
     testTimeout: 20000,
     include: ["tests/**/*.test.{ts,tsx}"],
     setupFiles: ["./tests/setup.ts"],
+    // Unpacks data/pyq_master.db from the committed .br when needed (see scripts/pyq-db.mjs).
+    globalSetup: ["./tests/global-setup.ts"],
   },
   resolve: {
     alias: {

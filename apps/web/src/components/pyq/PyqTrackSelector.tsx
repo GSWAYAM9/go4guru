@@ -1,6 +1,7 @@
 "use client";
 
 import type { PyqTrackOverview } from "@/lib/pyq-db";
+import { PYQ_TRACK_GROUPS } from "@/lib/pyq-tracks";
 
 interface PyqTrackSelectorProps {
   selectedTrack: string;
@@ -9,96 +10,83 @@ interface PyqTrackSelectorProps {
   onSelectTrack: (trackKey: string) => void;
 }
 
+function Pill({
+  active,
+  icon,
+  label,
+  count,
+  onClick,
+}: {
+  active: boolean;
+  icon: string;
+  label: string;
+  count: number;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={`flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition shadow-xs ${
+        active
+          ? "bg-[#0B104A] text-white ring-2 ring-[#0B104A] ring-offset-1"
+          : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+      }`}
+    >
+      <span aria-hidden="true">{icon}</span>
+      <span>{label}</span>
+      <span
+        className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] ${
+          active ? "bg-white/20 text-white" : "bg-slate-100 text-slate-500"
+        }`}
+      >
+        {count.toLocaleString()}
+      </span>
+    </button>
+  );
+}
+
 export function PyqTrackSelector({
   selectedTrack,
   tracks,
   totalAllQuestions,
   onSelectTrack,
 }: PyqTrackSelectorProps) {
-  const trackIcons: Record<string, string> = {
-    all: "📚",
-    jee_main: "🎯",
-    neet_ug: "🩺",
-    class_10: "📘",
-    class_12: "🎓",
-    class_11: "📗",
-    class_9: "📙",
-    class_8: "📕",
-    class_7: "📒",
-    class_6: "📓",
-  };
-
-  const trackOrder = [
-    "all",
-    "jee_main",
-    "neet_ug",
-    "class_12",
-    "class_11",
-    "class_10",
-    "class_9",
-    "class_8",
-    "class_7",
-    "class_6",
-  ];
-
-  // Helper map from key to track overview
   const trackMap = new Map(tracks.map((t) => [t.trackKey, t]));
 
   return (
-    <div className="w-full overflow-x-auto pb-1 scrollbar-thin">
-      <div className="flex items-center gap-2 min-w-max">
-        {/* All Tracks Pill */}
-        <button
-          type="button"
-          onClick={() => onSelectTrack("all")}
-          className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition shadow-xs ${
-            selectedTrack === "all"
-              ? "bg-[#0B104A] text-white ring-2 ring-[#0B104A] ring-offset-1"
-              : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50"
-          }`}
-        >
-          <span>{trackIcons.all}</span>
-          <span>All Tracks</span>
-          <span
-            className={`rounded-full px-2 py-0.5 text-[10px] font-mono ${
-              selectedTrack === "all" ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"
-            }`}
-          >
-            {totalAllQuestions.toLocaleString()}
-          </span>
-        </button>
-
-        {trackOrder
-          .filter((k) => k !== "all")
-          .map((k) => {
-            const track = trackMap.get(k);
-            if (!track) return null;
-            const isSelected = selectedTrack === k;
-
-            return (
-              <button
-                key={k}
-                type="button"
-                onClick={() => onSelectTrack(k)}
-                className={`flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-xs font-semibold transition shadow-xs ${
-                  isSelected
-                    ? "bg-[#0B104A] text-white ring-2 ring-[#0B104A] ring-offset-1"
-                    : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50"
-                }`}
-              >
-                <span>{trackIcons[k] || "📖"}</span>
-                <span>{track.trackLabel.split(" ")[0]} {track.trackLabel.split(" ")[1] || ""}</span>
-                <span
-                  className={`rounded-full px-1.5 py-0.5 text-[10px] font-mono ${
-                    isSelected ? "bg-white/20 text-white" : "bg-slate-100 text-slate-500"
-                  }`}
-                >
-                  {track.totalQuestions.toLocaleString()}
-                </span>
-              </button>
-            );
-          })}
-      </div>
+    <div className="space-y-3">
+      <Pill
+        active={selectedTrack === "all"}
+        icon="📚"
+        label="All sections"
+        count={totalAllQuestions}
+        onClick={() => onSelectTrack("all")}
+      />
+      {PYQ_TRACK_GROUPS.map((group) => {
+        const present = group.tracks.filter((t) => trackMap.has(t.key));
+        if (present.length === 0) return null;
+        return (
+          <div key={group.title} className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
+            <p className="w-40 shrink-0 text-[11px] font-bold uppercase tracking-wide text-slate-500">
+              {group.title}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {present.map((t) => (
+                <Pill
+                  key={t.key}
+                  active={selectedTrack === t.key}
+                  icon={t.icon}
+                  label={t.label}
+                  count={trackMap.get(t.key)?.totalQuestions ?? 0}
+                  onClick={() => onSelectTrack(t.key)}
+                />
+              ))}
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }

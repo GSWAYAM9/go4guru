@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { MathText } from "@/components/math-text";
+import { PyqRichText } from "@/components/pyq/PyqRichText";
 import type { PyqQuestion } from "@/lib/pyq-db";
 
 interface PyqQuestionCardProps {
@@ -97,7 +98,7 @@ export function PyqQuestionCard({
 
       {/* Question Text */}
       <div className="mt-3 text-sm text-slate-900 leading-relaxed font-sans">
-        <MathText text={question.question_text} />
+        <PyqRichText text={question.question_text} />
       </div>
 
       {/* Options for MCQ */}
@@ -130,7 +131,7 @@ export function PyqQuestionCard({
                   {letter}
                 </span>
                 <span className="flex-1 pt-0.5">
-                  <MathText text={opt} />
+                  <PyqRichText text={opt} />
                 </span>
                 {showSolution && isCorrect && <span className="text-emerald-600 font-bold">✓</span>}
               </button>
@@ -143,7 +144,7 @@ export function PyqQuestionCard({
       {showSolution && (
         <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 space-y-2 animate-fadeIn">
           <div className="flex items-center justify-between text-xs font-bold text-emerald-900">
-            <span>Verified Official Solution & Explanation</span>
+            <span>Answer & Explanation</span>
             {question.correct_answer && (
               <span className="rounded bg-white px-2 py-0.5 border border-emerald-300">
                 Answer: <MathText text={question.correct_answer} />
@@ -152,7 +153,7 @@ export function PyqQuestionCard({
           </div>
           {question.detailed_solution ? (
             <div className="text-xs text-slate-800 leading-relaxed font-sans mt-2 whitespace-pre-line">
-              <MathText text={question.detailed_solution} />
+              <PyqRichText text={question.detailed_solution} />
             </div>
           ) : (
             <p className="text-xs text-slate-600">Correct answer indicated above.</p>

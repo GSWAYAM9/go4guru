@@ -13,6 +13,10 @@ export function PyqExportModal({ questions, trackName, onClose }: PyqExportModal
   const [includeSolutions, setIncludeSolutions] = useState(true);
   const [copied, setCopied] = useState(false);
 
+  // Figures use same-origin /api/pyq/figure paths; make them absolute so exported sheets work.
+  const abs = (text: string | undefined) =>
+    (text ?? "").replace(/\/api\/pyq\/figure\//g, `${window.location.origin}/api/pyq/figure/`);
+
   const generateMarkdown = () => {
     let md = `# Go4Guru Authentic PYQ & NCERT Practice Sheet\n`;
     md += `**Track:** ${trackName} | **Total Questions:** ${questions.length}\n`;
@@ -21,20 +25,20 @@ export function PyqExportModal({ questions, trackName, onClose }: PyqExportModal
     questions.forEach((q, idx) => {
       md += `### Q${idx + 1}. [${q.subject} · ${q.chapter}] (${q.difficulty} - ${q.marks} Marks)\n`;
       md += `*Provenance: ${q.source_paper || q.category}*\n\n`;
-      md += `${q.question_text}\n\n`;
+      md += `${abs(q.question_text)}\n\n`;
 
       if (q.options && q.options.length > 0) {
         q.options.forEach((opt, oIdx) => {
           const letter = String.fromCharCode(65 + oIdx);
-          md += `- **(${letter})** ${opt}\n`;
+          md += `- **(${letter})** ${abs(opt)}\n`;
         });
         md += `\n`;
       }
 
       if (includeSolutions) {
-        md += `> **Answer:** ${q.correct_answer || "N/A"}\n`;
+        md += `> **Answer:** ${abs(q.correct_answer) || "N/A"}\n`;
         if (q.detailed_solution) {
-          md += `> **Detailed Solution:** ${q.detailed_solution.replace(/\n/g, "\n> ")}\n`;
+          md += `> **Detailed Solution:** ${abs(q.detailed_solution).replace(/\n/g, "\n> ")}\n`;
         }
         md += `\n`;
       }
@@ -77,17 +81,17 @@ export function PyqExportModal({ questions, trackName, onClose }: PyqExportModal
     questions.forEach((q, idx) => {
       html += `<div class="q-card">`;
       html += `<div class="badge">Q${idx + 1}. [${q.subject} · ${q.chapter}] (${q.difficulty} - ${q.marks} Marks) — <em>${q.source_paper || q.category}</em></div>`;
-      html += `<div>${q.question_text}</div>`;
+      html += `<div>${abs(q.question_text)}</div>`;
       if (q.options && q.options.length > 0) {
         html += `<ul class="options">`;
         q.options.forEach((opt, oIdx) => {
           const letter = String.fromCharCode(65 + oIdx);
-          html += `<li><strong>(${letter})</strong> ${opt}</li>`;
+          html += `<li><strong>(${letter})</strong> ${abs(opt)}</li>`;
         });
         html += `</ul>`;
       }
       if (includeSolutions) {
-        html += `<div class="sol"><strong>Official Answer:</strong> ${q.correct_answer || "N/A"}<br/><strong>Solution:</strong> ${q.detailed_solution || "See textbook derivation."}</div>`;
+        html += `<div class="sol"><strong>Official Answer:</strong> ${abs(q.correct_answer) || "N/A"}<br/><strong>Solution:</strong> ${abs(q.detailed_solution) || "See textbook derivation."}</div>`;
       }
       html += `</div>`;
     });

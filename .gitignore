@@ -38,3 +38,7 @@ Thumbs.db
 *.log
 tmp/
 quarantine/
+
+# PYQ question bank: committed compressed as data/pyq_master.db.br (scripts/pyq-db.mjs)
+apps/web/data/pyq_master.db
+apps/web/data/pyq_master.db.tmp

@@ -8,12 +8,12 @@ import {
 } from "@/lib/pyq-db";
 
 describe("Go4Guru PYQ & NCERT Master Question Bank", () => {
-  it("loads global overview with 37,000+ authentic questions across all 9 tracks", () => {
+  it("loads global overview with 46,000+ questions across all 12 sections", () => {
     const overview = getPyqOverview();
 
-    expect(overview.totalQuestions).toBeGreaterThanOrEqual(37000);
+    expect(overview.totalQuestions).toBeGreaterThanOrEqual(46000);
     expect(overview.totalVariants).toBeGreaterThanOrEqual(1000);
-    expect(overview.tracks.length).toBeGreaterThanOrEqual(9);
+    expect(overview.tracks.length).toBe(12);
 
     const trackKeys = overview.tracks.map((t) => t.trackKey);
     expect(trackKeys).toContain("jee_main");
@@ -28,11 +28,11 @@ describe("Go4Guru PYQ & NCERT Master Question Bank", () => {
 
     // Check JEE Main has 10,000 questions
     const jee = overview.tracks.find((t) => t.trackKey === "jee_main");
-    expect(jee?.totalQuestions).toBe(10000);
+    expect(jee?.totalQuestions).toBe(10003);
 
     // Check NEET UG has 10,000 questions
     const neet = overview.tracks.find((t) => t.trackKey === "neet_ug");
-    expect(neet?.totalQuestions).toBe(10000);
+    expect(neet?.totalQuestions).toBe(10002);
   });
 
   it("filters JEE Main questions by Mathematics subject and chapter", () => {
@@ -67,7 +67,7 @@ describe("Go4Guru PYQ & NCERT Master Question Bank", () => {
 
   it("retrieves Class 10 CBSE parent archetype questions with 20 similar variations", () => {
     const res = queryPyqQuestions({
-      track: "class_10",
+      track: "cbse_10",
       hasVariantsOnly: true,
       limit: 5,
     });
@@ -143,6 +143,127 @@ describe("PYQ filter facets", () => {
     const { isUntaggedChapter } = await import("@/lib/pyq-db");
     expect(isUntaggedChapter("Curriculum Focus")).toBe(true);
     expect(isUntaggedChapter("Chemistry Core")).toBe(true);
+    expect(isUntaggedChapter("Mixed chapters (Hindi medium)")).toBe(true);
     expect(isUntaggedChapter("Relations and Functions")).toBe(false);
+  });
+});
+
+describe("NCERT Solutions and CBSE Board PYQ sections", () => {
+  it("keeps NCERT solutions for Classes 6-12 apart from Class 10/12 board papers", () => {
+    for (const n of [6, 7, 8, 9, 10, 11, 12]) {
+      const res = queryPyqQuestions({ track: `class_${n}`, limit: 50 });
+      expect(res.total).toBeGreaterThan(0);
+      expect(res.questions.every((q) => q.category === "NCERT Solutions")).toBe(true);
+    }
+    expect(queryPyqQuestions({ track: "class_10", limit: 1 }).total).toBe(1471);
+    expect(queryPyqQuestions({ track: "class_12", limit: 1 }).total).toBe(3837);
+    for (const [track, total] of [
+      ["cbse_10", 5028],
+      ["cbse_12", 5029],
+    ] as const) {
+      const res = queryPyqQuestions({ track, limit: 50 });
+      expect(res.total).toBe(total);
+      expect(res.questions.every((q) => q.category.startsWith("CBSE Board"))).toBe(true);
+    }
+  });
+
+  it("labels each section distinctly in the overview", () => {
+    const labels = Object.fromEntries(getPyqOverview().tracks.map((t) => [t.trackKey, t.trackLabel]));
+    expect(labels.class_10).toBe("Class 10 NCERT Solutions");
+    expect(labels.cbse_10).toBe("Class 10 CBSE Board PYQ");
+    expect(labels.class_6).toBe("Class 6 NCERT Solutions");
+  });
+});
+
+describe("JEE Advanced track", () => {
+  it("is a separate track of official JEE Advanced / IIT-JEE papers with options parsed", async () => {
+    const { getPyqFacets } = await import("@/lib/pyq-db");
+    const res = queryPyqQuestions({ track: "jee_advanced", limit: 50 });
+    expect(res.total).toBe(3670);
+    expect(
+      res.questions.every((q) =>
+        ["JEE Advanced Official PYQ", "IIT-JEE Official PYQ"].includes(q.category)
+      )
+    ).toBe(true);
+    const mcqs = queryPyqQuestions({ track: "jee_advanced", questionType: "MCQ", limit: 200 })
+      .questions;
+    const withFour = mcqs.filter((q) => q.options?.length === 4).length;
+    expect(withFour / mcqs.length).toBeGreaterThan(0.95);
+    const facets = getPyqFacets({ track: "jee_advanced", subject: "Physics" });
+    expect(facets.chapters.every((c) => c.subject === "Physics" && c.track === "jee_advanced")).toBe(true);
+    expect(facets.years.some((y) => y.year === "2006")).toBe(true);
+  });
+});
+
+describe("diagram placeholders", () => {
+  it("are split into images so they are not shown as raw text", async () => {
+    const { splitDiagrams } = await import("@/components/pyq/PyqRichText");
+    const segs = splitDiagrams(
+      "Find x.\n [Diagram: Paper Q2 English (https://cdn.example.org/a/file.png)] \nThen y."
+    );
+    expect(segs.map((s) => s.kind)).toEqual(["text", "image", "text"]);
+    expect(segs[1]).toMatchObject({ kind: "image", src: "https://cdn.example.org/a/file.png" });
+    expect(splitDiagrams("no figure")).toEqual([{ kind: "text", value: "no figure" }]);
+    // Only https links become images.
+    expect(splitDiagrams("[Diagram: x (javascript:alert(1))]")[0].kind).toBe("text");
+  });
+  it("never shows publisher branding (ALLEN, Vedantu, examside) to students", () => {
+    const brand = /\b(?:ALLEN|Vedantu)\b|vedantu|examside|examgoal|Print Module|ADPL/i;
+    const scientificTerm = /Allen(?:'|’|\\u2019)s (?:rule|law)/gi;
+    const tracks = getPyqOverview().tracks.map((t) => t.trackKey);
+    let checked = 0;
+    for (const track of tracks) {
+      for (let page = 1; page <= 3; page++) {
+        const res = queryPyqQuestions({ track, page, limit: 100 });
+        for (const q of res.questions) {
+          const json = JSON.stringify(q).replace(scientificTerm, "");
+          expect(json, `${q.id} leaks a publisher name`).not.toMatch(brand);
+          expect(q).not.toHaveProperty("source_provider");
+          checked++;
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(3000);
+    // Searching for a publisher finds nothing.
+    expect(queryPyqQuestions({ search: "Vedantu", limit: 1 }).total).toBe(0);
+  });
+
+  it("opens questions saved under pre-rename ids", async () => {
+    const { currentPyqId } = await import("@/lib/pyq-ids");
+    expect(currentPyqId("cbse-allen-g6-034143")).toBe("cbse-ncert-g6-034143");
+    expect(currentPyqId("ncert-vedantu-10-bd902cea")).toBe("ncert-10-bd902cea");
+    expect(currentPyqId("cbse-c8pdf-041031")).toBe("cbse-c8pdf-041031");
+    expect(getPyqQuestionById("ncert-vedantu-10-bd902cea")?.id).toBe("ncert-10-bd902cea");
+  });
+
+  it("removes publisher marketing rows that were not real questions", () => {
+    expect(queryPyqQuestions({ search: "Prepared by ALLEN", limit: 1 }).total).toBe(0);
+    expect(queryPyqQuestions({ search: "Chapter-wise Class 12 Physics NCERT Solutions", limit: 1 }).total).toBe(0);
+  });
+
+  it("serves figures from go4guru's own figure route", async () => {
+    const { hideFigureHosts, figureUpstreamUrl } = await import("@/lib/pyq-figures");
+    expect(hideFigureHosts("[Diagram: Q1 (https://app-content.cdn.examgoal.net/image/abc/file.png)]")).toBe(
+      "[Diagram: Q1 (/api/pyq/figure/a/image/abc/file.png)]"
+    );
+    expect(hideFigureHosts("https://cdn.mathpix.com/x.png")).toBe("https://cdn.mathpix.com/x.png");
+    expect(figureUpstreamUrl("a", ["image", "abc", "file.png"])).toBe(
+      "https://app-content.cdn.examgoal.net/image/abc/file.png"
+    );
+    // Unknown hosts and path tricks are refused.
+    expect(figureUpstreamUrl("zz", ["file.png"])).toBeNull();
+    expect(figureUpstreamUrl("a", ["..", "etc", "passwd"])).toBeNull();
+    expect(figureUpstreamUrl("a", ["image?x=1"])).toBeNull();
+    expect(figureUpstreamUrl("a", [])).toBeNull();
+
+    const { splitDiagrams } = await import("@/components/pyq/PyqRichText");
+    const segs = splitDiagrams("See [Diagram: Q1 (/api/pyq/figure/a/image/abc/file.png)] above");
+    expect(segs[1]).toMatchObject({ kind: "image", src: "/api/pyq/figure/a/image/abc/file.png" });
+
+    const withFigure = queryPyqQuestions({ track: "jee_main", search: "Diagram:", limit: 5 });
+    expect(withFigure.total).toBeGreaterThan(0);
+    for (const q of withFigure.questions) {
+      expect(q.question_text + (q.detailed_solution ?? "")).toContain("/api/pyq/figure/");
+    }
   });
 });

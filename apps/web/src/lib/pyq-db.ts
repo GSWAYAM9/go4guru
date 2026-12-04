@@ -1,5 +1,8 @@
 import { createRequire } from "node:module";
 import path from "node:path";
+import { PYQ_TRACK_ORDER } from "@/lib/pyq-tracks";
+import { hideFigureHosts } from "@/lib/pyq-figures";
+import { currentPyqId } from "@/lib/pyq-ids";
 import fs from "node:fs";
 
 const nodeRequire = createRequire(import.meta.url);
@@ -117,6 +120,9 @@ function getDb(): any | null {
   }
 }
 
+// Fields sent to the browser are listed explicitly: internal columns such as
+// source_provider (licence provenance) are never returned. Figure URLs are rewritten to
+// go4guru's own /api/pyq/figure route (see pyq-figures.ts).
 function mapRowToQuestion(r: any): PyqQuestion {
   let options: string[] = [];
   if (r.options_json) {
@@ -132,6 +138,8 @@ function mapRowToQuestion(r: any): PyqQuestion {
     }
   }
 
+  options = options.map((o) => hideFigureHosts(String(o)));
+
   let variants: any[] = [];
   if (r.variants_json) {
     try {
@@ -140,6 +148,11 @@ function mapRowToQuestion(r: any): PyqQuestion {
       variants = [];
     }
   }
+  variants = variants.map((v) => ({
+    ...v,
+    variant_question: hideFigureHosts(v?.variant_question),
+    variant_answer: hideFigureHosts(v?.variant_answer),
+  }));
 
   return {
     id: String(r.id),
@@ -155,14 +168,14 @@ function mapRowToQuestion(r: any): PyqQuestion {
     marks: Number(r.marks || 1),
     difficulty: (r.difficulty as any) || "MEDIUM",
     skill: r.skill ? String(r.skill) : undefined,
-    question_text: String(r.question_text || ""),
-    option_a: r.option_a ? String(r.option_a) : undefined,
-    option_b: r.option_b ? String(r.option_b) : undefined,
-    option_c: r.option_c ? String(r.option_c) : undefined,
-    option_d: r.option_d ? String(r.option_d) : undefined,
+    question_text: hideFigureHosts(String(r.question_text || "")),
+    option_a: r.option_a ? hideFigureHosts(String(r.option_a)) : undefined,
+    option_b: r.option_b ? hideFigureHosts(String(r.option_b)) : undefined,
+    option_c: r.option_c ? hideFigureHosts(String(r.option_c)) : undefined,
+    option_d: r.option_d ? hideFigureHosts(String(r.option_d)) : undefined,
     options,
-    correct_answer: r.correct_answer ? String(r.correct_answer) : undefined,
-    detailed_solution: r.detailed_solution ? String(r.detailed_solution) : undefined,
+    correct_answer: r.correct_answer ? hideFigureHosts(String(r.correct_answer)) : undefined,
+    detailed_solution: r.detailed_solution ? hideFigureHosts(String(r.detailed_solution)) : undefined,
     source_paper: r.source_paper ? String(r.source_paper) : undefined,
     exam_year: r.exam_year ? String(r.exam_year) : undefined,
     has_variants: Boolean(r.has_variants),
@@ -313,6 +326,7 @@ export function queryPyqQuestions(params: PyqQueryParams): PyqQueryResponse {
 export function getPyqQuestionById(id: string): PyqQuestion | null {
   const db = getDb();
   if (!db || !id) return null;
+  id = currentPyqId(id);
 
   try {
     const row: any = db.prepare("SELECT * FROM questions WHERE id = ?").get(id);
@@ -326,8 +340,8 @@ export function getPyqQuestionById(id: string): PyqQuestion | null {
         variant_id: vr.variant_id,
         variant_number: vr.variant_number,
         variation_key: vr.variation_key,
-        variant_question: vr.variant_question,
-        variant_answer: vr.variant_answer,
+        variant_question: hideFigureHosts(vr.variant_question),
+        variant_answer: hideFigureHosts(vr.variant_answer),
       }));
     }
 
@@ -338,7 +352,7 @@ export function getPyqQuestionById(id: string): PyqQuestion | null {
   }
 }
 
-const TRACK_ORDER = ["class_6", "class_7", "class_8", "class_9", "class_10", "class_11", "class_12", "jee_main", "neet_ug"];
+const TRACK_ORDER = PYQ_TRACK_ORDER;
 
 function trackRank(track: string): number {
   const i = TRACK_ORDER.indexOf(track);
@@ -346,7 +360,7 @@ function trackRank(track: string): number {
 }
 
 /** Chapter labels the import used for questions it could not place in a real chapter. */
-const UNTAGGED_CHAPTER = /^(curriculum focus|official curriculum chapter|core medical curriculum|aiims core curriculum|(physics|chemistry|mathematics|biology) core)$/i;
+const UNTAGGED_CHAPTER = /^(curriculum focus|official curriculum chapter|core medical curriculum|aiims core curriculum|(physics|chemistry|mathematics|biology) core|mixed chapters.*)$/i;
 
 export function isUntaggedChapter(name: string): boolean {
   return !name.trim() || UNTAGGED_CHAPTER.test(name.trim());

@@ -4,12 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node -e \"require('fs').rmSync('.next-dev', {recursive: true, force: true})\" && next dev -p 3000 -H 0.0.0.0",
-    "build": "node -e \"require('fs').rmSync('.next', {recursive: true, force: true})\" && tsc -p ../../packages/contracts/tsconfig.json && tsc -p ../../packages/whiteboard-schema/tsconfig.json && tsc -p ../../packages/ui/tsconfig.json && next build && node scripts/prune-build.mjs",
+    "dev": "node scripts/pyq-db.mjs ensure && node -e \"require('fs').rmSync('.next-dev', {recursive: true, force: true})\" && next dev -p 3000 -H 0.0.0.0",
+    "build": "node scripts/pyq-db.mjs ensure && node -e \"require('fs').rmSync('.next', {recursive: true, force: true})\" && tsc -p ../../packages/contracts/tsconfig.json && tsc -p ../../packages/whiteboard-schema/tsconfig.json && tsc -p ../../packages/ui/tsconfig.json && next build && node scripts/prune-build.mjs",
     "start": "NODE_ENV=production next start -H 0.0.0.0 -p ${PORT:-3000}",
     "lint": "eslint src tests",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "node scripts/pyq-db.mjs ensure && vitest run",
+    "pyq:pack": "node scripts/pyq-db.mjs pack",
     "test:e2e": "playwright test",
     "clean": "node -e \"for (const d of ['.next', '.next-dev']) require('fs').rmSync(d, {recursive: true, force: true})\""
   },
