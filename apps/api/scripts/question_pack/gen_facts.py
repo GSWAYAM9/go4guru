@@ -21,8 +21,28 @@ Groups need at least four facts. Options are picked and shuffled deterministical
 from __future__ import annotations
 
 import random
+import re
 import zlib
 from pathlib import Path
+
+STOP = set("the a an of and or in on to for with by is are be as at from that this its it which into than "
+           "their his her who what when where used make makes made".split())
+
+
+def _words(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z]{4,}", text.lower()) if w not in STOP}
+
+
+def giveaway(term: str, clue: str, others: list[str]) -> bool:
+    """True when the clue contains the term's distinctive words, so the question tests nothing.
+
+    Words shared with other terms of the group (e.g. "article" in Article 14 / Article 21) are not
+    distinctive and are ignored.
+    """
+    shared = set().union(*(_words(o) for o in others)) if others else set()
+    distinctive = _words(term) - shared
+    return bool(distinctive) and distinctive <= _words(clue)
+
 
 FORWARD = "Which term matches this description: {clue}?"
 REVERSE = "In the context of {group}, {term} is"
@@ -72,6 +92,8 @@ def load_facts(path: Path) -> list[dict]:
         if len(set(terms)) != len(terms) or len(set(clues)) != len(clues):
             raise SystemExit(f"{path.name}: group '{name}' repeats a term or clue")
         for term, clue, diff in facts:
+            if giveaway(term, clue, [t for t in terms if t != term]):
+                continue  # the clue names its own answer: no real question in either direction
             why = f"{_cap(term)}: {clue}."
             out.append(_q(code, _cap(fwd.format(clue=clue, term=term, group=name)), term, terms, why, diff, path.name))
             out.append(_q(code, _cap(rev.format(clue=clue, term=term, group=name)), clue, clues, why, diff, path.name))

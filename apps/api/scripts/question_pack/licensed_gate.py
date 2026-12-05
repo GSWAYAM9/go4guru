@@ -33,6 +33,7 @@ LOST = [
     re.compile(r"=\s*\n\s*\S|=\s*(?:then|and|is|are)\b", re.I),   # "A = \n(S2)…": value lost mid-text
     re.compile(r"\(\d1/\d+\s*[+\-–−]|[+\-–−]\s*\d1/\d+\)"),          # (3^(1/2) + 5^(1/8)) flattened
     re.compile(r":\s*[A-Z]\s+[A-Z]\b\s+(?:such|be|is|defined|given|by)"),   # f : A → A, arrow lost
+    re.compile(r"\w-\s+-\s*pathway", re.I),                                  # "C₄-pathway" symbol lost
     re.compile(r"\b\d+(?:\.\d+)?\s?F\s+capacitor", re.I),                    # µF lost
     re.compile(r"\b\d+(?:\.\d+)?\s?C\s+(?:charge|point charge)", re.I),      # µC lost
     re.compile(r"\b\d+(?:\.\d+)?\s+10[–\-−]\d+\b"),                         # 6000 10–10 m: × and ^ lost

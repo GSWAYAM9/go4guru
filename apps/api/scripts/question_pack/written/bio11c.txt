@@ -73,7 +73,7 @@ BIO11-16 || Besides kidneys, the lungs help in excretion by removing || CO₂ (a
 BIO11-16 || The liver helps excretion by secreting || bile containing bilirubin and biliverdin || urea into urine directly || sweat || CO₂ || Bile pigments leave with faeces. || medium
 BIO11-16 || Sweat glands mainly help in || cooling the body, with removal of some salts and urea || removing CO₂ || digestion || producing hormones || Sweat is mostly water with NaCl. || easy
 BIO11-16 || Sebaceous glands secrete || sebum, which forms a protective oily layer on the skin || sweat || urea || bile || Sebum contains sterols and waxes. || medium
-BIO11-16 || The functional state where a kidney cannot filter well is managed finally by || kidney transplantation || drinking more water || insulin || antibiotics only || A donor kidney replaces function. || easy
+BIO11-16 || The ultimate treatment for kidney failure is || kidney transplantation || drinking more water || insulin || antibiotics only || A donor kidney replaces function. || easy
 BIO11-16 || The outer region of the kidney is the || cortex || medulla || pelvis || hilum || Renal corpuscles lie in the cortex. || easy
 BIO11-16 || The conical masses in the kidney medulla are the || medullary pyramids || calyces || columns of Bertini || hilum || They project into the calyces. || medium
 BIO11-16 || Extensions of the cortex between medullary pyramids are the || columns of Bertini || calyces || hilum || pelvis || Also called renal columns. || hard

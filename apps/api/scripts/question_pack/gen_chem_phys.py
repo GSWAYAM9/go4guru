@@ -182,9 +182,15 @@ def unpaired(n: int) -> int:
 def ion_config(rng: random.Random):
     m, ox = rng.choice(IONS)
     n = d_count(m, ox)
-    right = f"[Ar] 3d{n}".translate(str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")) if n else "[Ar]"
-    wrong = {f"[Ar] 3d{k}".translate(str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")) for k in range(1, 11) if k != n} | ({"[Ar]"} if n else set())
-    wrong |= {f"[Ar] 3d{max(n - 1, 0)} 4s{1}".translate(str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹"))}
+    up = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
+
+    def cfg(k: int, s: int = 0) -> str:
+        if k == 0 and s == 0:
+            return "[Ar]"
+        return "[Ar]" + (f" 3d{str(k).translate(up)}" if k else "") + (f" 4s{str(s).translate(up)}" if s else "")
+
+    right = cfg(n)
+    wrong = {cfg(k) for k in range(0, 11) if k != n} | ({cfg(n - 1, 1)} if n else set()) | ({cfg(n - 2, 2)} if n >= 2 else set())
     return text_mcq(rng, f"The electronic configuration of {m}{charge(ox)} is", right, sorted(wrong - {right}),
                     solution="Transition metal ions lose their 4s electrons first.", difficulty="medium")
 
@@ -473,7 +479,7 @@ def nernst(rng: random.Random):
     n = rng.choice([1, 2])
     q_exp = rng.choice([-2, -1, 1, 2])
     e = e0 - 0.059 / n * q_exp
-    return numerical(f"For a cell reaction with n = {n} and E° = {e0:.2f} V, the reaction quotient Q = 10^{q_exp}. Find E at 298 K (in V). (2.303RT/F = 0.059 V)",
+    return numerical(f"For a cell reaction with n = {n} and E° = {e0:.2f} V, the reaction quotient Q = 10{str(q_exp).replace('-', '⁻').translate(str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹'))}. Find E at 298 K (in V). (2.303RT/F = 0.059 V)",
                      round(e, 4), solution=f"E = E° − (0.059/n) log Q = {e0:.2f} − (0.059/{n})({q_exp}).", difficulty="medium", tolerance=0.002, unit="V")
 
 
@@ -507,15 +513,6 @@ def boiling_elevation(rng: random.Random):
 
 
 # =========================================================================== CHE11-01 / CHE11-06
-@chapter("CHE11-06")
-def ph_strong(rng: random.Random):
-    k = rng.randint(1, 5)
-    kind = rng.choice(["HCl", "NaOH"])
-    ph = k if kind == "HCl" else 14 - k
-    return numerical(f"Find the pH of 10^(−{k}) M {kind} at 25 °C (complete dissociation).", ph,
-                     solution="pH = −log[H⁺]; for a base, pOH = −log[OH⁻] and pH = 14 − pOH.", difficulty="easy", tolerance=0.01)
-
-
 @chapter("CHE11-01")
 def moles_particles(rng: random.Random):
     sp, m = rng.choice([("H₂O", 18), ("CO₂", 44), ("NH₃", 17), ("CH₄", 16), ("O₂", 32), ("NaCl", 58.5), ("glucose", 180)])
@@ -593,9 +590,11 @@ def prism_min_dev(rng: random.Random):
 def intensity_ratio(rng: random.Random):
     a1, a2 = rng.choice([(1, 2), (2, 3), (1, 3), (3, 4), (2, 5)])
     r = F((a1 + a2) ** 2, (a2 - a1) ** 2)
-    return mcq(rng, f"Two coherent waves have amplitudes in the ratio {a1} : {a2}. Find Imax : Imin.", r,
-               [F((a1 + a2), (a2 - a1)), F(a2 * a2, a1 * a1), F((a1 + a2) ** 2, a1 * a1)],
-               solution="Imax : Imin = (a₁ + a₂)² : (a₁ − a₂)².", difficulty="medium")
+    def ratio(v: F) -> str:
+        return f"{v.numerator} : {v.denominator}"
+    return text_mcq(rng, f"Two coherent waves have amplitudes in the ratio {a1} : {a2}. Find Imax : Imin.", ratio(r),
+                    [ratio(F((a1 + a2), (a2 - a1))), ratio(F(a2 * a2, a1 * a1)), ratio(F((a1 + a2) ** 2, a1 * a1)), ratio(F(a2, a1))],
+                    solution="Imax : Imin = (a₁ + a₂)² : (a₁ − a₂)².", difficulty="medium")
 
 
 @chapter("PHY12-10")
@@ -622,7 +621,7 @@ def debroglie_mv(rng: random.Random):
     lam = 6.63e-34 / (m * v)
     exp = math.floor(math.log10(lam))
     mant = round(lam / 10 ** exp, 2)
-    return numerical(f"Find the de Broglie wavelength of a particle of mass {m:g} kg moving at {v:g} m/s, as a multiple of 10^{exp} m. (h = 6.63 × 10⁻³⁴ J s)",
+    return numerical(f"Find the de Broglie wavelength of a particle of mass {m:g} kg moving at {v:g} m/s, as a multiple of 10{str(exp).replace('-', '⁻').translate(str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹'))} m. (h = 6.63 × 10⁻³⁴ J s)",
                      mant, solution="λ = h/(mv).", difficulty="medium", tolerance=0.02)
 
 

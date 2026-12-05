@@ -7,6 +7,18 @@
 
 > **2026-12-02 — Content and end-to-end verification (ADR-014):** Published NCERT curriculum skeleton (Class 11–12 PCMB, 106 chapters) and 277 exam-syllabus mappings are seeded on deploy; verified AI question generation (Content Studio + on-demand per chapter) and a Practice chapter picker were added. Exam mocks now respect the track syllabus and section subjects. Full stack verified locally (Next.js + FastAPI + PostgreSQL + Better Auth email sign-up): every learner page loaded with zero failing API calls, and practice grading, notes, flashcards, study plans, mastery recompute, quiz creation, JEE/NEET timed mocks, tutor (deterministic fallback without keys), classroom lesson, homework evaluation and teacher class creation all worked. Tests after final edit: API unit/API 109 passed, 14 skipped; PostgreSQL integration 13/13 files; web 79 passed. Open: homework object storage, exam-syllabus audit, a Class 10 CBSE board track.
 
+> **2026-12-05 — Question pack verification pass (ADR-024):**
+> - The licensed quality gate drops broken items (76 with lost symbols, 19 exam debris, 11 missing content, 3 case-study, 10 with an unclear chapter, 4 by hand review) and excludes licensed Maths, Physics and Chemistry (3,567 items). Those chapters are refilled with computed Physics and Chemistry templates.
+> - The 752 templates were hand-checked and fixed. Template output is tidied. 131 giveaway facts are skipped. High-risk written facts were corrected.
+> - Pack: 32,691 questions (3,143 licensed, 15,248 computed, 14,300 Claude-written), with 315/315 chapters at 100 or more and 0 repeated stems.
+> - Tests after the final edit:
+>   - API unit: 140 passed.
+>   - Pack seed integration: 2 passed.
+>   - Fresh-DB seed: inserts 32,691 and skips all of them on re-run.
+>   - Web: 123 passed.
+>   - Ruff: clean for `scripts/`.
+> - Debt: academic review of the AI-written items is still pending.
+
 > **2026-12-05 — Chapter question pack complete (ADR-023):** Social Science Classes 6–9 finished. Every one of the 315 chapters (Classes 6–12) now has at least 100 auto-marked questions. Pack: 32,905 questions — 6,833 licensed (never labelled PYQ), 12,427 generated from computed templates, and 13,645 Claude-written (`ai_generated`, flagged `needs_human_review`). Social Science adds `written/sst06–09*.facts` plus computed templates in `gen_sst.py`: timelines with no year zero, longitude time, map scale, panchayat reservation, wages, elections, population, urbanisation, markets, barter and banking. Tests after final edit: API unit 140 passed; question-pack seed integration 2 passed; fresh-DB seed inserts 32,905 in about 11 s and skips all on re-run; web 123 passed; ruff clean for `scripts/`. Debt: the 13,645 AI-written items still need academic review before they are treated as verified.
 >
 > **2026-12-05 — Chapter question pack, batch 4 (ADR-023):** Social Science Class 10 completed, all 21 chapters. History, geography and civics come from Claude-written fact tables (`written/sst10a–d.facts`; dates and names checked against the NCERT text while writing). Economics adds computed templates (`gen_sst.py`: per capita income, IMR, BMI, GDP and sector shares, simple interest, import duty). `gen_facts.py` now rejects any group whose stem template would contain its own answer. Pack is now 26,957 questions; 257 of 315 chapters have 100+. Still to do: Social Science Classes 6–9 (58 chapters at 0). Tests after final edit: API unit 140 passed; question-pack seed integration 2 passed; fresh-DB seed re-run skips all 26,957; ruff clean for `scripts/`.

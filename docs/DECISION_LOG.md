@@ -287,3 +287,17 @@ Records significant architectural, security, legal, cost, and data decisions wit
   - `python -m src.deploy` seeds the pack after the curriculum (`seed_question_pack`): idempotent by canonical hash, batched inserts, authored by a suspended non-login system account (`question-pack@system.go4guru.invalid`). Uses public contracts of the content, curriculum and identity modules. `verify_password` now treats malformed hashes as a non-match instead of raising.
 - **Consequences:** First batch: 18,868 questions; every Maths chapter (Classes 6–12) and every Physics and Chemistry chapter (Classes 11–12) has 100+. Remaining: Biology (Classes 11–12), Science (Classes 6–10) and Social Science (Classes 6–10), to be written in later batches. A local seed of the full pack takes about 6 s; re-running adds nothing.
 
+
+## ADR-024: Question pack quality gate — licensed Maths/Physics/Chemistry excluded, AI content verified
+
+- **Date:** 2026-12-05
+- **Status:** Accepted
+- **Context:** The owner asked that every pack question be correct, unique and authentic. An audit showed that the licensed export had damaged many formula-heavy items: superscripts, fractions, vectors and units were lost. This could not be repaired reliably item by item. Some licensed items were also filed under the wrong chapter, and some solutions contained exam debris and source links.
+- **Decision:**
+  - `licensed_gate.py` runs on every licensed record before the build. It repairs safe notation (°C, powers of ten). It drops items with lost symbols, missing figures or content, exam debris, or case-study options. It blanks solutions that are short, link to outside sites or name an exam. It applies hand-reviewed chapter decisions from `licensed_chapter_overrides.json`: 143 items, of which 59 were moved, 76 kept and 8 dropped. It drops items whose chapter is unclear.
+  - Licensed Maths, Physics and Chemistry items (3,567) are excluded. Those chapters are refilled with computed templates (`gen_chem_phys.py` and the maths generators), whose answers are calculated in code. The ion, oxidation-number, molecular-orbital, periodic-table and complex tables were printed and checked by hand.
+  - Template output passes through `tidy()`: plain numbers instead of scientific `e` notation, no `+ −` or coefficient-1/0 terms, correct ordinals and singulars. A record whose options collapse into duplicates is skipped.
+  - Fact lists skip "giveaway" facts, where the clue already contains the answer's distinctive words (131 skipped). Replacement facts are in `written/verify_topups.facts`.
+  - The 752 templates and the high-risk written facts (every fact with a number, date or superlative) were checked by hand. Wrong or textbook-only claims were corrected or reworded. Examples: the first Peshwa, the builder of Hauz Khas, Madhapur as "the largest solar plant", India's rank in cotton, and the year of James Watt's patent.
+  - Duplicates are removed by canonical hash of the stem. The final pack has 0 repeated stems.
+- **Consequences:** The pack has 32,691 questions: 3,143 licensed (Biology and Science only), 15,248 computed and 14,300 Claude-written. All 315 chapters still have 100 or more. The checks above reduce errors but do not prove every item correct, so AI-written items stay flagged `needs_human_review` and licensed items stay `unverified` until a subject expert has reviewed them.

@@ -1419,7 +1419,8 @@ def ph_strong(rng: random.Random):
     k = rng.randint(1, 5)
     kind = rng.choice(["HCl", "NaOH"])
     ph = k if kind == "HCl" else 14 - k
-    return numerical(f"Find the pH of a 10⁻{k} M {kind} solution (25 °C).", ph, solution="pH = −log[H⁺]; pH + pOH = 14.", difficulty="easy")
+    conc = "10⁻" + str(k).translate(str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹"))
+    return numerical(f"Find the pH of a {conc} M {kind} solution (25 °C).", ph, solution="pH = −log[H⁺]; pH + pOH = 14.", difficulty="easy")
 
 
 @chapter("CHE11-06")
