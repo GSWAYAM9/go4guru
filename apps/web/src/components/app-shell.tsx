@@ -135,7 +135,6 @@ export function AppShell({ children }: { children: ReactNode }) {
     items: [
       { href: "/tutor", label: t("nav.tutor", "AI Tutor"), description: t("nav.desc.tutor", "Ask anything, get step-by-step help") },
       { href: "/whiteboard", label: t("nav.whiteboard", "Whiteboard"), description: t("nav.desc.whiteboard", "Live AI lessons with voice doubts") },
-      { href: "/classroom", label: t("nav.classroom", "Live Classroom"), description: t("nav.desc.classroom", "Join scheduled interactive classes") },
       { href: "/curriculum", label: t("nav.curriculum", "Curriculum"), description: t("nav.desc.curriculum", "Browse chapters by board and class") },
     ],
   };

@@ -3,9 +3,8 @@ import {
   isValidWhiteboardAction,
   reduceWhiteboardActions,
 } from "@go4guru/whiteboard-schema";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import ClassroomPage from "@/app/classroom/page";
 import { WhiteboardCanvas } from "@/components/whiteboard-canvas";
 
 vi.mock("next/navigation", () => ({
@@ -32,7 +31,7 @@ vi.mock("@/lib/auth-context", () => ({
   }),
 }));
 
-describe("Phase 4 Whiteboard Schema, Canvas & Live Classroom UI", () => {
+describe("Phase 4 Whiteboard Schema & Canvas", () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
@@ -113,175 +112,4 @@ describe("Phase 4 Whiteboard Schema, Canvas & Live Classroom UI", () => {
     expect(screen.getByRole("button", { name: "Redo" })).toBeDisabled();
   });
 
-  it("displays Language Capability honesty tiers, timed_subtitles_only fallback, and live lesson controls", async () => {
-    const fetchMock = vi.spyOn(globalThis, "fetch");
-    fetchMock
-      .mockResolvedValueOnce(
-        new Response(
-          JSON.stringify([
-            {
-              language_code: "en",
-              display_name: "English",
-              native_name: "English",
-              rtl: false,
-              text_quality_tier: "tier_1_native",
-              translation_status: "native",
-              tts_supported: true,
-              stt_supported: true,
-              voice_provider: "elevenlabs",
-              pronunciation_tier: "high",
-              subtitle_supported: true,
-              academic_review_status: "approved",
-              known_limitations: "Primary STEM language",
-            },
-            {
-              language_code: "ta",
-              display_name: "Tamil",
-              native_name: "தமிழ்",
-              rtl: false,
-              text_quality_tier: "tier_2_beta",
-              translation_status: "beta",
-              tts_supported: false,
-              stt_supported: false,
-              voice_provider: null,
-              pronunciation_tier: null,
-              subtitle_supported: true,
-              academic_review_status: "pending",
-              known_limitations: "Subtitles only",
-            },
-          ]),
-          { status: 200, headers: { "Content-Type": "application/json" } }
-        )
-      )
-      .mockResolvedValueOnce(
-        new Response(JSON.stringify([]), {
-          status: 200,
-          headers: { "Content-Type": "application/json" },
-        })
-      )
-      .mockResolvedValueOnce(
-        new Response(JSON.stringify([]), {
-          status: 200,
-          headers: { "Content-Type": "application/json" },
-        })
-      )
-      .mockResolvedValueOnce(
-        new Response(
-          JSON.stringify([
-            {
-              id: "cls-1",
-              lesson_plan_id: "lp-1",
-              title: "STEM: Quadratic Kinematics",
-              state: "READY",
-              current_segment_seq: 1,
-              total_segments: 1,
-              playback_speed: 1.0,
-              voice_language: "en",
-              subtitle_language: "en",
-              started_at: "2026-11-26T18:00:00Z",
-              last_active_at: "2026-11-26T18:00:00Z",
-              completed_at: null,
-            },
-          ]),
-          { status: 200, headers: { "Content-Type": "application/json" } }
-        )
-      )
-      .mockResolvedValueOnce(
-        new Response(
-          JSON.stringify({
-            id: "cls-1",
-            lesson_plan_id: "lp-1",
-            state: "READY",
-            current_segment_seq: 1,
-            playback_position_ms: 0,
-            playback_speed: 1.0,
-            voice_language: "en",
-            subtitle_language: "en",
-            checkpoint_results: {},
-            lesson_artifact: {
-              schema_version: "1.0.0",
-              title: "STEM: Quadratic Kinematics",
-              curriculum_context: {},
-              language: "en",
-              voice_language: "en",
-              subtitle_language: "en",
-              objectives: ["Understand quadratic symmetry"],
-              segments: [
-                {
-                  sequence: 1,
-                  type: "concept_explanation",
-                  title: "Introduction",
-                  narration: "Parabolas are symmetric around x equals zero.",
-                  subtitle_cues: [
-                    {
-                      start_ms: 0,
-                      end_ms: 8000,
-                      text: "Parabolas are symmetric around x equals zero.",
-                    },
-                  ],
-                  canvas_actions: [
-                    {
-                      id: "s1_h",
-                      opcode: "WRITE_TEXT",
-                      sequence: 1,
-                      at_ms: 0,
-                      aria_summary: "Lesson heading",
-                      payload: { x: 40, y: 40, text: "STEM: Quadratic Kinematics" },
-                    },
-                  ],
-                  checkpoint: null,
-                  duration_ms: 8000,
-                },
-              ],
-            },
-            active_whiteboard_actions: [
-              {
-                id: "s1_h",
-                opcode: "WRITE_TEXT",
-                sequence: 1,
-                at_ms: 0,
-                aria_summary: "Lesson heading",
-                payload: { x: 40, y: 40, text: "STEM: Quadratic Kinematics" },
-              },
-            ],
-            can_undo: false,
-            can_redo: false,
-            tts_preview: {
-              audio_available: false,
-              audio_url: null,
-              cache_key: null,
-              normalized_speakable_text: "Parabolas are symmetric around x equals zero.",
-              provider: "none_configured",
-              voice_id: "test",
-              language_code: "en",
-              characters_count: 45,
-              estimated_duration_ms: 4000,
-              cache_hit: false,
-              is_fallback: true,
-              fallback_mode: "timed_subtitles_only",
-              limitation_notice:
-                "ELEVENLABS_API_KEY not configured; synchronized timed subtitles active.",
-            },
-            started_at: "2026-11-26T18:00:00Z",
-            last_active_at: "2026-11-26T18:00:00Z",
-            completed_at: null,
-          }),
-          { status: 200, headers: { "Content-Type": "application/json" } }
-        )
-      );
-
-    render(<ClassroomPage />);
-
-    await waitFor(() =>
-      expect(
-        screen.getByRole("heading", { name: "STEM: Quadratic Kinematics" })
-      ).toBeInTheDocument()
-    );
-    expect(screen.getByText(/timed_subtitles_only/i)).toBeInTheDocument();
-    expect(screen.getByText(/Tamil .*Subtitles Beta/i)).toBeInTheDocument();
-    expect(screen.getByTestId("live-subtitle-banner")).toHaveTextContent(
-      "Parabolas are symmetric around x equals zero."
-    );
-    expect(screen.getByRole("button", { name: "Play Lesson" })).toBeEnabled();
-  });
 });

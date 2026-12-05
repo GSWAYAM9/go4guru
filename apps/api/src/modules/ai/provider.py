@@ -224,7 +224,13 @@ class GeminiProvider(LLMProvider):
         for m in models:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
             for attempt in range(len(self.RETRY_BACKOFF_SECONDS) + 1):
-                resp = await client.post(url, json=body, headers=headers)
+                try:
+                    resp = await client.post(url, json=body, headers=headers)
+                except httpx.TimeoutException:
+                    # A slow (thinking) model ran past the timeout: move on to the next, lighter
+                    # model instead of failing the whole turn.
+                    last = ProviderCallError(self.name, f"Timed out waiting for {m}.")
+                    break
                 if resp.status_code < 400:
                     return resp, m
                 last = ProviderCallError(

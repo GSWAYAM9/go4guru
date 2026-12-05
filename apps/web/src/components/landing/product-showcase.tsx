@@ -241,7 +241,7 @@ export function HeroClassroomPreview() {
 
             <div className="mt-4 border-t border-slate-100 pt-3">
               <Link
-                href="/classroom"
+                href="/whiteboard"
                 className="flex w-full items-center justify-between rounded-lg bg-[#0B104A] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#17217A]"
               >
                 <span>Try a live board lesson</span>
@@ -478,7 +478,7 @@ function ShowcaseVisual({ tabId }: { tabId: ShowcaseTab["id"] }) {
         </div>
       </div>
       <div className="text-xs text-slate-500">
-        Direct access to Live Classroom, Homework AI, Exam Prep, and Parent
+        Direct access to the Live Whiteboard, Homework AI, Exam Prep, and Parent
         Summaries.
       </div>
     </div>

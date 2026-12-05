@@ -15,7 +15,7 @@ export interface StudyTaskItem {
   mode: DashboardMode;
   completed: boolean;
   source: "plan" | "school_lesson" | "revision";
-  targetRoute: "/practice" | "/whiteboard" | "/classroom" | "/revision" | "/homework";
+  targetRoute: "/practice" | "/whiteboard" | "/revision" | "/homework";
 }
 
 export interface QuickCheckQuestion {

@@ -951,8 +951,8 @@ export function LandingPage() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/classroom" className="hover:text-[#0B104A]">
-                    Live Whiteboard Classroom
+                  <Link href="/whiteboard" className="hover:text-[#0B104A]">
+                    Live Whiteboard
                   </Link>
                 </li>
                 <li>

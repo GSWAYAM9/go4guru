@@ -95,9 +95,9 @@ export const SHOWCASE_TABS: readonly ShowcaseTab[] = [
     headline: "A patient tutor at the board, ready when you are.",
     description:
       "Go4Guru walks through formulas, diagrams, and worked examples step by step on an interactive board—pausing to check your understanding before moving ahead.",
-    caption: "Go4Guru Live Classroom · Interactive SVG & KaTeX Whiteboard",
-    href: "/classroom",
-    ctaLabel: "Explore Live Classroom",
+    caption: "Go4Guru Live Whiteboard · Interactive SVG & KaTeX Board",
+    href: "/whiteboard",
+    ctaLabel: "Explore Live Whiteboard",
   },
   {
     id: "curriculum",

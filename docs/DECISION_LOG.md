@@ -251,3 +251,23 @@ Records significant architectural, security, legal, cost, and data decisions wit
   - The hand-picked 1-question checks are attached only to the NCERT chapter they belong to, through an explicit class/subject/chapter map; other chapters show no Quick check rather than an invented question.
 - **Consequences:** Saved dashboard mastery for the old hand-picked chapter ids no longer appears for subjects that now use textbook chapters (ids changed to `curriculum-<chapter id>`). Fewer chapters offer Quick check until more reviewed checks are written.
 
+---
+
+## ADR-022: Live Classroom page removed; Live Whiteboard is the lesson experience
+
+- **Date:** 2026-12-05
+- **Status:** Accepted
+- **Context:** The owner asked to remove Live Classroom. It duplicated the Live Whiteboard (AI lessons with voice doubts), which is the lesson experience students use.
+- **Decision:**
+  - The "Live Classroom" menu entry and landing-page links are removed; landing links point to `/whiteboard`.
+  - `/classroom` now redirects to `/whiteboard`, so old links and bookmarks still work.
+  - The classroom page UI, its unit test and the Phase 4 classroom end-to-end test are deleted.
+  - The backend classroom API (`/api/v1/classroom/*`, voice provider, lesson artifacts) is kept unchanged: no data is dropped and it can be re-enabled by restoring the page from git history.
+- **Consequences:** F-022's standalone classroom UI is retired; synchronized lessons continue in the Live Whiteboard.
+
+## ADR-022a: AI tutor waits longer and falls back to the lighter model on timeout
+
+- **Date:** 2026-12-05
+- **Context:** The tutor showed the grounded fallback for "what is integration?". A live retry of the same question took 22.4 s on `gemini-flash-latest`, against a 25 s per-call timeout; a timeout raised straight out of the retry chain, so the lighter model was never tried.
+- **Decision:** The default AI call timeout is 45 s, and a timeout on one Gemini model moves on to the next model in the chain (ending with `gemini-flash-lite-latest`) instead of failing the turn.
+

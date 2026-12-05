@@ -91,7 +91,7 @@ class Settings(BaseSettings):
     ai_openai_reasoning_model: str = Field(default="gpt-4o")
     ai_anthropic_fast_model: str = Field(default="claude-3-5-haiku-latest")
     ai_anthropic_reasoning_model: str = Field(default="claude-3-7-sonnet-latest")
-    ai_request_timeout_seconds: float = Field(default=25.0, ge=2.0, le=120.0)
+    ai_request_timeout_seconds: float = Field(default=45.0, ge=2.0, le=120.0)
     ai_daily_turn_limit: int = Field(default=60, ge=1, le=5000)
     ai_rpm_limit: int = Field(default=15, ge=1, le=600)
     ai_max_verifier_retries: int = Field(default=2, ge=0, le=3)

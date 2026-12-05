@@ -99,3 +99,26 @@ async def test_model_override_and_truncation_note() -> None:
     assert str(seen[0].url).endswith("gemini-flash-lite-latest:generateContent")
     assert res.raw_text == '{"a": '  # thought parts are not part of the answer
     assert res.parsed_json is None and res.error_note == "finish=MAX_TOKENS"
+
+
+async def test_timeout_moves_on_to_the_lighter_model() -> None:
+    # The main model is too slow; the turn still gets an answer from the lite model.
+    def handler(request: httpx.Request, n: int) -> httpx.Response:
+        if "flash-lite" not in str(request.url):
+            raise httpx.ReadTimeout("slow", request=request)
+        return _ok()
+
+    provider, seen = _provider(handler)
+    res = await provider.generate(REQ)
+    assert res.parsed_json == {"ok": True}
+    assert res.model_id == "gemini-flash-lite-latest"
+    assert len(seen) == 2  # one timed-out call, then the lite model; no retries on a timeout
+
+
+async def test_timeout_on_every_model_raises_provider_error() -> None:
+    def handler(request: httpx.Request, n: int) -> httpx.Response:
+        raise httpx.ReadTimeout("slow", request=request)
+
+    provider, _ = _provider(handler)
+    with pytest.raises(ProviderCallError, match="Timed out"):
+        await provider.generate(REQ)

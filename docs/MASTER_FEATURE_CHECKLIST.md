@@ -40,7 +40,7 @@ A feature is marked **`COMPLETED`** ONLY when ALL 12 criteria are verified:
 | `F-020` | 3 | Deterministic Math & Science Verification | DONE | DONE | DONE | DONE | DONE | DONE | DONE | DONE | `COMPLETED` |
 | `F-021` | 3 | AI Quality Evaluation & Review Queue | DONE | DONE | DONE | DONE | DONE | DONE | DONE | DONE | `COMPLETED` |
 | `F-037` | 3 | AI/Voice Cost Telemetry & Unit Economics | DONE | DONE | DONE | DONE | DONE | DONE | DONE | DONE | `COMPLETED` |
-| `F-022` | 4 | Interactive Live AI Classroom & State Machine | DONE | DONE | DONE | DONE | DONE | DONE | DONE | DONE | `COMPLETED` |
+| `F-022` | 4 | Interactive Live AI Classroom & State Machine | DONE | DONE | DONE | DONE | DONE | DONE | DONE | DONE | `COMPLETED` (standalone page retired, ADR-022; lessons run in Live Whiteboard) |
 | `F-023` | 4 | Schema-Driven Interactive Whiteboard | DONE | DONE | DONE | DONE | DONE | DONE | DONE | DONE | `COMPLETED` |
 | `F-024` | 4 | Voice Provider Abstraction & ElevenLabs | DONE | DONE | DONE | DONE | DONE | DONE | DONE | DONE | `COMPLETED` |
 | `F-026` | 5 | Event-Driven Concept Mastery & Adaptive Loop | DONE | DONE | DONE | DONE | DONE | DONE | DONE | DONE | `COMPLETED` |
