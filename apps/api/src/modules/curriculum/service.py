@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections import deque
 from datetime import UTC, datetime
 from uuid import UUID
@@ -384,6 +385,7 @@ class CurriculumService:
 
         grades_by_id = {g.id: g for g in await self.list_grades()}
         subjects_by_id = {s.id: s for s in await self.list_subjects()}
+        books.sort(key=lambda b: _book_sort_key(b, grades_by_id, subjects_by_id))
 
         book_ids = [b.id for b in books]
         chapters = (
@@ -563,3 +565,17 @@ class CurriculumService:
             ),
             books=book_nodes,
         )
+
+
+# Order in which subjects are listed for a class (others follow alphabetically).
+_SUBJECT_ORDER = ("PHY", "CHE", "MAT", "BIO", "SCI", "SST")
+
+
+def _book_sort_key(book: Book, grades_by_id: dict, subjects_by_id: dict) -> tuple:
+    """Class first, then subject, then title in natural order (Part 1 before Part 2)."""
+    grade = grades_by_id.get(book.grade_id)
+    subject = subjects_by_id.get(book.subject_id)
+    code = getattr(subject, "code", "") or ""
+    rank = _SUBJECT_ORDER.index(code) if code in _SUBJECT_ORDER else len(_SUBJECT_ORDER)
+    title_key = [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", book.title)]
+    return (getattr(grade, "number", 0), rank, getattr(subject, "name", ""), title_key)

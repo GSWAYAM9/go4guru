@@ -88,7 +88,7 @@ function fakeApi(opts: { pages: number; busyOnce?: Set<number>; alwaysBusy?: Set
     }),
     evaluate: vi.fn(async () => {
       calls.evaluate += 1;
-      return { ...submission(pages.map((p) => page(p.page_no, "done"))), status: "feedback_ready" };
+      return { ...submission(pages.map((p) => page(p.page_no, "done"))), status: "feedback_ready" as const };
     }),
     getSubmission: vi.fn(async () => submission(pages)),
   };

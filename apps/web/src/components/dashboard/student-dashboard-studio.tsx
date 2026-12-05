@@ -1,11 +1,23 @@
 "use client";
 
-import type { StudentDashboardResponse } from "@go4guru/contracts";
+import type {
+  CurriculumTreeResponse,
+  StudentDashboardResponse,
+} from "@go4guru/contracts";
 import { LoadingCard } from "@go4guru/ui";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
-import { fetchStudentDashboard } from "@/lib/api-client";
+import {
+  fetchCurriculumTree,
+  fetchGrades,
+  fetchStudentDashboard,
+} from "@/lib/api-client";
+import {
+  buildStudentChapters,
+  curriculumHref,
+  parseGradeNumber,
+} from "@/lib/curriculum-chapters";
 import { useAuth } from "@/lib/auth-context";
 import {
   addSchoolLessonToState,
@@ -18,7 +30,6 @@ import {
   cycleChapterMastery,
   type DashboardMode,
   filterTasksForView,
-  getCurriculumChaptersForGrade,
   getTimeGreeting,
   type PersistedDashboardState,
   toggleStudyTaskCompletion,
@@ -245,9 +256,37 @@ export function StudentDashboardStudio() {
     );
   }, [onboarding]);
 
+  // Real textbook chapters for the student's class, loaded from the published curriculum.
+  const [curriculumTree, setCurriculumTree] =
+    useState<CurriculumTreeResponse | null>(null);
+  useEffect(() => {
+    const gradeNumber = parseGradeNumber(gradeLabel);
+    if (gradeNumber === null) {
+      setCurriculumTree(null);
+      return;
+    }
+    let cancelled = false;
+    void (async () => {
+      try {
+        const grades = await fetchGrades();
+        const grade = grades.find((g) => g.number === gradeNumber);
+        const tree = grade
+          ? await fetchCurriculumTree({ gradeId: grade.id })
+          : null;
+        if (!cancelled) setCurriculumTree(tree);
+      } catch {
+        // Keep the guided chapter set if the curriculum service is unreachable.
+        if (!cancelled) setCurriculumTree(null);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [gradeLabel]);
+
   const allChapters = useMemo(
-    () => getCurriculumChaptersForGrade(gradeLabel, userSubjects),
-    [gradeLabel, userSubjects]
+    () => buildStudentChapters(curriculumTree, gradeLabel, userSubjects),
+    [curriculumTree, gradeLabel, userSubjects]
   );
 
   const activeSubjectForPanels =
@@ -284,8 +323,8 @@ export function StudentDashboardStudio() {
   );
 
   const allTasks = useMemo(
-    () => buildStudyQueue(gradeLabel, userSubjects, activeExams, dashState),
-    [gradeLabel, userSubjects, activeExams, dashState]
+    () => buildStudyQueue(gradeLabel, userSubjects, activeExams, dashState, allChapters),
+    [gradeLabel, userSubjects, activeExams, dashState, allChapters]
   );
 
   const visibleTasks = useMemo(
@@ -299,8 +338,14 @@ export function StudentDashboardStudio() {
 
   const weeklyGoals = useMemo(
     () =>
-      buildWeeklyGoals(gradeLabel, userSubjects, dashState, selectedSubject),
-    [gradeLabel, userSubjects, dashState, selectedSubject]
+      buildWeeklyGoals(
+        gradeLabel,
+        userSubjects,
+        dashState,
+        selectedSubject,
+        allChapters
+      ),
+    [gradeLabel, userSubjects, dashState, selectedSubject, allChapters]
   );
 
   const foundationTopics = useMemo(
@@ -309,9 +354,10 @@ export function StudentDashboardStudio() {
         gradeLabel,
         userSubjects,
         dashState,
-        selectedSubject
+        selectedSubject,
+        allChapters
       ),
-    [gradeLabel, userSubjects, dashState, selectedSubject]
+    [gradeLabel, userSubjects, dashState, selectedSubject, allChapters]
   );
 
   const quickBoardSuggestions = useMemo(() => {
@@ -1022,7 +1068,7 @@ export function StudentDashboardStudio() {
                     className="w-40 rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-slate-800 focus:border-[#1D4ED8] focus:outline-none sm:w-48"
                   />
                   <Link
-                    href="/curriculum"
+                    href={curriculumHref(gradeLabel, activeSubjectForPanels)}
                     className="text-xs font-semibold text-[#1D4ED8] hover:underline whitespace-nowrap"
                   >
                     All chapters →
@@ -1062,6 +1108,11 @@ export function StudentDashboardStudio() {
                       >
                         <div className="min-w-0">
                           <p className="font-semibold text-[#0B104A]">
+                            {chapter.sequenceNo ? (
+                              <span className="mr-2 font-mono text-xs text-slate-400 tabular-nums">
+                                {String(chapter.sequenceNo).padStart(2, "0")}
+                              </span>
+                            ) : null}
                             {chapter.title}
                           </p>
                           <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-slate-500">
@@ -1075,22 +1126,28 @@ export function StudentDashboardStudio() {
                             </button>
                             <span aria-hidden="true">·</span>
                             <span>{chapter.unit}</span>
-                            <span aria-hidden="true">·</span>
-                            <span>{chapter.examWeight}</span>
+                            {chapter.examWeight ? (
+                              <>
+                                <span aria-hidden="true">·</span>
+                                <span>{chapter.examWeight}</span>
+                              </>
+                            ) : null}
                           </div>
                         </div>
 
                         <div className="flex shrink-0 flex-wrap items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setQuickAskChapterId(chapter.id);
-                              setQuickAskOpen(true);
-                            }}
-                            className="rounded-lg border border-[#1D4ED8]/25 bg-[#EEF3FF] px-3 py-1.5 text-xs font-semibold text-[#0B104A] transition hover:bg-[#E0E8FF] whitespace-nowrap"
-                          >
-                            Quick check
-                          </button>
+                          {chapter.quickQuestion ? (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setQuickAskChapterId(chapter.id);
+                                setQuickAskOpen(true);
+                              }}
+                              className="rounded-lg border border-[#1D4ED8]/25 bg-[#EEF3FF] px-3 py-1.5 text-xs font-semibold text-[#0B104A] transition hover:bg-[#E0E8FF] whitespace-nowrap"
+                            >
+                              Quick check
+                            </button>
+                          ) : null}
                           <Link
                             href={`/whiteboard?topic=${encodeURIComponent(chapter.title)}`}
                             className="rounded-lg border border-amber-200 bg-[#FFFDF5] px-3 py-1.5 text-xs font-semibold text-amber-950 transition hover:bg-amber-100/70 whitespace-nowrap"
@@ -1098,7 +1155,11 @@ export function StudentDashboardStudio() {
                             Teach
                           </Link>
                           <Link
-                            href={`/practice?topic=${encodeURIComponent(chapter.title)}`}
+                            href={
+                              chapter.curriculumChapterId && chapter.curriculumSubjectId
+                                ? `/practice?chapterId=${chapter.curriculumChapterId}&subjectId=${chapter.curriculumSubjectId}`
+                                : `/practice?topic=${encodeURIComponent(chapter.title)}`
+                            }
                             className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 whitespace-nowrap"
                           >
                             Practice
@@ -1189,7 +1250,7 @@ export function StudentDashboardStudio() {
                 </dl>
 
                 <p className="mt-4 text-xs leading-relaxed text-slate-600">
-                  Run a 1-question <strong>Quick check</strong> on any chapter to start building your live mastery map.
+                  Run a 1-question <strong>Quick check</strong> where offered, or tap a chapter&apos;s status, to build your live mastery map.
                 </p>
               </div>
 
@@ -1394,7 +1455,7 @@ export function StudentDashboardStudio() {
                   Browse official NCERT &amp; curriculum-aligned chapter notes, then launch any topic directly on the board.
                 </p>
                 <Link
-                  href="/curriculum"
+                  href={curriculumHref(gradeLabel, activeSubjectForPanels)}
                   className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#1D4ED8] hover:underline whitespace-nowrap"
                 >
                   <span>Open my books</span>

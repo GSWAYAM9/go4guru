@@ -7,6 +7,12 @@
 
 > **2026-12-02 — Content and end-to-end verification (ADR-014):** Published NCERT curriculum skeleton (Class 11–12 PCMB, 106 chapters) and 277 exam-syllabus mappings are seeded on deploy; verified AI question generation (Content Studio + on-demand per chapter) and a Practice chapter picker were added. Exam mocks now respect the track syllabus and section subjects. Full stack verified locally (Next.js + FastAPI + PostgreSQL + Better Auth email sign-up): every learner page loaded with zero failing API calls, and practice grading, notes, flashcards, study plans, mastery recompute, quiz creation, JEE/NEET timed mocks, tutor (deterministic fallback without keys), classroom lesson, homework evaluation and teacher class creation all worked. Tests after final edit: API unit/API 109 passed, 14 skipped; PostgreSQL integration 13/13 files; web 79 passed. Open: homework object storage, exam-syllabus audit, a Class 10 CBSE board track.
 
+> **2026-12-05 — Chapters in serial order by class and subject (ADR-021):**
+> - The chapter explorer (`/curriculum`) opens at the student's own class and first subject from sign-up (or the `?class=&subject=` in the link), lists every NCERT chapter in book order (Part 1 before Part 2), has class and subject pickers, and folds each chapter's topics away until opened. It no longer lists every class's books alphabetically.
+> - The API tree endpoint sorts books by class, subject and title instead of title alone.
+> - The dashboard's chapter list, weekly goals, foundations and study queue now use the real textbook chapters of the student's class (Class 12 Physics shows its 14 chapters, numbered). Subjects with no published textbook (for example Computer Science, English) keep the guided chapter set. Quick check appears only on chapters with a reviewed question; Practice opens the chapter's real practice set.
+> - Tests after final edit: API unit 135 passed; curriculum PostgreSQL integration (phase 1) passed; web 118 passed; web type-check clean.
+
 > **2026-12-05 — Homework AI for large, multi-question homework (ADR-020):**
 > - Uploads accept photos, PDF, Word (.docx) and .txt, up to 10 MB / 40 pages / 20 files per homework, sent in 3 MB chunks.
 > - Each page is read separately (scripts are stripped from PDFs instead of rejecting them), and every question is marked with status, score, feedback, mistakes and a hint. Answers stay hidden until revealed.

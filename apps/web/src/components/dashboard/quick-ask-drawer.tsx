@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import type { SyllabusChapter } from "@/lib/dashboard-logic";
+import type {
+  QuickCheckQuestion,
+  SyllabusChapter,
+} from "@/lib/dashboard-logic";
 
 interface QuickAskDrawerProps {
   open: boolean;
@@ -63,8 +66,15 @@ export function QuickAskDrawer({
 
   if (!open) return null;
 
-  const activeChapter =
+  const topicChapter =
     chapters.find((c) => c.id === selectedChapterId) ?? chapters[0];
+  // Only chapters with a reviewed check question can run the 1-question pulse.
+  const checkable = chapters.filter(
+    (c): c is SyllabusChapter & { quickQuestion: QuickCheckQuestion } =>
+      Boolean(c.quickQuestion)
+  );
+  const activeChapter =
+    checkable.find((c) => c.id === selectedChapterId) ?? checkable[0];
 
   function handleOptionClick(idx: number) {
     if (!activeChapter) return;
@@ -82,7 +92,7 @@ export function QuickAskDrawer({
   }
 
   const encodedTopic = encodeURIComponent(
-    submittedNote || activeChapter?.title || "Core Concepts"
+    submittedNote || topicChapter?.title || "Core Concepts"
   );
 
   return (
@@ -190,7 +200,7 @@ export function QuickAskDrawer({
                 }}
                 className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-none"
               >
-                {chapters.map((ch) => (
+                {checkable.map((ch) => (
                   <option key={ch.id} value={ch.id}>
                     {ch.subject} — {ch.title}
                   </option>

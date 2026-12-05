@@ -18,18 +18,28 @@ export interface StudyTaskItem {
   targetRoute: "/practice" | "/whiteboard" | "/classroom" | "/revision" | "/homework";
 }
 
+export interface QuickCheckQuestion {
+  prompt: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
 export interface SyllabusChapter {
   id: string;
   title: string;
   subject: string;
+  /** Where the chapter sits, e.g. "Chapter 3" for textbook chapters or "Mechanics". */
   unit: string;
-  examWeight: "Core" | "High Yield" | "Olympiad";
-  quickQuestion: {
-    prompt: string;
-    options: string[];
-    correctIndex: number;
-    explanation: string;
-  };
+  examWeight?: "Core" | "High Yield" | "Olympiad";
+  /** Present only when a reviewed 1-question check exists for this chapter. */
+  quickQuestion?: QuickCheckQuestion;
+  /** Textbook order (1-based) for chapters that come from the published curriculum. */
+  sequenceNo?: number;
+  /** Published curriculum ids, when the chapter comes from a textbook. */
+  curriculumChapterId?: string;
+  curriculumSubjectId?: string;
+  bookTitle?: string;
 }
 
 export interface WeeklySkillGoal {
@@ -96,7 +106,11 @@ export function createDefaultPersistedState(): PersistedDashboardState {
   };
 }
 
-const CHAPTER_BANK: Record<string, Record<string, Omit<SyllabusChapter, "id" | "subject">[]>> = {
+type CuratedChapter = Omit<SyllabusChapter, "id" | "subject" | "quickQuestion"> & {
+  quickQuestion: QuickCheckQuestion;
+};
+
+const CHAPTER_BANK: Record<string, Record<string, CuratedChapter[]>> = {
   senior: {
     Physics: [
       {
@@ -655,9 +669,10 @@ export function buildStudyQueue(
   gradeLabel: string,
   subjects: ReadonlyArray<string>,
   exams: ReadonlyArray<string>,
-  persisted: PersistedDashboardState
+  persisted: PersistedDashboardState,
+  chapterList?: ReadonlyArray<SyllabusChapter>
 ): StudyTaskItem[] {
-  const chapters = getCurriculumChaptersForGrade(gradeLabel, subjects);
+  const chapters = chapterList ?? getCurriculumChaptersForGrade(gradeLabel, subjects);
   const completedSet = new Set(persisted.completedTaskIds);
   const primaryExam =
     exams.find((e) => e !== "School Exams Only") ?? "Board & School Mastery";
@@ -806,9 +821,10 @@ export function buildWeeklyGoals(
   gradeLabel: string,
   subjects: ReadonlyArray<string>,
   persisted: PersistedDashboardState,
-  selectedSubject = "ALL"
+  selectedSubject = "ALL",
+  chapterList?: ReadonlyArray<SyllabusChapter>
 ): WeeklySkillGoal[] {
-  const chapters = getCurriculumChaptersForGrade(gradeLabel, subjects);
+  const chapters = chapterList ?? getCurriculumChaptersForGrade(gradeLabel, subjects);
   const scoped =
     selectedSubject !== "ALL"
       ? chapters.filter((ch) => ch.subject === selectedSubject)
@@ -831,9 +847,10 @@ export function buildFoundationTopics(
   gradeLabel: string,
   subjects: ReadonlyArray<string>,
   persisted: PersistedDashboardState,
-  selectedSubject = "ALL"
+  selectedSubject = "ALL",
+  chapterList?: ReadonlyArray<SyllabusChapter>
 ): FoundationTopic[] {
-  const chapters = getCurriculumChaptersForGrade(gradeLabel, subjects);
+  const chapters = chapterList ?? getCurriculumChaptersForGrade(gradeLabel, subjects);
   const scoped =
     selectedSubject !== "ALL"
       ? chapters.filter((ch) => ch.subject === selectedSubject)
@@ -961,4 +978,15 @@ export function filterTasksForView(
   }
   const bySubject = byMode.filter((task) => task.subject === selectedSubject);
   return bySubject.length > 0 ? bySubject : byMode;
+}
+
+/** Looks up a curated chapter (and its reviewed quick-check question) by its exact title. */
+export function findCuratedChapter(title: string): CuratedChapter | null {
+  for (const tier of Object.values(CHAPTER_BANK)) {
+    for (const list of Object.values(tier)) {
+      const hit = list.find((item) => item.title === title);
+      if (hit) return hit;
+    }
+  }
+  return null;
 }

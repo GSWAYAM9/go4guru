@@ -236,3 +236,18 @@ Records significant architectural, security, legal, cost, and data decisions wit
     - pure number facts and chemical equations are judged directly;
     - wordy or partial expressions give no verdict, so the question stays "not marked".
   - **Page titles counted as unanswered questions.** Unlabelled, unanswered short lines without a question word (for example "Class 9 Maths Worksheet") are now skipped.
+
+---
+
+## ADR-021: Chapter lists follow the student's class, subject and textbook order
+
+- **Date:** 2026-12-05
+- **Status:** Accepted
+- **Context:** The dashboard's "All chapters" link opened the curriculum explorer with every class mixed together (books sorted by title, so "NCERT Biology Class 11" came first for a Class 12 Physics student). The dashboard itself listed a short hand-picked chapter set per grade band, so Class 12 Physics showed Class 11 mechanics chapters. AGENTS.md §10 forbids hard-coded syllabus trees in the UI.
+- **Decision:**
+  - `GET /api/v1/curriculum/tree` orders books by class number, subject (Physics, Chemistry, Mathematics, Biology, Science, Social Science, then others) and title in natural order.
+  - `/curriculum` reads `?class=` and `?subject=` (`subject=all` for every subject), otherwise defaults to the class and first subject from the student's sign-up; chapters are numbered in book order and topics are collapsed by default.
+  - The dashboard builds its chapters from the published tree for the student's class (`lib/curriculum-chapters.ts`). The hand-picked set remains only for subjects with no published textbook.
+  - The hand-picked 1-question checks are attached only to the NCERT chapter they belong to, through an explicit class/subject/chapter map; other chapters show no Quick check rather than an invented question.
+- **Consequences:** Saved dashboard mastery for the old hand-picked chapter ids no longer appears for subjects that now use textbook chapters (ids changed to `curriculum-<chapter id>`). Fewer chapters offer Quick check until more reviewed checks are written.
+
