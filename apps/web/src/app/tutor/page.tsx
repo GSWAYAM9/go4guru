@@ -17,6 +17,7 @@ import {
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { MathText } from "@/components/math-text";
+import { MarkdownMath } from "@/components/markdown-math";
 import {
   ApiClientError,
   createAiSession,
@@ -544,8 +545,14 @@ export default function TutorPage() {
                         ) : null}
                       </div>
 
-                      <div className="whitespace-pre-wrap leading-relaxed text-slate-900">
-                        <MathText text={m.content_markdown} />
+                      <div className="text-slate-900">
+                        {m.role === "assistant" ? (
+                          <MarkdownMath text={m.content_markdown} />
+                        ) : (
+                          <div className="whitespace-pre-wrap leading-relaxed">
+                            <MathText text={m.content_markdown} />
+                          </div>
+                        )}
                       </div>
 
                       {m.citations.length > 0 ? (

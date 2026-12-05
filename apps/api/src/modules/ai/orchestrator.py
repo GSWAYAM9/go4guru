@@ -66,6 +66,21 @@ from src.modules.ai.schemas import (
 # Shared process circuit breaker tracks provider stability across requests
 _SHARED_BREAKER = CircuitBreaker()
 
+# Output budget for a tutor answer. Thinking models spend part of it on reasoning, so a small
+# budget cut full explanations off mid-formula.
+_TUTOR_MAX_TOKENS = 8192
+
+
+def _mark_cut_short(answer: str) -> str:
+    """Drop a half-written trailing formula and tell the student the answer was cut short."""
+    text = answer.rstrip()
+    # An odd number of unescaped "$" means the last formula never closed: cut it off.
+    if text.replace("\\$", "").count("$") % 2 == 1:
+        text = text[: text.rfind("$")].rstrip()
+    return (
+        f"{text}\n\n_This answer was cut short. Ask \"continue\" to get the rest._"
+    )
+
 
 def _structured_from_llm(parsed: dict[str, Any] | None, raw_text: str) -> StructuredTutorOutput:
     """Build the tutor output; never show the student raw JSON if the reply was malformed."""
@@ -470,6 +485,7 @@ class AIOrchestratorService:
                 user_prompt=usr_prompt,
                 complexity=intent_res.complexity,
                 response_json_schema={"type": "object"},
+                max_tokens=_TUTOR_MAX_TOKENS,
             ),
             preferred_provider=payload.preferred_provider,
         )
@@ -481,6 +497,8 @@ class AIOrchestratorService:
             tokens_in += llm_res.tokens_in
             tokens_out += llm_res.tokens_out
             structured = _structured_from_llm(llm_res.parsed_json, llm_res.raw_text)
+            if llm_res.error_note == "finish=MAX_TOKENS":
+                structured.answer_markdown = _mark_cut_short(structured.answer_markdown)
 
         t_ver = time.perf_counter()
         verif_res = run_deterministic_verification_for_query(
@@ -518,6 +536,7 @@ class AIOrchestratorService:
                     user_prompt=retry_prompt,
                     complexity="reasoning",
                     response_json_schema={"type": "object"},
+                    max_tokens=_TUTOR_MAX_TOKENS,
                 ),
                 preferred_provider=payload.preferred_provider,
             )
