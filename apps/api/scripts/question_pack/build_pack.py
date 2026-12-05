@@ -33,6 +33,7 @@ import gen_math_12  # noqa: E402,F401
 import gen_sci6_9  # noqa: E402,F401
 import gen_sci10  # noqa: E402,F401
 import gen_science  # noqa: E402,F401
+import gen_sst  # noqa: E402,F401
 from gen_core import fill_chapter  # noqa: E402
 from gen_facts import load_facts  # noqa: E402
 from src.modules.question_bank.importer import compute_canonical_hash  # noqa: E402

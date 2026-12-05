@@ -54,6 +54,9 @@ def load_facts(path: Path) -> list[dict]:
                 raise SystemExit(f"{path.name}:{n}: header needs CODE || group")
             fwd = parts[2] if len(parts) > 2 and parts[2] else FORWARD
             rev = parts[3] if len(parts) > 3 and parts[3] else REVERSE
+            # A stem must not contain its own answer: forward asks with the clue, reverse with the term.
+            if "{clue}" not in fwd or "{term}" in fwd or "{term}" not in rev or "{clue}" in rev:
+                raise SystemExit(f"{path.name}:{n}: forward stem must use {{clue}} only, reverse stem {{term}} only")
             groups.append((parts[0], parts[1], fwd, rev, []))
             continue
         if not groups or len(parts) not in (2, 3):
