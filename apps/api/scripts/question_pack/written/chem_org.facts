@@ -1,0 +1,472 @@
+# Chemistry 11–12 (organic and redox) and Physics 12 — fact tables written during the verification pass (Claude).
+
+# ---------------- CHE11-08 Organic Chemistry: Some Basic Principles and Techniques
+@ CHE11-08 || purification methods || Which method is used for {clue}? || {term} is used for
+Sublimation || separating camphor or naphthalene from non-sublimable impurities
+Crystallisation || purifying a solid using its different solubility in a hot and cold solvent
+Simple distillation || separating liquids whose boiling points differ widely
+Fractional distillation || separating liquids whose boiling points are close
+Steam distillation || purifying steam-volatile substances immiscible with water, like aniline
+Distillation under reduced pressure || purifying liquids that decompose at their boiling points, like glycerol
+Differential extraction || separating an organic compound from water using an immiscible solvent
+Chromatography || separating the components of a mixture by differential adsorption
+
+@ CHE11-08 || tests and estimations || Which test or method is used for {clue}? || {term} is used for
+Lassaigne's test || detecting nitrogen, sulphur and halogens through sodium fusion
+Prussian blue test || confirming nitrogen in the sodium fusion extract
+Sodium nitroprusside test || detecting sulphur, which gives a violet colour
+Beilstein test || detecting halogens, which give a green flame with copper wire
+Kjeldahl's method || estimating nitrogen by converting it to ammonia
+Carius method || estimating halogens and sulphur by heating with fuming nitric acid
+
+@ CHE11-08 || reactive intermediates
+Carbocation || a species with a positively charged carbon having six valence electrons
+Carbanion || a species with a negatively charged carbon having a lone pair
+Free radical || a species with an unpaired electron formed by homolytic cleavage
+Carbene || a neutral divalent carbon species with six valence electrons
+Electrophile || an electron-seeking reagent
+Nucleophile || a nucleus-seeking reagent that donates an electron pair
+
+@ CHE11-08 || electronic effects
+Inductive effect || permanent displacement of σ-electrons along a chain due to electronegativity
+Resonance effect || delocalisation of π-electrons through a conjugated system
+Electromeric effect || temporary complete shift of a π-electron pair in the presence of a reagent
+Hyperconjugation || delocalisation of σ-electrons of a C–H bond into an adjacent empty p-orbital or π-system
+Homolytic cleavage || bond breaking in which each atom keeps one electron
+Heterolytic cleavage || bond breaking in which one atom takes both electrons
+
+@ CHE11-08 || stability order
+Tertiary carbocation || the most stable of primary, secondary and tertiary carbocations
+Methyl carbocation || the least stable alkyl carbocation
+Benzyl carbocation || a carbocation stabilised by resonance with a benzene ring
+Methyl carbanion || the most stable of the simple alkyl carbanions
+
+@ CHE11-08 || isomerism types
+Chain isomerism || isomers that differ in the carbon skeleton
+Position isomerism || isomers that differ in the position of a functional group
+Functional isomerism || isomers that have different functional groups
+Metamerism || isomers that differ in the alkyl groups on either side of a functional group
+Geometrical isomerism || cis–trans isomers caused by restricted rotation about a double bond
+Optical isomerism || isomers that are non-superimposable mirror images
+
+@ CHE11-08 || hybridisation of carbon || Which hybridisation does carbon show in {clue}? || Carbon is {term} hybridised in
+sp³ || methane
+sp² || ethene
+sp || ethyne
+sp² (aromatic) || benzene
+
+# ---------------- CHE11-09 Hydrocarbons
+@ CHE11-09 || named reactions || Which reaction is {clue}? || The {term} is
+Wurtz reaction || the coupling of alkyl halides with sodium in dry ether to give alkanes
+Kolbe's electrolytic method || the electrolysis of sodium salts of carboxylic acids to give alkanes
+Friedel–Crafts alkylation || the reaction of benzene with an alkyl halide and anhydrous AlCl₃
+Friedel–Crafts acylation || the reaction of benzene with an acyl chloride and anhydrous AlCl₃
+Ozonolysis || the cleavage of alkenes by ozone followed by Zn/H₂O to give carbonyl compounds
+Decarboxylation || heating sodium salts of carboxylic acids with soda lime to give alkanes
+
+@ CHE11-09 || addition rules
+Markovnikov's rule || the negative part of the reagent adds to the carbon with fewer hydrogens
+Peroxide effect || the anti-Markovnikov addition of HBr in the presence of peroxides
+Lindlar's catalyst || palladium on calcium carbonate poisoned to reduce alkynes to cis-alkenes
+Sodium in liquid ammonia || the reagent that reduces alkynes to trans-alkenes
+
+@ CHE11-09 || aromaticity
+Hückel's rule || an aromatic compound has (4n + 2) π-electrons in a planar cyclic conjugated ring
+Benzene || the aromatic hydrocarbon with 6 π-electrons and a planar ring
+Kekulé structure || the structure of benzene with alternating single and double bonds
+Electrophilic substitution || the typical reaction of benzene
+
+@ CHE11-09 || directing groups
+Ortho–para directing groups || groups like –OH, –NH₂ and –CH₃ that activate the ring
+Meta directing groups || groups like –NO₂, –CHO and –COOH that deactivate the ring
+Halogens || ortho–para directing groups that deactivate the ring
+Nitronium ion || the electrophile NO₂⁺ in nitration of benzene
+
+@ CHE11-09 || conformations
+Staggered conformation || the more stable conformation of ethane
+Eclipsed conformation || the less stable conformation of ethane with maximum torsional strain
+Newman projection || a view of a molecule along a C–C bond
+Sawhorse projection || a perspective drawing of a C–C bond showing the substituents
+
+@ CHE11-09 || hydrocarbon tests and products
+Baeyer's reagent || cold dilute alkaline KMnO₄ used to test unsaturation
+Bromine water || a reagent decolourised by alkenes and alkynes
+Acetylene || the alkyne formed when calcium carbide reacts with water
+Benzene || the product of passing ethyne through a red-hot iron tube at 873 K
+
+@ CHE11-09 || alkane isomer counts || Which alkane has {clue}? || {term} has
+Butane || 2 structural isomers
+Pentane || 3 structural isomers
+Hexane || 5 structural isomers
+Heptane || 9 structural isomers
+
+# ---------------- CHE12-06 Haloalkanes and Haloarenes
+@ CHE12-06 || mechanisms
+SN2 reaction || a one-step substitution with inversion of configuration
+SN1 reaction || a two-step substitution through a carbocation with racemisation
+Walden inversion || the inversion of configuration in an SN2 reaction
+Elimination reaction || a reaction that removes HX to form an alkene
+Saytzeff rule || the more substituted alkene is the major product of elimination
+
+@ CHE12-06 || named reactions
+Finkelstein reaction || the exchange of Cl or Br by I using NaI in dry acetone
+Swarts reaction || the preparation of alkyl fluorides using metallic fluorides like AgF
+Sandmeyer reaction || the replacement of a diazonium group by Cl or Br using Cu₂X₂
+Wurtz–Fittig reaction || the coupling of an aryl halide and an alkyl halide with sodium
+Fittig reaction || the coupling of two aryl halides with sodium to give diphenyl
+Hunsdiecker reaction || the reaction of silver salts of acids with bromine to give alkyl bromides
+
+@ CHE12-06 || reactivity facts
+Tertiary alkyl halides || the halides most reactive in SN1 reactions
+Primary alkyl halides || the halides most reactive in SN2 reactions
+Chlorobenzene || an aryl halide less reactive to nucleophiles because of partial double bond character
+Racemic mixture || an equimolar mixture of two enantiomers with zero optical rotation
+Chiral carbon || a carbon atom bonded to four different groups
+
+@ CHE12-06 || polyhalogen compounds
+Chloroform || CHCl₃, once used as an anaesthetic and stored in dark bottles
+Iodoform || CHI₃, a yellow solid once used as an antiseptic
+Carbon tetrachloride || CCl₄, a solvent that depletes the ozone layer
+Freons || chlorofluorocarbons used in refrigeration
+DDT || an insecticide that is persistent and biomagnifies
+Phosgene || the poisonous gas COCl₂ formed when chloroform is oxidised by air
+
+# ---------------- CHE12-07 Alcohols, Phenols and Ethers
+@ CHE12-07 || tests and reagents
+Lucas test || ZnCl₂ in concentrated HCl that distinguishes primary, secondary and tertiary alcohols
+Neutral FeCl₃ || a reagent that gives a violet colour with phenol
+Bromine water with phenol || a test that gives a white precipitate of 2,4,6-tribromophenol
+PCC || a reagent that oxidises primary alcohols to aldehydes
+Victor Meyer's test || a test based on nitroalkanes to distinguish 1°, 2° and 3° alcohols
+
+@ CHE12-07 || named reactions
+Kolbe's reaction || the reaction of sodium phenoxide with CO₂ to give salicylic acid
+Reimer–Tiemann reaction || the reaction of phenol with CHCl₃ and NaOH to give salicylaldehyde
+Williamson synthesis || the reaction of an alkyl halide with sodium alkoxide to give an ether
+Hydroboration–oxidation || the conversion of alkenes to alcohols by B₂H₆ and H₂O₂/OH⁻
+Acid-catalysed hydration || the addition of water to alkenes following Markovnikov's rule
+
+@ CHE12-07 || properties
+Phenol || a compound more acidic than alcohols because its anion is resonance stabilised
+o-Nitrophenol || a nitrophenol that is steam volatile due to intramolecular hydrogen bonding
+p-Nitrophenol || a nitrophenol less volatile due to intermolecular hydrogen bonding
+Ethanol || the alcohol made by fermentation of sugars with yeast
+Methanol || the poisonous alcohol called wood spirit
+Glycerol || a trihydric alcohol
+
+@ CHE12-07 || ethers
+Anisole || methoxybenzene
+Diethyl ether || an ether once used as an anaesthetic
+HI cleavage || the breaking of ethers into an alcohol and an alkyl iodide
+Dehydration at 413 K || the reaction that forms ether from ethanol with H₂SO₄
+
+@ CHE12-07 || alcohol classes
+Primary alcohol || an alcohol whose –OH is on a carbon attached to one other carbon
+Secondary alcohol || an alcohol whose –OH is on a carbon attached to two other carbons
+Tertiary alcohol || an alcohol that gives turbidity immediately in the Lucas test
+Allylic alcohol || an alcohol whose –OH is on a carbon next to a C=C bond
+
+# ---------------- CHE12-08 Aldehydes, Ketones and Carboxylic Acids
+@ CHE12-08 || named reactions || Which reaction is {clue}? || The {term} is
+Aldol condensation || the reaction of aldehydes or ketones with α-hydrogen in dilute alkali
+Cannizzaro reaction || the disproportionation of aldehydes without α-hydrogen in concentrated alkali
+Clemmensen reduction || the reduction of a carbonyl group to CH₂ by Zn–Hg and concentrated HCl
+Wolff–Kishner reduction || the reduction of a carbonyl group to CH₂ by hydrazine and KOH in ethylene glycol
+Rosenmund reduction || the reduction of acyl chlorides to aldehydes with H₂ over Pd–BaSO₄
+Stephen reaction || the reduction of nitriles by SnCl₂ and HCl followed by hydrolysis to aldehydes
+Etard reaction || the oxidation of toluene by chromyl chloride to benzaldehyde
+Gattermann–Koch reaction || the formylation of benzene by CO and HCl with AlCl₃
+Hell–Volhard–Zelinsky reaction || the α-halogenation of carboxylic acids with X₂ and red phosphorus
+Cross aldol condensation || an aldol reaction between two different carbonyl compounds
+
+@ CHE12-08 || distinguishing tests
+Tollens' reagent || ammoniacal silver nitrate that gives a silver mirror with aldehydes
+Fehling's solution || a reagent that gives a red precipitate of Cu₂O with aliphatic aldehydes
+Iodoform test || a test given by methyl ketones and ethanal with I₂ and NaOH
+Sodium bicarbonate test || a test that gives brisk effervescence with carboxylic acids
+2,4-DNP test || a test that gives an orange-yellow precipitate with aldehydes and ketones
+Schiff's reagent || a reagent that turns pink with aldehydes
+
+@ CHE12-08 || reagents and products
+Benzaldehyde || the oil of bitter almonds
+Formalin || a 40% aqueous solution of formaldehyde used to preserve specimens
+Acetone || the simplest ketone, propanone
+Acetic acid || ethanoic acid, present in vinegar
+Formic acid || the simplest carboxylic acid, which also shows reducing properties
+Benzoic acid || the aromatic acid obtained by oxidising toluene with KMnO₄
+
+@ CHE12-08 || acid strength
+Electron-withdrawing groups || groups that increase the acidity of carboxylic acids
+Electron-donating groups || groups that decrease the acidity of carboxylic acids
+Trifluoroacetic acid || a much stronger acid than acetic acid
+Carboxylate ion || an anion stabilised by resonance over two oxygen atoms
+
+@ CHE12-08 || carbonyl reactivity
+Nucleophilic addition || the typical reaction of aldehydes and ketones
+Aldehydes || carbonyl compounds generally more reactive than ketones in nucleophilic addition
+Cyanohydrin || the product of adding HCN to a carbonyl compound
+Hemiacetal || the product of adding one molecule of alcohol to an aldehyde
+Imine || the product of a carbonyl compound with a primary amine
+
+@ CHE12-08 || acid derivatives
+Acyl chloride || the most reactive carboxylic acid derivative
+Amide || the least reactive carboxylic acid derivative
+Ester || the product of a carboxylic acid with an alcohol and acid catalyst
+Anhydride || the product formed by dehydrating two carboxylic acid molecules
+
+@ CHE12-08 || preparations
+Ozonolysis of alkenes || a way to make aldehydes and ketones from alkenes
+Oxidation of primary alcohols || a way to make aldehydes or acids
+Oxidation of secondary alcohols || a way to make ketones
+Hydrolysis of nitriles || a way to make carboxylic acids
+Carbonation of Grignard reagents || a way to make carboxylic acids using dry ice
+
+# ---------------- CHE12-09 Amines
+@ CHE12-09 || named reactions || Which reaction is {clue}? || The {term} is
+Hoffmann bromamide degradation || the conversion of an amide to a primary amine with one carbon fewer using Br₂ and NaOH
+Gabriel phthalimide synthesis || the preparation of pure primary aliphatic amines from phthalimide
+Carbylamine reaction || the reaction of primary amines with CHCl₃ and KOH giving a foul-smelling isocyanide
+Diazotisation || the reaction of aniline with NaNO₂ and HCl at 273–278 K
+Coupling reaction || the reaction of a diazonium salt with phenol or aniline to give an azo dye
+Hinsberg's test || a test using benzenesulphonyl chloride to distinguish 1°, 2° and 3° amines
+
+@ CHE12-09 || amine facts
+Aniline || an aromatic amine less basic than ammonia because its lone pair is delocalised
+Benzenediazonium chloride || the salt used to make azo dyes and other aryl compounds
+Tertiary amines || amines that do not react with Hinsberg's reagent
+Methylamine || an aliphatic amine more basic than ammonia in water
+Acetylation of aniline || a reaction used to control the activating effect of the –NH₂ group
+
+@ CHE12-09 || amine classes
+Primary amine || an amine with one alkyl or aryl group on nitrogen
+Secondary amine || an amine with two alkyl or aryl groups on nitrogen
+Tertiary amine || an amine with three alkyl or aryl groups on nitrogen
+Quaternary ammonium salt || a salt with four groups on nitrogen
+
+# ---------------- CHE12-10 Biomolecules
+@ CHE12-10 || carbohydrates
+Glucose || an aldohexose, the most common monosaccharide
+Fructose || a ketohexose found in fruits and honey
+Sucrose || a non-reducing disaccharide of glucose and fructose
+Maltose || a reducing disaccharide of two α-D-glucose units
+Lactose || the milk sugar made of galactose and glucose
+Starch || a polymer of α-glucose made of amylose and amylopectin
+Cellulose || a straight-chain polymer of β-glucose in plant cell walls
+Glycogen || the storage polysaccharide of animals, called animal starch
+
+@ CHE12-10 || carbohydrate terms
+Invert sugar || the equimolar mixture of glucose and fructose from hydrolysis of sucrose
+Anomers || cyclic sugars that differ only at C-1
+Glycosidic linkage || the bond that joins two monosaccharide units
+Reducing sugar || a sugar that reduces Tollens' and Fehling's reagents
+Mutarotation || the change in optical rotation of a sugar solution with time
+
+@ CHE12-10 || proteins
+Peptide bond || the amide bond between two amino acids
+Primary structure || the sequence of amino acids in a protein
+Secondary structure || the α-helix and β-pleated sheet of a protein
+Denaturation || the loss of biological activity of a protein on heating or change in pH
+Zwitterion || the dipolar ion form of an amino acid
+Essential amino acids || amino acids that the body cannot make and must get from food
+
+@ CHE12-10 || vitamins and deficiency || Which vitamin's deficiency causes {clue}? || A deficiency of {term} causes
+Vitamin A || night blindness
+Vitamin B₁ || beriberi
+Vitamin B₁₂ || pernicious anaemia
+Vitamin C || scurvy
+Vitamin D || rickets
+Vitamin K || delayed blood clotting
+
+@ CHE12-10 || nucleic acids
+DNA || the nucleic acid with deoxyribose and the bases A, G, C and T
+RNA || the nucleic acid with ribose and the base uracil
+Nucleoside || a base joined to a sugar
+Nucleotide || a base, a sugar and a phosphate group joined together
+Double helix || the structure of DNA proposed by Watson and Crick
+
+@ CHE12-10 || vitamin solubility
+Fat-soluble vitamins || vitamins A, D, E and K
+Water-soluble vitamins || vitamins of the B group and vitamin C
+Vitamin E || a fat-soluble vitamin that acts as an antioxidant
+Vitamin B₁₂ || the vitamin that can be stored in the liver although it is water-soluble
+
+@ CHE12-10 || enzymes and hormones
+Enzymes || biological catalysts that are mostly proteins
+Insulin || a peptide hormone that lowers blood glucose
+Thyroxine || an iodine-containing hormone made from tyrosine
+Steroid hormones || hormones like oestrogen and testosterone made from cholesterol
+
+# ---------------- CHE11-07 Redox Reactions
+@ CHE11-07 || redox terms
+Oxidation || the loss of electrons or increase in oxidation number
+Reduction || the gain of electrons or decrease in oxidation number
+Oxidising agent || a species that accepts electrons and is itself reduced
+Reducing agent || a species that donates electrons and is itself oxidised
+Disproportionation || a reaction in which the same element is both oxidised and reduced
+Comproportionation || a reaction in which two oxidation states of an element give one intermediate state
+
+@ CHE11-07 || electrode facts
+Standard hydrogen electrode || the reference electrode given a potential of 0.00 V
+Electrochemical series || the arrangement of electrodes in order of standard reduction potentials
+Lithium || the strongest reducing agent in the electrochemical series
+Fluorine || the strongest oxidising agent in the electrochemical series
+Salt bridge || the U-tube that completes the circuit in a galvanic cell
+
+@ CHE11-07 || titration indicators
+KMnO₄ in acid || an oxidant that acts as its own indicator, turning colourless to pink at the end point
+Diphenylamine || the indicator used in dichromate titrations
+Starch || the indicator used in iodometric titrations
+Iodometry || estimation of an oxidant by titrating the iodine it liberates with thiosulphate
+
+# ---------------- CHE11-06 Equilibrium
+@ CHE11-06 || equilibrium terms
+Le Chatelier's principle || a system at equilibrium shifts to undo the effect of a change
+Common ion effect || the suppression of ionisation of a weak electrolyte by adding a strong one with a common ion
+Buffer solution || a solution that resists change in pH
+Solubility product || the product of ion concentrations in a saturated solution of a sparingly soluble salt
+Kw || the ionic product of water, 1.0 × 10⁻¹⁴ at 298 K
+
+# ---------------- Physics 12 top-ups
+@ PHY12-05 || magnetic materials
+Diamagnetic substances || materials weakly repelled by a magnet, like bismuth and copper
+Paramagnetic substances || materials weakly attracted by a magnet, like aluminium
+Ferromagnetic substances || materials strongly attracted by a magnet, like iron
+Curie temperature || the temperature above which a ferromagnet becomes paramagnetic
+Hysteresis || the lagging of magnetisation behind the magnetising field
+
+@ PHY12-08 || em wave uses
+Radio waves || EM waves used in radio and TV broadcasting
+Microwaves || EM waves used in radar and microwave ovens
+Infrared || EM waves used in remote controls and heat lamps
+Ultraviolet || EM waves absorbed by the ozone layer
+X-rays || EM waves used to study bones in medical imaging
+Gamma rays || EM waves emitted by radioactive nuclei
+
+@ PHY12-10 || wave optics terms
+Huygens' principle || each point on a wavefront acts as a source of secondary wavelets
+Coherent sources || sources with a constant phase difference
+Diffraction || the bending of light around the edges of an obstacle
+Polarisation || the restriction of light vibrations to a single plane
+Polaroid || a sheet used to produce plane-polarised light
+
+@ PHY12-11 || photoelectric facts
+Work function || the minimum energy needed to remove an electron from a metal surface
+Threshold frequency || the minimum frequency of light that can cause photoemission
+Stopping potential || the negative potential at which photocurrent becomes zero
+Einstein's photoelectric equation || Kmax = hν − φ₀
+Davisson–Germer experiment || the experiment that confirmed the wave nature of electrons
+Photon || a quantum of light energy
+
+@ PHY12-11 || photoelectric dependence
+Intensity of light || what the photocurrent depends on, above threshold
+Frequency of light || what the maximum kinetic energy of photoelectrons depends on
+Nature of the metal || what the work function depends on
+No time lag || the instant emission of photoelectrons when light falls
+
+@ PHY12-12 || atom models
+Thomson's model || the plum pudding model of the atom
+Rutherford's model || the nuclear model from the alpha-scattering experiment
+Bohr's model || the model with stationary orbits and quantised angular momentum
+Distance of closest approach || the nearest an alpha particle comes to the nucleus head-on
+Impact parameter || the perpendicular distance of an alpha particle's path from the nucleus
+
+@ PHY12-12 || hydrogen spectrum regions
+Lyman series || the hydrogen series in the ultraviolet region
+Balmer series || the hydrogen series in the visible region
+Paschen series || a hydrogen series in the infrared region
+Ground state || the lowest energy state of an atom
+
+@ PHY12-14 || semiconductor terms
+Intrinsic semiconductor || a pure semiconductor like silicon
+n-type semiconductor || a semiconductor doped with a pentavalent impurity like phosphorus
+p-type semiconductor || a semiconductor doped with a trivalent impurity like boron
+Depletion layer || the region near a p-n junction with no free charge carriers
+Zener diode || a diode used as a voltage regulator
+LED || a diode that emits light when forward biased
+
+# ---------------- SCI09-08 Journey Inside the Atom
+@ SCI09-08 || atom models
+Thomson's model || the model of the atom like a watermelon with electrons embedded in positive charge
+Rutherford's model || the model with a small dense positive nucleus and electrons around it
+Bohr's model || the model with electrons in fixed orbits called energy levels
+Alpha-particle scattering || the experiment that showed most of the atom is empty space
+Gold foil || the thin sheet used in Rutherford's experiment
+
+@ SCI09-08 || subatomic particles
+Electron || the negatively charged particle discovered by J. J. Thomson
+Proton || the positively charged particle in the nucleus
+Neutron || the neutral particle in the nucleus discovered by Chadwick
+Nucleus || the small dense centre of the atom
+Canal rays || positively charged radiations discovered by Goldstein
+
+@ SCI09-08 || atomic terms
+Atomic number || the number of protons in an atom
+Mass number || the total number of protons and neutrons in an atom
+Isotopes || atoms of the same element with different mass numbers
+Isobars || atoms of different elements with the same mass number
+Valence electrons || the electrons in the outermost shell of an atom
+Octet || a stable arrangement of eight electrons in the outermost shell
+
+@ SCI09-08 || isotope uses || Which isotope is used {clue}? || {term} is used
+Uranium-235 || as a fuel in nuclear reactors
+Cobalt-60 || in the treatment of cancer
+Iodine-131 || in the treatment of goitre
+Carbon-14 || in dating ancient organic remains
+
+# ---------------- top-ups
+@ CHE12-07 || alcohol preparations
+Hydration of alkenes || a way to prepare alcohols by adding water with acid
+Reduction of aldehydes || a way to prepare primary alcohols with NaBH₄ or LiAlH₄
+Reduction of ketones || a way to prepare secondary alcohols
+Grignard reagent with methanal || a way to prepare primary alcohols
+Cumene process || the industrial preparation of phenol along with acetone
+
+@ CHE12-07 || alcohol reactions
+Esterification || the reaction of an alcohol with a carboxylic acid in acid
+Dehydration of ethanol at 443 K || the reaction that gives ethene with concentrated H₂SO₄
+Oxidation with acidified K₂Cr₂O₇ || the reaction that turns ethanol into ethanoic acid
+Reaction with sodium || the reaction of alcohols that liberates hydrogen gas
+
+@ CHE12-09 || basicity order || Which amine is {clue}? || {term} is
+Dimethylamine || the most basic of methylamine, dimethylamine and trimethylamine in water
+Aniline || less basic than ammonia
+Ammonia || less basic than methylamine in water
+p-Nitroaniline || less basic than aniline because of the electron-withdrawing nitro group
+
+@ CHE12-09 || reactions with nitrous acid
+Primary aliphatic amines || amines that give alcohols and nitrogen gas with nitrous acid
+Primary aromatic amines || amines that give diazonium salts with nitrous acid at low temperature
+Secondary amines || amines that give yellow oily N-nitrosamines with nitrous acid
+Tertiary aliphatic amines || amines that form soluble nitrite salts with nitrous acid
+
+@ CHE12-09 || amine preparations
+Reduction of nitro compounds || making amines with Fe and HCl or H₂/Pd
+Ammonolysis of alkyl halides || making a mixture of amines with NH₃
+Reduction of nitriles || making primary amines with LiAlH₄ or H₂/Ni
+Reduction of amides || making amines with LiAlH₄
+
+@ PHY12-11 || dual nature terms
+de Broglie wavelength || λ = h/p for a moving particle
+Matter waves || waves associated with moving particles
+Photocell || a device that converts light into electric current using the photoelectric effect
+Hallwachs and Lenard || scientists who studied photoelectric emission experimentally
+Planck's constant || h = 6.63 × 10⁻³⁴ J s
+
+@ PHY12-11 || photon properties
+Photon energy || E = hν
+Photon momentum || p = h/λ
+Rest mass of a photon || zero
+Speed of a photon in vacuum || 3 × 10⁸ m/s
+
+@ PHY12-12 || bohr postulates
+Stationary orbits || orbits in which an electron does not radiate energy
+Quantised angular momentum || mvr = nh/2π
+Emission of a photon || what happens when an electron jumps to a lower orbit
+Absorption of energy || what an electron needs to jump to a higher orbit
+
+@ CHE12-08 || carboxylic acid reactions
+Decarboxylation || the loss of CO₂ when sodium carboxylates are heated with soda lime
+Reduction with LiAlH₄ || the conversion of carboxylic acids to primary alcohols
+Reaction with PCl₅ || the conversion of carboxylic acids to acyl chlorides
+Reaction with NH₃ and heat || the conversion of carboxylic acids to amides
+Kolbe electrolysis || the electrolysis of sodium carboxylates giving alkanes

@@ -159,6 +159,13 @@ def tidy(text: str) -> str:
     t = re.sub(r"(?<![\w.^/])0[a-z](?:[²³])?(?![\w])", "0", t)
     # Coefficient one is not written: "1x" → "x", "-1p" → "-p".
     t = re.sub(r"(?<![\w.,/^])1(?=[a-zA-Zπ](?![a-z]))", "", t)
+    # Ordinals and singular units: "22th" → "22nd", "1 hours" → "1 hour".
+    def ordinal(m: re.Match) -> str:
+        n = int(m.group(1))
+        return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+    t = re.sub(r"\b(\d+)th\b", ordinal, t)
+    t = re.sub(r"\b1 (hour|day|year|minute|second|week|month)s\b", r"1 \1", t)
     # Removing a zero term can leave "x² + −10": tidy the signs once more.
     t = re.sub(r"(?<=\S) \+ [-−](?=[\d(a-zA-Z])", " − ", t)
     t = re.sub(r"(?<=\S) [−-] [-−](?=[\d(a-zA-Z])", " + ", t)

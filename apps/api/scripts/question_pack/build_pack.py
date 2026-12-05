@@ -26,6 +26,7 @@ API = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(API))
 
+import gen_chem_phys  # noqa: E402,F401
 import gen_math_6_9  # noqa: E402,F401
 import gen_math_10  # noqa: E402,F401
 import gen_math_11  # noqa: E402,F401
