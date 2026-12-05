@@ -310,7 +310,7 @@ def committee(rng: random.Random):
     if a > m or b > w:
         return None
     v = math.comb(m, a) * math.comb(w, b)
-    return numerical(f"A committee of {a} men and {b} women is to be formed from {m} men and {w} women. In how many ways can it be done?", v,
+    return numerical(f"A committee of {a} {'man' if a == 1 else 'men'} and {b} {'woman' if b == 1 else 'women'} is to be formed from {m} men and {w} women. In how many ways can it be done?", v,
                      solution=f"C({m},{a}) × C({w},{b}) = {v}.", difficulty="medium")
 
 

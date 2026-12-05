@@ -882,7 +882,9 @@ def age_problem(rng: random.Random):
 
 @chapter("MAT07-15")
 def perimeter_unknown(rng: random.Random):
-    b, l = rng.randint(2, 20), rng.randint(2, 20)
+    b, l = rng.randint(2, 15), rng.randint(3, 25)
+    if l <= b:
+        return None  # length is the longer side
     return numerical(f"A rectangle has perimeter {2 * (l + b)} cm and breadth {b} cm. Find its length (in cm).", l, solution=f"2(l + {b}) = {2 * (l + b)}.", difficulty="easy")
 
 
@@ -1009,7 +1011,7 @@ def place_value_base(rng: random.Random):
 def quad_missing(rng: random.Random):
     a, b, c = rng.randint(50, 130), rng.randint(50, 130), rng.randint(50, 130)
     d = 360 - a - b - c
-    if not 20 <= d <= 200:
+    if not 20 <= d < 180:  # keep to convex quadrilaterals at this level
         return None
     return mcq(rng, f"Three angles of a quadrilateral are {a}°, {b}° and {c}°. The fourth angle is", d, [180 - (a + b + c) % 180, d + 10, 360 - a - b], unit="°",
                solution="Angles of a quadrilateral add to 360°.", difficulty="easy")
@@ -1444,6 +1446,8 @@ def ident_expand(rng: random.Random):
 @chapter("MAT09-04")
 def ident_value(rng: random.Random):
     s, p = rng.randint(2, 15), rng.randint(1, 30)
+    if s * s < 4 * p:
+        return None  # no real x, y would have this sum and product
     return numerical(f"If x + y = {s} and xy = {p}, find x² + y².", s * s - 2 * p, solution="x² + y² = (x + y)² − 2xy.", difficulty="medium")
 
 
@@ -1463,7 +1467,7 @@ def sum_cubes_zero(rng: random.Random):
 @chapter("MAT09-05")
 def rotation_turns(rng: random.Random):
     deg = rng.choice([90, 180, 270, 360, 450, 540, 720, 1080])
-    return mcq(rng, f"How many full turns are there in a rotation of {deg}°?", F(deg, 360), [F(deg, 180), F(deg, 90), F(360, deg)], solution="One full turn = 360°.", difficulty="easy")
+    return mcq(rng, f"How many turns (as a number or fraction) make a rotation of {deg}°?", F(deg, 360), [F(deg, 180), F(deg, 90), F(360, deg)], solution="One full turn = 360°.", difficulty="easy")
 
 
 @chapter("MAT09-05")

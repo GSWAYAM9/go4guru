@@ -88,14 +88,14 @@ def fever(rng: random.Random):
 
 @chapter("SCI07-08")
 def speed7(rng: random.Random):
-    s, t = rng.randint(2, 30), rng.randint(2, 60)
+    s, t = rng.randint(2, 8), rng.randint(5, 60)  # a realistic cycling speed (7–29 km/h)
     return numerical(f"A cyclist covers {s * t} m in {t} s at a steady speed. Find the speed (in m/s).", s, solution="Speed = distance ÷ time.", difficulty="easy")
 
 
 @chapter("SCI07-08")
 def distance7(rng: random.Random):
     s, t = rng.randint(20, 90), rng.randint(1, 8)
-    return numerical(f"A bus travels at {s} km/h for {t} hours. How far does it go (in km)?", s * t, solution="Distance = speed × time.", difficulty="easy")
+    return numerical(f"A bus travels at {s} km/h for {t} hour{'' if t == 1 else 's'}. How far does it go (in km)?", s * t, solution="Distance = speed × time.", difficulty="easy")
 
 
 @chapter("SCI07-08")
@@ -297,7 +297,11 @@ def valence(rng: random.Random):
 @chapter("SCI09-08")
 def protons_ion(rng: random.Random):
     sym, _name, z, _a = rng.choice(ELEMENTS[2:])
-    charge = rng.choice([1, 2, -1, -2])
+    # Only ions these elements really form.
+    common = {3: 1, 4: 2, 11: 1, 12: 2, 13: 3, 19: 1, 20: 2, 7: -3, 8: -2, 9: -1, 15: -3, 16: -2, 17: -1}
+    if z not in common:
+        return None
+    charge = common[z]
     return numerical(f"How many electrons does the ion {sym}{'' if abs(charge) == 1 else abs(charge)}{'+' if charge > 0 else '−'} have? (Z = {z})", z - charge,
                      solution="A positive ion has lost electrons; a negative ion has gained them.", difficulty="medium")
 
@@ -480,7 +484,7 @@ def sig_figs(rng: random.Random):
 def percent_error(rng: random.Random):
     a, b = rng.randint(1, 5), rng.randint(1, 5)
     ea, eb = rng.choice([1, 2, 3]), rng.choice([1, 2, 3])
-    return numerical(f"If Q = A^{a} B^{b}, and A and B are measured with errors of {ea}% and {eb}%, find the maximum percentage error in Q.", a * ea + b * eb,
+    return numerical(f"If Q = {'A' if a == 1 else f'A^{a}'} {'B' if b == 1 else f'B^{b}'}, and A and B are measured with errors of {ea}% and {eb}%, find the maximum percentage error in Q.", a * ea + b * eb,
                      solution="Percentage errors multiply by the powers and add.", difficulty="medium")
 
 
@@ -681,7 +685,7 @@ def escape_ratio(rng: random.Random):
     if root_n**2 != ratio.numerator or root_d**2 != ratio.denominator:
         return None
     ans = F(root_n, root_d)
-    return mcq(rng, f"A planet has {m} times Earth's mass and {r} times its radius. Its escape velocity is how many times Earth's?", ans,
+    return mcq(rng, f"A planet has {m} times Earth's mass and {'the same radius as Earth' if r == 1 else f'{r} times its radius'}. Its escape velocity is how many times Earth's?", ans,
                [ratio, F(r, m), ans * 2], solution="vₑ = √(2GM/R) ∝ √(M/R).", difficulty="medium")
 
 
@@ -1150,14 +1154,14 @@ def fringe(rng: random.Random):
 def malus(rng: random.Random):
     ang = rng.choice([0, 30, 45, 60, 90])
     i0 = rng.choice([100, 200, 400])
-    return numerical(f"Polarised light of intensity {i0} units passes through an analyser at {ang}° to its plane. Find the transmitted intensity.", i0 * math.cos(math.radians(ang)) ** 2,
+    return numerical(f"Polarised light of intensity {i0} units passes through an analyser at {ang}° to its plane. Find the transmitted intensity.", round(i0 * math.cos(math.radians(ang)) ** 2, 6),
                      solution="I = I₀ cos²θ (Malus's law).", difficulty="medium", tolerance=0.01)
 
 
 @chapter("PHY12-10")
 def brewster(rng: random.Random):
-    n, ang = rng.choice([(1, 45), (math.sqrt(3), 60), (1 / math.sqrt(3), 30)])
-    label = {1: "1", math.sqrt(3): "√3", 1 / math.sqrt(3): "1/√3"}[n]
+    n, ang = rng.choice([(math.sqrt(3), 60), (1 / math.sqrt(3), 30)])  # n = 1 would mean no boundary at all
+    label = {math.sqrt(3): "√3", 1 / math.sqrt(3): "1/√3"}[n]
     return numerical(f"Find Brewster's angle (in degrees) for a surface of refractive index {label} (relative to the first medium).", ang, solution="tan i_B = n.", difficulty="medium")
 
 
@@ -1245,7 +1249,7 @@ def logic_gate(rng: random.Random):
     gate = rng.choice(["AND", "OR", "NAND", "NOR", "XOR"])
     a, b = rng.randint(0, 1), rng.randint(0, 1)
     out = {"AND": a & b, "OR": a | b, "NAND": 1 - (a & b), "NOR": 1 - (a | b), "XOR": a ^ b}[gate]
-    return numerical(f"What is the output of a {gate} gate when A = {a} and B = {b}?", out, solution=f"Use the {gate} truth table.", difficulty="easy")
+    return numerical(f"What is the output of {'an' if gate in ('AND', 'OR', 'XOR') else 'a'} {gate} gate when A = {a} and B = {b}?", out, solution=f"Use the {gate} truth table.", difficulty="easy")
 
 
 @chapter("PHY12-14")

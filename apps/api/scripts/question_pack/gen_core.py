@@ -50,11 +50,16 @@ def mcq(
     unit: str = "",
 ) -> dict[str, Any] | None:
     """Four distinct options with exactly one correct; None if distinct options cannot be made."""
-    suffix = (unit if unit in ("°", "%") else f" {unit}") if unit else ""
-    right = f"{fmt(correct)}{suffix}"
+    def show(v: Any) -> str:
+        if unit == "₹":
+            return f"₹{fmt(v)}"
+        suffix = (unit if unit in ("°", "%") else f" {unit}") if unit else ""
+        return f"{fmt(v)}{suffix}"
+
+    right = show(correct)
     wrong: list[str] = []
     for d in distractors:
-        s = f"{fmt(d)}{suffix}"
+        s = show(d)
         if s != right and s not in wrong:
             wrong.append(s)
         if len(wrong) == 3:
@@ -126,6 +131,40 @@ def near(value: int, rng: random.Random, spread: int = 5, k: int = 6) -> list[in
     return out
 
 
+def tidy(text: str) -> str:
+    """Write algebra the way a textbook would: no 1x, no + 0, no 0y + …, no "− -4"."""
+    t = text
+    # Scientific notation from Python ("1e-06", "2.5e+08") → "10⁻⁶", "2.5 × 10⁸".
+    sup = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+
+    def sci(m: re.Match) -> str:
+        mant, exp = m.group(1), str(int(m.group(2)))
+        power = "10" + exp.translate(sup)
+        return power if mant in ("1", "1.0") else f"{mant} × {power}"
+
+    t = re.sub(r"(?<![\w.])(\d+(?:\.\d+)?)e([+-]\d+)\b", sci, t)
+    # Unit vectors: "1î" → "î", "+ 0k̂" → "", "0î + 4ĵ" → "4ĵ".
+    uv = r"(?:î|ĵ|k̂)"
+    t = re.sub(r"(?<![\w.])0" + uv + r"\s*\+\s*", "", t)
+    t = re.sub(r"\s[+−-]\s0" + uv, "", t)
+    t = re.sub(r"(?<![\w.,/^])1(?=" + uv + ")", "", t)
+    # "+ -4" → "− 4", "− -4" → "+ 4" (only between terms, never a leading minus).
+    t = re.sub(r"(?<=\S) \+ [-−](?=[\d(a-zA-Z])", " − ", t)
+    t = re.sub(r"(?<=\S) [−-] [-−](?=[\d(a-zA-Z])", " + ", t)
+    # A zero term inside an expression: "0x + 4y" → "4y", "4x + 0y" → "4x", "x + 0" → "x".
+    t = re.sub(r"(?<![\w.^/])0[a-z](?:[²³])?\s*\+\s*(?=[\da-z(])", "", t)
+    t = re.sub(r"(?<![\w.^/])0[a-z](?:[²³])?\s*[−-]\s*(?=[\da-z(])", "−", t)
+    t = re.sub(r"\s[+−-]\s0[a-z](?:[²³])?(?![\w])", "", t)
+    t = re.sub(r"(?<=[a-z²³)])\s[+−]\s0(?!\d|\.\d)", "", t)
+    t = re.sub(r"(?<![\w.^/])0[a-z](?:[²³])?(?![\w])", "0", t)
+    # Coefficient one is not written: "1x" → "x", "-1p" → "-p".
+    t = re.sub(r"(?<![\w.,/^])1(?=[a-zA-Zπ](?![a-z]))", "", t)
+    # Removing a zero term can leave "x² + −10": tidy the signs once more.
+    t = re.sub(r"(?<=\S) \+ [-−](?=[\d(a-zA-Z])", " − ", t)
+    t = re.sub(r"(?<=\S) [−-] [-−](?=[\d(a-zA-Z])", " + ", t)
+    return t
+
+
 def fill_chapter(code: str, target: int, seed: int) -> list[dict[str, Any]]:
     """Draw from the chapter's templates (round-robin) until ``target`` distinct questions."""
     templates = REGISTRY.get(code, [])
@@ -144,8 +183,14 @@ def fill_chapter(code: str, target: int, seed: int) -> list[dict[str, Any]]:
             rec = None  # an unsuitable random draw; try again
         if rec is None:
             continue
-        # "1x" → "x", "−1x²" → "−x²" (coefficients of one are not written).
-        rec["stem"] = re.sub(r"(?<![\d.,/])1(?=[a-z](?![a-z]))", "", rec["stem"])
+        rec["stem"] = tidy(rec["stem"])
+        if rec.get("options"):
+            right = rec["options"]["ABCD".index(rec["answer"])]
+            rec["options"] = [tidy(o) for o in rec["options"]]
+            if len(set(rec["options"])) < len(rec["options"]):
+                continue  # two options became the same after tidying
+            assert rec["options"]["ABCD".index(rec["answer"])] == tidy(right)
+        rec["solution"] = tidy(rec.get("solution", ""))
         if rec["stem"] in seen:
             continue
         seen.add(rec["stem"])

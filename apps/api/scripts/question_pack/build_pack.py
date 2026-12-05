@@ -36,6 +36,7 @@ import gen_science  # noqa: E402,F401
 import gen_sst  # noqa: E402,F401
 from gen_core import fill_chapter  # noqa: E402
 from gen_facts import load_facts  # noqa: E402
+from licensed_gate import gate  # noqa: E402
 from src.modules.question_bank.importer import compute_canonical_hash  # noqa: E402
 from src.modules.question_bank.pack_seed import validate_record  # noqa: E402
 
@@ -106,6 +107,10 @@ def main(licensed_path: str) -> None:
         return True
 
     for rec in load_jsonl(Path(licensed_path)):
+        rec, why = gate(rec)  # drops items damaged in conversion or with a doubtful chapter
+        if rec is None:
+            bad[f"licensed:{why}"] += 1
+            continue
         take(rec, "licensed")
     if WRITTEN.exists():
         for path in sorted(WRITTEN.glob("*.txt")):

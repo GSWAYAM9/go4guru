@@ -373,7 +373,9 @@ def indef_std(rng: random.Random):
 @chapter("MAT12-07")
 def power_rule(rng: random.Random):
     a, n = rng.randint(1, 9), rng.randint(1, 6)
-    return mcq(rng, f"∫ {a}x^{n} dx =", f"{fmt(F(a, n + 1))}x^{n + 1} + C", [f"{a * n}x^{n - 1} + C", f"{a}x^{n + 1} + C", f"{fmt(F(a, n))}x^{n + 1} + C"],
+    def c(v: F) -> str:  # (4/5)x⁵, not the ambiguous 4/5x⁵
+        return fmt(v) if v.denominator == 1 else f"({fmt(v)})"
+    return mcq(rng, f"∫ {a}x^{n} dx =", f"{c(F(a, n + 1))}x^{n + 1} + C", [f"{a * n}x^{n - 1} + C", f"{a}x^{n + 1} + C", f"{c(F(a, n))}x^{n + 1} + C"],
                solution="∫xⁿ dx = xⁿ⁺¹/(n + 1) + C.", difficulty="easy")
 
 
@@ -395,7 +397,7 @@ def odd_function(rng: random.Random):
 def def_trig(rng: random.Random):
     fn, lo, hi, v = rng.choice([("sin x", "0", "π/2", 1), ("cos x", "0", "π/2", 1), ("sin x", "0", "π", 2), ("cos x", "0", "π", 0), ("sec² x", "0", "π/4", 1)])
     k = rng.randint(1, 6)
-    return numerical(f"Evaluate ∫ from {lo} to {hi} of {k} {fn} dx.", k * v, solution="Use the antiderivative and the limits.", difficulty="medium")
+    return numerical(f"Evaluate ∫ from {lo} to {hi} of {'' if k == 1 else f'{k} '}{fn} dx.", k * v, solution="Use the antiderivative and the limits.", difficulty="medium")
 
 
 # ---------------- MAT12-08 Application of Integrals ----------------
@@ -506,7 +508,7 @@ def perpendicular_k(rng: random.Random):
     num = -(a * p + b * q)
     if num % c:
         return None
-    return numerical(f"Find k so that {vec(a, b, c)} and {p}î + {q}ĵ + kk̂ are perpendicular.", num // c,
+    return numerical(f"Find k so that {vec(a, b, c)} and {p}î + {q}ĵ + k k̂ are perpendicular.", num // c,
                      solution=f"{a * p} + {b * q} + {c}k = 0.", difficulty="medium")
 
 
@@ -581,10 +583,21 @@ def point_on_line(rng: random.Random):
 
 
 # ---------------- MAT12-12 Linear Programming ----------------
+def convex_corners(rng: random.Random) -> list[tuple[int, int]] | None:
+    """Corners (0,0), (p,0), (x,y), (0,q) of a convex feasible region cut by two constraints."""
+    p, q = rng.randint(3, 10), rng.randint(3, 10)
+    x, y = rng.randint(1, p - 1), rng.randint(1, q - 1)
+    if x * q + y * p <= p * q:  # (x, y) must lie beyond the line joining (p, 0) and (0, q)
+        return None
+    return [(0, 0), (p, 0), (x, y), (0, q)]
+
+
 @chapter("MAT12-12")
 def corner_max(rng: random.Random):
     a, b = rng.randint(1, 9), rng.randint(1, 9)
-    corners = [(0, 0), (rng.randint(2, 9), 0), (0, rng.randint(2, 9)), (rng.randint(1, 6), rng.randint(1, 6))]
+    corners = convex_corners(rng)
+    if corners is None:
+        return None
     vals = [a * x + b * y for x, y in corners]
     best = max(vals)
     return numerical(f"The corner points of a feasible region are {', '.join(f'({x}, {y})' for x, y in corners)}. Find the maximum of Z = {a}x + {b}y.",
@@ -594,9 +607,11 @@ def corner_max(rng: random.Random):
 @chapter("MAT12-12")
 def corner_min(rng: random.Random):
     a, b = rng.randint(1, 9), rng.randint(1, 9)
-    corners = [(rng.randint(1, 9), rng.randint(0, 9)) for _ in range(4)]
-    if len(set(corners)) < 4:
+    base = convex_corners(rng)
+    if base is None:
         return None
+    dx, dy = rng.randint(1, 4), rng.randint(1, 4)
+    corners = [(x + dx, y + dy) for x, y in base]  # a convex region away from the origin
     vals = [a * x + b * y for x, y in corners]
     return numerical(f"The corner points of a bounded feasible region are {', '.join(f'({x}, {y})' for x, y in corners)}. Find the minimum of Z = {a}x + {b}y.",
                      min(vals), solution="Evaluate Z at each corner and take the smallest.", difficulty="medium")

@@ -481,7 +481,7 @@ def rain_days(rng: random.Random):
 def barter_rate(rng: random.Random):
     goods = [("kg of rice", "kg of dal"), ("baskets", "clay pots"), ("hens", "goats"), ("metres of cloth", "pairs of sandals")]
     a, b = rng.choice(goods)
-    x, y = rng.choice([(4, 1), (3, 2), (6, 1), (5, 2), (8, 3)])
+    x, y = rng.choice([(3, 2), (5, 2), (8, 3), (4, 3), (7, 2)])
     k = rng.choice([2, 3, 4, 5])
     return numerical(f"In a barter village, {x} {a} are exchanged for {y} {b}. How many {a} are needed for {y * k} {b}?", x * k,
                      solution=f"The ratio is {x}:{y}; multiply both by {k}.", difficulty="medium", tolerance=0.01)

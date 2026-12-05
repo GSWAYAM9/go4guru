@@ -12,6 +12,11 @@ PRIMES = [2, 3, 5, 7, 11, 13]
 
 
 # ---------------- MAT10-01 Real Numbers ----------------
+def ordinal(n: int) -> str:
+    suffix = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+    return f"{n}{suffix}"
+
+
 @chapter("MAT10-01")
 def hcf_two(rng: random.Random):
     g = rng.choice([2, 3, 4, 5, 6, 7, 8, 9, 12, 14, 15, 18])
@@ -242,7 +247,7 @@ def nth_term(rng: random.Random):
     a, d, n = rng.randint(-10, 20), rng.choice([-5, -4, -3, -2, 2, 3, 4, 5, 6, 7]), rng.randint(8, 40)
     t = a + (n - 1) * d
     seq = ", ".join(str(a + i * d) for i in range(3))
-    return mcq(rng, f"Find the {n}th term of the AP {seq}, ...", t, [a + n * d, a + (n - 2) * d, t + a, n * d],
+    return mcq(rng, f"Find the {ordinal(n)} term of the AP {seq}, ...", t, [a + n * d, a + (n - 2) * d, t + a, n * d],
                solution=f"aₙ = a + (n − 1)d = {a} + {n - 1}×{d} = {t}.", difficulty="easy")
 
 
@@ -617,6 +622,8 @@ def mode_list(rng: random.Random):
 def empirical(rng: random.Random):
     mean, med = rng.randint(20, 60), rng.randint(20, 60)
     mode = 3 * med - 2 * mean
+    if mean == med or abs(mean - med) > 8 or mode <= 0:
+        return None  # keep to a realistic, moderately skewed distribution
     return numerical(f"For a moderately skewed distribution, mean = {mean} and median = {med}. Find the mode using the empirical relation.",
                      mode, solution=f"Mode = 3 Median − 2 Mean = {3 * med} − {2 * mean} = {mode}.", difficulty="medium")
 
