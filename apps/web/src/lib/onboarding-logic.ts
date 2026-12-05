@@ -218,6 +218,15 @@ export function validateCityName(raw: string): ValidationResult {
   return { valid: true, normalized, message: null };
 }
 
+/** Subjects no longer offered; dropped from saved profiles when they are read or saved. */
+export const RETIRED_SUBJECTS: ReadonlyArray<string> = ["Computer Science"];
+
+export function withoutRetiredSubjects(subjects: ReadonlyArray<string>): string[] {
+  return subjects.filter(
+    (s) => !RETIRED_SUBJECTS.some((r) => r.toLowerCase() === s.trim().toLowerCase())
+  );
+}
+
 export function getSubjectsForGrade(gradeLabel: string): string[] {
   if (gradeLabel === "Class 11" || gradeLabel === "Class 12") {
     return [
@@ -225,7 +234,6 @@ export function getSubjectsForGrade(gradeLabel: string): string[] {
       "Chemistry",
       "Mathematics",
       "Biology",
-      "Computer Science",
       "English",
       "Economics",
     ];
@@ -352,9 +360,11 @@ export function validateOnboardingPayload(
     ? raw.exams.map((item) => String(item).trim()).filter(Boolean)
     : [];
 
-  const subjects = Array.isArray(raw.subjects)
-    ? raw.subjects.map((item) => String(item).trim()).filter(Boolean)
-    : [];
+  const subjects = withoutRetiredSubjects(
+    Array.isArray(raw.subjects)
+      ? raw.subjects.map((item) => String(item).trim()).filter(Boolean)
+      : []
+  );
   if (subjects.length === 0) {
     return {
       valid: false,

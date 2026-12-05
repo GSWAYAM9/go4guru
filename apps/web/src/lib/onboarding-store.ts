@@ -1,9 +1,10 @@
 import type { DatabaseSync } from "node:sqlite";
 import type { Pool } from "pg";
 import { getAuthDatabaseConnection, getAuthDatabaseMode } from "./auth";
-import type {
-  OnboardingProfileInput,
-  OnboardingProfileRecord,
+import {
+  type OnboardingProfileInput,
+  type OnboardingProfileRecord,
+  withoutRetiredSubjects,
 } from "./onboarding-logic";
 
 declare global {
@@ -81,7 +82,7 @@ function mapRow(row: RawRow): OnboardingProfileRecord {
     gradeLabel: row.grade_label,
     board: row.board,
     exams: safeParseStringArray(row.exams_json),
-    subjects: safeParseStringArray(row.subjects_json),
+    subjects: withoutRetiredSubjects(safeParseStringArray(row.subjects_json)),
     schoolName: row.school_name,
     city: row.city,
     languages: safeParseStringArray(row.languages_json),

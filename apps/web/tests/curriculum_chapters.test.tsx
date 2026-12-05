@@ -8,6 +8,7 @@ import {
   parseGradeNumber,
   subjectsWithBooks,
 } from "@/lib/curriculum-chapters";
+import { getSubjectsForGrade, withoutRetiredSubjects } from "@/lib/onboarding-logic";
 
 const replace = vi.fn();
 let searchParams = new URLSearchParams();
@@ -101,7 +102,7 @@ describe("curriculum chapter helpers", () => {
   });
 
   it("builds dashboard chapters from textbooks and keeps guided chapters for other subjects", () => {
-    const chapters = buildStudentChapters(tree(), "Class 12", ["Physics", "Computer Science"]);
+    const chapters = buildStudentChapters(tree(), "Class 12", ["Physics", "English"]);
     const physics = chapters.filter((c) => c.subject === "Physics");
     expect(physics.map((c) => c.title)).toEqual([
       "Electric Charges and Fields",
@@ -114,7 +115,7 @@ describe("curriculum chapter helpers", () => {
     // A reviewed check exists for chapter 1 only; no invented questions for the rest.
     expect(physics[0].quickQuestion?.prompt).toBeTruthy();
     expect(physics[1].quickQuestion).toBeUndefined();
-    expect(chapters.some((c) => c.subject === "Computer Science")).toBe(true);
+    expect(chapters.some((c) => c.subject === "English")).toBe(true);
     // Never mixes in chapters from another class.
     expect(chapters.some((c) => c.title === "The Living World")).toBe(false);
   });
@@ -123,6 +124,14 @@ describe("curriculum chapter helpers", () => {
     const chapters = buildStudentChapters(tree(), "Class 7", ["Mathematics"]);
     expect(chapters.map((c) => c.unit)).toEqual(["Chapter 1 · Part 1", "Chapter 1 · Part 2"]);
     expect(chapters.map((c) => c.sequenceNo)).toEqual([1, 2]);
+  });
+
+  it("no longer offers Computer Science and drops it from saved subjects", () => {
+    expect(getSubjectsForGrade("Class 12")).not.toContain("Computer Science");
+    expect(withoutRetiredSubjects(["Physics", "Computer Science", "Chemistry"])).toEqual([
+      "Physics",
+      "Chemistry",
+    ]);
   });
 
   it("links to the explorer at a class and subject", () => {

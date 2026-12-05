@@ -7,6 +7,8 @@
 
 > **2026-12-02 — Content and end-to-end verification (ADR-014):** Published NCERT curriculum skeleton (Class 11–12 PCMB, 106 chapters) and 277 exam-syllabus mappings are seeded on deploy; verified AI question generation (Content Studio + on-demand per chapter) and a Practice chapter picker were added. Exam mocks now respect the track syllabus and section subjects. Full stack verified locally (Next.js + FastAPI + PostgreSQL + Better Auth email sign-up): every learner page loaded with zero failing API calls, and practice grading, notes, flashcards, study plans, mastery recompute, quiz creation, JEE/NEET timed mocks, tutor (deterministic fallback without keys), classroom lesson, homework evaluation and teacher class creation all worked. Tests after final edit: API unit/API 109 passed, 14 skipped; PostgreSQL integration 13/13 files; web 79 passed. Open: homework object storage, exam-syllabus audit, a Class 10 CBSE board track.
 
+> **2026-12-05 — Computer Science removed:** No longer offered at sign-up for Classes 11–12, and dropped from saved profiles when they are read or saved, so it disappears from the dashboard subject tabs. Web tests: 119 passed.
+
 > **2026-12-05 — Chapters in serial order by class and subject (ADR-021):**
 > - The chapter explorer (`/curriculum`) opens at the student's own class and first subject from sign-up (or the `?class=&subject=` in the link), lists every NCERT chapter in book order (Part 1 before Part 2), has class and subject pickers, and folds each chapter's topics away until opened. It no longer lists every class's books alphabetically.
 > - The API tree endpoint sorts books by class, subject and title instead of title alone.
