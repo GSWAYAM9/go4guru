@@ -1,0 +1,591 @@
+# Class 10 Science — fact tables (Claude). See gen_facts.py for the format.
+
+# ---------------- SCI10-01 Chemical Reactions and Equations
+@ SCI10-01 || reaction types || Which type of reaction is {clue}? || {term} is best illustrated by
+Combination reaction || CaO + H₂O → Ca(OH)₂
+Decomposition reaction || 2FeSO₄ → Fe₂O₃ + SO₂ + SO₃ (on heating)
+Displacement reaction || Fe + CuSO₄ → FeSO₄ + Cu
+Double displacement reaction || Na₂SO₄ + BaCl₂ → BaSO₄ + 2NaCl
+Redox reaction || CuO + H₂ → Cu + H₂O
+Thermal decomposition || CaCO₃ → CaO + CO₂ (on heating)
+Photolytic decomposition || 2AgBr → 2Ag + Br₂ (in sunlight)
+Electrolytic decomposition || 2H₂O → 2H₂ + O₂ (passing electric current)
+
+@ SCI10-01 || reaction terms
+Oxidation || the gain of oxygen or loss of hydrogen by a substance
+Reduction || the loss of oxygen or gain of hydrogen by a substance
+Corrosion || the slow eating away of a metal by air, moisture or acids
+Rancidity || the oxidation of fats and oils in food, changing smell and taste
+Precipitate || an insoluble solid formed in a reaction in solution
+Exothermic reaction || a reaction in which heat is given out
+Endothermic reaction || a reaction in which heat is absorbed
+
+@ SCI10-01 || everyday chemistry
+Rusting of iron || corrosion that forms a brown flaky hydrated iron(III) oxide
+Respiration || an exothermic reaction in which glucose is oxidised in cells
+Black-and-white photography || an application of the decomposition of silver bromide by light
+Flushing chips packets with nitrogen || a way to prevent the oxidation of oily food
+Quicklime || calcium oxide, which reacts vigorously with water
+Slaked lime || calcium hydroxide, used for whitewashing walls
+Shiny finish on whitewashed walls || due to calcium carbonate formed by reaction with carbon dioxide
+Black coating on silver articles || silver sulphide formed by reaction with sulphur in air
+Green coating on copper articles || basic copper carbonate formed in moist air
+
+@ SCI10-01 || observations || The observation when {clue} is || {term} is observed when
+White precipitate of barium sulphate || sodium sulphate solution is added to barium chloride solution
+Yellow precipitate of lead iodide || lead nitrate solution is added to potassium iodide solution
+Brown fumes of nitrogen dioxide || lead nitrate is heated strongly
+Blue copper sulphate solution turning pale green || an iron nail is kept in copper sulphate solution
+Brown copper turning black || copper powder is heated in air
+White silver chloride turning grey || silver chloride is kept in sunlight
+Burning with a dazzling white flame || magnesium ribbon is burnt in air
+
+# ---------------- SCI10-02 Acids, Bases and Salts
+@ SCI10-02 || natural acids
+Lactic acid || the acid present in curd
+Citric acid || the acid present in lemon and orange
+Tartaric acid || the acid present in tamarind
+Acetic acid || the acid present in vinegar
+Oxalic acid || the acid present in tomato
+Methanoic acid || the acid injected by an ant sting and a nettle sting
+Hydrochloric acid || the acid produced in the human stomach
+
+@ SCI10-02 || indicators
+Litmus || a natural indicator extracted from lichen
+Turmeric || a natural indicator that turns reddish-brown in a base
+Phenolphthalein || a synthetic indicator that is colourless in acid and pink in base
+Methyl orange || a synthetic indicator that turns red in acid and yellow in base
+Onion || an olfactory indicator whose smell disappears in a base
+Universal indicator || a mixture of indicators showing different colours over the pH range
+
+@ SCI10-02 || common salts by formula || Which compound has the formula {clue}? || The formula of {term} is
+Baking soda || NaHCO₃
+Washing soda || Na₂CO₃·10H₂O
+Bleaching powder || CaOCl₂
+Plaster of Paris || CaSO₄·½H₂O
+Gypsum || CaSO₄·2H₂O
+Common salt || NaCl
+Blue vitriol || CuSO₄·5H₂O
+
+@ SCI10-02 || common salts by use
+Baking soda || the salt used in antacids and in making cakes soft and spongy
+Washing soda || the salt used for removing permanent hardness of water
+Bleaching powder || the substance used for disinfecting drinking water
+Plaster of Paris || the substance used for supporting fractured bones
+Sodium hydroxide || the base made in the chlor-alkali process along with chlorine and hydrogen
+Magnesium hydroxide || the mild base (milk of magnesia) used as an antacid
+
+@ SCI10-02 || pH in daily life
+Tooth decay || what begins when the pH in the mouth falls below 5.5
+Toothpaste || a generally basic product used to neutralise excess acid in the mouth
+Acid rain || rain with pH below 5.6
+Baking soda solution || a remedy that neutralises the acid in a bee sting
+Quicklime or slaked lime || what farmers add to soil that is too acidic
+pH 7.0 to 7.8 || the range in which the human body works
+
+@ SCI10-02 || salt terms
+Water of crystallisation || the fixed number of water molecules in one formula unit of a salt
+Neutralisation || the reaction of an acid with a base to give salt and water
+Dilution || mixing an acid or base with water, which lowers ion concentration
+Hydronium ion || H₃O⁺, the form in which H⁺ exists in water
+Strong acid || an acid that gives a large number of H⁺ ions in water
+Alkali || a base that is soluble in water
+
+# ---------------- SCI10-03 Metals and Non-metals
+@ SCI10-03 || property extremes
+Silver || the best conductor of heat
+Lead || a metal that is a poor conductor of heat
+Mercury || a metal that is liquid at room temperature
+Gallium || a metal that melts when kept on the palm
+Iodine || a non-metal that is lustrous
+Diamond || an allotrope of carbon that is the hardest natural substance
+Graphite || an allotrope of carbon that conducts electricity
+Bromine || a non-metal that is liquid at room temperature
+
+@ SCI10-03 || metal properties
+Malleability || the ability to be beaten into thin sheets
+Ductility || the ability to be drawn into thin wires
+Sonority || the property of producing a ringing sound when struck
+Metallic lustre || the shine of a freshly cut metal surface
+Amphoteric oxide || an oxide that reacts with both acids and bases
+
+@ SCI10-03 || ores || Which metal is extracted from {clue}? || {term} is mainly extracted from
+Aluminium || bauxite
+Iron || haematite
+Mercury || cinnabar
+Zinc || zinc blende
+Copper || copper glance
+Sodium || rock salt (by electrolysis of molten NaCl)
+
+@ SCI10-03 || metallurgy terms
+Gangue || the earthy impurities present in an ore
+Roasting || heating a sulphide ore strongly in excess air
+Calcination || heating a carbonate ore strongly in limited air
+Thermit reaction || the reaction of aluminium with iron(III) oxide used to join railway tracks
+Electrolytic refining || purifying a metal using an impure anode and a pure cathode
+Anode mud || the insoluble impurities that settle below the anode during refining
+Electrolytic reduction || the method used to extract highly reactive metals like sodium and aluminium
+
+@ SCI10-03 || alloys || Which alloy is made of {clue}? || {term} is an alloy of
+Brass || copper and zinc
+Bronze || copper and tin
+Solder || lead and tin
+Stainless steel || iron, nickel and chromium
+Amalgam || mercury and another metal
+
+@ SCI10-03 || reactions with water and air
+Sodium || a metal kept under kerosene because it catches fire in open air
+Magnesium || a metal that floats in hot water as bubbles of hydrogen stick to it
+Calcium || a metal that reacts with cold water less violently than sodium and floats
+Gold || a metal that does not react with oxygen even at high temperature
+Aluminium || a metal protected by a thin layer of its oxide, often thickened by anodising
+Iron || a metal that reacts with steam to give its oxide Fe₃O₄ and hydrogen
+
+@ SCI10-03 || ionic compound facts
+Ionic compounds || compounds that conduct electricity in molten state or solution
+Covalent compounds || compounds that are generally poor conductors of electricity
+Aqua regia || a 3 : 1 mixture of concentrated HCl and HNO₃ that dissolves gold
+Nitric acid || the acid that usually gives no hydrogen with metals because it is a strong oxidising agent
+
+# ---------------- SCI10-04 Carbon and its Compounds
+@ SCI10-04 || carbon terms
+Catenation || the property of carbon to form bonds with other carbon atoms
+Tetravalency || carbon's ability to form four covalent bonds
+Isomers || compounds with the same molecular formula but different structures
+Homologous series || a series of compounds with the same functional group differing by –CH₂–
+Functional group || an atom or group that decides the chemical properties of a compound
+Saturated hydrocarbon || a hydrocarbon with only single bonds between carbon atoms
+Unsaturated hydrocarbon || a hydrocarbon with a double or triple bond between carbon atoms
+
+@ SCI10-04 || functional groups || Which functional group is {clue}? || {term} is
+Alcohol group || –OH
+Aldehyde group || –CHO
+Ketone group || >C=O within the carbon chain
+Carboxylic acid group || –COOH
+Halo group || –Cl or –Br
+
+@ SCI10-04 || carbon compounds in use
+Ethanol || the active ingredient of alcoholic drinks
+Ethanoic acid || the compound whose 5–8% solution in water is vinegar
+Glacial acetic acid || pure ethanoic acid, which freezes in cold climates
+Esters || sweet-smelling compounds used in perfumes and flavours
+Soap || a sodium or potassium salt of a long-chain carboxylic acid
+Detergents || ammonium or sulphonate salts of long-chain acids that work in hard water
+Denatured alcohol || ethanol made unfit for drinking by adding methanol or dyes
+Fullerene || an allotrope of carbon with atoms arranged like a football (C-60)
+
+@ SCI10-04 || carbon reactions
+Esterification || the reaction of a carboxylic acid with an alcohol in the presence of an acid
+Saponification || the alkaline hydrolysis of an ester to make soap
+Hydrogenation || adding hydrogen to unsaturated compounds using nickel as catalyst
+Substitution reaction || replacing hydrogen atoms of a saturated hydrocarbon by chlorine in sunlight
+Combustion || burning of carbon compounds in oxygen to give carbon dioxide, heat and light
+Oxidation of ethanol || the reaction of ethanol with alkaline KMnO₄ to give ethanoic acid
+
+@ SCI10-04 || soap action
+Micelle || a cluster of soap molecules with tails inside and heads outside
+Scum || the insoluble precipitate soap forms with hard water
+Hydrophobic tail || the part of a soap molecule that dissolves in oil
+Hydrophilic head || the ionic part of a soap molecule that faces the water
+
+# ---------------- SCI10-05 Life Processes
+@ SCI10-05 || nutrition types
+Autotrophic nutrition || making food from simple inorganic substances using sunlight
+Heterotrophic nutrition || obtaining food from other organisms
+Saprotrophic nutrition || feeding on decaying organic matter outside the body
+Parasitic nutrition || obtaining food from a living host and harming it
+Holozoic nutrition || taking in whole food and digesting it inside the body
+
+@ SCI10-05 || photosynthesis
+Chlorophyll || the pigment that absorbs light energy
+Stomata || the pores through which leaves exchange gases
+Guard cells || the cells that open and close stomatal pores
+Chloroplast || the organelle where photosynthesis takes place
+Starch || the form in which carbohydrates are stored in plants
+Glycogen || the form in which carbohydrates are stored in animals
+
+@ SCI10-05 || digestive enzymes and juices
+Salivary amylase || the enzyme that breaks starch into sugar in the mouth
+Pepsin || the enzyme that digests proteins in the stomach
+Hydrochloric acid || the stomach secretion that makes the medium acidic for pepsin
+Mucus || the stomach secretion that protects its inner lining from acid
+Bile || the liver secretion that emulsifies fats
+Lipase || the pancreatic enzyme that breaks down emulsified fats
+Trypsin || the pancreatic enzyme that digests proteins
+
+@ SCI10-05 || digestive parts
+Villi || finger-like projections that increase the absorbing area of the small intestine
+Small intestine || the site of complete digestion of carbohydrates, proteins and fats
+Large intestine || the part where water is absorbed from undigested food
+Sphincter muscle || the muscle that regulates the exit of food from the stomach
+Peristalsis || the rhythmic contraction of the gut that pushes food forward
+Gall bladder || the organ that stores bile
+
+@ SCI10-05 || respiration
+Pyruvate || the three-carbon molecule formed from glucose in the cytoplasm
+Ethanol and carbon dioxide || the products of anaerobic respiration in yeast
+Lactic acid || the product of anaerobic respiration in muscles, causing cramps
+Mitochondria || the site of aerobic breakdown of pyruvate
+ATP || the energy currency of the cell
+Alveoli || the balloon-like structures in lungs where gas exchange occurs
+Haemoglobin || the respiratory pigment that carries oxygen in human blood
+
+@ SCI10-05 || circulation
+Arteries || thick-walled vessels that carry blood away from the heart
+Veins || vessels with valves that bring blood back to the heart
+Capillaries || vessels one cell thick where exchange with tissues happens
+Platelets || blood cells that help in clotting
+Lymph || a colourless fluid that carries absorbed fat from the intestine
+Double circulation || the passage of blood twice through the heart in one cycle
+Sphygmomanometer || the instrument used to measure blood pressure
+
+@ SCI10-05 || plant transport
+Xylem || the tissue that transports water and minerals in plants
+Phloem || the tissue that transports food in plants
+Translocation || the transport of soluble products of photosynthesis
+Transpiration || the loss of water as vapour from aerial parts of a plant
+Root pressure || the force that pushes water up the xylem at night
+
+@ SCI10-05 || excretion
+Nephron || the basic filtering unit of the kidney
+Glomerulus || the cluster of capillaries in Bowman's capsule
+Ureter || the tube that carries urine from a kidney to the bladder
+Urinary bladder || the muscular bag that stores urine
+Dialysis || artificial filtering of blood when kidneys fail
+Urea || the main nitrogenous waste in human urine
+
+# ---------------- SCI10-06 Control and Coordination
+@ SCI10-06 || neuron parts
+Dendrite || the part of a neuron that receives information
+Cell body || the part of a neuron that contains the nucleus
+Axon || the long fibre that carries the impulse away from the cell body
+Synapse || the gap between the nerve ending of one neuron and the dendrite of the next
+Neurotransmitter || the chemical released at a nerve ending to carry the signal across
+
+@ SCI10-06 || brain parts
+Cerebrum || the main thinking part of the brain
+Cerebellum || the part of the hindbrain that maintains posture and balance
+Medulla || the part of the hindbrain that controls blood pressure, salivation and vomiting
+Pons || the part of the hindbrain involved in regulating breathing
+Hypothalamus || the part of the forebrain that controls hunger and secretion of hormones
+Spinal cord || the part of the CNS where most reflex arcs are formed
+Cranium || the bony box that protects the brain
+
+@ SCI10-06 || reflex and actions
+Reflex action || a sudden automatic response to a stimulus
+Reflex arc || the pathway from receptor to effector in a reflex
+Receptor || a structure that detects a stimulus
+Effector || a muscle or gland that responds to a nerve signal
+Voluntary action || an action done consciously, such as writing
+Involuntary action || an action not under conscious control, such as heartbeat
+
+@ SCI10-06 || plant hormones
+Auxin || the hormone that makes a shoot bend towards light
+Gibberellin || the hormone that helps stem growth
+Cytokinin || the hormone that promotes cell division and is high in fruits and seeds
+Abscisic acid || the hormone that inhibits growth and causes wilting of leaves
+
+@ SCI10-06 || plant movements
+Phototropism || movement of a plant part in response to light
+Geotropism || movement of a plant part in response to gravity
+Hydrotropism || movement of roots towards water
+Chemotropism || growth of a pollen tube towards the ovule
+Thigmonasty || the folding of touch-me-not leaves on touch
+
+@ SCI10-06 || animal hormones
+Adrenaline || the hormone secreted in emergencies that speeds up the heartbeat
+Thyroxine || the hormone that regulates carbohydrate, protein and fat metabolism
+Growth hormone || the pituitary hormone whose deficiency causes dwarfism
+Insulin || the pancreatic hormone that regulates blood sugar
+Testosterone || the hormone responsible for changes in boys at puberty
+Oestrogen || the hormone responsible for changes in girls at puberty
+
+@ SCI10-06 || endocrine glands || Which gland secretes {clue}? || {term} secretes
+Adrenal gland || adrenaline
+Thyroid gland || thyroxine
+Pituitary gland || growth hormone
+Pancreas || insulin
+Testis || testosterone
+Ovary || oestrogen
+
+@ SCI10-06 || hormone disorders
+Goitre || swelling of the neck due to iodine deficiency
+Diabetes || high blood sugar due to lack of insulin
+Dwarfism || very short stature due to less growth hormone in childhood
+Gigantism || very tall stature due to excess growth hormone in childhood
+
+@ SCI10-06 || coordination terms
+Feedback mechanism || the way the timing and amount of hormone release is regulated
+Iodised salt || the dietary source of iodine recommended to prevent goitre
+Sensory neuron || a neuron that carries impulses from receptors to the CNS
+Motor neuron || a neuron that carries impulses from the CNS to muscles
+Peripheral nervous system || the cranial and spinal nerves together
+
+# ---------------- SCI10-07 How do Organisms Reproduce?
+@ SCI10-07 || asexual methods
+Binary fission || division of a parent cell into two equal halves, as in Amoeba
+Multiple fission || division into many daughter cells at once, as in Plasmodium
+Budding || growth of a new individual as an outgrowth, as in Hydra and yeast
+Fragmentation || breaking of the body into pieces that grow into new individuals, as in Spirogyra
+Regeneration || growing a whole organism from a body part, as in Planaria
+Spore formation || reproduction through sporangia, as in Rhizopus
+Vegetative propagation || producing new plants from roots, stems or leaves
+
+@ SCI10-07 || examples || Which organism reproduces by {clue}? || {term} reproduces mainly by
+Amoeba || binary fission
+Plasmodium || multiple fission
+Hydra || budding
+Spirogyra || fragmentation
+Rhizopus || spore formation
+Bryophyllum || buds on leaf margins
+
+@ SCI10-07 || vegetative propagation
+Layering || bending a branch to the soil so it roots before cutting it off
+Grafting || joining the stem of one plant to the rooted stem of another
+Cutting || growing a new plant from a piece of stem placed in soil
+Tissue culture || growing new plants from cells of a growing tip in a nutrient medium
+
+@ SCI10-07 || flower parts
+Stamen || the male reproductive part of a flower
+Pistil || the female reproductive part of a flower
+Anther || the part of the stamen that makes pollen grains
+Stigma || the sticky tip of the pistil that receives pollen
+Ovary || the swollen base of the pistil that contains ovules
+Style || the long middle part of the pistil
+Sepals || the green leaf-like parts that protect the flower bud
+
+@ SCI10-07 || plant reproduction terms
+Pollination || the transfer of pollen from anther to stigma
+Self-pollination || transfer of pollen within the same flower
+Cross-pollination || transfer of pollen from one flower to another of a different plant
+Fertilisation || the fusion of male and female germ cells
+Zygote || the cell formed by fusion of gametes
+Unisexual flower || a flower with either stamens or pistil, as in papaya
+Bisexual flower || a flower with both stamens and pistil, as in mustard
+
+@ SCI10-07 || after fertilisation
+Seed || the structure that develops from the ovule
+Fruit || the structure that develops from the ovary
+Embryo || the future plant inside the seed
+Germination || the growth of a seed into a seedling
+Seed coat || the protective covering of the seed
+
+@ SCI10-07 || human reproductive parts
+Testes || the male organs that make sperms and testosterone
+Vas deferens || the tube that carries sperms from the testis
+Prostate gland || a male gland whose secretion adds fluid to sperms
+Ovaries || the female organs that make eggs and hormones
+Oviduct || the tube where fertilisation takes place in humans
+Uterus || the organ where the embryo is implanted and develops
+Placenta || the disc-shaped tissue that links the embryo to the mother's blood
+
+@ SCI10-07 || reproductive health
+Puberty || the period when sexual maturity is reached
+Menstruation || the monthly shedding of the uterine lining when the egg is not fertilised
+Condom || a barrier contraceptive that also protects against STDs
+Copper-T || a device placed in the uterus to prevent pregnancy
+Vasectomy || a surgical method in which the vas deferens is blocked
+Tubectomy || a surgical method in which the fallopian tube is blocked
+Gonorrhoea || a bacterial sexually transmitted disease
+HIV-AIDS || a viral sexually transmitted disease that weakens immunity
+
+@ SCI10-07 || reproduction concepts
+DNA copying || the basic event in reproduction that creates a copy of the blueprint
+Variation || differences that arise during DNA copying and aid survival of species
+Gametes || specialised reproductive cells with half the number of chromosomes
+Sexual reproduction || reproduction involving two parents and fusion of gametes
+Asexual reproduction || reproduction from a single parent without gametes
+
+# ---------------- SCI10-08 Heredity
+@ SCI10-08 || heredity terms
+Heredity || the transmission of traits from parents to offspring
+Gene || a section of DNA that provides information for one protein
+Dominant trait || a trait that is expressed even when only one copy of the gene is present
+Recessive trait || a trait that is expressed only when both copies are the same
+Genotype || the genetic make-up of an organism
+Phenotype || the observable characteristics of an organism
+Monohybrid cross || a cross involving only one pair of contrasting characters
+Dihybrid cross || a cross involving two pairs of contrasting characters
+
+@ SCI10-08 || Mendel
+Gregor Mendel || the scientist who first studied inheritance in garden peas
+Pisum sativum || the scientific name of the garden pea used by Mendel
+3 : 1 || the F₂ phenotypic ratio of a monohybrid cross
+9 : 3 : 3 : 1 || the F₂ phenotypic ratio of a dihybrid cross
+1 : 2 : 1 || the F₂ genotypic ratio of a monohybrid cross
+Independent inheritance || the separate inheritance of two traits seen in a dihybrid cross
+
+@ SCI10-08 || sex determination
+XY || the sex chromosome pair of human males
+XX || the sex chromosome pair of human females
+The father || the parent whose sperm decides the sex of a human child
+Temperature of incubation || what decides the sex of offspring in some reptiles
+Changing sex || what some animals, like snails, can do in their lifetime
+
+# ---------------- SCI10-10 The Human Eye and the Colourful World
+@ SCI10-10 || eye parts
+Cornea || the transparent front bulge of the eye where most refraction occurs
+Iris || the dark muscular diaphragm that controls the size of the pupil
+Pupil || the opening that controls the amount of light entering the eye
+Retina || the light-sensitive screen at the back of the eye
+Ciliary muscles || the muscles that change the focal length of the eye lens
+Optic nerve || the nerve that carries signals from the retina to the brain
+Crystalline lens || the flexible convex lens of the eye
+
+@ SCI10-10 || eye terms
+Power of accommodation || the ability of the eye lens to adjust its focal length
+Near point || the minimum distance of distinct vision, about 25 cm
+Far point || the farthest point the eye can see clearly, at infinity for a normal eye
+Persistence of vision || the effect of an image lasting on the retina for about 1/16 s
+
+@ SCI10-10 || defects || Which defect is {clue}? || {term} is
+Myopia || near-sightedness, corrected by a concave lens
+Hypermetropia || far-sightedness, corrected by a convex lens
+Presbyopia || weak accommodation with age, often corrected by bifocal lenses
+Cataract || clouding of the eye lens, treated by surgery
+
+@ SCI10-10 || defect causes
+Elongated eyeball || a cause of myopia
+Too short eyeball || a cause of hypermetropia
+Weakening of ciliary muscles with age || a cause of presbyopia
+Excessive curvature of the eye lens || another cause of myopia
+
+@ SCI10-10 || light phenomena
+Dispersion || splitting of white light into its component colours
+Spectrum || the band of seven colours obtained from white light
+Scattering || the reason the clear sky looks blue
+Atmospheric refraction || the reason stars twinkle
+Tyndall effect || the scattering of light that makes a beam visible in a dusty room
+Rainbow || a spectrum formed after rain by water droplets acting like prisms
+
+@ SCI10-10 || colours || Which colour is {clue}? || {term} is the colour that
+Red || deviated the least by a prism
+Violet || deviated the most by a prism
+Blue || scattered more than red by tiny air molecules
+White || seen when all colours of the spectrum recombine
+
+@ SCI10-10 || sky facts
+Danger signals in red || a use of red light, which is least scattered and seen from far
+Reddish Sun at sunrise and sunset || seen because light travels a longer path through air
+Black sky for astronauts || seen because there is no scattering at very high altitude
+Advance sunrise and delayed sunset || caused by refraction of sunlight in the atmosphere
+Isaac Newton || the scientist who first obtained a spectrum of sunlight with a glass prism
+Planets not twinkling || because they are extended sources of light
+
+# ---------------- SCI10-12 Magnetic Effects of Electric Current
+@ SCI10-12 || magnetic terms
+Magnetic field || the region around a magnet where its force can be detected
+Magnetic field lines || closed curves showing the direction of a magnetic field
+Solenoid || a coil of many circular turns of insulated wire in a cylinder shape
+Electromagnet || a soft iron core magnetised by a current-carrying solenoid
+Hans Christian Oersted || the scientist who found that a current deflects a compass needle
+Tesla || the SI unit of magnetic field
+
+@ SCI10-12 || field line facts
+North pole to south pole || the direction of field lines outside a magnet
+South pole to north pole || the direction of field lines inside a magnet
+Closer field lines || what shows a stronger magnetic field
+Concentric circles || the shape of field lines around a straight current-carrying wire
+Uniform field || the field inside a long solenoid, shown by parallel straight lines
+
+@ SCI10-12 || rules || Which rule gives {clue}? || {term} gives
+Right-hand thumb rule || the direction of the magnetic field around a straight conductor
+Fleming's left-hand rule || the direction of force on a current-carrying conductor in a magnetic field
+Fleming's right-hand rule || the direction of the induced current in a conductor
+Maxwell's corkscrew rule || another way to find field direction around a current
+
+@ SCI10-12 || domestic circuits
+Live wire || the wire with red insulation in domestic wiring
+Neutral wire || the wire with black insulation in domestic wiring
+Earth wire || the wire with green insulation connected to a metal plate in the ground
+Fuse || a safety device that melts when too much current flows
+Short-circuiting || the live and neutral wires coming into direct contact
+Overloading || drawing too much current by connecting many appliances to one socket
+220 V || the potential difference between live and neutral in Indian homes
+
+@ SCI10-12 || field strength factors
+Increasing the current || a way to make the field around a wire stronger
+Moving closer to the wire || where the field of a straight wire is stronger
+Increasing the number of turns || a way to make a coil's field stronger
+Soft iron core || what is placed inside a solenoid to make an electromagnet
+
+@ SCI10-12 || uses of magnetism
+MRI || a medical imaging method that uses magnetic fields inside the body
+Electric motor || a device that converts electrical energy into mechanical energy
+Electric generator || a device that converts mechanical energy into electrical energy
+Compass needle || a small magnet used to find field direction
+
+# ---------------- SCI10-13 Our Environment
+@ SCI10-13 || environment terms
+Ecosystem || the living and non-living components of an area interacting together
+Food chain || a series of organisms each feeding on the one before it
+Food web || a network of interconnected food chains
+Trophic level || each step of a food chain
+Biological magnification || the build-up of harmful chemicals at higher trophic levels
+Decomposers || microorganisms that break down dead remains into simple substances
+Producers || organisms that make food from sunlight, like green plants
+
+@ SCI10-13 || waste
+Biodegradable waste || waste broken down by biological processes, like peels and paper
+Non-biodegradable waste || waste not broken down by microbes, like plastics and DDT
+Composting || turning kitchen waste into manure
+Recycling || making new products from used materials
+
+@ SCI10-13 || ozone
+Ozone || a molecule of three oxygen atoms that shields the Earth from UV rays
+Ultraviolet radiation || the harmful radiation that can cause skin cancer
+CFCs || synthetic chemicals used in refrigerants that deplete ozone
+Stratosphere || the layer of the atmosphere where the ozone layer lies
+UNEP || the UN body under which nations agreed in 1987 to freeze CFC production
+
+@ SCI10-13 || ecosystem examples
+Pond || a natural aquatic ecosystem
+Forest || a natural terrestrial ecosystem
+Garden || a man-made terrestrial ecosystem
+Aquarium || a man-made aquatic ecosystem
+Crop field || a man-made ecosystem grown for food
+
+@ SCI10-13 || energy flow
+Unidirectional || the nature of energy flow in an ecosystem
+10 percent || the share of energy passed to the next trophic level
+1 percent || the share of sunlight on leaves that plants convert to food energy
+Three or four || the usual number of trophic levels in a food chain
+Sun || the ultimate source of energy for all ecosystems
+
+# ---------------- top-ups
+@ SCI10-10 || prism terms
+Angle of the prism || the angle between the two lateral faces of a prism
+Angle of deviation || the angle between the incident ray and the emergent ray
+Angle of incidence || the angle between the incident ray and the normal
+Emergent ray || the ray that comes out of the second face of the prism
+
+@ SCI10-10 || vision care
+Eye donation || what can restore sight to people with corneal blindness
+Within 4–6 hours of death || when donated eyes should be removed
+Two eyes instead of one || what gives a wider field of view and depth perception
+Rods and cones || the light-sensitive cells of the retina
+
+@ SCI10-12 || force on conductor
+Perpendicular to both current and field || the direction of force on a conductor in a magnetic field
+Maximum force || what a conductor feels when the current is at right angles to the field
+Zero force || what a conductor feels when the current is parallel to the field
+Reversing the current || one way to reverse the force on a conductor in a magnetic field
+
+@ SCI10-12 || appliance safety
+Earthing || connecting the metal body of an appliance to the ground to prevent shocks
+Miniature circuit breaker || a switch that cuts off the supply automatically on overload
+Separate circuits || used so that each appliance gets an equal potential difference
+Higher current rating line || the 15 A line used for heaters and geysers
+Lower current rating line || the 5 A line used for bulbs and fans
+
+@ SCI10-12 || magnet poles
+North-seeking pole || the end of a freely suspended magnet that points north
+Like poles || magnet poles that repel each other
+Unlike poles || magnet poles that attract each other
+Iron filings || what arranges itself along field lines when sprinkled near a magnet
+
+@ SCI10-12 || current types
+Direct current || current that always flows in one direction
+Alternating current || current that reverses its direction periodically
+50 Hz || the frequency of AC supply in India
+Battery || a common source of direct current

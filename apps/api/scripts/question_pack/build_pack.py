@@ -2,7 +2,7 @@
 
 Order of preference for each NCERT chapter, until it holds TARGET questions:
   1. licensed  - the owner's exam bank, re-filed by chapter (classify_licensed.py output)
-  2. written   - questions written by Claude (written/*.jsonl, one file per subject/class)
+  2. written   - questions written by Claude (written/*.txt one per line; written/*.facts fact tables, see gen_facts.py)
   3. generated - template questions whose answers are computed in code (gen_*.py)
 
 Every record is validated with the seeder's own rules before it is written.
@@ -30,8 +30,10 @@ import gen_math_6_9  # noqa: E402,F401
 import gen_math_10  # noqa: E402,F401
 import gen_math_11  # noqa: E402,F401
 import gen_math_12  # noqa: E402,F401
+import gen_sci10  # noqa: E402,F401
 import gen_science  # noqa: E402,F401
 from gen_core import fill_chapter  # noqa: E402
+from gen_facts import load_facts  # noqa: E402
 from src.modules.question_bank.importer import compute_canonical_hash  # noqa: E402
 from src.modules.question_bank.pack_seed import validate_record  # noqa: E402
 
@@ -106,6 +108,9 @@ def main(licensed_path: str) -> None:
     if WRITTEN.exists():
         for path in sorted(WRITTEN.glob("*.txt")):
             for rec in load_written_txt(path):
+                take(rec, "written")
+        for path in sorted(WRITTEN.glob("*.facts")):
+            for rec in load_facts(path):
                 take(rec, "written")
         for path in sorted(WRITTEN.glob("*.jsonl")):
             for rec in load_jsonl(path):
