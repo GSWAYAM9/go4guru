@@ -448,3 +448,129 @@ def migrants(rng: random.Random):
     outm = rng.choice([1000, 2000, 3000, 4000])
     return numerical(f"A city of {pop} people receives {inm} migrants and loses {outm} people who move away in a year, with no other change. What is its new population?",
                      pop + inm - outm, solution="New population = old + in-migrants − out-migrants.", difficulty="easy", tolerance=0.01)
+
+
+# --------------------------------------------------------------------------- Class 7
+@chapter("SST07-02")
+def weekly_avg_temp(rng: random.Random):
+    t = [rng.randint(18, 42) for _ in range(7)]
+    return numerical(f"The maximum temperatures (°C) of a city for a week were {', '.join(map(str, t))}. What was the average maximum temperature (in °C, two decimals)?",
+                     round(sum(t) / 7, 2), solution="Add the seven readings and divide by 7.", difficulty="easy", tolerance=0.01, unit="°C")
+
+
+@chapter("SST07-02")
+def hottest_day(rng: random.Random):
+    days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+    t = rng.sample(range(24, 46), 5)
+    want = rng.choice(["hottest", "coolest"])
+    ans = days[t.index(max(t) if want == "hottest" else min(t))]
+    listing = ", ".join(f"{d} {v} °C" for d, v in zip(days, t))
+    return text_mcq(rng, f"Maximum temperatures recorded: {listing}. Which day was the {want}?", ans, [d for d in days if d != ans],
+                    solution="Compare the readings.", difficulty="easy")
+
+
+@chapter("SST07-02")
+def rain_days(rng: random.Random):
+    r = [rng.choice([0, 0, 0, 2, 5, 12, 20, 35]) for _ in range(10)]
+    wet = sum(1 for x in r if x > 0)
+    return numerical(f"Rainfall (mm) over ten days was {', '.join(map(str, r))}. On how many days did it rain?", wet,
+                     solution="Count the days with rainfall above zero.", difficulty="easy", tolerance=0.01)
+
+
+@chapter("SST07-11")
+def barter_rate(rng: random.Random):
+    goods = [("kg of rice", "kg of dal"), ("baskets", "clay pots"), ("hens", "goats"), ("metres of cloth", "pairs of sandals")]
+    a, b = rng.choice(goods)
+    x, y = rng.choice([(4, 1), (3, 2), (6, 1), (5, 2), (8, 3)])
+    k = rng.choice([2, 3, 4, 5])
+    return numerical(f"In a barter village, {x} {a} are exchanged for {y} {b}. How many {a} are needed for {y * k} {b}?", x * k,
+                     solution=f"The ratio is {x}:{y}; multiply both by {k}.", difficulty="medium", tolerance=0.01)
+
+
+@chapter("SST07-11")
+def money_value(rng: random.Random):
+    notes = {500: rng.randint(0, 3), 200: rng.randint(0, 3), 100: rng.randint(0, 4), 50: rng.randint(0, 3), 10: rng.randint(0, 5)}
+    total = sum(k * v for k, v in notes.items())
+    if total == 0:
+        return None
+    desc = ", ".join(f"{v} note(s) of ₹{k}" for k, v in notes.items() if v)
+    return numerical(f"Meena has {desc}. How much money does she have (in ₹)?", total,
+                     solution="Multiply each note's value by the number of notes and add.", difficulty="easy", tolerance=0.01, unit="₹")
+
+
+@chapter("SST07-11")
+def change_back(rng: random.Random):
+    price = rng.choice([35, 48, 72, 125, 160, 245, 370])
+    paid = next(n for n in (50, 100, 200, 500) if n >= price)
+    return numerical(f"A shopkeeper sells an item for ₹{price}. The customer pays with a ₹{paid} note. How much change is returned (in ₹)?",
+                     paid - price, solution="Change = amount paid − price.", difficulty="easy", tolerance=0.01, unit="₹")
+
+
+@chapter("SST07-12")
+def trader_margin(rng: random.Random):
+    cost = rng.choice([10, 15, 20, 25, 30])
+    sell = cost + rng.choice([2, 4, 5, 8, 10])
+    qty = rng.choice([50, 100, 200])
+    return numerical(f"A vegetable trader buys {qty} kg of tomatoes at ₹{cost} per kg from a wholesale market and sells them at ₹{sell} per kg. What is the trader's earning before other costs (in ₹)?",
+                     (sell - cost) * qty, solution="Earning = (selling price − buying price) × quantity.", difficulty="easy", tolerance=0.01, unit="₹")
+
+
+@chapter("SST07-12")
+def markup_pct(rng: random.Random):
+    cost = rng.choice([40, 50, 80, 100, 200])
+    pct = rng.choice([5, 10, 20, 25, 50])
+    return numerical(f"A shopkeeper buys a shirt for ₹{cost} and sells it at a {pct}% margin on cost. What is the selling price (in ₹)?",
+                     cost * (1 + pct / 100), solution="Selling price = cost + margin.", difficulty="medium", tolerance=0.01, unit="₹")
+
+
+@chapter("SST07-12")
+def chain_price(rng: random.Random):
+    farm = rng.choice([8, 10, 12, 15])
+    w = rng.choice([2, 3, 4])
+    r = rng.choice([4, 5, 6, 8])
+    return numerical(f"A farmer sells brinjals at ₹{farm} per kg. The wholesaler adds ₹{w} per kg and the retailer adds ₹{r} per kg. What does the consumer pay per kg (in ₹)?",
+                     farm + w + r, solution="Each trader in the chain adds a margin.", difficulty="easy", tolerance=0.01, unit="₹")
+
+
+@chapter("SST07-13")
+def yield_per_ha(rng: random.Random):
+    area = rng.choice([2, 4, 5, 8, 10])
+    y = rng.choice([20, 25, 30, 35, 40])
+    return numerical(f"A farmer harvests {area * y} quintals of wheat from {area} hectares. What is the yield per hectare (in quintals)?", y,
+                     solution="Yield = production ÷ area.", difficulty="easy", tolerance=0.01)
+
+
+@chapter("SST07-13")
+def farm_income(rng: random.Random):
+    q = rng.choice([20, 30, 40, 50])
+    msp = rng.choice([2015, 2125, 2183, 2275])
+    cost = rng.choice([20000, 30000, 40000])
+    return numerical(f"A farmer sells {q} quintals of wheat at ₹{msp} per quintal. The cost of cultivation was ₹{cost}. What is the net income (in ₹)?",
+                     q * msp - cost, solution="Net income = sales − cost.", difficulty="medium", tolerance=0.01, unit="₹")
+
+
+@chapter("SST07-20")
+def savings_interest(rng: random.Random):
+    p = rng.choice([1000, 2000, 5000, 10000])
+    r = rng.choice([3, 4, 5, 6, 7])
+    t = rng.choice([1, 2, 3])
+    return numerical(f"Ravi keeps ₹{p} in a bank deposit at {r}% simple interest per year. How much interest does he earn in {t} year(s) (in ₹)?",
+                     p * r * t / 100, solution="Interest = principal × rate × time ÷ 100.", difficulty="easy", tolerance=0.01, unit="₹")
+
+
+@chapter("SST07-20")
+def compound_one(rng: random.Random):
+    p = rng.choice([1000, 2000, 5000, 10000])
+    r = rng.choice([5, 10])
+    amt = p * (1 + r / 100) ** 2
+    return numerical(f"₹{p} is deposited at {r}% interest compounded yearly. What is the amount after 2 years (in ₹)?", round(amt, 2),
+                     solution=f"{p} × (1 + {r}/100)² = ₹{amt:g}.", difficulty="hard", tolerance=0.01, unit="₹")
+
+
+@chapter("SST07-20")
+def emi_total(rng: random.Random):
+    emi = rng.choice([500, 1000, 1500, 2000, 2500])
+    months = rng.choice([6, 12, 18, 24])
+    loan = emi * months * rng.choice([80, 85, 90]) // 100
+    return numerical(f"A loan of ₹{loan} is repaid in {months} monthly instalments of ₹{emi}. How much extra (interest) is paid in total (in ₹)?",
+                     emi * months - loan, solution="Total paid − loan amount.", difficulty="medium", tolerance=0.01, unit="₹")

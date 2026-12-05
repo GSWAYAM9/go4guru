@@ -1,0 +1,330 @@
+# Class 7 Social Science (part A) — fact tables (Claude). See gen_facts.py for the format.
+
+# ---------------- SST07-01 Geographical Diversity of India
+@ SST07-01 || physical divisions
+Himalayas || the young fold mountains along India's northern border
+Northern plains || the fertile plains formed by the Indus, Ganga and Brahmaputra
+Peninsular plateau || the old, stable tableland of south India
+Thar Desert || the sandy desert of western Rajasthan
+Coastal plains || the narrow strips of land along the Arabian Sea and the Bay of Bengal
+Islands || Andaman and Nicobar in the Bay of Bengal and Lakshadweep in the Arabian Sea
+
+@ SST07-01 || himalayan ranges
+Himadri || the Great Himalaya, the northernmost and highest range
+Himachal || the Lesser Himalaya with hill stations like Shimla
+Shiwaliks || the outermost and lowest Himalayan range
+Kangchenjunga || the highest peak in India
+Duns || longitudinal valleys between the Himachal and Shiwaliks
+
+@ SST07-01 || rivers || Which river {clue}? || {term}:
+Ganga || rises from the Gangotri glacier
+Brahmaputra || enters India in Arunachal Pradesh after flowing through Tibet
+Narmada || flows west through a rift valley into the Arabian Sea
+Godavari || is the longest river of peninsular India
+Kaveri || flows through Karnataka and Tamil Nadu into the Bay of Bengal
+Indus || flows through Ladakh into Pakistan
+
+@ SST07-01 || coasts
+Konkan coast || the northern part of the western coast
+Malabar coast || the southern part of the western coast in Kerala
+Coromandel coast || the southern part of the eastern coast
+Northern Circars || the northern part of the eastern coast
+Rann of Kachchh || the salt marsh of Gujarat
+
+@ SST07-01 || hills and plateaus
+Western Ghats || the mountain range along the western edge of the Deccan, also called Sahyadri
+Eastern Ghats || the broken hills along the eastern edge of the Deccan
+Aravallis || one of the oldest fold mountains in the world, in Rajasthan
+Deccan plateau || the triangular plateau south of the Narmada
+Chota Nagpur plateau || a mineral-rich plateau in Jharkhand
+Anaimudi || the highest peak of south India
+
+@ SST07-01 || ecosystems
+Sundarbans || the largest mangrove forest in the world, in the Ganga-Brahmaputra delta
+Western Ghats || a biodiversity hotspot with rainforests
+Ladakh || a cold desert region
+Chilika || the largest coastal lagoon in India, in Odisha
+Loktak || a lake in Manipur with floating islands called phumdis
+
+@ SST07-01 || india facts
+Tropic of Cancer || the latitude that passes through the middle of India
+82½° E || the longitude of Indian Standard Time
+Kanyakumari || the southern tip of mainland India
+Indira Point || the southernmost point of India, in the Nicobar Islands
+Bay of Bengal || the sea to the east of peninsular India
+
+# ---------------- SST07-02 Understanding the Weather
+@ SST07-02 || weather elements
+Temperature || how hot or cold the air is
+Humidity || the amount of water vapour in the air
+Precipitation || water falling as rain, snow or hail
+Air pressure || the force exerted by air on a surface
+Wind || air moving from high pressure to low pressure
+
+@ SST07-02 || weather instruments || Which instrument measures {clue}? || {term} measures
+Thermometer || temperature
+Rain gauge || rainfall
+Barometer || air pressure
+Anemometer || wind speed
+Hygrometer || humidity
+Wind vane || wind direction
+
+@ SST07-02 || weather words
+Weather || the day-to-day condition of the atmosphere
+Weather forecast || a prediction of weather for the coming days
+IMD || the India Meteorological Department
+Automatic weather station || equipment that records weather data without people
+Cyclone || a storm with strong winds around a low-pressure centre
+
+@ SST07-02 || clouds
+Cirrus || high, wispy feathery clouds
+Cumulus || puffy cotton-like clouds of fair weather
+Stratus || flat layered clouds covering the sky
+Nimbus || dark rain-bearing clouds
+Cumulonimbus || towering clouds that bring thunderstorms
+
+# ---------------- SST07-03 Climates of India
+@ SST07-03 || climate controls
+Latitude || the factor that makes the south of India warmer than the north
+Altitude || the factor that makes hill stations cooler
+Distance from the sea || the factor that gives coastal areas a moderate climate
+Himalayas || the mountains that block cold winds from Central Asia
+Monsoon winds || seasonal winds that bring most of India's rain
+
+@ SST07-03 || seasons
+Winter season || December to February, with cold dry winds
+Summer season || March to May, with hot days and the loo
+Southwest monsoon season || June to September, bringing most of the rain
+Retreating monsoon season || October and November, with rain in Tamil Nadu
+
+@ SST07-03 || rainfall places
+Mawsynram || one of the wettest places on Earth, in Meghalaya
+Jaisalmer || a place in western Rajasthan with very low rainfall
+Leh || a cold dry place in Ladakh
+Chennai || a city that gets much of its rain in October and November
+Kerala || the state where the southwest monsoon usually arrives first, around 1 June
+
+@ SST07-03 || weather phenomena
+Loo || hot dry wind in north India in summer
+Mango showers || pre-monsoon showers in Kerala and Karnataka
+Kalbaisakhi || evening thunderstorms in Bengal in summer
+Western disturbances || winter rain-bringing systems in north-west India
+Burst of monsoon || the sudden onset of heavy monsoon rain
+
+@ SST07-03 || climate change
+Climate change || long-term change in temperature and weather patterns
+Greenhouse gases || gases like carbon dioxide that trap heat
+Melting glaciers || a sign of global warming in the Himalayas
+Rising sea level || a threat to coastal areas from global warming
+
+# ---------------- SST07-04 New Beginnings: Cities and States
+@ SST07-04 || mahajanapadas
+Magadha || the mahajanapada in Bihar that became the most powerful
+Kosala || the mahajanapada with its capital at Shravasti
+Vatsa || the mahajanapada with its capital at Kaushambi
+Avanti || the mahajanapada with its capital at Ujjayini
+Vajji || a gana-sangha with its capital at Vaishali
+Gandhara || the mahajanapada with its capital at Takshashila
+
+@ SST07-04 || terms
+Janapada || the land where a jana or tribe set its foot and settled
+Mahajanapada || a large and powerful janapada
+Gana-sangha || a state ruled by an assembly rather than a single king
+Second urbanisation || the rise of new cities in the Ganga plains around the 6th century BCE
+Punch-marked coins || the earliest coins of India, made of silver
+Northern Black Polished Ware || the fine glossy pottery of this period
+
+@ SST07-04 || urban life
+Fortification || walls built around cities for protection
+Moat || a water-filled ditch around a fort
+Guilds (shrenis) || associations of craftspersons and merchants
+Tax || payment collected by the king from farmers, traders and artisans
+Iron tools || tools that helped clear forests and expand farming
+
+@ SST07-04 || thinkers
+Gautama Buddha || the teacher who gave his first sermon at Sarnath
+Mahavira || the 24th tirthankara of Jainism
+Upanishads || philosophical texts that discussed atman and brahman
+Panini || the grammarian of Sanskrit who wrote the Ashtadhyayi
+
+# ---------------- SST07-05 The Rise of Empires
+@ SST07-05 || rulers
+Bimbisara || an early king of Magadha who expanded through marriage and conquest
+Ajatashatru || the Magadhan king who defeated the Vajjis
+Mahapadma Nanda || the Nanda ruler with a large army
+Chandragupta Maurya || the founder of the Maurya empire with the help of Chanakya
+Bindusara || the son of Chandragupta and father of Ashoka
+Ashoka || the Mauryan emperor who fought the Kalinga war
+
+@ SST07-05 || mauryan terms
+Empire || a large state with many regions under one ruler
+Dhamma || Ashoka's moral code of respect and non-violence
+Dhamma mahamattas || officials appointed by Ashoka to spread dhamma
+Edicts || royal orders inscribed on rocks and pillars
+Arthashastra || the treatise on statecraft attributed to Kautilya
+Chanakya || the adviser of Chandragupta, also called Kautilya
+
+@ SST07-05 || places
+Pataliputra || the capital of the Maurya empire
+Rajagriha || the early capital of Magadha
+Kalinga || the region in Odisha conquered by Ashoka
+Sarnath || the site of an Ashokan pillar with the lion capital
+Sanchi || the site of a great stupa associated with Ashoka
+
+@ SST07-05 || foreigners
+Alexander || the Macedonian king who reached the Beas in 326 BCE
+Megasthenes || the Greek ambassador who wrote Indica
+Seleucus Nicator || Alexander's general who made a treaty with Chandragupta
+Greek writers || sources who called Pataliputra 'Palibothra'
+
+@ SST07-05 || empire facts
+Brahmi script || the script of most Ashokan edicts
+Prakrit || the language of most Ashokan edicts
+Kharosthi || the script of some edicts in the north-west
+Lion capital || the source of India's national emblem
+Ashoka Chakra || the wheel on India's national flag
+
+# ---------------- SST07-06 The Age of Reorganisation
+@ SST07-06 || dynasties
+Shungas || the dynasty founded by Pushyamitra after the Mauryas
+Satavahanas || the Deccan dynasty whose rulers used their mothers' names
+Kushanas || the dynasty from Central Asia that ruled the north-west and Mathura
+Indo-Greeks || rulers from Bactria who issued coins with portraits
+Shakas || rulers from Central Asia, some of whom ruled western India
+Kharavela || the king of Kalinga known from the Hathigumpha inscription
+
+@ SST07-06 || kushana and art
+Kanishka || the Kushana king who held a Buddhist council
+Gandhara art || a style of sculpture blending Greek and Indian features
+Mathura art || a style of sculpture using red sandstone
+Mahayana Buddhism || the form of Buddhism that worshipped images of the Buddha
+Gold coins || coins issued in large numbers by the Kushanas
+
+@ SST07-06 || trade
+Silk Route || the route that linked China to the Mediterranean
+Arikamedu || a port near Puducherry with Roman goods
+Muziris || a port on the Kerala coast that traded with Rome
+Spices || goods like pepper exported to the Roman world
+Sangam texts || early Tamil poems describing trade and kings
+
+@ SST07-06 || southern kingdoms
+Cholas || a Sangam-age kingdom on the Kaveri delta
+Cheras || a Sangam-age kingdom in Kerala
+Pandyas || a Sangam-age kingdom with Madurai as its centre
+Muvendar || the three Tamil crowned chiefs
+
+# ---------------- SST07-07 The Gupta Era: An Age of Tireless Creativity
+@ SST07-07 || rulers
+Chandragupta I || the founder of Gupta power who took the title Maharajadhiraja
+Samudragupta || the Gupta ruler whose conquests are in the Prayag prashasti
+Chandragupta II || the Gupta king also called Vikramaditya
+Kumaragupta || the Gupta king linked with the founding of Nalanda
+Skandagupta || the Gupta king who fought the Hunas
+
+@ SST07-07 || scholars and works
+Aryabhata || the mathematician who wrote the Aryabhatiya
+Kalidasa || the poet who wrote Meghaduta
+Varahamihira || the astronomer who wrote Brihat Samhita
+Vishnu Sharma || the author of the Panchatantra
+Harishena || the court poet who composed the Prayag prashasti
+Faxian || the Chinese pilgrim who visited in the time of Chandragupta II
+
+@ SST07-07 || achievements
+Decimal place-value system || the number system developed in India using zero
+Iron pillar at Mehrauli || a pillar that has hardly rusted for 1,600 years
+Ajanta paintings || murals that reached their best in this age
+Dashavatara temple || an early stone temple at Deogarh
+Nalanda || the famous centre of learning founded in this age
+
+@ SST07-07 || gupta terms
+Maharajadhiraja || the title meaning 'great king of kings'
+Prashasti || a poem in praise of a ruler
+Kavya || a form of Sanskrit poetry
+Samanta || a subordinate ruler who served a king
+
+# ---------------- SST07-08 How the Land Becomes Sacred
+@ SST07-08 || sacred geography
+Char Dham || the four pilgrimage sites of Badrinath, Dwarka, Puri and Rameswaram
+Jyotirlingas || twelve sacred shrines of Shiva across India
+Shakti Peethas || sacred sites of the goddess
+Kumbh Mela || the great gathering at Prayagraj, Haridwar, Ujjain and Nashik
+Sacred groves || patches of forest protected by communities
+Tirtha || a sacred place of pilgrimage, often a river crossing
+
+@ SST07-08 || sacred places || Which sacred place is {clue}? || {term} is
+Bodh Gaya || where the Buddha attained enlightenment
+Sarnath || where the Buddha gave his first sermon
+Amritsar || the city of the Golden Temple
+Ajmer || the city of the dargah of Khwaja Muinuddin Chishti
+Sammed Shikharji || a Jain pilgrimage site in Jharkhand
+Varanasi || an ancient city on the Ganga, also called Kashi
+
+@ SST07-08 || rivers as sacred
+Ganga || the river worshipped as a goddess
+Narmada || the river whose parikrama is done by pilgrims
+Kaveri || the river called Dakshina Ganga
+Sangam at Prayagraj || the meeting point of the Ganga, Yamuna and mythical Sarasvati
+
+@ SST07-08 || nature and faith
+Peepal tree || a tree held sacred by many communities
+Tulsi || a plant worshipped in many homes
+Bishnois || a community that protects trees and blackbuck as a religious duty
+Sacred mountains || peaks like Kailash revered by many faiths
+Yatra || a pilgrimage journey
+
+# ---------------- SST07-09 From the Rulers to the Ruled: Types of Governments
+@ SST07-09 || government types
+Democracy || government by the people through elected representatives
+Monarchy || government by a king or queen who inherits power
+Constitutional monarchy || a monarchy where the ruler's powers are limited by law
+Dictatorship || rule by one person with absolute power
+Theocracy || government by religious leaders
+Oligarchy || rule by a small group of people
+
+@ SST07-09 || country examples
+United Kingdom || a constitutional monarchy
+Saudi Arabia || an absolute monarchy
+India || a parliamentary democracy
+United States || a presidential democracy
+
+@ SST07-09 || terms
+Government || the body that makes and implements decisions for a country
+Sovereignty || supreme power of a country to decide its own affairs
+Citizen || a member of a country with rights and duties
+Election || the process of choosing representatives by voting
+Rule of law || the principle that everyone is equal before the law
+
+@ SST07-09 || levels of government
+Union government || the government for the whole country
+State government || the government of a state
+Local government || panchayats and municipalities
+Gram panchayat || the village-level elected body
+
+# ---------------- SST07-10 The Constitution of India - An Introduction
+@ SST07-10 || constitution facts
+Constituent Assembly || the body that drafted the Constitution of India
+26 November 1949 || the date the Constitution was adopted
+26 January 1950 || the date the Constitution came into force
+Dr Rajendra Prasad || the president of the Constituent Assembly
+Dr B. R. Ambedkar || the chairman of the Drafting Committee
+Preamble || the introduction that states the ideals of the Constitution
+
+@ SST07-10 || preamble words
+Sovereign || free to take decisions without outside control
+Socialist || aiming to reduce inequality
+Secular || giving equal respect to all religions
+Democratic || government elected by the people
+Republic || a state with an elected head instead of a monarch
+
+@ SST07-10 || constitution parts
+Fundamental Rights || basic rights guaranteed to all citizens
+Fundamental Duties || duties every citizen should follow
+Directive Principles || guidelines for the government to promote welfare
+Amendment || a change made to the Constitution
+Schedules || lists in the Constitution, like the Eighth Schedule of languages
+
+@ SST07-10 || constituent assembly members
+Sarojini Naidu || a woman member of the Constituent Assembly and poet
+Hansa Mehta || a member who worked for gender equality
+Dakshayani Velayudhan || the only Dalit woman member of the Constituent Assembly
+B. N. Rau || the constitutional adviser of the Assembly
