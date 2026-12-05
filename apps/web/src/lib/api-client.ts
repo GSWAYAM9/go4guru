@@ -661,6 +661,10 @@ export async function generateQuiz(
   });
 }
 
+export async function deleteQuiz(token: string, quizId: string): Promise<void> {
+  return apiFetch<void>(`/api/v1/quizzes/${quizId}`, { method: "DELETE", token });
+}
+
 export async function startQuizAttempt(
   token: string,
   quizId: string

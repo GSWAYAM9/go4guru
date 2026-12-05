@@ -11,6 +11,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ApiClientError,
+  deleteQuiz,
   fetchPracticeChapters,
   fetchPracticeTopics,
   generateQuiz,
@@ -43,6 +44,8 @@ export default function QuizzesPage() {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [launchingId, setLaunchingId] = useState<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
   const [error, setError] = useState<{
     code: string;
     message: string;
@@ -228,6 +231,25 @@ export default function QuizzesPage() {
       }
     } finally {
       setSubmitting(false);
+    }
+  }
+
+  async function handleDeleteQuiz(quizId: string) {
+    if (!token) return;
+    setDeletingId(quizId);
+    setError(null);
+    try {
+      await deleteQuiz(token, quizId);
+      setQuizzes((prev) => prev.filter((q) => q.id !== quizId));
+      setConfirmDeleteId(null);
+    } catch (err) {
+      setError(
+        err instanceof ApiClientError
+          ? { code: err.code, message: err.message, requestId: err.requestId }
+          : { code: "DELETE_FAILED", message: "Unable to delete this quiz." }
+      );
+    } finally {
+      setDeletingId(null);
     }
   }
 
@@ -619,7 +641,40 @@ export default function QuizzesPage() {
                   {q.shuffle_questions ? "Randomized" : "Fixed sequence"}
                 </p>
               </div>
-              <div className="mt-4 flex justify-end">
+              <div className="mt-4 flex flex-wrap items-center justify-end gap-2">
+                {q.is_mine && confirmDeleteId === q.id ? (
+                  <div
+                    role="group"
+                    aria-label={`Confirm deleting ${q.title}`}
+                    className="mr-auto flex flex-wrap items-center gap-2 text-sm text-slate-700"
+                  >
+                    <span>Delete this quiz? Your past scores stay.</span>
+                    <button
+                      type="button"
+                      disabled={deletingId === q.id}
+                      onClick={() => void handleDeleteQuiz(q.id)}
+                      className="rounded-md bg-rose-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-rose-700 disabled:opacity-50"
+                    >
+                      {deletingId === q.id ? "Deleting..." : "Yes, delete"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDeleteId(null)}
+                      className="rounded-md border border-slate-300 px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                ) : q.is_mine ? (
+                  <button
+                    type="button"
+                    aria-label={`Delete ${q.title}`}
+                    onClick={() => setConfirmDeleteId(q.id)}
+                    className="mr-auto rounded-md border border-rose-200 px-3 py-2 text-sm font-medium text-rose-700 hover:bg-rose-50"
+                  >
+                    Delete
+                  </button>
+                ) : null}
                 <button
                   type="button"
                   disabled={launchingId === q.id}

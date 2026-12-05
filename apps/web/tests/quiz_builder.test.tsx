@@ -1,14 +1,18 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+// A stable router object, like Next.js gives (a new one each render would reload the page data).
+const router = { push: vi.fn(), replace: vi.fn() };
 vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
+  useRouter: () => router,
 }));
 vi.mock("@/lib/auth-context", () => ({
   useAuth: () => ({ token: "t", initializing: false }),
 }));
 
 const generateQuiz = vi.fn();
+const listQuizzes = vi.fn().mockResolvedValue([]);
+const deleteQuiz = vi.fn();
 const fetchPracticeTopics = vi.fn();
 const chapter = (
   id: string,
@@ -31,7 +35,8 @@ const chapter = (
 
 vi.mock("@/lib/api-client", () => ({
   ApiClientError: class extends Error {},
-  listQuizzes: vi.fn().mockResolvedValue([]),
+  listQuizzes: (...a: unknown[]) => listQuizzes(...a),
+  deleteQuiz: (...a: unknown[]) => deleteQuiz(...a),
   startQuizAttempt: vi.fn(),
   generateQuiz: (...a: unknown[]) => generateQuiz(...a),
   fetchPracticeTopics: (...a: unknown[]) => fetchPracticeTopics(...a),
@@ -134,5 +139,47 @@ describe("Quiz builder when a chapter's questions have no topic tags", () => {
     fireEvent.change(screen.getByLabelText("Chapter"), { target: { value: "p12-1" } });
     expect(await screen.findByText(/aren't sorted into topics yet/)).toBeInTheDocument();
     expect((screen.getByLabelText("Topic") as HTMLSelectElement).disabled).toBe(true);
+  });
+});
+
+describe("Deleting a quiz", () => {
+  const quiz = (id: string, title: string, isMine: boolean) => ({
+    id,
+    quiz_type: "chapter",
+    title,
+    status: "PUBLISHED",
+    question_count: 5,
+    duration_seconds: 600,
+    shuffle_questions: true,
+    is_ai_generated: false,
+    created_at: "2026-12-05T00:00:00Z",
+    is_mine: isMine,
+  });
+
+  beforeEach(() => {
+    listQuizzes.mockReset().mockResolvedValue([
+      quiz("mine", "My physics quiz", true),
+      quiz("teacher", "Teacher's quiz", false),
+    ]);
+    deleteQuiz.mockReset().mockResolvedValue(undefined);
+    fetchPracticeTopics.mockReset().mockResolvedValue([]);
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, json: async () => ({}) }));
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("lets the creator delete after confirming, and not other people's quizzes", async () => {
+    const { default: QuizzesPage } = await import("@/app/quizzes/page");
+    render(<QuizzesPage />);
+
+    await screen.findByText("My physics quiz");
+    expect(screen.queryByRole("button", { name: "Delete Teacher's quiz" })).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Delete My physics quiz" }));
+    expect(deleteQuiz).not.toHaveBeenCalled(); // asks first
+    fireEvent.click(screen.getByRole("button", { name: "Yes, delete" }));
+
+    await waitFor(() => expect(deleteQuiz).toHaveBeenCalledWith("t", "mine"));
+    await waitFor(() => expect(screen.queryByText("My physics quiz")).toBeNull());
+    expect(screen.getByText("Teacher's quiz")).toBeInTheDocument();
   });
 });

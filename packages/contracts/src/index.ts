@@ -433,6 +433,8 @@ export interface QuizOut {
   shuffle_questions: boolean;
   is_ai_generated: boolean;
   created_at: string;
+  /** True when the signed-in user created the quiz (and so may delete it). */
+  is_mine?: boolean;
 }
 
 export interface TestSectionOut {

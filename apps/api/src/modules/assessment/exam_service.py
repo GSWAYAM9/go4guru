@@ -253,6 +253,7 @@ class ExamAssessmentService:
             shuffle_questions=shuffle_q,
             is_ai_generated=quiz.is_ai_generated,
             created_at=quiz.created_at,
+            is_mine=True,
         )
 
     async def list_quizzes(self, caller: AuthenticatedUser) -> list[QuizOut]:
@@ -264,6 +265,7 @@ class ExamAssessmentService:
                         (Quiz.created_by == caller.id)
                         | (Quiz.quiz_type.in_(["teacher", "daily", "diagnostic", "competition"]))
                     )
+                    .where(Quiz.status != "ARCHIVED")
                     .order_by(Quiz.created_at.desc())
                     .limit(50)
                 )
@@ -288,6 +290,7 @@ class ExamAssessmentService:
                     shuffle_questions=bool(q.config_jsonb.get("shuffle_questions", False)),
                     is_ai_generated=q.is_ai_generated,
                     created_at=q.created_at,
+                    is_mine=q.created_by == caller.id,
                 )
             )
         return out
@@ -488,6 +491,29 @@ class ExamAssessmentService:
     # ------------------------------------------------------------------
     # Server-Authoritative Attempts, Recovery, Autosave, Submit, Result
     # ------------------------------------------------------------------
+    async def delete_quiz(self, quiz_id: UUID, caller: AuthenticatedUser) -> None:
+        """Remove a quiz from the list. Attempts and scores already taken are kept."""
+        quiz = await self.db.get(Quiz, quiz_id)
+        if quiz is None or quiz.status == "ARCHIVED":
+            raise AppError(status_code=404, code="QUIZ_NOT_FOUND", message="Quiz not found.")
+        if quiz.created_by != caller.id and not caller.has_role("platform_admin"):
+            raise AppError(
+                status_code=403,
+                code="FORBIDDEN",
+                message="Only the person who created this quiz can delete it.",
+            )
+        quiz.status = "ARCHIVED"
+        write_audit_log(
+            self.db,
+            actor_id=caller.id,
+            actor_role=caller.roles[0],
+            action="assessment.quiz_deleted",
+            resource_type="quiz",
+            resource_id=str(quiz.id),
+            metadata={"title": quiz.title},
+        )
+        await self.db.commit()
+
     async def start_quiz_attempt(
         self, quiz_id: UUID, caller: AuthenticatedUser
     ) -> AttemptStateResponse:

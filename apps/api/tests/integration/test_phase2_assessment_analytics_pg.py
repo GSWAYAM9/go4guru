@@ -577,6 +577,25 @@ async def test_phase2_quiz_assessment_timer_concurrency_and_analytics_pg18(
             assert r_late_direct_sub.status_code == 422
             assert r_late_direct_sub.json()["error"]["code"] == "ASSESSMENT_TIME_EXPIRED"
 
+            # 5b. Deleting a quiz after attempting it: only its creator may, attempts stay.
+            r_del_other = await client.delete(f"/api/v1/quizzes/{quiz_id}", headers=stu_b_h)
+            assert r_del_other.status_code == 403
+            own_list = (await client.get("/api/v1/quizzes", headers=stu_a_h)).json()
+            mine = {q["id"]: q["is_mine"] for q in own_list}
+            assert mine[quiz_id] is True
+            r_del = await client.delete(f"/api/v1/quizzes/{quiz_id}", headers=stu_a_h)
+            assert r_del.status_code == 204
+            listed = (await client.get("/api/v1/quizzes", headers=stu_a_h)).json()
+            assert quiz_id not in {q["id"] for q in listed}
+            r_restart = await client.post(f"/api/v1/quizzes/{quiz_id}/start", headers=stu_a_h)
+            assert r_restart.status_code == 404
+            r_kept = await client.get(
+                f"/api/v1/assessments/attempts/{q_attempt_id}/result", headers=stu_a_h
+            )
+            assert r_kept.status_code == 200 and r_kept.json()["raw_score"] == 4.0
+            r_del_again = await client.delete(f"/api/v1/quizzes/{quiz_id}", headers=stu_a_h)
+            assert r_del_again.status_code == 404
+
             # 6. Multi-section Test Template:
             # Sec A (+4/-1), Sec B (attempt_limit=1), Sec C (partial_subset)
             r_test = await client.post(

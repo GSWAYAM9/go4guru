@@ -87,6 +87,8 @@ class QuizOut(BaseModel):
     shuffle_questions: bool
     is_ai_generated: bool
     created_at: datetime
+    # True when the caller created the quiz (and so may delete it).
+    is_mine: bool = False
 
 
 class TestSectionInput(BaseModel):

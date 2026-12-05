@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Header, status
+from fastapi import APIRouter, Depends, Header, Response, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.core.auth_context import AuthenticatedUser, get_db_session, require_permissions
@@ -43,6 +43,16 @@ async def list_quizzes(
     db: AsyncSession = Depends(get_db_session),  # noqa: B008
 ) -> list[QuizOut]:
     return await ExamAssessmentService(db).list_quizzes(caller)
+
+
+@quizzes_router.delete("/{quiz_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_quiz(
+    quiz_id: UUID,
+    caller: AuthenticatedUser = Depends(require_permissions("quiz:create")),  # noqa: B008
+    db: AsyncSession = Depends(get_db_session),  # noqa: B008
+) -> Response:
+    await ExamAssessmentService(db).delete_quiz(quiz_id, caller)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @quizzes_router.post(
