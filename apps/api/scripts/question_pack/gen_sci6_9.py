@@ -133,3 +133,76 @@ def day_to_degrees(rng: random.Random):
     h = rng.choice([1, 2, 3, 4, 6, 8, 12])
     return numerical(f"Through how many degrees does the Earth rotate in {h} hour(s)?", 15 * h,
                      solution="360° in 24 h, so 15° per hour.", difficulty="easy", tolerance=0.01, unit="°")
+
+
+FORMULAS = ["H2O", "CO2", "NaCl", "NH3", "CH4", "H2SO4", "HNO3", "CaCO3", "NaOH", "C6H12O6", "C12H22O11", "KMnO4",
+            "Na2CO3", "CuSO4", "MgO", "HCl", "C2H5OH", "Ca(OH)2", "Al2O3", "Fe2O3", "SO2", "O3", "N2O5", "H2O2",
+            "NaHCO3", "CaSO4", "K2SO4", "ZnCl2", "AgNO3", "P4O10"]
+MASS = {"H": 1, "C": 12, "N": 14, "O": 16, "Na": 23, "Mg": 24, "Al": 27, "P": 31, "S": 32, "Cl": 35.5, "K": 39,
+        "Ca": 40, "Mn": 55, "Fe": 56, "Cu": 63.5, "Zn": 65, "Ag": 108}
+
+
+@chapter("SCI08-08")
+def atoms_in_formula(rng: random.Random):
+    from gen_sci10 import atoms, pretty
+    f = rng.choice(FORMULAS)
+    n = sum(atoms(f).values())
+    return mcq(rng, f"How many atoms in total are there in one molecule (formula unit) of {pretty(f)}?", n,
+               [n + 1, n - 1, n + 2, len(atoms(f))], solution=f"Add the atoms of each element: {dict(atoms(f))} → {n}.",
+               difficulty="easy")
+
+
+@chapter("SCI08-08")
+def elements_in_formula(rng: random.Random):
+    from gen_sci10 import atoms, pretty
+    f = rng.choice(FORMULAS)
+    n = len(atoms(f))
+    return mcq(rng, f"How many different elements are present in {pretty(f)}?", n, [x for x in (1, 2, 3, 4, 5) if x != n],
+               solution=f"Elements: {', '.join(atoms(f))}.", difficulty="easy")
+
+
+@chapter("SCI08-08")
+def element_atoms(rng: random.Random):
+    from gen_sci10 import atoms, pretty
+    f = rng.choice(FORMULAS)
+    c = atoms(f)
+    el = rng.choice(sorted(c))
+    n = c[el]
+    return mcq(rng, f"How many atoms of {el} are there in one unit of {pretty(f)}?", n, [n + 1, n + 2, max(n - 1, 0) or 3, 2 * n + 1],
+               solution="Read the subscript (multiplied by any bracket subscript).", difficulty="easy")
+
+
+@chapter("SCI08-08")
+def molecular_mass(rng: random.Random):
+    from gen_sci10 import atoms, pretty
+    f = rng.choice(FORMULAS)
+    m = sum(MASS[e] * n for e, n in atoms(f).items())
+    return mcq(rng, f"What is the molecular (formula unit) mass of {pretty(f)}? (H 1, C 12, N 14, O 16, Na 23, Mg 24, Al 27, "
+               "P 31, S 32, Cl 35.5, K 39, Ca 40, Mn 55, Fe 56, Cu 63.5, Zn 65, Ag 108)", m, [m + 16, m - 16 if m > 20 else m + 2, m + 12, m * 2],
+               solution="Add the atomic masses of all atoms.", difficulty="medium", unit="u")
+
+
+@chapter("SCI08-01")
+def data_range(rng: random.Random):
+    vals = rng.sample(range(18, 45), rng.choice([5, 6, 7]))
+    r = max(vals) - min(vals)
+    return numerical(f"A student recorded the maximum temperature (°C) on {len(vals)} days: {', '.join(map(str, vals))}. "
+                     "What is the range of the data (in °C)?", r, solution="Range = highest − lowest.", difficulty="easy",
+                     tolerance=0.01, unit="°C")
+
+
+@chapter("SCI08-01")
+def data_average(rng: random.Random):
+    k = rng.choice([4, 5])
+    vals = [rng.randint(10, 60) for _ in range(k)]
+    avg = round(sum(vals) / k, 2)
+    return numerical(f"In {k} trials, a plant grew {', '.join(map(str, vals))} mm in a week. What is the average growth per trial (in mm)?",
+                     avg, solution="Average = sum ÷ number of trials.", difficulty="easy", tolerance=0.01, unit="mm")
+
+
+@chapter("SCI08-01")
+def data_median(rng: random.Random):
+    vals = rng.sample(range(5, 60), rng.choice([5, 7]))
+    med = sorted(vals)[len(vals) // 2]
+    return numerical(f"The times (in s) taken by students to finish a task were {', '.join(map(str, vals))}. What is the median time (in s)?",
+                     med, solution="Arrange in order and take the middle value.", difficulty="medium", tolerance=0.01, unit="s")

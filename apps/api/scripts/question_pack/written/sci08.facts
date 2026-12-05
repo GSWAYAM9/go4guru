@@ -1,0 +1,626 @@
+# Class 8 Science — fact tables (Claude). See gen_facts.py for the format.
+
+# ---------------- SCI10 top-ups (stems collided with Class 9)
+@ SCI10-05 || nutrition in organisms
+Amoeba || a unicellular organism that takes in food using pseudopodia
+Cuscuta || a parasitic plant without chlorophyll
+Fungi || organisms that break down food outside their bodies before absorbing it
+Tapeworm || a parasite that absorbs digested food in the host's intestine
+
+@ SCI10-07 || reproduction in single cells
+Leishmania || a protozoan that splits in a definite plane by binary fission
+Yeast || a single-celled fungus that reproduces by budding
+Sporangia || blob-like structures of bread mould that contain spores
+Planaria || a flatworm that can regrow from small pieces
+
+# ---------------- SCI08-01 Exploring the Investigative World of Science
+@ SCI08-01 || investigation steps
+Asking a question || the first step of a scientific investigation
+Making a prediction || stating what you expect to happen before testing
+Fair test || a test in which only one variable is changed at a time
+Recording data || noting observations in tables during an experiment
+Drawing conclusions || deciding what the results show
+Repeating trials || doing an experiment several times to make results reliable
+
+@ SCI08-01 || data tools
+Bar graph || a graph that compares quantities across categories
+Line graph || a graph that shows how a quantity changes over time
+Data table || an organised grid for recording observations
+Pie chart || a circle divided to show parts of a whole
+
+@ SCI08-01 || lab safety
+Safety goggles || what protects the eyes during experiments
+Fire extinguisher || equipment used to put out small fires in a laboratory
+Fume cupboard || a ventilated enclosure for handling harmful gases
+Lab coat || clothing that protects the skin and clothes from spills
+First-aid box || what holds supplies to treat minor injuries
+
+@ SCI08-01 || science attitudes
+Curiosity || the desire to know and ask questions
+Scepticism || not accepting claims without evidence
+Objectivity || reporting results without personal bias
+Open-mindedness || willingness to change ideas when evidence demands
+Collaboration || scientists working together and sharing results
+
+@ SCI08-01 || indian scientists
+C. V. Raman || the Indian scientist who won the Nobel Prize for the scattering of light
+Jagadish Chandra Bose || the Indian scientist who showed that plants respond to stimuli
+A. P. J. Abdul Kalam || the missile scientist who became President of India
+Homi J. Bhabha || the father of India's nuclear programme
+Vikram Sarabhai || the father of India's space programme
+Srinivasa Ramanujan || the mathematician famous for work on numbers and series
+
+# ---------------- SCI08-02 The Invisible Living World: Beyond Our Naked Eye
+@ SCI08-02 || microbe groups
+Bacteria || single-celled prokaryotes, some of which make curd
+Fungi || microbes such as bread mould and yeast
+Protozoa || single-celled animals such as Amoeba and Paramecium
+Algae || microscopic plants such as Chlamydomonas and Spirogyra
+Viruses || microbes that reproduce only inside the cells of a host
+
+@ SCI08-02 || useful microbes
+Lactobacillus || the bacterium that turns milk into curd
+Yeast || the fungus that makes bread dough rise
+Rhizobium || the bacterium in root nodules of legumes that fixes nitrogen
+Penicillium || the mould from which penicillin is made
+Streptomyces || the source of the antibiotic streptomycin
+Cyanobacteria || blue-green algae that fix nitrogen in rice fields
+
+@ SCI08-02 || disease causes || What causes {clue}? || {term} causes
+Bacteria || typhoid and tuberculosis in humans
+Viruses || polio and chickenpox in humans
+Protozoa || malaria and amoebic dysentery in humans
+Fungi || ringworm in humans
+
+@ SCI08-02 || disease carriers || Which carrier spreads {clue}? || {term} spreads
+Female Anopheles mosquito || malaria
+Female Aedes mosquito || dengue
+Housefly || cholera and typhoid germs on food
+Contaminated water || cholera
+
+@ SCI08-02 || microbe terms
+Microorganisms || living things too small to be seen without a microscope
+Fermentation || the conversion of sugar into alcohol by yeast
+Antibiotics || medicines from microbes that kill or stop bacteria
+Vaccine || a preparation of dead or weakened microbes that gives immunity
+Pathogens || disease-causing microorganisms
+Communicable disease || a disease that spreads from one person to another
+
+@ SCI08-02 || microbe scientists
+Alexander Fleming || the scientist who discovered penicillin in 1928
+Edward Jenner || the scientist who developed the smallpox vaccine
+Louis Pasteur || the scientist who showed microbes cause fermentation and spoilage
+Robert Koch || the scientist who discovered the bacterium causing tuberculosis
+Anton van Leeuwenhoek || the scientist who first saw microbes with a simple microscope
+
+@ SCI08-02 || food preservation
+Salting || a method of preserving pickles and fish using common salt
+Sugar || what is used in jams and jellies to prevent microbial growth
+Pasteurisation || heating milk to about 70 °C and cooling it quickly
+Refrigeration || keeping food at low temperature to slow microbes
+Chemical preservatives || substances like sodium benzoate added to food
+
+@ SCI08-02 || plant and animal diseases
+Citrus canker || a bacterial disease of citrus plants
+Rust of wheat || a fungal disease of wheat
+Anthrax || a bacterial disease of cattle and humans
+Foot and mouth disease || a viral disease of cattle
+
+# ---------------- SCI08-03 Health: The Ultimate Treasure
+@ SCI08-03 || health terms
+Health || a state of physical, mental and social well-being
+Immunity || the body's ability to fight disease-causing germs
+Hygiene || practices that keep the body and surroundings clean
+Balanced diet || food with all nutrients in the right amounts
+Deficiency disease || a disease caused by lack of a nutrient over a long time
+Infectious disease || a disease caused by germs that can spread
+
+@ SCI08-03 || deficiency diseases || Which disease is caused by lack of {clue}? || {term} is caused by lack of
+Scurvy || vitamin C
+Rickets || vitamin D
+Night blindness || vitamin A
+Beriberi || vitamin B1
+Anaemia || iron
+Goitre || iodine
+
+@ SCI08-03 || nutrients
+Carbohydrates || nutrients that mainly give energy
+Proteins || body-building nutrients
+Fats || nutrients that give the most energy per gram
+Vitamins || nutrients needed in small amounts to protect from disease
+Minerals || nutrients like iron and calcium needed for body functions
+Roughage || dietary fibre that helps bowel movement
+
+@ SCI08-03 || healthy habits
+Washing hands with soap || a simple habit that removes germs before eating
+Boiling drinking water || a way to kill germs in water
+Regular exercise || a habit that keeps the heart and muscles strong
+Adequate sleep || 8–10 hours of rest needed by teenagers
+Covering the mouth while sneezing || a habit that stops spread of airborne germs
+
+@ SCI08-03 || disease spread || Which disease mainly spreads {clue}? || {term} mainly spreads
+Tuberculosis || through air from an infected person's cough
+Cholera || through contaminated water and food
+Malaria || through mosquito bites
+Common cold || through droplets in the air and touch
+
+@ SCI08-03 || substance abuse
+Nicotine || the addictive drug in tobacco
+Alcohol || a drug that damages the liver when used for long
+Addiction || dependence on a substance or habit that is hard to stop
+Peer pressure || influence from friends to behave in a certain way
+
+@ SCI08-03 || body defence
+White blood cells || blood cells that fight germs
+Antibodies || proteins made by the body to fight specific germs
+Skin || the body's first barrier against germs
+Mucus || the sticky substance that traps dust and germs in the nose
+Tears || fluid that washes the eyes and kills some germs
+
+# ---------------- SCI08-07 Particulate Nature of Matter
+@ SCI08-07 || states of matter
+Solid || the state with fixed shape and fixed volume
+Liquid || the state with fixed volume but no fixed shape
+Gas || the state with neither fixed shape nor fixed volume
+Plasma || the state of matter in stars made of ionised gas
+
+@ SCI08-07 || particle ideas
+Diffusion || the intermixing of particles of two substances on their own
+Intermolecular spaces || the gaps between particles of matter
+Intermolecular force || the force of attraction between particles
+Kinetic energy || the energy particles have due to their motion
+Brownian motion || the random zig-zag motion of tiny particles in a fluid
+
+@ SCI08-07 || changes of state || Which change of state is {clue}? || {term} is
+Melting || solid to liquid
+Freezing || liquid to solid
+Evaporation || liquid to gas at the surface below boiling point
+Condensation || gas to liquid
+Sublimation || solid directly to gas
+Deposition || gas directly to solid
+
+@ SCI08-07 || state facts
+Ice floating on water || happens because ice is less dense than water
+Smell of perfume spreading || happens due to diffusion of gas particles
+Gases are compressible || because their particles are far apart
+Diffusion is faster in hot water || because particles move faster when heated
+Solids do not flow || because their particles are closely packed in fixed positions
+
+@ SCI08-07 || temperature points
+Melting point || the temperature at which a solid turns into liquid
+Boiling point || the temperature at which a liquid boils
+0 °C || the melting point of ice
+100 °C || the boiling point of water at sea level
+
+@ SCI08-07 || sublimating substances
+Camphor || a substance that sublimes, used in prayers
+Naphthalene || the moth-ball substance that sublimes
+Ammonium chloride || a white salt that sublimes on heating
+Dry ice || solid carbon dioxide that sublimes
+
+@ SCI08-07 || evaporation factors
+Higher temperature || a factor that increases the rate of evaporation
+Larger surface area || why clothes are spread out to dry
+Wind speed || why clothes dry faster on a windy day
+Lower humidity || why evaporation is faster in dry air
+Cooling effect || why sweating cools the body
+
+# ---------------- SCI08-08 Nature of Matter: Elements, Compounds, and Mixtures
+@ SCI08-08 || matter terms
+Element || a pure substance made of only one kind of atom
+Compound || a pure substance of two or more elements combined chemically
+Mixture || two or more substances mixed without fixed proportion
+Atom || the smallest particle of an element
+Molecule || the smallest particle of a substance that can exist independently
+
+@ SCI08-08 || symbols || Which element has the symbol {clue}? || The symbol of {term} is
+Sodium || Na
+Potassium || K
+Iron || Fe
+Copper || Cu
+Silver || Ag
+Gold || Au
+Lead || Pb
+Mercury || Hg
+Calcium || Ca
+Chlorine || Cl
+
+@ SCI08-08 || compound formulas || Which compound has the formula {clue}? || The formula of {term} is
+Water || H₂O
+Carbon dioxide || CO₂
+Common salt || NaCl
+Ammonia || NH₃
+Methane || CH₄
+Sulphuric acid || H₂SO₄
+
+@ SCI08-08 || examples || Which category best fits {clue}? || {term} includes
+Element || oxygen gas
+Compound || sugar
+Homogeneous mixture || air
+Heterogeneous mixture || soil
+
+@ SCI08-08 || metals non-metals
+Metals || elements that are usually lustrous, malleable and good conductors
+Non-metals || elements that are usually dull, brittle and poor conductors
+Metalloids || elements like silicon with properties of both
+Noble gases || unreactive gases like helium and neon
+
+@ SCI08-08 || everyday materials
+Brass || a mixture of copper and zinc
+Air || a mixture of gases, mainly nitrogen and oxygen
+Sea water || a mixture of water and many dissolved salts
+Glucose || a compound of carbon, hydrogen and oxygen
+Diamond || a pure form of the element carbon
+
+# ---------------- SCI08-10 Light: Mirrors and Lenses
+@ SCI08-10 || mirror and lens uses
+Concave mirror || the mirror used by dentists and in torches
+Convex mirror || the mirror used as a rear-view mirror in vehicles
+Plane mirror || the mirror that forms an erect image of the same size
+Convex lens || the lens used in a magnifying glass
+Concave lens || the lens that always forms a virtual, diminished image
+Periscope || an instrument with two plane mirrors used to see over obstacles
+Kaleidoscope || a toy with mirrors that makes colourful patterns
+
+@ SCI08-10 || light terms
+Reflection || the bouncing back of light from a surface
+Refraction || the bending of light as it passes from one medium to another
+Real image || an image that can be obtained on a screen
+Virtual image || an image that cannot be obtained on a screen
+Lateral inversion || the left-right reversal of an image in a plane mirror
+Regular reflection || reflection from a smooth surface giving a clear image
+Diffused reflection || reflection from a rough surface that scatters light
+
+@ SCI08-10 || laws and rays
+Angle of incidence || the angle between the incident ray and the normal
+Angle of reflection || the angle between the reflected ray and the normal
+Normal || the line perpendicular to the surface at the point of incidence
+Principal focus || the point where parallel rays meet or appear to meet after reflection or refraction
+Focal length || the distance between the pole and the principal focus
+
+@ SCI08-10 || eye parts
+Cornea || the transparent front part of the eye
+Iris || the coloured part of the eye
+Pupil || the small opening in the iris
+Retina || the screen of the eye where the image is formed
+Lens || the part of the eye that focuses light on the retina
+Blind spot || the point on the retina with no light-sensitive cells
+
+@ SCI08-10 || vision aids
+Braille || a system of raised dots used by visually challenged people to read
+Louis Braille || the inventor of a reading system for the visually challenged
+Spectacles || lenses worn to correct defects of vision
+Vitamin A || the vitamin needed to prevent night blindness
+
+@ SCI08-10 || spherical mirror points
+Pole || the centre of the reflecting surface of a mirror
+Centre of curvature || the centre of the sphere of which the mirror is a part
+Radius of curvature || twice the focal length of a spherical mirror
+Principal axis || the line through the pole and the centre of curvature
+
+# ---------------- SCI08-11 Keeping Time with the Skies
+@ SCI08-11 || time units
+Day || the time the Earth takes to rotate once on its axis
+Year || the time the Earth takes to go once around the Sun
+Lunar month || the time from one new moon to the next, about 29.5 days
+Leap year || a year of 366 days that comes every four years
+Solstice || the day of the longest or shortest daytime
+
+@ SCI08-11 || sky objects
+Pole star || the star that appears fixed in the northern sky
+Ursa Major || the constellation also called the Great Bear or Saptarishi
+Orion || the constellation also called the Hunter
+Cassiopeia || the W-shaped constellation in the northern sky
+Sirius || the brightest star in the night sky
+Constellation || a group of stars forming a recognisable pattern
+
+@ SCI08-11 || moon phases
+New moon || the phase when the Moon is not visible
+Full moon || the phase when the whole lit face of the Moon is visible
+Waxing || the period when the visible part of the Moon grows
+Waning || the period when the visible part of the Moon shrinks
+Crescent || the thin curved shape of the Moon just after new moon
+
+@ SCI08-11 || time keeping
+Sundial || an ancient device that tells time from a shadow
+Pendulum clock || a clock that uses a swinging bob to keep time
+Atomic clock || the most accurate type of clock
+Indian Standard Time || the time based on 82.5° E longitude
+Prime meridian || the 0° longitude passing through Greenwich
+
+@ SCI08-11 || calendar facts
+Equinox || the day when day and night are of equal length
+21 June || the summer solstice in the northern hemisphere
+22 December || the winter solstice in the northern hemisphere
+Indian national calendar || the Saka calendar adopted in 1957
+Panchang || a traditional Indian calendar based on Sun and Moon
+
+@ SCI08-11 || earth motions
+Rotation || the spinning of the Earth on its axis, causing day and night
+Revolution || the movement of the Earth around the Sun, causing seasons with the tilt
+Tilt of the axis || the 23.5° slant that causes seasons
+Orbit || the path of a planet around the Sun
+
+# ---------------- SCI08-12 How Nature Works in Harmony
+@ SCI08-12 || ecology terms
+Habitat || the natural home of an organism
+Ecosystem || living things and their surroundings interacting together
+Population || all members of one species in an area
+Community || all populations living together in an area
+Biodiversity || the variety of life in an area
+
+@ SCI08-12 || interactions
+Mutualism || a relationship in which both partners benefit
+Parasitism || a relationship in which one benefits and the other is harmed
+Commensalism || a relationship in which one benefits and the other is unaffected
+Predation || one animal hunting and eating another
+Competition || organisms struggling for the same limited resource
+
+@ SCI08-12 || interaction examples || Which relationship is shown by {clue}? || {term} is shown by
+Lichen || a fungus and an alga living together
+Root nodules || Rhizobium living in legume roots
+Pollination by bees || bees getting nectar while carrying pollen
+Lice on humans || an insect living on and feeding from a host
+
+@ SCI08-12 || food relations
+Herbivore || an animal that eats only plants
+Carnivore || an animal that eats only other animals
+Omnivore || an animal that eats both plants and animals
+Scavenger || an animal that eats dead animals, like a vulture
+Decomposer || a microbe that breaks down dead plants and animals
+
+@ SCI08-12 || conservation
+National park || a protected area for wildlife and its habitat
+Wildlife sanctuary || an area where animals are protected from hunting
+Biosphere reserve || a large protected area for biodiversity and local people
+Endangered species || a species at risk of extinction
+Endemic species || a species found only in one area
+Red Data Book || a record of endangered species
+
+@ SCI08-12 || forest facts
+Deforestation || the cutting down of forests for other uses
+Reforestation || planting trees in a deforested area
+Afforestation || planting trees where there was no forest
+Canopy || the roof formed by the crowns of tall trees
+Understorey || the layer of shrubs and small trees below the canopy
+
+# ---------------- SCI08-13 Our Home: Earth, a Unique Life Sustaining Planet
+@ SCI08-13 || why earth supports life
+Liquid water || what covers about 71% of the Earth's surface and is vital for life
+Atmosphere || the blanket of air that keeps temperatures moderate
+Ozone layer || the shield against harmful ultraviolet rays
+Distance from the Sun || what keeps the Earth neither too hot nor too cold
+Magnetic field || what protects the Earth from charged solar particles
+
+@ SCI08-13 || planets || Which planet is {clue}? || {term} is
+Mercury || the planet nearest to the Sun
+Venus || the hottest planet
+Earth || the only known planet with life
+Mars || the red planet
+Jupiter || the largest planet
+Saturn || the planet famous for its bright rings
+Neptune || the planet farthest from the Sun
+
+@ SCI08-13 || solar system terms
+Planet || a body that revolves around the Sun and has cleared its orbit
+Satellite || a body that revolves around a planet
+Asteroids || rocky bodies found mainly between Mars and Jupiter
+Comets || icy bodies that grow tails near the Sun
+Meteor || a streak of light from a space rock burning in the atmosphere
+Dwarf planet || a body like Pluto that has not cleared its orbit
+
+@ SCI08-13 || earth facts
+Moon || the Earth's only natural satellite
+Blue planet || a name for the Earth because of its water
+Equator || the imaginary line dividing the Earth into two hemispheres
+Greenhouse gases || gases that trap heat and keep the Earth warm
+Biosphere || the narrow zone of land, water and air that supports life
+
+@ SCI08-13 || threats to earth
+Global warming || the rise in the Earth's temperature due to greenhouse gases
+Plastic pollution || waste that does not decompose and harms animals
+Water scarcity || shortage of clean fresh water
+Loss of biodiversity || the decline in the variety of species
+Air pollution || contamination of air by smoke, dust and gases
+
+# ---------------- top-ups
+@ SCI10-10 || light defects and devices
+Bifocal lens || a lens with a concave upper part and a convex lower part
+Contact lens || a thin lens worn directly on the cornea
+Glass prism || a transparent object with two triangular bases used to split light
+Refractive surgery || an operation that reshapes the cornea to correct vision
+
+@ SCI08-01 || equipment uses
+Beaker || a wide glass container for mixing and heating liquids
+Test tube || a small glass tube for testing small amounts of substances
+Burner || a device that provides a flame for heating
+Funnel || a cone-shaped tool for pouring and filtering
+Tongs || a tool for holding hot objects
+Dropper || a tool for adding liquid drop by drop
+Petri dish || a shallow dish used to grow microbes
+
+@ SCI08-01 || scientific words
+Evidence || observations and data that support or reject an idea
+Model || a simplified representation used to explain something
+Law || a statement describing what always happens under given conditions
+Prototype || a first working version of a design to be tested
+Peer review || checking of research by other experts before publication
+
+@ SCI08-02 || microbe facts
+Nitrogen fixation || the conversion of atmospheric nitrogen into compounds by bacteria
+Decomposition || breaking down of dead matter by microbes
+Spores || resistant reproductive bodies of fungi
+Chlamydomonas || a single-celled green alga with flagella
+Paramecium || a slipper-shaped protozoan with cilia
+
+@ SCI08-02 || vaccines and medicines
+BCG || the vaccine given against tuberculosis
+Polio drops || the oral vaccine against poliomyelitis
+Antiserum || ready-made antibodies given in snake bites
+Penicillin || the first antibiotic
+
+@ SCI08-03 || first aid
+Cold water || what should be poured on a minor burn
+Clean bandage || what is used to cover a wound
+ORS || a solution of salt and sugar given in dehydration from diarrhoea
+Pressure on wound || what helps stop bleeding
+
+@ SCI08-03 || food sources || Which nutrient is rich in {clue}? || {term} is rich in
+Vitamin C || amla and citrus fruits
+Vitamin D || sunlight exposure and fish liver oil
+Calcium || milk and curd
+Iron || green leafy vegetables and jaggery
+Protein || pulses and eggs
+Carbohydrate || rice and wheat
+
+@ SCI08-03 || mental health
+Stress || a feeling of pressure from difficult situations
+Meditation || a practice that calms the mind
+Self-esteem || how much a person values himself or herself
+Talking to trusted adults || a healthy way to deal with worries
+
+@ SCI08-07 || matter examples
+Rubber band || a solid that changes shape under force but regains it
+Sponge || a solid with pores that can be compressed
+LPG cylinder || an example of compressed gas stored as liquid
+Water vapour || water in the gaseous state
+
+@ SCI08-07 || particle evidence
+Dissolving sugar || evidence that particles of sugar fit into spaces between water particles
+Smell of food from the kitchen || evidence that gas particles move and spread
+Potassium permanganate spreading in water || evidence of diffusion in liquids
+Compressing a syringe of air || evidence that gas particles are far apart
+
+@ SCI08-07 || heat and states
+Latent heat || heat absorbed during change of state without temperature rise
+Boiling || bulk change of liquid into vapour at a fixed temperature
+Humidity || the amount of water vapour in air
+Dew || droplets formed on cool surfaces from condensed water vapour
+
+@ SCI08-08 || separation of mixtures
+Filtration || separating insoluble solids from a liquid with filter paper
+Decantation || pouring off a liquid after the solid settles
+Sedimentation || settling of heavy particles at the bottom of a liquid
+Winnowing || separating husk from grain using wind
+Sieving || separating particles of different sizes using a sieve
+Handpicking || removing stones from grains by hand
+
+@ SCI08-08 || atom facts
+Dalton || the scientist who proposed that matter is made of indivisible atoms
+Valency || the combining capacity of an element
+Chemical formula || symbols showing the elements and their ratio in a compound
+Chemical symbol || a short form of the name of an element
+
+@ SCI08-10 || image facts
+Same size as object || the size of the image in a plane mirror
+As far behind as the object is in front || where the image in a plane mirror lies
+Erect and diminished || the image always formed by a convex mirror
+Erect and enlarged || the image formed by a concave mirror when the object is very close
+
+@ SCI08-11 || astronomy tools
+Telescope || an instrument to see distant stars and planets
+Planetarium || a theatre that shows the night sky on a dome
+Light year || the distance light travels in one year
+ISRO || India's space research organisation
+
+@ SCI08-12 || ecosystem roles
+Keystone species || a species whose removal greatly changes the ecosystem
+Food web || interlinked food chains in an ecosystem
+Producer || an organism that makes its own food
+Pollinators || animals like bees and butterflies that help plants make seeds
+Seed dispersers || animals like birds that spread seeds
+
+@ SCI08-12 || species examples
+Tiger || the national animal of India
+Peacock || the national bird of India
+Great Indian Bustard || an endangered bird of Indian grasslands
+Red panda || an endangered animal of the eastern Himalayas
+Asiatic lion || a big cat found in the wild only in Gir forest
+
+@ SCI08-12 || cycles in nature
+Water cycle || the movement of water between land, sea and air
+Carbon cycle || the movement of carbon through living things and the air
+Nitrogen cycle || the movement of nitrogen between air, soil and living things
+Oxygen cycle || the exchange of oxygen by photosynthesis and respiration
+
+@ SCI08-12 || adaptations
+Camel || an animal with long legs and humps adapted to deserts
+Polar bear || an animal with thick white fur adapted to cold regions
+Fish || an animal with gills and fins adapted to water
+Cactus || a plant with spines instead of leaves adapted to deserts
+Lotus || a plant with waxy floating leaves adapted to water
+
+@ SCI08-13 || moon facts
+Craters || bowl-shaped hollows on the Moon formed by meteorite impacts
+Chandrayaan-3 || the Indian mission that landed near the Moon's south pole in 2023
+Same face of the Moon || what we always see because the Moon's rotation and revolution periods are equal
+No atmosphere || why there is no sound or weather on the Moon
+
+@ SCI08-13 || conservation actions
+Rainwater harvesting || collecting and storing rainwater for later use
+Solar panels || devices that convert sunlight into electricity
+Recycling paper || a way to save trees
+Planting trees || an action that absorbs carbon dioxide
+Reduce, reuse, recycle || the 3R principle for managing waste
+
+@ SCI08-13 || earth's water
+Oceans || where about 97% of the Earth's water is
+Glaciers and ice caps || where most of the Earth's fresh water is stored
+Rivers and lakes || surface fresh water used by people
+Water table || the upper level of groundwater
+
+# ---------------- top-ups 2
+@ SCI08-02 || microbe habitats
+Thermophiles || microbes that live in hot springs
+Gut bacteria || microbes in the human intestine that help digestion
+Soil bacteria || microbes that recycle nutrients in the ground
+Marine plankton || tiny organisms floating in sea water
+
+@ SCI08-02 || microbes in industry
+Biogas || fuel gas made by microbes from cattle dung
+Vinegar || an acid made by bacteria acting on alcohol
+Cheese || a food made from milk using bacteria and moulds
+Idli batter || a food that rises because of fermentation
+
+@ SCI08-07 || properties of states
+Rigidity || the property of solids to keep their shape
+Fluidity || the ability of liquids and gases to flow
+Compressibility || how much the volume can be reduced by pressure
+Density || mass per unit volume
+Viscosity || resistance of a liquid to flow, high in honey
+
+@ SCI08-07 || everyday changes
+Drying of wet clothes || evaporation of water
+Formation of clouds || condensation of water vapour
+Melting of butter || change from solid to liquid on heating
+Frost on grass || water vapour turning directly into ice crystals
+
+@ SCI08-11 || time facts
+24 hours || the time for one rotation of the Earth
+365¼ days || the time for one revolution of the Earth
+4 minutes || the time difference for 1° of longitude
+15 degrees || the longitude difference for one hour of time
+
+@ SCI08-12 || threats to nature
+Poaching || illegal hunting of wild animals
+Habitat loss || the destruction of the natural home of organisms
+Invasive species || species brought from elsewhere that harm local species
+Overgrazing || excessive feeding by cattle that damages grasslands
+
+@ SCI08-13 || planet groups
+Inner planets || Mercury, Venus, Earth and Mars
+Outer planets || Jupiter, Saturn, Uranus and Neptune
+Gas giants || large planets made mostly of hydrogen and helium
+Terrestrial planets || small rocky planets
+
+@ SCI08-13 || sun facts
+Sun || the star at the centre of our solar system
+Nuclear fusion || the process that produces the Sun's energy
+About 8 minutes || the time sunlight takes to reach the Earth
+Solar flare || a sudden burst of energy from the Sun's surface
+
+@ SCI08-13 || atmosphere roles
+Nitrogen || the gas that makes up most of the air
+Oxygen || the gas we need for respiration
+Carbon dioxide || the gas plants take in for photosynthesis
+Water vapour || the gas that forms clouds and rain
