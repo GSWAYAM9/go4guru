@@ -434,6 +434,32 @@ async def test_phase2_quiz_assessment_timer_concurrency_and_analytics_pg18(
             quiz_id = r_quiz.json()["id"]
             assert r_quiz.json()["question_count"] == 3
 
+            # Class filter: questions are Class 12, so a Class 11 quiz finds none.
+            other_grade = next(g for g in grades if g["id"] != grade_12["id"])
+            r_wrong_class = await client.post(
+                "/api/v1/quizzes/generate",
+                headers=stu_a_h,
+                json={
+                    "quiz_type": "chapter",
+                    "title": "Wrong class quiz",
+                    "grade_id": other_grade["id"],
+                    "question_count": 3,
+                },
+            )
+            assert r_wrong_class.status_code == 422
+            assert r_wrong_class.json()["error"]["code"] == "NO_PUBLISHED_QUESTIONS"
+            r_right_class = await client.post(
+                "/api/v1/quizzes/generate",
+                headers=stu_a_h,
+                json={
+                    "quiz_type": "chapter",
+                    "title": "Class 12 quiz",
+                    "grade_id": grade_12["id"],
+                    "question_count": 2,
+                },
+            )
+            assert r_right_class.status_code == 201, r_right_class.text
+
             r_q_start = await client.post(f"/api/v1/quizzes/{quiz_id}/start", headers=stu_a_h)
             assert r_q_start.status_code == 201
             q_attempt_id = r_q_start.json()["attempt_id"]

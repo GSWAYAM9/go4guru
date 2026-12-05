@@ -175,6 +175,8 @@ class PublishedChapter:
     subject_name: str
     grade_id: UUID
     grade_number: int
+    sequence_no: int = 0
+    book_title: str = ""
 
 
 async def list_published_chapters(
@@ -182,7 +184,7 @@ async def list_published_chapters(
 ) -> list[PublishedChapter]:
     """Chapters of the published curriculum, ordered grade (high first), subject, sequence."""
     stmt = (
-        select(Chapter, Subject, Grade)
+        select(Chapter, Subject, Grade, Book.title)
         .join(Book, Book.id == Chapter.book_id)
         .join(Subject, Subject.id == Book.subject_id)
         .join(Grade, Grade.id == Book.grade_id)
@@ -201,6 +203,8 @@ async def list_published_chapters(
             subject_name=subj.name,
             grade_id=grade.id,
             grade_number=grade.number,
+            sequence_no=ch.sequence_no,
+            book_title=book_title,
         )
-        for ch, subj, grade in (await db.execute(stmt)).all()
+        for ch, subj, grade, book_title in (await db.execute(stmt)).all()
     ]

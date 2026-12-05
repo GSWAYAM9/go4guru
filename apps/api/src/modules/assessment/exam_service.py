@@ -178,6 +178,7 @@ class ExamAssessmentService:
 
         selected = await select_questions_for_assessment(
             self.db,
+            grade_id=payload.grade_id,
             subject_id=payload.subject_id,
             chapter_id=payload.chapter_id,
             topic_id=payload.topic_id,
@@ -212,6 +213,7 @@ class ExamAssessmentService:
                 "shuffle_options": shuffle_opt,
                 "scoring_rule": scoring_rule.model_dump(),
                 "seed": payload.seed,
+                "grade_id": str(payload.grade_id) if payload.grade_id else None,
             },
             is_ai_generated=(payload.quiz_type == "ai_generated"),
             status="PUBLISHED",

@@ -17,7 +17,7 @@ from src.core.auth_context import (
 )
 from src.core.config import Settings, get_settings
 from src.core.errors import AppError
-from src.modules.curriculum.public import list_published_chapters
+from src.modules.curriculum.public import list_chapter_topics, list_published_chapters
 from src.modules.question_bank.importer import serialize_import_report_csv
 from src.modules.question_bank.models import (
     ImportBatch,
@@ -90,6 +90,17 @@ class PracticeChapterOut(BaseModel):
     subject: str
     grade: int
     published: int
+    subject_id: UUID | None = None
+    grade_id: UUID | None = None
+    sequence_no: int = 0
+    book_title: str = ""
+
+
+class PracticeTopicOut(BaseModel):
+    topic_id: UUID
+    title: str
+    sequence_no: int
+    published: int
 
 
 # Declared before "/{question_id}" so "chapters" is not parsed as a question id.
@@ -114,8 +125,42 @@ async def list_practice_chapters(
             subject=c.subject_name,
             grade=c.grade_number,
             published=counts.get(c.chapter_id, 0),
+            subject_id=c.subject_id,
+            grade_id=c.grade_id,
+            sequence_no=c.sequence_no,
+            book_title=c.book_title,
         )
         for c in chapters
+    ]
+
+
+@questions_router.get("/topics", response_model=list[PracticeTopicOut])
+async def list_practice_topics(
+    chapter_id: UUID,
+    caller: AuthenticatedUser = Depends(_READ_QUESTION_DEP),  # noqa: B008
+    db: AsyncSession = Depends(get_db_session),  # noqa: B008
+) -> list[PracticeTopicOut]:
+    """Topics of a chapter with their published question counts (quiz topic picker)."""
+    topics = await list_chapter_topics(db, chapter_id)
+    rows = await db.execute(
+        select(QuestionVersion.topic_id, func.count(Question.id))
+        .join(Question, Question.current_version_id == QuestionVersion.id)
+        .where(
+            Question.status == "PUBLISHED",
+            Question.deleted_at.is_(None),
+            QuestionVersion.chapter_id == chapter_id,
+        )
+        .group_by(QuestionVersion.topic_id)
+    )
+    counts = {tid: int(n) for tid, n in rows.all() if tid is not None}
+    return [
+        PracticeTopicOut(
+            topic_id=t.topic_id,
+            title=t.title,
+            sequence_no=t.sequence_no,
+            published=counts.get(t.topic_id, 0),
+        )
+        for t in topics
     ]
 
 

@@ -60,6 +60,7 @@ class ExamPatternOut(BaseModel):
 class QuizGenerateRequest(BaseModel):
     quiz_type: QuizType = "chapter"
     title: str = Field(min_length=2, max_length=200)
+    grade_id: UUID | None = None
     subject_id: UUID | None = None
     chapter_id: UUID | None = None
     topic_id: UUID | None = None

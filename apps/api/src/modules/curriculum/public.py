@@ -408,3 +408,19 @@ async def get_concept_graph_snapshot(db: AsyncSession) -> ConceptGraphSnapshot:
         prerequisites_of={k: tuple(v) for k, v in prereq_lists.items()},
         dependents_of={k: tuple(v) for k, v in dep_lists.items()},
     )
+
+
+@dataclass(frozen=True)
+class ChapterTopic:
+    topic_id: UUID
+    title: str
+    sequence_no: int
+
+
+async def list_chapter_topics(db: AsyncSession, chapter_id: UUID) -> list[ChapterTopic]:
+    """Topics of one chapter in textbook order."""
+    rows = await db.scalars(
+        select(Topic).where(Topic.chapter_id == chapter_id).order_by(Topic.sequence_no)
+    )
+    return [ChapterTopic(topic_id=t.id, title=t.title, sequence_no=t.sequence_no) for t in rows]
+

@@ -1,6 +1,6 @@
 "use client";
 
-import type { QuizOut, SubjectOut } from "@go4guru/contracts";
+import type { QuizOut } from "@go4guru/contracts";
 import {
   EmptyState,
   ErrorBanner,
@@ -8,22 +8,38 @@ import {
   StatusBadge,
 } from "@go4guru/ui";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ApiClientError,
-  fetchSubjects,
+  fetchPracticeChapters,
+  fetchPracticeTopics,
   generateQuiz,
   listQuizzes,
   startQuizAttempt,
 } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-context";
+import type { PracticeChapter, PracticeTopic } from "@/lib/api-client";
+import { compareSubjects, parseGradeNumber } from "@/lib/curriculum-chapters";
+
+/** The student's class from sign-up, if they finished setup. */
+async function loadMyGrade(): Promise<number | null> {
+  try {
+    const res = await fetch("/api/dashboard-state", { cache: "no-store" });
+    if (!res.ok) return null;
+    const payload = (await res.json()) as { onboarding?: { gradeLabel?: string } | null };
+    return parseGradeNumber(payload.onboarding?.gradeLabel);
+  } catch {
+    return null;
+  }
+}
 
 export default function QuizzesPage() {
   const router = useRouter();
   const { token, initializing } = useAuth();
 
   const [quizzes, setQuizzes] = useState<QuizOut[]>([]);
-  const [subjects, setSubjects] = useState<SubjectOut[]>([]);
+  const [chapters, setChapters] = useState<PracticeChapter[]>([]);
+  const [topics, setTopics] = useState<PracticeTopic[]>([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [launchingId, setLaunchingId] = useState<string | null>(null);
@@ -36,7 +52,12 @@ export default function QuizzesPage() {
   // Quiz Generator Form State
   const [title, setTitle] = useState("Timed Practice Sprint");
   const [quizType, setQuizType] = useState("chapter");
-  const [subjectId, setSubjectId] = useState("");
+  // What the quiz covers: class → subject → chapter → topic.
+  const [gradeNum, setGradeNum] = useState<number | null>(null);
+  const [subjectName, setSubjectName] = useState("");
+  const [chapterId, setChapterId] = useState("");
+  const [topicId, setTopicId] = useState("");
+  const [titleEdited, setTitleEdited] = useState(false);
   const [questionCount, setQuestionCount] = useState(5);
   const [durationMinutes, setDurationMinutes] = useState(10);
   const [shuffleQuestions, setShuffleQuestions] = useState(true);
@@ -50,12 +71,17 @@ export default function QuizzesPage() {
     setLoading(true);
     setError(null);
     try {
-      const [quizRows, subRows] = await Promise.all([
+      const [quizRows, chapterRows, myGrade] = await Promise.all([
         listQuizzes(authToken),
-        fetchSubjects(),
+        fetchPracticeChapters(authToken),
+        loadMyGrade(),
       ]);
       setQuizzes(quizRows);
-      setSubjects(subRows);
+      setChapters(chapterRows);
+      const grades = [...new Set(chapterRows.map((c) => c.grade))];
+      setGradeNum((prev) =>
+        prev ?? (myGrade !== null && grades.includes(myGrade) ? myGrade : null)
+      );
     } catch (err) {
       if (err instanceof ApiClientError) {
         setError({
@@ -83,6 +109,74 @@ export default function QuizzesPage() {
     void loadData(token);
   }, [initializing, token, router, loadData]);
 
+  const gradeOptions = useMemo(
+    () => [...new Set(chapters.map((c) => c.grade))].sort((a, b) => a - b),
+    [chapters]
+  );
+  const gradeChapters = useMemo(
+    () => (gradeNum === null ? [] : chapters.filter((c) => c.grade === gradeNum)),
+    [chapters, gradeNum]
+  );
+  const subjectOptions = useMemo(
+    () => [...new Set(gradeChapters.map((c) => c.subject))].sort(compareSubjects),
+    [gradeChapters]
+  );
+  const subjectChapters = useMemo(
+    () =>
+      gradeChapters
+        .filter((c) => c.subject === subjectName)
+        .sort(
+          (a, b) =>
+            (a.book_title ?? "").localeCompare(b.book_title ?? "", undefined, { numeric: true }) ||
+            (a.sequence_no ?? 0) - (b.sequence_no ?? 0)
+        ),
+    [gradeChapters, subjectName]
+  );
+  const chosenChapter = subjectChapters.find((c) => c.chapter_id === chapterId) ?? null;
+  const chosenTopic = topics.find((t) => t.topic_id === topicId) ?? null;
+  const topicsUntagged = topics.length > 0 && topics.every((t) => t.published === 0);
+  const multiBook = new Set(subjectChapters.map((c) => c.book_title)).size > 1;
+
+  // Questions available for the current choice (null = all classes, not counted).
+  const available = chosenTopic
+    ? chosenTopic.published
+    : chosenChapter
+      ? chosenChapter.published
+      : subjectName
+        ? subjectChapters.reduce((n, c) => n + c.published, 0)
+        : gradeNum !== null
+          ? gradeChapters.reduce((n, c) => n + c.published, 0)
+          : null;
+
+  // Load the chosen chapter's topics.
+  useEffect(() => {
+    setTopics([]);
+    setTopicId("");
+    if (!token || !chapterId) return;
+    let cancelled = false;
+    fetchPracticeTopics(token, chapterId)
+      .then((rows) => {
+        if (!cancelled) setTopics(rows);
+      })
+      .catch(() => {
+        if (!cancelled) setTopics([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [token, chapterId]);
+
+  // Name the quiz after what it covers until the student types their own title.
+  useEffect(() => {
+    if (titleEdited) return;
+    const parts = [
+      gradeNum !== null ? `Class ${gradeNum}` : null,
+      subjectName || null,
+      chosenTopic?.title ?? chosenChapter?.title ?? null,
+    ].filter(Boolean);
+    setTitle(parts.length > 0 ? `${parts.join(" · ")} quiz` : "Timed Practice Sprint");
+  }, [gradeNum, subjectName, chosenChapter, chosenTopic, titleEdited]);
+
   async function handleGenerateQuiz(e: React.FormEvent) {
     e.preventDefault();
     if (!token) return;
@@ -95,9 +189,17 @@ export default function QuizzesPage() {
       if (hardCount > 0) difficulty_distribution.hard = hardCount;
 
       const created = await generateQuiz(token, {
-        quiz_type: quizType,
+        quiz_type: topicId ? "topic" : quizType,
         title: title.trim() || "Timed Quiz",
-        subject_id: subjectId || null,
+        grade_id:
+          gradeNum !== null
+            ? (gradeChapters.find((c) => c.grade_id)?.grade_id ?? null)
+            : null,
+        subject_id: subjectName
+          ? (subjectChapters.find((c) => c.subject_id)?.subject_id ?? null)
+          : null,
+        chapter_id: chapterId || null,
+        topic_id: topicId || null,
         question_count: questionCount,
         duration_seconds: durationMinutes > 0 ? durationMinutes * 60 : null,
         shuffle_questions: shuffleQuestions,
@@ -186,6 +288,116 @@ export default function QuizzesPage() {
           onSubmit={(e) => void handleGenerateQuiz(e)}
           className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
         >
+          <fieldset className="grid gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 sm:col-span-2 sm:grid-cols-2 lg:col-span-3 lg:grid-cols-4">
+            <legend className="px-1 text-xs font-semibold uppercase tracking-wide text-slate-600">
+              What should the quiz cover?
+            </legend>
+            <div>
+              <label htmlFor="quiz-class" className="block text-sm font-medium text-slate-800">
+                Class
+              </label>
+              <select
+                id="quiz-class"
+                value={gradeNum ?? ""}
+                onChange={(e) => {
+                  setGradeNum(e.target.value ? Number(e.target.value) : null);
+                  setSubjectName("");
+                  setChapterId("");
+                }}
+                className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+              >
+                <option value="">All classes</option>
+                {gradeOptions.map((g) => (
+                  <option key={g} value={g}>
+                    Class {g}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="quiz-subject" className="block text-sm font-medium text-slate-800">
+                Subject
+              </label>
+              <select
+                id="quiz-subject"
+                value={subjectName}
+                disabled={gradeNum === null}
+                onChange={(e) => {
+                  setSubjectName(e.target.value);
+                  setChapterId("");
+                }}
+                className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 disabled:bg-slate-100"
+              >
+                <option value="">{gradeNum === null ? "Pick a class first" : "All subjects"}</option>
+                {subjectOptions.map((name) => (
+                  <option key={name} value={name}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="quiz-chapter" className="block text-sm font-medium text-slate-800">
+                Chapter
+              </label>
+              <select
+                id="quiz-chapter"
+                value={chapterId}
+                disabled={!subjectName}
+                onChange={(e) => setChapterId(e.target.value)}
+                className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 disabled:bg-slate-100"
+              >
+                <option value="">{subjectName ? "Whole subject" : "Pick a subject first"}</option>
+                {subjectChapters.map((c) => (
+                  <option key={c.chapter_id} value={c.chapter_id} disabled={c.published === 0}>
+                    {multiBook && c.book_title?.match(/Part \d+/i)
+                      ? `${c.book_title.match(/Part \d+/i)?.[0]} · `
+                      : ""}
+                    Ch {c.sequence_no}: {c.title} ({c.published})
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="quiz-topic" className="block text-sm font-medium text-slate-800">
+                Topic
+              </label>
+              <select
+                id="quiz-topic"
+                value={topicId}
+                disabled={!chapterId || topics.length === 0 || topicsUntagged}
+                onChange={(e) => setTopicId(e.target.value)}
+                className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 disabled:bg-slate-100"
+              >
+                <option value="">
+                  {!chapterId
+                    ? "Pick a chapter first"
+                    : "Whole chapter"}
+                </option>
+                {topics.map((t) => (
+                  <option key={t.topic_id} value={t.topic_id} disabled={t.published === 0}>
+                    {t.sequence_no}. {t.title} ({t.published})
+                  </option>
+                ))}
+              </select>
+            </div>
+            <p
+              role="status"
+              className={`text-xs sm:col-span-2 lg:col-span-4 ${
+                available === 0 ? "font-medium text-amber-800" : "text-slate-600"
+              }`}
+            >
+              {available === null
+                ? "Questions will be picked from every class. Choose a class to narrow it down."
+                : available === 0
+                  ? "No published questions here yet. Choose another chapter or topic."
+                  : `${available} published ${available === 1 ? "question" : "questions"} available for this choice. The number in brackets is how many each chapter or topic has.`}
+              {chapterId && (topics.length === 0 || topicsUntagged)
+                ? " This chapter's questions aren't sorted into topics yet, so the quiz covers the whole chapter."
+                : ""}
+            </p>
+          </fieldset>
+
           <div>
             <label
               htmlFor="quiz-title"
@@ -198,7 +410,10 @@ export default function QuizzesPage() {
               type="text"
               required
               value={title}
-              onChange={(e) => setTitle(e.target.value)}
+              onChange={(e) => {
+                setTitle(e.target.value);
+                setTitleEdited(true);
+              }}
               className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900"
             />
           </div>
@@ -222,28 +437,6 @@ export default function QuizzesPage() {
               <option value="quick">Quick Quiz</option>
               <option value="revision">Revision Quiz</option>
               <option value="teacher">Teacher Assigned Style</option>
-            </select>
-          </div>
-
-          <div>
-            <label
-              htmlFor="quiz-subject"
-              className="block text-sm font-medium text-slate-800"
-            >
-              Subject Filter (Optional)
-            </label>
-            <select
-              id="quiz-subject"
-              value={subjectId}
-              onChange={(e) => setSubjectId(e.target.value)}
-              className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900"
-            >
-              <option value="">All Published Subjects</option>
-              {subjects.map((sub) => (
-                <option key={sub.id} value={sub.id}>
-                  {sub.name}
-                </option>
-              ))}
             </select>
           </div>
 
@@ -377,7 +570,7 @@ export default function QuizzesPage() {
             </label>
             <button
               type="submit"
-              disabled={submitting}
+              disabled={submitting || available === 0}
               className="rounded-md bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800 disabled:opacity-50"
             >
               {submitting ? "Generating..." : "Create Quiz"}

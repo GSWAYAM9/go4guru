@@ -487,6 +487,27 @@ export interface PracticeChapter {
   subject: string;
   grade: number;
   published: number;
+  subject_id?: string | null;
+  grade_id?: string | null;
+  sequence_no?: number;
+  book_title?: string;
+}
+
+export interface PracticeTopic {
+  topic_id: string;
+  title: string;
+  sequence_no: number;
+  published: number;
+}
+
+export async function fetchPracticeTopics(
+  token: string,
+  chapterId: string
+): Promise<PracticeTopic[]> {
+  return apiFetch<PracticeTopic[]>(
+    `/api/v1/questions/topics?chapter_id=${encodeURIComponent(chapterId)}`,
+    { token }
+  );
 }
 
 export async function fetchPracticeChapters(token: string): Promise<PracticeChapter[]> {
@@ -617,6 +638,7 @@ export async function generateQuiz(
   payload: {
     quiz_type: string;
     title: string;
+    grade_id?: string | null;
     subject_id?: string | null;
     chapter_id?: string | null;
     topic_id?: string | null;

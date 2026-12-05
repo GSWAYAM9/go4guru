@@ -36,6 +36,21 @@ async def test_seed_and_practice_chapter_list(client: AsyncClient, db_session: A
     assert chapters[0]["grade"] == 12 and chapters[-1]["grade"] == 6  # highest class first
     assert {"chapter_id", "title", "subject", "grade", "published"} <= set(chapters[0])
     assert all(c["published"] == 0 for c in chapters)  # nothing published in a fresh database
+    # Quiz builder fields: ids to filter by and textbook order.
+    phy12 = [c for c in chapters if c["grade"] == 12 and c["subject"] == "Physics"]
+    assert phy12[0]["subject_id"] and phy12[0]["grade_id"]
+    assert [c["sequence_no"] for c in phy12] == list(range(1, len(phy12) + 1))
+    assert phy12[0]["book_title"] == "NCERT Physics Class 12"
+
+    # Topics of a chapter with question counts (quiz topic picker).
+    assert (
+        await client.get(f"/api/v1/questions/topics?chapter_id={phy12[0]['chapter_id']}")
+    ).status_code == 401
+    topics = await client.get(
+        f"/api/v1/questions/topics?chapter_id={phy12[0]['chapter_id']}", headers=headers
+    )
+    assert topics.status_code == 200, topics.text
+    assert all(t["published"] == 0 for t in topics.json())
 
     # The Content Studio API is gone.
     gone = await client.get("/api/v1/content-studio/status", headers=headers)

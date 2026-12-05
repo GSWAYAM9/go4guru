@@ -215,6 +215,7 @@ class PinnedQuestionContract:
 async def select_questions_for_assessment(
     db: AsyncSession,
     *,
+    grade_id: UUID | None = None,
     subject_id: UUID | None = None,
     chapter_id: UUID | None = None,
     topic_id: UUID | None = None,
@@ -232,6 +233,8 @@ async def select_questions_for_assessment(
         .join(QuestionVersion, Question.current_version_id == QuestionVersion.id)
         .where(Question.deleted_at.is_(None), Question.status == "PUBLISHED")
     )
+    if grade_id:
+        stmt = stmt.where(QuestionVersion.grade_id == grade_id)
     if subject_id:
         stmt = stmt.where(QuestionVersion.subject_id == subject_id)
     if chapter_id:
