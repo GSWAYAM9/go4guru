@@ -1,0 +1,162 @@
+# Class 11 Biology (part B) — hand-written practice questions (Claude).
+# BIO11-10 Cell Cycle and Cell Division
+BIO11-10 || The longest phase of the cell cycle is || interphase || prophase || metaphase || anaphase || The cell spends about 95% of the cycle in interphase. || easy
+BIO11-10 || DNA replication takes place in the || S phase || G1 phase || G2 phase || M phase || S = synthesis phase. || easy
+BIO11-10 || Cells that do not divide further exit the cell cycle into the || G0 (quiescent) phase || S phase || G2 phase || M phase || They remain metabolically active. || medium
+BIO11-10 || During the S phase, the amount of DNA per cell || doubles but the chromosome number stays the same || stays the same || halves || triples || Each chromosome gets two chromatids. || medium
+BIO11-10 || Chromosomes are best seen and counted at || metaphase || prophase || anaphase || interphase || They are most condensed and aligned. || easy
+BIO11-10 || Centromeres split and chromatids separate during || anaphase || metaphase || telophase || prophase || Sister chromatids move to opposite poles. || easy
+BIO11-10 || The nuclear envelope reforms during || telophase || prophase || metaphase || anaphase || Chromosomes decondense at the poles. || easy
+BIO11-10 || Cytokinesis in plant cells occurs by || cell plate formation || furrow formation || budding || fragmentation || The rigid wall prevents furrowing. || easy
+BIO11-10 || Cytokinesis in animal cells occurs by || a cleavage furrow || cell plate formation || vesicle fusion only || cell wall growth || The membrane pinches inwards. || easy
+BIO11-10 || Mitosis results in || two genetically identical daughter cells || four haploid cells || two haploid cells || four identical diploid cells || It is equational division. || easy
+BIO11-10 || Meiosis results in || four haploid cells || two diploid cells || two haploid cells || four diploid cells || It halves the chromosome number. || easy
+BIO11-10 || Crossing over occurs during || pachytene of prophase I || leptotene || metaphase II || anaphase I || Non-sister chromatids exchange segments. || medium
+BIO11-10 || Synapsis (pairing of homologous chromosomes) occurs during || zygotene || leptotene || diplotene || diakinesis || The synaptonemal complex forms. || medium
+BIO11-10 || Chiasmata become visible during || diplotene || leptotene || zygotene || metaphase I || Homologues begin to separate except at chiasmata. || medium
+BIO11-10 || The enzyme that brings about crossing over is || recombinase || ligase || helicase || amylase || It mediates exchange between chromatids. || hard
+BIO11-10 || Homologous chromosomes separate during || anaphase I || anaphase II || metaphase I || prophase II || Sister chromatids separate in anaphase II. || medium
+BIO11-10 || The phase between meiosis I and meiosis II is called || interkinesis || interphase with DNA replication || G0 || cytokinesis || There is no DNA replication in it. || medium
+BIO11-10 || Meiosis is significant because it || maintains chromosome number across generations and creates variation || produces identical cells || repairs tissues || increases chromosome number || Fertilisation restores the diploid number. || easy
+BIO11-10 || Mitosis in plants occurs mainly in || meristematic tissues || mature leaves || dead xylem || cork || Apical and lateral meristems divide. || easy
+BIO11-10 || If a cell has 16 chromosomes in G1, the number after mitosis in each daughter cell is || 16 || 8 || 32 || 4 || Mitosis keeps the number unchanged. || easy
+BIO11-10 || If a diploid cell has 24 chromosomes, each cell after meiosis has || 12 || 24 || 48 || 6 || Meiosis halves the number. || easy
+BIO11-10 || The terminalisation of chiasmata occurs in || diakinesis || zygotene || pachytene || leptotene || The chiasmata move to the ends. || hard
+BIO11-10 || Spindle fibres attach to chromosomes at the || kinetochores || telomeres || nucleolus || centrioles || Kinetochores are on the centromere. || medium
+BIO11-10 || The equatorial plate of metaphase is the || plane where chromosomes line up || nuclear envelope || cell plate || centrosome || Chromosomes align at the cell's equator. || easy
+BIO11-10 || In some insects, mitosis without cytokinesis produces || multinucleate cells (syncytium) || haploid cells || four cells || no nuclei || e.g. liquid endosperm of coconut. || hard
+BIO11-10 || The cell cycle in a typical human cell in culture takes about || 24 hours || 90 minutes || 1 week || 1 minute || Yeast takes about 90 minutes. || medium
+# BIO11-11 Photosynthesis in Higher Plants
+BIO11-11 || The primary CO₂ acceptor in C3 plants is || RuBP || PEP || OAA || PGA || RuBisCO fixes CO₂ onto RuBP. || medium
+BIO11-11 || The primary CO₂ acceptor in C4 plants (in mesophyll) is || PEP || RuBP || PGA || malic acid || PEP carboxylase fixes CO₂. || medium
+BIO11-11 || The first stable product of the Calvin cycle is || 3-phosphoglyceric acid (PGA) || oxaloacetic acid || glucose || RuBP || Hence C3 plants. || easy
+BIO11-11 || The first stable product of the C4 pathway is || oxaloacetic acid (OAA) || PGA || glucose || pyruvate || A four-carbon acid. || easy
+BIO11-11 || Oxygen released in photosynthesis comes from || water || carbon dioxide || glucose || chlorophyll || Shown with ¹⁸O isotope experiments. || easy
+BIO11-11 || Splitting of water during photosynthesis is linked to || photosystem II || photosystem I || the Calvin cycle || RuBisCO || The oxygen-evolving complex is on PS II. || medium
+BIO11-11 || Kranz anatomy is found in || C4 plants || C3 plants || CAM plants only || algae || Bundle sheath cells form a wreath. || easy
+BIO11-11 || Photorespiration does not occur in || C4 plants (practically) || C3 plants || wheat || rice || CO₂ concentration around RuBisCO is kept high. || medium
+BIO11-11 || The light reaction takes place in the || thylakoids (grana) || stroma || cytoplasm || mitochondria || Pigments sit on thylakoid membranes. || easy
+BIO11-11 || The dark reaction (Calvin cycle) takes place in the || stroma || thylakoids || cytoplasm || nucleus || Enzymes for CO₂ fixation are in the stroma. || easy
+# BIO11-12 Respiration in Plants
+BIO11-12 || Glycolysis takes place in the || cytoplasm || mitochondrial matrix || inner mitochondrial membrane || chloroplast || It does not need oxygen. || easy
+BIO11-12 || The end product of glycolysis is || pyruvic acid || acetyl CoA || lactic acid || citric acid || One glucose gives two pyruvate. || easy
+BIO11-12 || Glycolysis is also known as the || EMP pathway || Krebs cycle || Calvin cycle || HMP shunt || Embden, Meyerhof and Parnas. || easy
+BIO11-12 || The net gain of ATP from glycolysis of one glucose (substrate level) is || 2 || 4 || 36 || 8 || 4 made, 2 used. || medium
+BIO11-12 || The Krebs cycle takes place in the || mitochondrial matrix || cytoplasm || inner membrane || stroma || Also called the TCA cycle. || easy
+BIO11-12 || The first product of the Krebs cycle is || citric acid || oxaloacetic acid || pyruvic acid || malic acid || Acetyl CoA + OAA → citrate. || easy
+BIO11-12 || The electron transport system is located in the || inner mitochondrial membrane || outer membrane || matrix || cytoplasm || Complexes I–IV are on the inner membrane. || easy
+BIO11-12 || The final electron acceptor in aerobic respiration is || oxygen || NAD⁺ || FAD || cytochrome c || Oxygen forms water. || easy
+BIO11-12 || ATP synthase is also called || complex V || complex I || complex III || cytochrome oxidase || It makes ATP using the proton gradient. || medium
+BIO11-12 || In yeast, anaerobic respiration (alcoholic fermentation) produces || ethanol and CO₂ || lactic acid || only CO₂ || oxygen || Pyruvate → acetaldehyde → ethanol. || easy
+BIO11-12 || In muscles during strenuous exercise, pyruvate is converted to || lactic acid || ethanol || citric acid || glucose || Lactate dehydrogenase uses NADH. || easy
+BIO11-12 || The respiratory quotient (RQ) of carbohydrates is || 1 || 0.7 || 0.9 || more than 1 || Equal volumes of CO₂ and O₂. || easy
+BIO11-12 || The respiratory quotient of fats (e.g. tripalmitin) is about || 0.7 || 1 || 1.3 || 4 || Fats need more oxygen. || medium
+BIO11-12 || RQ of anaerobic respiration is || infinite || 1 || 0 || 0.7 || CO₂ is released but no O₂ is used. || medium
+BIO11-12 || The link reaction converts pyruvate into || acetyl CoA || citric acid || lactic acid || glucose || Pyruvate dehydrogenase removes CO₂. || medium
+BIO11-12 || Respiration is called an amphibolic pathway because it || involves both breakdown and synthesis of molecules || only builds molecules || only breaks molecules || makes oxygen || Intermediates are used for synthesis too. || medium
+BIO11-12 || The number of CO₂ molecules released from one acetyl CoA in the Krebs cycle is || 2 || 3 || 1 || 6 || Two decarboxylations per turn. || medium
+BIO11-12 || One NADH yields about how many ATP in the electron transport system? || 3 || 2 || 1 || 4 || One FADH₂ yields about 2. || medium
+BIO11-12 || Substrate-level phosphorylation in the Krebs cycle occurs during the conversion of || succinyl CoA to succinic acid || citrate to isocitrate || malate to OAA || fumarate to malate || GTP/ATP is formed directly. || hard
+BIO11-12 || The total ATP from complete oxidation of one glucose (classical estimate) is || 38 || 2 || 4 || 12 || Many books now quote 36 in eukaryotes. || medium
+BIO11-12 || Respiration in plants releases energy from food by || oxidation || reduction only || photosynthesis || hydrolysis only || C–C bonds are broken by oxidation. || easy
+BIO11-12 || Plants have no special respiratory organs because || each part handles its own gas exchange and needs are low || they do not respire || they breathe through roots only || they have lungs || Stomata and lenticels allow diffusion. || medium
+BIO11-12 || The proton gradient for ATP synthesis builds up in the || intermembrane space || matrix || cytoplasm || stroma || Protons are pumped out of the matrix. || hard
+BIO11-12 || In glycolysis, glucose is first phosphorylated by the enzyme || hexokinase || amylase || ATP synthase || RuBisCO || It uses one ATP. || medium
+BIO11-12 || In fermentation, the net ATP gain per glucose is || 2 || 36 || 0 || 8 || Only glycolysis yields ATP. || easy
+BIO11-12 || The breakdown of glucose to pyruvate is common to || both aerobic and anaerobic respiration || only aerobic respiration || only photosynthesis || only fermentation of fats || Glycolysis is universal. || easy
+BIO11-12 || Fats enter respiration after being broken into glycerol and fatty acids; fatty acids enter as || acetyl CoA || pyruvate || glucose || oxaloacetate || β-oxidation produces acetyl CoA. || hard
+BIO11-12 || Proteins enter respiration after being broken down into || amino acids || fatty acids || glycerol || nucleotides || Deaminated amino acids enter at various points. || medium
+BIO11-12 || The oxidative decarboxylation of pyruvate occurs in the || mitochondrial matrix || cytoplasm || nucleus || chloroplast || In eukaryotes pyruvate enters mitochondria. || medium
+BIO11-12 || FAD is reduced to FADH₂ during the conversion of || succinate to fumarate || citrate to isocitrate || OAA to citrate || malate to OAA || Succinate dehydrogenase uses FAD. || hard
+BIO11-12 || Cytochrome c oxidase is || complex IV || complex I || complex II || complex V || It passes electrons to oxygen. || hard
+BIO11-12 || Ubiquinone in the ETS receives electrons from || complexes I and II || complex IV || ATP synthase || oxygen || It is a mobile carrier. || hard
+BIO11-12 || Aerobic respiration in prokaryotes takes place on the || plasma membrane || mitochondria || chloroplasts || nucleus || Bacteria lack mitochondria. || medium
+BIO11-12 || The energy released during respiration is stored mainly as || ATP || glucose || oxygen || water || ATP is the energy currency. || easy
+BIO11-12 || Mitochondria are called the 'powerhouse' of the cell because they || produce most of the cell's ATP || make proteins || store DNA only || digest food || Aerobic respiration happens there. || easy
+BIO11-12 || The total number of NADH formed from one glucose in the Krebs cycle (two turns) is || 6 || 2 || 4 || 8 || Three per turn. || medium
+BIO11-12 || In the Krebs cycle, the regenerated four-carbon acceptor is || oxaloacetic acid || citric acid || pyruvic acid || acetyl CoA || OAA accepts the next acetyl group. || easy
+BIO11-12 || Pyruvic acid is a || three-carbon compound || two-carbon compound || four-carbon compound || six-carbon compound || C₃H₄O₃. || easy
+BIO11-12 || Citric acid is a || six-carbon compound || four-carbon compound || three-carbon compound || five-carbon compound || Acetyl (2C) + OAA (4C). || easy
+BIO11-12 || α-ketoglutaric acid is a || five-carbon compound || six-carbon compound || four-carbon compound || two-carbon compound || It forms after the first decarboxylation. || medium
+BIO11-12 || Anaerobic respiration in plants can occur in || waterlogged roots || leaves in sunlight only || flowers only || seeds after germination only || Low oxygen forces fermentation. || medium
+BIO11-12 || Respiration rate generally increases with temperature up to an optimum because || enzymes work faster || light increases || CO₂ decreases || water evaporates || Respiration is enzyme-controlled. || medium
+BIO11-12 || The RQ of proteins is about || 0.9 || 1 || 0.7 || 4 || Between carbohydrates and fats. || medium
+BIO11-12 || Malic acid has an RQ greater than 1 because organic acids are || already partly oxidised and rich in oxygen || fats || pure carbon || gases || They need less O₂ per CO₂ released. || hard
+# BIO11-13 Plant Growth and Development
+BIO11-13 || Seedless fruits can be produced by applying || auxins (or gibberellins) to unpollinated flowers || ethylene || abscisic acid || cytokinin only || This is parthenocarpy. || medium
+BIO11-13 || The hormone that promotes ripening of fruits is || ethylene || auxin || cytokinin || gibberellin || It is a gaseous hormone. || easy
+BIO11-13 || The hormone known as the 'stress hormone' is || abscisic acid (ABA) || ethylene || auxin || cytokinin || ABA closes stomata during drought. || easy
+BIO11-13 || The hormone that delays leaf senescence is || cytokinin || ethylene || ABA || auxin || Cytokinins keep leaves green longer. || easy
+BIO11-13 || Bolting (rapid stem elongation before flowering) in cabbage is caused by || gibberellins || auxins || ABA || ethylene || GA promotes internode elongation. || medium
+BIO11-13 || The plant that needs a long period of darkness to flower is a || short-day plant || long-day plant || day-neutral plant || C4 plant || Critical night length matters. || medium
+# BIO11-14 Breathing and Exchange of Gases
+BIO11-14 || The site of gas exchange in human lungs is the || alveoli || bronchi || trachea || larynx || Thin alveolar walls allow diffusion. || easy
+BIO11-14 || The volume of air inspired or expired during normal breathing is the || tidal volume || vital capacity || residual volume || total lung capacity || About 500 mL. || easy
+BIO11-14 || The tidal volume of a healthy adult is about || 500 mL || 1200 mL || 3000 mL || 6000 mL || Normal quiet breathing. || easy
+BIO11-14 || The air left in the lungs after a forceful expiration is the || residual volume || tidal volume || vital capacity || inspiratory reserve volume || About 1100–1200 mL. || easy
+BIO11-14 || Vital capacity equals || ERV + TV + IRV || TV + RV || IRV + RV || TLC − TV || Maximum air breathed out after a forced inspiration. || medium
+BIO11-14 || Total lung capacity equals || vital capacity + residual volume || tidal volume + residual volume || IRV + ERV || only vital capacity || All air in the lungs after maximum inspiration. || medium
+BIO11-14 || Functional residual capacity equals || ERV + RV || TV + IRV || TV + ERV || IRV + RV || Air left after a normal expiration. || hard
+BIO11-14 || Inspiration occurs when the diaphragm || contracts and flattens, increasing chest volume || relaxes and domes upward || stays still || moves the ribs down || Pressure in the lungs falls. || easy
+BIO11-14 || During expiration, the diaphragm || relaxes and returns to its dome shape || contracts || flattens || moves down || Chest volume decreases. || easy
+BIO11-14 || The muscles between the ribs that help in breathing are the || intercostal muscles || biceps || deltoid || diaphragm only || External intercostals lift the ribs. || easy
+BIO11-14 || About what percentage of oxygen is carried by haemoglobin in blood? || 97% || 3% || 50% || 20% || Only about 3% dissolves in plasma. || medium
+BIO11-14 || About what percentage of CO₂ is transported as bicarbonate? || 70% || 20–25% || 7% || 97% || 20–25% goes as carbaminohaemoglobin, 7% dissolved. || medium
+BIO11-14 || The enzyme that speeds up CO₂ + H₂O ⇌ H₂CO₃ in RBCs is || carbonic anhydrase || amylase || pepsin || catalase || It is abundant in red blood cells. || easy
+BIO11-14 || The partial pressure of oxygen in alveoli is about || 104 mm Hg || 40 mm Hg || 159 mm Hg || 95 mm Hg || Lower than in atmospheric air (159). || hard
+BIO11-14 || The partial pressure of CO₂ in deoxygenated blood is about || 45 mm Hg || 40 mm Hg || 0.3 mm Hg || 104 mm Hg || CO₂ diffuses into the alveoli (40 mm Hg). || hard
+BIO11-14 || The oxygen dissociation curve of haemoglobin is || sigmoid || linear || hyperbolic || a straight horizontal line || It is S-shaped. || medium
+BIO11-14 || A shift of the oxygen dissociation curve to the right favours || unloading of oxygen in tissues || binding of oxygen in lungs || carbon monoxide binding || no change || Caused by high pCO₂, H⁺ and temperature. || hard
+BIO11-14 || In the tissues, conditions favour dissociation of oxyhaemoglobin because || pO₂ is low and pCO₂ and H⁺ are high || pO₂ is high || temperature is low || pH is high || These conditions release O₂. || medium
+BIO11-14 || Carbon monoxide is dangerous because it || binds haemoglobin far more strongly than oxygen || dissolves in plasma || forms bicarbonate || increases oxygen uptake || It forms stable carboxyhaemoglobin. || easy
+BIO11-14 || The respiratory rhythm centre is located in the || medulla oblongata || cerebrum || cerebellum || spinal cord || The pneumotaxic centre is in the pons. || medium
+BIO11-14 || The pneumotaxic centre that moderates the respiratory rhythm is in the || pons || medulla || cerebellum || hypothalamus || It reduces inspiration duration. || hard
+BIO11-14 || The chemosensitive area near the rhythm centre is highly sensitive to || CO₂ and H⁺ ions || oxygen only || glucose || sodium ions || Rising CO₂ increases breathing. || medium
+BIO11-14 || Asthma is a condition in which there is || inflammation of bronchi and bronchioles causing wheezing || loss of alveoli || fluid in the stomach || blocked blood vessels || Breathing becomes difficult. || easy
+BIO11-14 || Emphysema is a chronic disorder in which || alveolar walls are damaged, reducing the respiratory surface || bronchi are inflamed only || the trachea collapses || the diaphragm is paralysed || Cigarette smoking is a major cause. || medium
+BIO11-14 || Occupational respiratory disorders like silicosis are caused by || long exposure to dust || bacteria || viruses only || excess oxygen || Dust causes inflammation and fibrosis. || easy
+BIO11-14 || The trachea is prevented from collapsing by || C-shaped cartilaginous rings || bones || muscles only || ligaments || They keep the airway open. || easy
+BIO11-14 || The epiglottis prevents food from entering the || larynx (windpipe) || oesophagus || stomach || nasal cavity || It covers the glottis during swallowing. || easy
+BIO11-14 || The lungs are covered by a double membrane called the || pleura || pericardium || meninges || peritoneum || Pleural fluid reduces friction. || easy
+BIO11-14 || Each haemoglobin molecule can carry a maximum of || 4 molecules of O₂ || 1 molecule of O₂ || 2 molecules of O₂ || 8 molecules of O₂ || One per haem group. || medium
+BIO11-14 || Every 100 mL of oxygenated blood delivers about how much O₂ to tissues under normal conditions? || 5 mL || 50 mL || 1 mL || 20 mL || About 5 mL of O₂ per 100 mL. || hard
+BIO11-14 || Insects exchange gases through || a network of tracheal tubes || lungs || gills || skin only || Air goes directly to cells. || easy
+BIO11-14 || Fishes respire using || gills || lungs || tracheae || skin only || Gills extract dissolved oxygen. || easy
+BIO11-14 || Earthworms respire through their || moist skin || lungs || gills || tracheae || Cutaneous respiration. || easy
+BIO11-14 || Birds, reptiles and mammals respire through || lungs || gills || skin only || tracheae || Pulmonary respiration. || easy
+BIO11-14 || The conducting part of the respiratory system includes || nostrils to terminal bronchioles || alveoli only || respiratory bronchioles only || blood capillaries || It filters, warms and moistens air. || medium
+BIO11-14 || The exchange part of the respiratory system includes || alveoli and their ducts || trachea || larynx || nasal passage || Gas exchange happens here. || medium
+BIO11-14 || Inspiratory reserve volume is the || extra air that can be inspired after a normal inspiration || air left after expiration || air in one normal breath || dead space air || About 2500–3000 mL. || medium
+BIO11-14 || Expiratory reserve volume is the || extra air that can be expired after a normal expiration || air in a normal breath || air remaining after forced expiration || air in the trachea || About 1000–1100 mL. || medium
+BIO11-14 || A spirometer is used to measure || lung volumes and capacities || blood pressure || heart rate || blood sugar || It records breathing volumes. || easy
+BIO11-14 || The diffusion membrane in the lungs is made of || alveolar epithelium, basement substance and capillary endothelium || only cartilage || only muscle || bone || It is less than a millimetre thick. || hard
+BIO11-14 || Solubility of CO₂ in blood compared with O₂ is about || 20–25 times higher || the same || 20 times lower || 2 times lower || This helps CO₂ diffuse easily. || hard
+BIO11-14 || Breathing in man is normally || 12–16 times per minute || 40–50 times per minute || 2 times per minute || 100 times per minute || Normal resting rate. || easy
+BIO11-14 || In the lungs, bicarbonate is converted back to CO₂ because || pCO₂ in alveoli is low || pO₂ is low || temperature is high || pH is low || CO₂ diffuses out and is exhaled. || medium
+BIO11-14 || Haemoglobin is found in || red blood cells || white blood cells || platelets || plasma only || It gives RBCs their red colour. || easy
+BIO11-14 || Oxyhaemoglobin is formed in || the alveolar capillaries || tissues || the heart only || kidneys || High pO₂ favours binding. || easy
+BIO11-14 || Dead space air is air that || remains in the conducting passages and is not used in exchange || is in the alveoli || is in the stomach || is never breathed in || About 150 mL. || hard
+BIO11-14 || Smoking damages the || alveoli and cilia of the respiratory tract || heart valves only || kidneys only || liver only || It can lead to emphysema and bronchitis. || easy
+BIO11-14 || The voice box is the || larynx || pharynx || trachea || bronchus || It contains the vocal cords. || easy
+BIO11-14 || The common passage for food and air is the || pharynx || larynx || trachea || oesophagus || It leads to both tubes. || easy
+BIO11-14 || Bronchitis is || inflammation of the bronchi || damage to alveoli || a type of cancer only || infection of the stomach || Causes cough and mucus. || easy
+BIO11-14 || Pneumonia mainly affects the || alveoli of the lungs || trachea || larynx || heart || Alveoli fill with fluid. || medium
+BIO11-14 || Breathing involves inspiration and expiration and is driven by || pressure differences between lungs and atmosphere || osmosis || active transport of air || diffusion only || Air moves from high to low pressure. || medium
+BIO11-14 || The number of lobes in the right human lung is || 3 || 2 || 4 || 1 || The left lung has two. || medium
+BIO11-14 || The left human lung has || 2 lobes || 3 lobes || 4 lobes || 1 lobe || It has a notch for the heart. || medium
+BIO11-14 || The trachea divides into the right and left primary bronchi at the level of the || fifth thoracic vertebra || first cervical vertebra || sacrum || skull base || This is about mid-chest. || hard
+# BIO11-15 Body Fluids and Circulation
+BIO11-15 || The universal blood donor group is || O negative (O group) || AB || A || B || O has no A or B antigens on RBCs. || easy
+BIO11-15 || The universal recipient blood group is || AB || O || A || B || AB has no anti-A or anti-B antibodies. || easy
+BIO11-15 || The pacemaker of the heart is the || SA node || AV node || bundle of His || Purkinje fibres || It sets the heart rhythm. || easy
+BIO11-15 || A normal ECG has a P wave that represents || atrial depolarisation || ventricular depolarisation || ventricular repolarisation || atrial repolarisation || It starts atrial contraction. || medium
+BIO11-15 || The QRS complex of the ECG represents || ventricular depolarisation || atrial depolarisation || ventricular repolarisation || rest || It precedes ventricular contraction. || medium
+BIO11-15 || The T wave of the ECG represents || ventricular repolarisation || atrial depolarisation || ventricular depolarisation || SA node firing || It marks the end of systole. || medium
+BIO11-15 || The normal blood pressure of an adult is about || 120/80 mm Hg || 80/120 mm Hg || 140/100 mm Hg || 100/60 mm Hg || Systolic/diastolic. || easy
+BIO11-15 || The duration of one cardiac cycle at 72 beats per minute is about || 0.8 s || 1.2 s || 0.5 s || 2 s || 60/72 s. || medium
+BIO11-15 || The stroke volume of a normal heart is about || 70 mL || 5 L || 500 mL || 10 mL || Cardiac output ≈ 72 × 70 mL ≈ 5 L/min. || medium
+BIO11-15 || The 'lub' heart sound is due to || closure of the tricuspid and bicuspid valves || closure of the semilunar valves || opening of valves || blood flow in veins || 'Dub' is due to semilunar valve closure. || medium
+BIO11-15 || Erythroblastosis foetalis occurs when || an Rh-negative mother carries an Rh-positive foetus (in a later pregnancy) || both parents are Rh-negative || the mother is Rh-positive || the foetus is Rh-negative || Maternal anti-Rh antibodies attack foetal RBCs. || medium
+BIO11-15 || Lymph differs from blood in lacking || RBCs (and most proteins and platelets) || water || white blood cells || salts || Lymph carries lymphocytes. || medium
+BIO11-15 || Double circulation means || blood passes through the heart twice in one complete cycle || the heart beats twice || there are two hearts || blood flows in two directions at once || Pulmonary and systemic circulations. || easy
+BIO11-15 || Coronary artery disease affects the vessels that supply blood to the || heart muscle || brain || kidneys || lungs || Deposits narrow the coronary arteries. || easy

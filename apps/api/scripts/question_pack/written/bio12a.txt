@@ -1,0 +1,195 @@
+# Class 12 Biology (part A) — hand-written practice questions (Claude).
+# BIO12-02 Human Reproduction
+BIO12-02 || The testes are located outside the abdominal cavity in the scrotum because || sperm formation needs a temperature 2–2.5 °C lower than body temperature || there is no space inside || it protects them from injury only || hormones need sunlight || The scrotum keeps them cooler. || easy
+BIO12-02 || Each testis has about how many testicular lobules? || 250 || 25 || 2500 || 50 || Each lobule has 1–3 seminiferous tubules. || hard
+BIO12-02 || Sertoli cells in the seminiferous tubules || provide nutrition to developing sperm || secrete testosterone || produce semen || form the scrotum || They are nurse cells. || easy
+BIO12-02 || Leydig (interstitial) cells secrete || androgens such as testosterone || FSH || LH || oestrogen || They lie between seminiferous tubules. || easy
+BIO12-02 || The male accessory glands include || seminal vesicles, prostate and bulbourethral glands || ovaries || Bartholin's glands only || thyroid and thymus || Their secretions form seminal plasma. || medium
+BIO12-02 || Seminal plasma is rich in || fructose, calcium and some enzymes || glucose and insulin || haemoglobin || bile || Fructose provides energy to sperm. || medium
+BIO12-02 || Spermatogenesis begins at || puberty || birth || foetal life || old age || GnRH secretion rises at puberty. || easy
+BIO12-02 || A primary spermatocyte has || 46 chromosomes || 23 chromosomes || 92 chromosomes || 44 chromosomes || It is diploid. || easy
+BIO12-02 || Secondary spermatocytes are formed after || meiosis I || meiosis II || mitosis only || fertilisation || They are haploid with 23 chromosomes. || medium
+BIO12-02 || The transformation of spermatids into spermatozoa is || spermiogenesis || spermiation || spermatogenesis || oogenesis || Spermatids change shape and gain tails. || medium
+BIO12-02 || The release of sperms from seminiferous tubules is called || spermiation || spermiogenesis || ovulation || ejaculation || Sperms are released into the lumen. || medium
+BIO12-02 || The acrosome of a sperm contains || enzymes that help in fertilisation || mitochondria || the nucleus || food reserves || It helps penetrate the ovum. || easy
+BIO12-02 || The middle piece of a sperm contains numerous || mitochondria || ribosomes || lysosomes || chloroplasts || They give energy for movement. || easy
+BIO12-02 || A normal human ejaculate releases about || 200 to 300 million sperms || 2 to 3 million sperms || 2 thousand sperms || 2 billion sperms || At least 60% should have normal shape. || medium
+BIO12-02 || Oogenesis begins || during foetal development || at puberty || at menopause || after marriage || Oogonia form in the foetal ovary. || medium
+BIO12-02 || A primary oocyte remains arrested in || prophase I of meiosis until puberty || metaphase II || anaphase I || interphase || It resumes at puberty in each cycle. || medium
+BIO12-02 || The secondary oocyte completes meiosis II || only when a sperm enters it || before ovulation || at puberty || never || It releases a second polar body. || medium
+BIO12-02 || One primary oocyte forms || one ovum and polar bodies || four ova || two ova || no ova || Unequal division conserves cytoplasm. || easy
+BIO12-02 || The mature follicle that releases the ovum is the || Graafian follicle || primary follicle || corpus luteum || corpus albicans || It ruptures at ovulation. || easy
+BIO12-02 || The average menstrual cycle lasts about || 28–29 days || 14 days || 40 days || 7 days || Ovulation is around day 14. || easy
+BIO12-02 || Menstruation occurs because || progesterone and oestrogen levels fall when the ovum is not fertilised || LH surges || oestrogen rises || FSH rises || The endometrium breaks down. || medium
+BIO12-02 || The ruptured follicle after ovulation becomes the || corpus luteum || Graafian follicle || corpus albicans || placenta || It secretes progesterone. || easy
+BIO12-02 || The first menstruation at puberty is called || menarche || menopause || ovulation || parturition || It marks onset of reproductive life. || easy
+BIO12-02 || Cessation of menstruation around 50 years is called || menopause || menarche || lactation || implantation || The reproductive phase ends. || easy
+BIO12-02 || Fertilisation in humans usually takes place in the || ampullary region of the fallopian tube || uterus || cervix || vagina || The ovum meets sperm here. || easy
+BIO12-02 || The embryo at the 8–16 cell stage is called a || morula || blastocyst || gastrula || zygote || It continues to divide. || easy
+BIO12-02 || The outer layer of cells of the blastocyst is the || trophoblast || inner cell mass || embryoblast || chorion only || It attaches to the endometrium. || medium
+BIO12-02 || The inner cell mass of the blastocyst develops into the || embryo || placenta only || amnion only || yolk sac only || It contains stem cells. || medium
+BIO12-02 || Embedding of the blastocyst in the endometrium is called || implantation || fertilisation || parturition || gastrulation || It leads to pregnancy. || easy
+BIO12-02 || hCG, hPL and relaxin are produced in women || only during pregnancy || at every menstrual cycle || only after menopause || in the thyroid || hCG is detected in pregnancy tests. || medium
+BIO12-02 || The duration of human pregnancy is about || 9 months || 6 months || 12 months || 4 months || Roughly 280 days from the last period. || easy
+BIO12-02 || The heart of the foetus forms by the end of the || first month || sixth month || ninth month || second week || The heartbeat can be heard later. || hard
+BIO12-02 || The hormone that triggers strong uterine contractions during parturition is || oxytocin || prolactin || progesterone || FSH || The foetal ejection reflex. || easy
+BIO12-02 || Milk produced in the first few days after childbirth is || colostrum || lactose || plasma || serum || It contains antibodies (IgA). || easy
+BIO12-02 || The three germ layers formed in gastrulation are || ectoderm, mesoderm and endoderm || epidermis, dermis and hypodermis || trophoblast and inner mass || amnion, chorion and allantois || All organs arise from them. || medium
+BIO12-02 || The structural and functional link between foetus and mother is the || placenta || amnion || ovary || cervix || It allows exchange of nutrients and wastes. || easy
+BIO12-02 || The umbilical cord connects the foetus to the || placenta || uterus wall directly || ovary || cervix || It carries blood vessels. || easy
+BIO12-02 || The phase of the menstrual cycle after ovulation is the || luteal (secretory) phase || follicular phase || menstrual phase || proliferative phase || The corpus luteum is active. || medium
+# BIO12-03 Reproductive Health
+BIO12-03 || According to WHO, reproductive health means || total well-being in physical, emotional, behavioural and social aspects of reproduction || only absence of disease || only family planning || only fertility || A broad definition. || easy
+BIO12-03 || India's family planning programme was started in || 1951 || 1971 || 1991 || 2001 || India was among the first nations to start one. || medium
+BIO12-03 || RCH stands for || Reproductive and Child Health Care || Reproduction and Contraception Health || Regional Child Hospital || Rural Community Health || These programmes cover wider reproduction-related areas. || easy
+BIO12-03 || The statutory ban on amniocentesis for sex determination aims to || prevent female foeticide || stop vaccinations || increase births || reduce disease testing || The test is misused to find foetal sex. || easy
+BIO12-03 || Amniocentesis is a technique that || examines amniotic fluid for genetic disorders || examines blood sugar || measures blood pressure || examines urine || Cells in the fluid are tested. || easy
+BIO12-03 || MMR stands for || maternal mortality rate || mean mortality ratio || minimum maturity rate || milk and mineral requirement || Improvements reduced it. || medium
+BIO12-03 || IMR stands for || infant mortality rate || immune maturity rate || iron metabolism rate || intrauterine mortality ratio || Lower IMR indicates better health. || easy
+BIO12-03 || According to the 2011 census, India's population growth rate was about || 2 percent (and declining) || 10 percent || 0.5 percent || 5 percent || The census reported about 1.2 billion people. || hard
+BIO12-03 || The legal marriageable age in India is || 18 years for females and 21 years for males || 16 for both || 21 for both || 25 for males and 18 for females || Raising the age helps control population. || medium
+BIO12-03 || The natural method of contraception based on avoiding coitus from day 10 to 17 of the cycle is || periodic abstinence (rhythm method) || withdrawal || lactational amenorrhoea || vasectomy || Ovulation likely occurs in this window. || medium
+BIO12-03 || Coitus interruptus is || the withdrawal method || a surgical method || a hormonal pill || a barrier method || The male withdraws before ejaculation. || easy
+BIO12-03 || Lactational amenorrhoea is effective for up to about || six months after parturition || two years || one month || one week || Intense breastfeeding suppresses ovulation. || medium
+BIO12-03 || Condoms are || barrier contraceptives that also protect from STIs || hormonal methods || surgical methods || IUDs || They block sperm from meeting the ovum. || easy
+BIO12-03 || Diaphragms, cervical caps and vaults are || barrier methods used by females || hormonal pills || IUDs || surgical methods || They cover the cervix. || medium
+BIO12-03 || Copper-releasing IUDs include || CuT, Cu7 and Multiload 375 || Lippes loop only || Saheli || LNG-20 only || Copper ions suppress sperm motility. || medium
+BIO12-03 || Non-medicated IUDs include || Lippes loop || CuT || Multiload 375 || LNG-20 || It has no copper or hormone. || hard
+BIO12-03 || Hormone-releasing IUDs include || Progestasert and LNG-20 || CuT || Lippes loop || Cu7 || They make the uterus unsuitable for implantation. || medium
+BIO12-03 || Copper ions released by IUDs || suppress sperm motility and fertilising capacity || increase sperm count || release hormones || kill the ovum only || This prevents fertilisation. || medium
+BIO12-03 || IUDs are ideal contraceptives for women who || want to delay pregnancy or space children || want permanent sterilisation || are pregnant || want to conceive soon || They are reversible. || easy
+BIO12-03 || Oral contraceptive pills contain || progestogens or progestogen–oestrogen combinations || only testosterone || insulin || thyroxine || They inhibit ovulation and implantation. || easy
+BIO12-03 || Oral pills are usually taken daily for a period of || 21 days || 7 days || 28 days without break || 60 days || Followed by a 7-day gap. || medium
+BIO12-03 || 'Saheli', the once-a-week oral pill, was developed by || CDRI, Lucknow || AIIMS, Delhi || ICMR, Pune || NBRI, Lucknow || It is a non-steroidal preparation. || medium
+BIO12-03 || Saheli is a || non-steroidal once-a-week pill || daily steroid pill || copper IUD || injection || It has few side effects. || medium
+BIO12-03 || Emergency contraception within 72 hours of unprotected coitus uses || progestogens or progestogen–oestrogen combinations, or IUDs || vasectomy || tubectomy || antibiotics || It prevents possible pregnancy. || medium
+BIO12-03 || Vasectomy involves || cutting and tying a small part of the vas deferens || removing the uterus || cutting the fallopian tube || removing testes || It is male sterilisation. || easy
+BIO12-03 || Tubectomy involves || cutting and tying a small part of the fallopian tube || cutting the vas deferens || removing the ovary || inserting an IUD || It is female sterilisation. || easy
+BIO12-03 || Surgical methods of contraception are || highly effective but poorly reversible || temporary || hormone based || used only for males || Hence called terminal methods. || medium
+BIO12-03 || Medical termination of pregnancy (MTP) is relatively safe during the || first trimester (up to 12 weeks) || third trimester || last month || second year || Risk rises later. || medium
+BIO12-03 || The MTP Act was first enacted in India in || 1971 || 1951 || 1991 || 2011 || It was amended in 2017. || hard
+BIO12-03 || STI stands for || sexually transmitted infection || standard treatment index || somatic tissue infection || sterile transmission interval || Also called VD or RTI. || easy
+BIO12-03 || Which STI is caused by a virus? || Genital herpes || Gonorrhoea || Syphilis || Chlamydiasis || Herpes simplex virus causes it. || medium
+BIO12-03 || Which STI is caused by a bacterium? || Syphilis || Genital herpes || Hepatitis B || HIV infection || Treponema pallidum causes syphilis. || medium
+BIO12-03 || Trichomoniasis is caused by a || protozoan || virus || bacterium || fungus || Trichomonas vaginalis. || medium
+BIO12-03 || STIs that are not completely curable include || hepatitis B, genital herpes and HIV infection || gonorrhoea || syphilis || chlamydiasis || These are viral. || medium
+BIO12-03 || Untreated STIs can lead to || pelvic inflammatory disease, ectopic pregnancy and infertility || better fertility || stronger immunity || no harm || Early detection is important. || easy
+BIO12-03 || A simple way to avoid STIs is to || avoid sex with unknown or multiple partners and use condoms || take antibiotics daily || avoid all vaccinations || stop eating meat || Safe practices reduce risk. || easy
+BIO12-03 || Infertility means || inability to conceive despite unprotected sexual cohabitation || no menstruation || having twins || early menopause only || Couples may need ART. || easy
+BIO12-03 || ART stands for || assisted reproductive technologies || artificial reproductive tissues || advanced respiratory therapy || antiretroviral therapy || e.g. IVF, GIFT, ICSI. || easy
+BIO12-03 || IVF is popularly known as the || test tube baby programme || cloning || gene therapy || surrogacy only || Fertilisation occurs outside the body. || easy
+BIO12-03 || ZIFT involves transfer of || the zygote or early embryo (up to 8 blastomeres) into the fallopian tube || an embryo of more than 8 blastomeres into the uterus || an ovum into the fallopian tube || sperm into the vagina || Zygote intra-fallopian transfer. || medium
+BIO12-03 || IUT involves transfer of || an embryo with more than 8 blastomeres into the uterus || a zygote into the fallopian tube || an ovum into the fallopian tube || sperm into the uterus || Intra-uterine transfer. || medium
+BIO12-03 || GIFT involves || transfer of an ovum from a donor into the fallopian tube of a female who cannot produce ova || injecting sperm into the ovum || artificial insemination || transferring zygote into uterus || Gamete intra-fallopian transfer. || medium
+BIO12-03 || ICSI is a technique in which || a sperm is directly injected into the ovum || the zygote is transferred to the uterus || semen is put into the vagina || ovum is frozen || Intra-cytoplasmic sperm injection. || medium
+BIO12-03 || Artificial insemination (AI) is used when || the male partner cannot inseminate or has a low sperm count || the female has no uterus || both partners are fertile || the ovum is absent || Semen is introduced artificially. || medium
+BIO12-03 || In IUI (intra-uterine insemination), semen is introduced into the || uterus || fallopian tube || ovary || cervix only || A type of artificial insemination. || easy
+BIO12-03 || Embryo transfer in IVF often involves a || surrogate mother in some cases || male partner only || pituitary transplant || blood transfusion || The embryo can be placed in another woman's uterus. || medium
+BIO12-03 || The main reason for the population explosion in India after independence was || a rapid decline in death rate, MMR and IMR || a rise in death rate || fewer births || emigration || More people survived. || medium
+BIO12-03 || An ideal contraceptive should be || user-friendly, effective, reversible and with few side effects || permanent always || hormone-based only || costly || It should not interfere with sexual drive. || easy
+BIO12-03 || Hormonal injections or implants used as contraceptives act by || inhibiting ovulation and implantation, and altering cervical mucus || killing sperms in testes || blocking the vas deferens || removing the uterus || Effects are long lasting. || medium
+BIO12-03 || Implants used as contraceptives are placed || under the skin || in the vas deferens || in the stomach || in the fallopian tube || They release hormones slowly. || easy
+BIO12-03 || Hepatitis B is transmitted by || sexual contact, sharing injection needles and blood transfusion || mosquito bites || contaminated food only || air || It is a blood-borne virus. || medium
+BIO12-03 || Chlamydiasis is caused by a || bacterium || virus || protozoan || fungus || Chlamydia trachomatis. || medium
+BIO12-03 || Gonorrhoea is caused by || Neisseria gonorrhoeae (a bacterium) || HIV || HPV || Trichomonas || It is curable with antibiotics. || medium
+BIO12-03 || Genital warts are caused by || human papillomavirus (HPV) || bacteria || protozoa || fungi || It is a viral STI. || medium
+BIO12-03 || STIs are commonly more frequent among people in the age group || 15–24 years || 50–60 years || 0–5 years || above 70 || Awareness is important for youth. || medium
+BIO12-03 || A major reason for promoting small families is to || reduce pressure on resources and improve quality of life || reduce education || increase poverty || reduce health care || Population control aids development. || easy
+BIO12-03 || The use of MTP to get rid of unwanted pregnancies is || legal in India under specified conditions || always illegal || allowed anytime with no conditions || allowed only by non-doctors || It must be done by qualified doctors. || medium
+BIO12-03 || A major problem with illegal MTPs is that they || are unsafe and can be fatal || are always safe || are free || are performed by specialists || Unqualified quacks perform them. || easy
+BIO12-03 || Barrier methods prevent || physical meeting of sperm and ovum || ovulation || implantation by hormones || sperm production || They block the path. || easy
+BIO12-03 || Periodic abstinence, withdrawal and lactational amenorrhoea are || natural methods of contraception || surgical methods || hormonal methods || IUDs || They need no devices or drugs. || easy
+BIO12-03 || Infertility may be due to problems in || either the male or the female partner || only females || only males || only the baby || Both should be examined. || easy
+BIO12-03 || Sex education in schools helps to || give correct information and dispel myths about reproduction || increase misconceptions || stop all learning || encourage risky behaviour || It promotes reproductive health. || easy
+# BIO12-07 Human Health and Disease
+BIO12-07 || Typhoid is caused by || Salmonella typhi || Plasmodium || Entamoeba || Rhinovirus || It is diagnosed by the Widal test. || easy
+BIO12-07 || The test used to confirm typhoid is the || Widal test || ELISA || Mantoux test || Schick test || It detects antibodies against S. typhi. || easy
+BIO12-07 || Pneumonia in humans is caused by || Streptococcus pneumoniae and Haemophilus influenzae || Salmonella typhi || Plasmodium vivax || Ascaris || Alveoli fill with fluid. || medium
+BIO12-07 || The common cold is caused by || rhinoviruses || bacteria || protozoa || fungi || It infects the nose and airway. || easy
+BIO12-07 || Malaria is caused by || Plasmodium || Entamoeba || Ascaris || Wuchereria || A protozoan parasite. || easy
+BIO12-07 || Malaria is transmitted by the || female Anopheles mosquito || female Aedes mosquito || male Anopheles mosquito || housefly || It injects sporozoites. || easy
+BIO12-07 || The most serious form of malaria is caused by || Plasmodium falciparum || P. vivax || P. malariae || Entamoeba || Malignant malaria can be fatal. || medium
+BIO12-07 || The infective stage of Plasmodium entering humans is the || sporozoite || gametocyte || merozoite || trophozoite || It is injected by the mosquito. || medium
+BIO12-07 || The high recurring fever in malaria is due to release of || haemozoin from ruptured RBCs || histamine || insulin || antibodies || The toxin causes chill and fever. || medium
+BIO12-07 || Sexual reproduction (fusion of gametes) of Plasmodium takes place in the || mosquito || human liver || human RBCs || human intestine || Gametes fuse in the mosquito's gut. || medium
+BIO12-07 || Amoebiasis (amoebic dysentery) is caused by || Entamoeba histolytica || Plasmodium || Ascaris || Trichophyton || Houseflies carry the cysts. || easy
+BIO12-07 || Ascariasis is caused by the || roundworm Ascaris || filarial worm || tapeworm || ringworm fungus || Eggs spread via contaminated food and water. || easy
+BIO12-07 || Elephantiasis (filariasis) is caused by || Wuchereria || Ascaris || Plasmodium || Trichophyton || Filarial worms block lymphatic vessels. || easy
+BIO12-07 || Filariasis is transmitted by the bite of || female Culex mosquitoes || female Anopheles || Aedes || housefly || Culex mosquitoes spread the worms. || medium
+BIO12-07 || Ringworm is caused by fungi of genera such as || Microsporum, Trichophyton and Epidermophyton || Ascaris || Plasmodium || Salmonella || Dry scaly lesions appear. || medium
+BIO12-07 || Innate immunity is || non-specific and present from birth || acquired after infection || only from vaccines || specific to one pathogen || It includes physical and cellular barriers. || easy
+BIO12-07 || Skin and mucous membranes are examples of || physical barriers of innate immunity || cellular barriers || acquired immunity || antibodies || They block pathogen entry. || easy
+BIO12-07 || Interferons are secreted by || virus-infected cells || bacteria || red blood cells || platelets || They protect non-infected cells. || medium
+BIO12-07 || Antibodies are produced by || B-lymphocytes || T-lymphocytes || RBCs || platelets || Plasma cells derived from B cells. || easy
+BIO12-07 || The basic antibody molecule is made of || two heavy and two light chains || one heavy and one light chain || four heavy chains || four light chains || It is represented as H₂L₂. || medium
+BIO12-07 || The antibody found in colostrum is || IgA || IgE || IgM || IgD || It gives passive immunity to the newborn. || medium
+BIO12-07 || The antibodies involved in allergic reactions are || IgE || IgA || IgG || IgM || They trigger mast cells. || medium
+BIO12-07 || Humoral immunity is mediated by || antibodies in the blood || T-cells directly || interferons || skin || B-cell responses. || medium
+BIO12-07 || Cell-mediated immunity is mediated by || T-lymphocytes || B-lymphocytes || antibodies || RBCs || It is responsible for graft rejection. || medium
+BIO12-07 || Primary lymphoid organs are || bone marrow and thymus || spleen and lymph nodes || tonsils || appendix || Lymphocytes mature here. || medium
+BIO12-07 || Secondary lymphoid organs include || spleen, lymph nodes, tonsils and Peyer's patches || bone marrow and thymus || liver and kidney || heart || Lymphocytes interact with antigens here. || medium
+BIO12-07 || MALT constitutes about || 50% of the lymphoid tissue in the human body || 5% || 90% || 10% || Mucosa-associated lymphoid tissue. || hard
+BIO12-07 || Vaccination works on the principle of || immunological memory || passive transfer of antibodies only || killing all bacteria || allergy || Memory B and T cells form. || easy
+BIO12-07 || Injecting preformed antibodies (e.g. anti-tetanus serum) gives || passive immunity || active immunity || innate immunity || autoimmunity || The body does not make the antibodies itself. || easy
+BIO12-07 || Hepatitis B vaccine produced from yeast is an example of || recombinant DNA technology || traditional killed vaccine || antitoxin || interferon || The viral antigen is made in yeast. || medium
+BIO12-07 || Histamine and serotonin released from mast cells cause || allergy symptoms || immunity || blood clotting || digestion || Antihistamines reduce them. || easy
+BIO12-07 || Rheumatoid arthritis is an example of || an autoimmune disease || an allergy || an infectious disease || a deficiency disease || The body attacks self-cells. || easy
+BIO12-07 || AIDS is caused by || HIV, a retrovirus || a bacterium || a protozoan || a fungus || It has RNA as genetic material. || easy
+BIO12-07 || HIV mainly attacks || helper T-lymphocytes || RBCs || platelets || B-lymphocytes only || The number of helper T cells falls. || easy
+BIO12-07 || The diagnostic test widely used for AIDS is || ELISA || Widal test || Mantoux test || biopsy || Enzyme-linked immunosorbent assay. || easy
+BIO12-07 || Macrophages in HIV infection act as || an HIV factory || antibody producers || killer cells of HIV || platelets || The virus replicates in them. || medium
+BIO12-07 || Cancer cells lose the property of || contact inhibition || growth || cell division || metabolism || They keep dividing. || medium
+BIO12-07 || Malignant tumours spread to other sites by || metastasis || contact inhibition || apoptosis || regeneration || They are the most feared property. || easy
+BIO12-07 || Cancer-causing agents are called || carcinogens || antigens || antibiotics || hormones || e.g. tobacco smoke, X-rays. || easy
+BIO12-07 || Cellular oncogenes (c-onc) or proto-oncogenes can, when activated, lead to || oncogenic transformation of cells || immunity || vaccination || clotting || They become cancer genes. || hard
+BIO12-07 || α-interferon is used in cancer therapy to || activate the immune system and destroy the tumour || stop menstruation || cause allergy || replace insulin || A biological response modifier. || hard
+BIO12-07 || Opioids such as heroin bind to receptors in the || central nervous system and gastrointestinal tract || kidney || lungs only || skin || Heroin is a depressant. || medium
+BIO12-07 || Heroin (smack) is chemically || diacetylmorphine || cocaine || nicotine || caffeine || Obtained by acetylation of morphine. || medium
+BIO12-07 || Cannabinoids are obtained from the inflorescence of || Cannabis sativa || Papaver somniferum || Erythroxylum coca || Datura || Marijuana, hashish and ganja. || medium
+BIO12-07 || Cocaine is obtained from || Erythroxylum coca || Papaver somniferum || Cannabis sativa || tobacco || It interferes with dopamine transport. || medium
+BIO12-07 || Morphine is obtained from the latex of || Papaver somniferum (poppy) || Cannabis || Erythroxylum || Datura || It is an effective sedative and painkiller. || medium
+BIO12-07 || Nicotine in tobacco stimulates the adrenal gland to release || adrenaline and noradrenaline || insulin || thyroxine || oxytocin || This raises blood pressure and heart rate. || medium
+BIO12-07 || Smoking increases carbon monoxide in blood, which || reduces the oxygen-carrying capacity of haemoglobin || increases oxygen || stops CO₂ production || cures anaemia || CO binds haemoglobin. || easy
+BIO12-07 || Chronic alcohol abuse can damage the || liver (cirrhosis) and nervous system || bones only || teeth only || eyes only || Liver cirrhosis is common. || easy
+BIO12-07 || Dengue and chikungunya are transmitted by || Aedes mosquitoes || Anopheles mosquitoes || Culex || houseflies || Control mosquito breeding to prevent them. || easy
+BIO12-07 || The disease spread by contaminated food and water and caused by Salmonella typhi can cause, in severe cases, || intestinal perforation and death || hair loss || blindness || deafness only || Typhoid is serious if untreated. || medium
+BIO12-07 || Edward Jenner's work led to the development of the vaccine against || smallpox || polio || measles || rabies || He used cowpox material. || easy
+# BIO12-08 Microbes in Human Welfare
+BIO12-08 || Lactic acid bacteria (LAB) convert milk into curd and || increase vitamin B₁₂ content || destroy all vitamins || produce alcohol || produce CO₂ only || They also check disease-causing microbes in the stomach. || medium
+BIO12-08 || The dough used for idli and dosa is fermented by || bacteria || viruses || algae || protozoa || CO₂ makes the dough puffy. || easy
+BIO12-08 || Baker's yeast is || Saccharomyces cerevisiae || Lactobacillus || Penicillium || Aspergillus niger || It ferments dough for bread. || easy
+BIO12-08 || Toddy, a traditional drink of South India, is made by fermenting || sap from palms || milk || rice only || grapes only || Microbes ferment palm sap. || medium
+BIO12-08 || The large holes in Swiss cheese are due to CO₂ produced by || Propionibacterium sharmanii || Lactobacillus || yeast || Penicillium || A bacterium. || medium
+BIO12-08 || Roquefort cheese is ripened by || fungi growing on it || bacteria only || viruses || algae || A specific fungus gives flavour. || medium
+BIO12-08 || The first antibiotic discovered was || penicillin || streptomycin || tetracycline || cyclosporin A || Alexander Fleming found it. || easy
+BIO12-08 || Penicillin is produced by the fungus || Penicillium notatum || Aspergillus niger || Trichoderma || Saccharomyces || It inhibits Staphylococcus growth. || easy
+BIO12-08 || Fleming, Chain and Florey were awarded the Nobel Prize in || 1945 || 1928 || 1950 || 1965 || For the discovery and development of penicillin. || hard
+BIO12-08 || Citric acid is produced industrially by || Aspergillus niger || Acetobacter aceti || Clostridium butylicum || Lactobacillus || A fungus. || medium
+BIO12-08 || Acetic acid is produced by || Acetobacter aceti || Aspergillus niger || Clostridium || Saccharomyces || A bacterium. || medium
+BIO12-08 || Butyric acid is produced by || Clostridium butylicum || Lactobacillus || Acetobacter || Aspergillus || A bacterium. || medium
+BIO12-08 || Lipases are used in || detergent formulations to remove oily stains || bread making || fruit juice clarification || clot busting || They break fats. || medium
+BIO12-08 || Pectinases and proteases are used to || clarify bottled fruit juices || make bread || produce penicillin || treat sewage || They make juices clear. || medium
+BIO12-08 || Streptokinase, used as a clot buster, is produced by || Streptococcus || Saccharomyces || Trichoderma || Monascus || It dissolves blood clots. || medium
+BIO12-08 || Cyclosporin A, used as an immunosuppressive agent in organ transplants, is produced by || Trichoderma polysporum || Monascus purpureus || Penicillium || Streptococcus || A fungus. || hard
+BIO12-08 || Statins that lower blood cholesterol are produced by || Monascus purpureus (a yeast) || Trichoderma || Aspergillus niger || Streptococcus || They inhibit cholesterol synthesis. || hard
+BIO12-08 || The primary treatment of sewage involves || physical removal of particles by filtration and sedimentation || microbial digestion || adding antibiotics || boiling || Primary sludge settles. || easy
+BIO12-08 || The masses of bacteria associated with fungal filaments in secondary treatment are called || flocs || sludge || biogas || effluent || They consume organic matter. || medium
+BIO12-08 || BOD (biochemical oxygen demand) refers to || the amount of oxygen consumed if all organic matter in 1 L of water were oxidised by bacteria || oxygen in air || oxygen produced by algae || carbon dioxide released || It is a measure of organic pollution. || medium
+BIO12-08 || A high BOD of water indicates || high organic pollution || pure water || high oxygen || no microbes || More oxygen is needed to decompose waste. || easy
+BIO12-08 || The sediment of floc in the settling tank is called || activated sludge || primary sludge || biogas || effluent || Part of it is returned as inoculum. || medium
+BIO12-08 || In anaerobic sludge digesters, bacteria produce || biogas (methane, H₂S and CO₂) || oxygen || ethanol only || penicillin || Bacteria digest the sludge. || medium
+BIO12-08 || Methanogens such as Methanobacterium are found in || anaerobic sludge and rumen of cattle || the human skin || oceans' surface || bread || They produce methane. || medium
+BIO12-08 || The Ganga Action Plan and Yamuna Action Plan were initiated by the || Ministry of Environment and Forests || WHO || UNESCO || Indian Railways || To build sewage treatment plants. || medium
+BIO12-08 || The technology of biogas production in India was developed by || IARI and KVIC || CDRI || NBRI || ISRO || Indian Agricultural Research Institute and Khadi and Village Industries Commission. || hard
+BIO12-08 || Bacillus thuringiensis (Bt) is used as a || biocontrol agent against butterfly caterpillars || biofertiliser || antibiotic source || food additive || Its toxin kills insect larvae. || easy
+BIO12-08 || Trichoderma is used as a || biocontrol agent against plant pathogens || biofertiliser for nitrogen || source of penicillin || baking yeast || It is a free-living fungus in roots. || medium
+BIO12-08 || Baculoviruses of genus Nucleopolyhedrovirus are used as || narrow-spectrum insecticides || antibiotics || biofertilisers || vaccines || They attack insects and arthropods. || hard
+BIO12-08 || Ladybirds and dragonflies are useful in || controlling aphids and mosquitoes respectively || producing honey || making silk || fixing nitrogen || Natural biocontrol agents. || easy
+BIO12-08 || Rhizobium is a symbiotic bacterium that fixes nitrogen in || root nodules of leguminous plants || leaves of wheat || stems of rice || fruits || It forms root nodules. || easy
+BIO12-08 || Free-living nitrogen-fixing bacteria in soil include || Azospirillum and Azotobacter || Rhizobium only || Lactobacillus || Clostridium butylicum || They enrich soil nitrogen. || medium
+BIO12-08 || Mycorrhiza is a symbiotic association between || fungi and plant roots || bacteria and leaves || algae and fungi || viruses and roots || Glomus is a common example. || easy
+BIO12-08 || Fungi in mycorrhiza help the plant absorb || phosphorus from soil || nitrogen gas || oxygen || light || They also give resistance to pathogens. || medium
+BIO12-08 || Cyanobacteria used as biofertilisers in paddy fields include || Anabaena, Nostoc and Oscillatoria || Rhizobium || Lactobacillus || Penicillium || They fix atmospheric nitrogen. || medium
+BIO12-08 || Biofertilisers are || organisms that enrich the nutrient quality of soil || chemical fertilisers || pesticides || antibiotics || They include bacteria, fungi and cyanobacteria. || easy
+BIO12-08 || Microbes are used in the production of || antibiotics, enzymes, organic acids and alcohol || plastics only || metals || glass || Industrial microbiology. || easy
+BIO12-08 || Distilled alcoholic drinks such as whisky and rum are produced by || distillation of fermented broth || simple fermentation without distillation || chemical synthesis || boiling milk || Wine and beer are not distilled. || medium

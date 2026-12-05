@@ -1,0 +1,194 @@
+# Class 12 Biology (part B) — hand-written practice questions (Claude).
+# BIO12-09 Biotechnology: Principles and Processes
+BIO12-09 || The first recombinant DNA was constructed by || Stanley Cohen and Herbert Boyer || Watson and Crick || Mendel || Fleming || They linked an antibiotic-resistance gene to a plasmid of Salmonella typhimurium. || medium
+BIO12-09 || Restriction enzymes are called 'molecular scissors' because they || cut DNA at specific sequences || join DNA fragments || copy DNA || unwind DNA || They recognise palindromic sites. || easy
+BIO12-09 || DNA fragments are joined by the enzyme || DNA ligase || restriction endonuclease || DNA polymerase || helicase || It seals the sugar-phosphate backbone. || easy
+BIO12-09 || The first restriction endonuclease isolated was || Hind II || EcoRI || BamHI || Taq polymerase || It cuts at a specific six-base-pair sequence. || hard
+BIO12-09 || In EcoRI, the letter 'E' stands for || the genus Escherichia || enzyme || endonuclease || ethidium || Named after E. coli RY13. || medium
+BIO12-09 || DNA fragments are separated by size using || gel electrophoresis || centrifugation only || PCR || ELISA || Smaller fragments move farther. || easy
+BIO12-09 || In gel electrophoresis, DNA moves towards the || anode (positive electrode) || cathode || both electrodes equally || it does not move || DNA is negatively charged. || medium
+BIO12-09 || Separated DNA in agarose gel is seen after staining with || ethidium bromide under UV light || iodine || methylene blue under normal light || safranin || The bands glow orange. || medium
+BIO12-09 || The enzyme used in PCR is || Taq polymerase || DNA ligase || EcoRI || RNA polymerase || It is heat-stable, from Thermus aquaticus. || easy
+BIO12-09 || The correct sequence of steps in one PCR cycle is || denaturation, annealing, extension || annealing, denaturation, extension || extension, annealing, denaturation || annealing, extension, denaturation || Repeated many times. || medium
+BIO12-09 || A plasmid is || an autonomously replicating circular extra-chromosomal DNA || the bacterial chromosome || a virus || a protein || Used as a cloning vector. || easy
+BIO12-09 || The sequence from where replication starts in a vector is || ori || rop || selectable marker || promoter only || It also controls copy number. || easy
+BIO12-09 || Selectable markers in cloning vectors are commonly genes for || antibiotic resistance || colour of flowers || height || hormones || e.g. ampicillin or tetracycline resistance. || easy
+BIO12-09 || Insertional inactivation of the β-galactosidase gene gives recombinant colonies that are || colourless (white) in presence of chromogenic substrate || blue || red || green || Non-recombinants give blue colonies. || medium
+BIO12-09 || Agrobacterium tumefaciens is used to transfer genes into || dicot plants || animals only || bacteria || viruses || Its Ti plasmid is used as a vector. || medium
+BIO12-09 || A method of introducing DNA into cells by bombarding with DNA-coated gold or tungsten particles is || biolistics (gene gun) || microinjection || electroporation || transformation with CaCl₂ || Suitable for plants. || medium
+BIO12-09 || Bacterial cells are made competent to take up DNA by treatment with || divalent cations such as calcium || sodium chloride || sugar || alcohol || Followed by heat shock. || medium
+BIO12-09 || Large scale culture of recombinant cells is done in || bioreactors || test tubes only || Petri dishes || incubators for eggs || They provide optimal conditions. || easy
+BIO12-09 || The commonly used stirred-tank bioreactors are || cylindrical with a curved base || cubic || flat sheets || spherical || This helps mixing. || hard
+BIO12-09 || The processes after biosynthesis, including separation and purification, are called || downstream processing || upstream processing || transformation || amplification || The product is formulated for use. || medium
+BIO12-09 || In the isolation of DNA, the enzyme used to break the fungal cell wall is || chitinase || lysozyme || cellulase || protease || Fungal walls contain chitin. || medium
+BIO12-09 || Purified DNA precipitates out on adding || chilled ethanol || water || hot acid || salt only || DNA appears as fine threads. || medium
+BIO12-09 || A palindromic sequence in DNA reads the same || on both strands in the 5'→3' direction || on one strand forward and backward only || in RNA only || in proteins || e.g. 5'-GAATTC-3'. || hard
+# BIO12-10 Biotechnology and its Applications
+BIO12-10 || Bt cotton is resistant to || bollworms || all fungi || drought || viruses || The cry gene from Bacillus thuringiensis makes an insecticidal protein. || easy
+BIO12-10 || The Bt toxin exists in the bacterium as an || inactive protoxin || active toxin || enzyme || hormone || It becomes active in the alkaline gut of insects. || medium
+BIO12-10 || The Bt toxin becomes active in the insect gut because of || the alkaline pH || the acidic pH || the presence of oxygen || low temperature || It then binds the midgut cells. || medium
+BIO12-10 || The active Bt toxin kills insects by || creating pores in midgut epithelial cells || stopping photosynthesis || blocking respiration in plants || dissolving the exoskeleton || Cells swell and lyse. || medium
+BIO12-10 || The genes cryIAc and cryIIAb control || cotton bollworms || corn borer || nematodes || viruses || They encode toxins. || hard
+BIO12-10 || The gene cryIAb controls || corn borer || cotton bollworm || aphids || nematodes || It is used in Bt corn. || hard
+BIO12-10 || Nematode resistance in tobacco plants was achieved by || RNA interference (RNAi) || Bt gene || gene gun only || somatic hybridisation || dsRNA silences nematode mRNA. || medium
+BIO12-10 || The nematode that infects tobacco roots is || Meloidogyne incognita || Ascaris || Wuchereria || Plasmodium || It reduces yield. || medium
+BIO12-10 || In RNAi, the specific mRNA is silenced by a complementary || double-stranded RNA molecule || protein || DNA probe || ribosome || It blocks translation. || medium
+BIO12-10 || Genetically modified crops can help by || reducing dependence on chemical pesticides || increasing pest attack || reducing yields || making soil acidic || They are more tolerant to stresses. || easy
+BIO12-10 || Golden rice is enriched in || vitamin A (β-carotene) || vitamin C || iron only || proteins only || It helps fight vitamin A deficiency. || easy
+BIO12-10 || Human insulin is made of two polypeptide chains, || A and B, linked by disulphide bridges || α and β joined by hydrogen bonds || A, B and C chains in the mature form || a single chain || The C-peptide is removed. || medium
+BIO12-10 || Proinsulin contains an extra stretch called the || C-peptide || A-peptide || B-peptide || signal peptide || It is removed in mature insulin. || medium
+BIO12-10 || Eli Lilly prepared recombinant human insulin in || 1983 || 1973 || 1993 || 1963 || A and B chains were made in E. coli. || hard
+BIO12-10 || In Eli Lilly's method, the A and B chains of insulin were produced || separately and then combined || together in one bacterium as proinsulin || in yeast as a single chain || in plants || Disulphide bonds joined them. || hard
+BIO12-10 || Recombinant insulin is called || humulin || amylin || glucagon || insulinase || It does not cause allergy like animal insulin. || medium
+BIO12-10 || Gene therapy aims to || correct a genetic defect by introducing a normal gene || remove all genes || cure infections || produce antibiotics || The gene is delivered into cells. || easy
+BIO12-10 || The first clinical gene therapy (1990) was given to a 4-year-old girl with || adenosine deaminase (ADA) deficiency || diabetes || haemophilia || sickle-cell anaemia || ADA is vital for immune function. || medium
+BIO12-10 || A permanent cure for ADA deficiency may be achieved by introducing the gene into || cells at early embryonic stages or bone marrow cells || mature RBCs || skin cells || hair cells || Lymphocytes need periodic infusion otherwise. || hard
+BIO12-10 || Early diagnosis of diseases using recombinant DNA technology includes || PCR and ELISA || X-ray only || urine test || blood pressure measurement || PCR detects low amounts of pathogen DNA. || medium
+BIO12-10 || PCR is useful for detecting HIV in || suspected AIDS patients, even at low viral counts || only advanced patients || blood groups || bones || It amplifies nucleic acid. || medium
+BIO12-10 || A single-stranded DNA or RNA tagged with a radioactive molecule used to find a mutated gene is a || probe || primer || plasmid || vector || It hybridises with the complementary DNA. || medium
+BIO12-10 || ELISA works on the principle of || antigen–antibody interaction || DNA amplification || gel separation || cloning || It detects antigens or antibodies. || easy
+BIO12-10 || Animals whose DNA has been manipulated to carry and express an extra (foreign) gene are called || transgenic animals || clones || hybrids || mutants only || About 95% of existing transgenic animals are mice. || easy
+BIO12-10 || The transgenic cow Rosie (1997) produced milk with || human α-lactalbumin || insulin || α-1-antitrypsin || vaccines || The milk was nutritionally better for babies. || medium
+BIO12-10 || Transgenic animals are used to produce α-1-antitrypsin to treat || emphysema || diabetes || anaemia || cancer || It is a protein used medically. || hard
+BIO12-10 || Transgenic mice are used to test the safety of || polio vaccine || insulin || Bt cotton || penicillin || Used before trials in monkeys. || hard
+BIO12-10 || The Indian body that decides the validity of GM research and safety of introducing GM organisms for public use is || GEAC || ICMR || ISRO || CSIR || Genetic Engineering Appraisal Committee. || medium
+BIO12-10 || Biopiracy refers to || use of bio-resources by multinational companies without proper authorisation or compensation || cultivation of crops || patenting of a new machine || research on viruses || e.g. the controversy over basmati rice. || easy
+BIO12-10 || An American company got patent rights on basmati rice in || 1997 || 1987 || 2007 || 1977 || Through the US Patent and Trademark Office. || hard
+BIO12-10 || India has how many documented varieties of basmati rice? || 27 || 2 || 270 || 7 || They vary in aroma and flavour. || hard
+BIO12-10 || The Indian Parliament cleared the second amendment of the Indian Patents Bill to address || patent terms, emergency provisions and research and development initiatives || only taxes || defence || export duties || Partly to prevent biopiracy. || hard
+BIO12-10 || Bt cotton contains genes from || Bacillus thuringiensis || Agrobacterium || E. coli || Rhizobium || These genes produce Cry proteins. || easy
+BIO12-10 || Agrochemical-based agriculture is being supplemented with || genetically engineered crop-based agriculture || only organic agriculture || forestry || no change || It aims to raise yield sustainably. || medium
+BIO12-10 || Pest-resistant plants decrease the amount of || pesticides used || water used || sunlight needed || soil || This reduces chemical exposure. || easy
+BIO12-10 || Transgenic animals help study || how genes contribute to diseases such as cancer, cystic fibrosis and Alzheimer's || only weather patterns || plant growth only || soil erosion || They serve as disease models. || medium
+BIO12-10 || Transgenic animals can be used for chemical safety testing because they || are more sensitive to toxic substances || are immune to all chemicals || are cheaper to buy || have no genes || Results come faster. || medium
+BIO12-10 || Biotechnology mainly deals with || industrial-scale production of biopharmaceuticals and biologicals using genetically modified microbes, fungi, plants and animals || only cooking food || only mining || only space research || Applications span medicine and agriculture. || easy
+BIO12-10 || The three critical research areas of biotechnology include providing the best catalyst, creating optimal conditions, and || downstream processing technologies || weather forecasting || sports || painting || These form the industrial process. || hard
+BIO12-10 || A major advantage of GM plants is || enhanced nutritional value of food || reduced crop yield || more pest attack || increased post-harvest loss || e.g. golden rice. || easy
+BIO12-10 || GM crops help reduce post-harvest losses by || improving shelf life || making crops spoil faster || increasing pest load || reducing yield || Some modifications delay ripening. || medium
+BIO12-10 || Genetically modified plants can increase efficiency of mineral use, which || prevents early exhaustion of soil fertility || causes soil exhaustion || increases fertiliser need || reduces growth || Plants use minerals better. || medium
+BIO12-10 || Cry proteins are named after the bacterial || crystal proteins of Bacillus thuringiensis || cry of plants || insects || viruses || Bt forms protein crystals during sporulation. || medium
+BIO12-10 || The source of the dsRNA in RNAi for nematode resistance is introduced via || Agrobacterium vectors carrying nematode-specific genes || Bt toxin || insulin genes || PCR only || Both sense and anti-sense RNA are produced. || hard
+BIO12-10 || RNAi is a natural method of || cellular defence in eukaryotes || bacterial reproduction || protein synthesis || DNA replication || It silences specific mRNAs. || medium
+BIO12-10 || Recombinant therapeutics are preferred because they || do not induce unwanted immunological responses || are always cheaper || last forever || need no testing || Unlike similar products from non-human sources. || medium
+BIO12-10 || About how many recombinant therapeutics had been approved for human use worldwide (as per NCERT)? || about 30 || about 3 || about 300 || about 3000 || Twelve of these were marketed in India. || hard
+BIO12-10 || Molecular diagnosis is useful because conventional methods || cannot detect pathogens at very early stages || are always more accurate || are faster || do not exist || PCR detects very low amounts of DNA. || medium
+BIO12-10 || Biopatents grant || exclusive rights over inventions involving biological material || land rights || tax exemptions || voting rights || Prevents unauthorised commercial use. || medium
+BIO12-10 || Ethical concerns over genetic modification include || unpredictable effects when organisms are introduced into the ecosystem || higher crop yields || better nutrition || pest resistance || GEAC addresses such issues. || medium
+# BIO12-11 Organisms and Populations
+BIO12-11 || The number of individuals of a population per unit area is called || population density || natality || mortality || carrying capacity || It may change with births, deaths and migration. || easy
+BIO12-11 || Natality refers to || the number of births in a population during a given period || deaths || migration out || migration in || It increases population density. || easy
+BIO12-11 || Mortality refers to || the number of deaths in a population during a given period || births || emigration || immigration || It decreases density. || easy
+BIO12-11 || Immigration is || the number of individuals of the same species coming into a habitat || leaving a habitat || birth rate || death rate || It increases density. || easy
+BIO12-11 || Emigration is || the number of individuals leaving the habitat || coming into the habitat || births || deaths || It decreases density. || easy
+BIO12-11 || An age pyramid with a broad base indicates a || growing (expanding) population || stable population || declining population || extinct population || Many pre-reproductive individuals. || medium
+BIO12-11 || A bell-shaped age pyramid indicates a || stable population || expanding population || declining population || extinct population || Pre-reproductive and reproductive groups are similar. || medium
+BIO12-11 || An urn-shaped age pyramid indicates a || declining population || expanding population || stable population || new population || Fewer young individuals. || medium
+BIO12-11 || Exponential growth produces a || J-shaped curve || S-shaped curve || bell-shaped curve || straight line || Resources are unlimited. || easy
+BIO12-11 || Logistic growth produces a || sigmoid (S-shaped) curve || J-shaped curve || linear graph || U-shaped curve || Growth levels off at carrying capacity. || easy
+BIO12-11 || The maximum population size an environment can support is the || carrying capacity (K) || intrinsic rate (r) || natality || biotic potential || Growth slows as N approaches K. || easy
+BIO12-11 || In the exponential growth equation dN/dt = rN, r stands for || intrinsic rate of natural increase || carrying capacity || number of deaths || resistance of environment || Also called biotic potential. || medium
+BIO12-11 || In the logistic equation dN/dt = rN(K − N)/K, growth becomes zero when || N = K || N = 0.5K || N = 2K || r = K || The population stops growing at carrying capacity. || medium
+BIO12-11 || The r value for the Norway rat is about || 0.015 || 0.12 || 1.5 || 0.0005 || Given as an example in NCERT. || hard
+BIO12-11 || An interaction where both species benefit is || mutualism || competition || predation || amensalism || e.g. lichens. || easy
+BIO12-11 || An interaction where one benefits and the other is unaffected is || commensalism || mutualism || parasitism || amensalism || e.g. orchid on a mango branch. || easy
+BIO12-11 || An interaction where one is harmed and the other unaffected is || amensalism || commensalism || mutualism || predation || Symbol (−, 0). || medium
+BIO12-11 || Competition is an interaction in which || both species are harmed || both benefit || one benefits and one is unaffected || one is harmed and one benefits || Symbol (−, −). || easy
+BIO12-11 || Lichens are an example of mutualism between || a fungus and an alga (or cyanobacterium) || a fungus and a root || a bacterium and a root || an orchid and a tree || The fungus gives shelter and absorbs water. || easy
+BIO12-11 || Mycorrhizae are an example of mutualism between || fungi and roots of higher plants || algae and fungi || bacteria and insects || birds and trees || Fungi absorb nutrients for the plant. || easy
+BIO12-11 || The orchid growing as an epiphyte on a mango branch is an example of || commensalism || parasitism || mutualism || competition || The mango tree is unaffected. || easy
+BIO12-11 || Barnacles growing on the back of a whale is an example of || commensalism || mutualism || parasitism || predation || The whale gets no benefit or harm. || medium
+BIO12-11 || Cattle egrets foraging near grazing cattle is an example of || commensalism || mutualism || parasitism || amensalism || Cattle stir up insects. || medium
+BIO12-11 || Sea anemone and clownfish show || commensalism (clownfish benefits) || predation || competition || amensalism || The anemone's tentacles protect the fish. || medium
+BIO12-11 || Cuscuta is an example of a || parasitic plant lacking chlorophyll || epiphyte || insectivorous plant || mutualist || It grows on hedge plants. || easy
+BIO12-11 || The cuckoo laying its eggs in a crow's nest is an example of || brood parasitism || commensalism || mutualism || competition || The host incubates the parasite's eggs. || medium
+BIO12-11 || Ectoparasites include || lice on humans and ticks on dogs || tapeworm || liver fluke || Plasmodium || They feed on the external surface. || easy
+BIO12-11 || The Mediterranean orchid Ophrys gets pollinated by || sexual deceit of male bees || wind || water || birds || One petal resembles a female bee. || hard
+BIO12-11 || The fig tree and its pollinator wasp show || mutualism || parasitism || competition || commensalism || The wasp lays eggs in the fruit and pollinates. || medium
+BIO12-11 || Prickly pear cactus in Australia was controlled by introducing || a cactus-feeding moth || a fungus || a bird || a virus || A natural predator from its native region. || medium
+BIO12-11 || Gause's 'competitive exclusion principle' states that || two closely related species competing for the same resources cannot coexist indefinitely || all species can coexist || predators always win || prey always win || The inferior competitor is eliminated. || medium
+BIO12-11 || Resource partitioning among warblers was studied by || MacArthur || Gause || Darwin || Tilman || They fed in different parts of the tree. || hard
+BIO12-11 || The abingdon tortoise in the Galapagos became extinct due to competition from || introduced goats || lions || humans only || birds || Goats ate the vegetation. || hard
+BIO12-11 || Monarch butterflies are distasteful to predators because they || have a chemical acquired from feeding on a poisonous weed as caterpillars || are brightly coloured || are large || fly fast || A defence against birds. || medium
+BIO12-11 || Calotropis produces || highly poisonous cardiac glycosides as a defence || nectar for birds || thorns only || nitrogen || Cattle and goats avoid it. || medium
+BIO12-11 || Predators help maintain || species diversity by reducing competition among prey || only plants || soil fertility || water cycle || e.g. starfish Pisaster in the intertidal zone. || medium
+BIO12-11 || Removal of the starfish Pisaster from an intertidal community led to || extinction of more than 10 invertebrate species || increase in diversity || no change || more starfish || Interspecific competition increased. || hard
+BIO12-11 || Population with N(t) = N₀eʳᵗ shows || exponential growth || logistic growth || zero growth || negative growth || e is the base of natural logarithms. || medium
+BIO12-11 || If in a pond there were 20 lotus plants last year and 8 new plants were added this year, the birth rate is || 0.4 offspring per lotus per year || 8 per year || 2.5 || 0.2 || 8/20 = 0.4. || medium
+BIO12-11 || If 4 individuals in a laboratory population of 40 fruit flies died in a week, the death rate is || 0.1 individuals per fruit fly per week || 4 || 10 || 0.4 || 4/40 = 0.1. || medium
+BIO12-11 || The population of tigers in a reserve is usually estimated using || pug marks and faecal pellets || counting directly || satellite images only || DNA of plants || Indirect estimation methods. || medium
+BIO12-11 || Organisms with many small offspring (e.g. oysters) and those with few large offspring (e.g. mammals) show || different life history strategies to maximise reproductive fitness || identical strategies || no reproduction || only asexual reproduction || Natural selection shapes these traits. || medium
+# BIO12-12 Ecosystem
+BIO12-12 || The rate of biomass production is called || productivity || decomposition || respiration || succession || Expressed as g m⁻² yr⁻¹ or kcal m⁻² yr⁻¹. || easy
+BIO12-12 || Gross primary productivity minus respiration losses gives || net primary productivity || secondary productivity || standing crop || energy flow || NPP = GPP − R. || easy
+BIO12-12 || The annual net primary productivity of the whole biosphere is about || 170 billion tons (dry weight) of organic matter || 17 billion tons || 1700 billion tons || 1.7 billion tons || Oceans contribute only about 55 billion tons. || hard
+BIO12-12 || Despite covering about 70% of the surface, the productivity of oceans is only about || 55 billion tons || 115 billion tons || 170 billion tons || 5 billion tons || Oceans are relatively unproductive per area. || hard
+BIO12-12 || The breakdown of detritus into smaller particles by detritivores like earthworms is || fragmentation || leaching || catabolism || humification || It is the first step of decomposition. || medium
+BIO12-12 || Water-soluble inorganic nutrients going down into the soil horizon is || leaching || fragmentation || mineralisation || humification || They may become unavailable as salts. || medium
+BIO12-12 || The degradation of detritus by bacterial and fungal enzymes into simpler inorganic substances is || catabolism || leaching || fragmentation || humification || Enzymatic breakdown. || medium
+BIO12-12 || Humification leads to the formation of || humus, a dark amorphous substance resistant to microbial action || minerals directly || detritus || leaves || Humus decomposes very slowly. || medium
+BIO12-12 || Release of inorganic nutrients from humus by microbial degradation is || mineralisation || humification || leaching || fragmentation || Makes nutrients available again. || medium
+BIO12-12 || Decomposition is faster when the detritus is rich in || nitrogen and water-soluble substances like sugars || lignin and chitin || cellulose only || tannins || Warm and moist conditions also help. || medium
+BIO12-12 || Decomposition is slowed by || low temperature and anaerobic conditions || warmth || moisture || aeration || Leads to buildup of organic matter. || easy
+BIO12-12 || Plants capture only about what percentage of photosynthetically active radiation (PAR)? || 2–10 percent || 50 percent || 90 percent || 0.01 percent || PAR is about 50% of incident solar radiation. || hard
+BIO12-12 || According to the 10 percent law, the energy transferred from one trophic level to the next is about || 10 percent || 1 percent || 50 percent || 90 percent || Given by Lindeman. || easy
+BIO12-12 || The 10 percent law of energy transfer was given by || Lindeman || Odum || Tansley || Darwin || It explains short food chains. || medium
+BIO12-12 || The pyramid of energy is always || upright || inverted || spindle shaped || irregular || Energy decreases at each level. || easy
+BIO12-12 || The pyramid of biomass in the sea is generally || inverted || upright || spindle-shaped || flat || Fish biomass exceeds phytoplankton biomass. || medium
+BIO12-12 || The pyramid of numbers in a tree ecosystem is || inverted (or spindle-shaped) || always upright || always flat || absent || One tree supports many insects. || medium
+BIO12-12 || The mass of living material at each trophic level at a particular time is called || standing crop || productivity || detritus || humus || Measured as biomass or number. || medium
+BIO12-12 || The sequential change in species composition in an area is || ecological succession || competition || migration || predation || It leads to a climax community. || easy
+BIO12-12 || The first species to invade a bare area are called || pioneer species || climax species || seral species || keystone species || e.g. lichens on rocks. || easy
+BIO12-12 || In hydrarch succession, the pioneers are usually || phytoplankton || lichens || mosses || trees || Succession in water. || medium
+BIO12-12 || In xerarch succession on bare rock, the pioneers are usually || lichens || phytoplankton || grasses || shrubs || They secrete acids that dissolve rock. || medium
+BIO12-12 || The stable community at the end of succession is the || climax community || pioneer community || sere || seral stage || It is in equilibrium with the environment. || easy
+BIO12-12 || Secondary succession is faster than primary succession because || soil is already present || there is no soil || there are no seeds || climate is colder || It begins where life existed earlier. || medium
+BIO12-12 || The reservoir of the carbon cycle is mainly || the atmosphere and oceans (and fossil fuels) || rocks only || plants only || animals || Oceans hold about 71% of dissolved carbon. || medium
+BIO12-12 || The reservoir of the phosphorus cycle is || rocks || atmosphere || clouds || ocean surface only || Phosphorus has no significant gaseous phase. || easy
+BIO12-12 || Pollination, oxygen release and soil formation are examples of || ecosystem services || ecosystem disservices || ecological succession || food chains || Robert Costanza estimated their value. || medium
+BIO12-12 || Robert Costanza estimated the average price tag of global ecosystem services at about || US $33 trillion per year || US $3 trillion per year || US $330 trillion per year || US $3 billion per year || Nearly twice the global GNP then. || hard
+BIO12-12 || Of the total cost of ecosystem services, soil formation accounts for about || 50 percent || 10 percent || 5 percent || 90 percent || Recreation and nutrient cycling are under 10% each. || hard
+# BIO12-13 Biodiversity and Conservation
+BIO12-13 || The term biodiversity was popularised by || Edward Wilson || Darwin || Paul Ehrlich || Alexander von Humboldt || He described diversity at all levels of organisation. || medium
+BIO12-13 || Diversity of genes within a species, e.g. strains of Rauwolfia vomitoria, is || genetic diversity || species diversity || ecological diversity || community diversity || It can vary with habitat. || easy
+BIO12-13 || India has more than how many genetically different strains of rice? || 50,000 || 500 || 5,000 || 1,000 || India is rich in genetic diversity. || medium
+BIO12-13 || India has about how many varieties of mango? || 1,000 || 100 || 10,000 || 50 || A huge varietal diversity. || medium
+BIO12-13 || The number of species and their relative abundance in a region is || species diversity || genetic diversity || ecological diversity || alpha diversity only || e.g. Western Ghats amphibians. || medium
+BIO12-13 || Diversity of deserts, rainforests, mangroves, coral reefs and wetlands in India represents || ecological diversity || genetic diversity || species diversity || microbial diversity || Diversity at ecosystem level. || easy
+BIO12-13 || According to IUCN (2004), the total number of plant and animal species described is slightly more than || 1.5 million || 15 million || 150,000 || 15,000 || Many more remain undescribed. || hard
+BIO12-13 || Robert May's estimate of global species diversity is about || 7 million || 70 million || 700,000 || 20 million || A conservative and scientifically sound estimate. || hard
+BIO12-13 || More than 70 percent of all recorded species are || animals || plants || fungi || bacteria || Plants make up no more than 22%. || medium
+BIO12-13 || Among animals, the most species-rich group is || insects || mammals || fishes || birds || Insects make up over 70% of animals. || easy
+BIO12-13 || India has only 2.4% of the world's land area but its share of global species diversity is about || 8.1 percent || 2.4 percent || 20 percent || 0.8 percent || India is one of 12 mega-diversity countries. || medium
+BIO12-13 || India is one of the || 12 mega-diversity countries of the world || 50 mega-diversity countries || 3 mega-diversity countries || 100 mega-diversity countries || It is very rich in species. || medium
+BIO12-13 || Species diversity generally decreases as we move || from the equator towards the poles || from the poles to the equator || from land to sea only || downhill || The latitudinal gradient. || easy
+BIO12-13 || Tropical regions have more species because they || have remained relatively undisturbed for millions of years and receive more solar energy || are colder || have fewer resources || have shorter growing seasons || Less seasonal and more stable. || medium
+BIO12-13 || Colombia, near the equator, has nearly how many species of birds? || 1,400 || 105 || 14,000 || 140 || Greenland at 71°N has only about 56. || hard
+BIO12-13 || The species–area relationship was described by || Alexander von Humboldt || Edward Wilson || Paul Ehrlich || David Tilman || Species richness rises with area up to a limit. || medium
+BIO12-13 || In the equation log S = log C + Z log A, Z represents || the slope (regression coefficient) || the species richness || the area || the Y-intercept || Z is about 0.1–0.2 for small areas. || medium
+BIO12-13 || For very large areas like whole continents, Z values in the species–area relationship lie between || 0.6 and 1.2 || 0.1 and 0.2 || 0.01 and 0.02 || 2 and 3 || A much steeper slope. || hard
+BIO12-13 || The 'rivet popper hypothesis' was proposed by || Paul Ehrlich || Edward Wilson || David Tilman || Robert May || Species are like rivets on an aeroplane. || medium
+BIO12-13 || David Tilman's long-term experiments showed that plots with more species || showed less year-to-year variation in total biomass || had lower productivity || were unstable || had no growth || Diversity contributes to stability. || medium
+BIO12-13 || IUCN Red List (2004) documents the extinction of how many species in the last 500 years? || 784 || 78 || 7,840 || 7 || Including 338 vertebrates. || hard
+BIO12-13 || Examples of recent extinctions include || the dodo (Mauritius), quagga (Africa), thylacine (Australia) and Steller's sea cow (Russia) || the tiger || the elephant || the lion || The dodo is a classic example. || medium
+BIO12-13 || The 'Evil Quartet' refers to the four major causes of || biodiversity loss || pollution || disease || climate change only || Habitat loss, over-exploitation, alien species and co-extinctions. || medium
+BIO12-13 || The most important cause of extinction of plants and animals is || habitat loss and fragmentation || hunting only || volcanic eruptions || meteor strikes || Especially in tropical rainforests. || easy
+BIO12-13 || The Amazon rainforest is so huge that it is called the || 'lungs of the planet' || 'heart of the planet' || 'kidney of the earth' || 'brain of the earth' || It is being cleared for soybeans and grazing. || easy
+BIO12-13 || Tropical rainforests once covered 14% of the Earth's land surface; now they cover no more than || 6 percent || 10 percent || 1 percent || 12 percent || Due to deforestation. || hard
+BIO12-13 || Steller's sea cow and passenger pigeon became extinct due to || over-exploitation by humans || alien species || co-extinction || climate change || They were hunted heavily. || medium
+BIO12-13 || The introduction of Nile perch into Lake Victoria led to the extinction of more than 200 species of || cichlid fish || frogs || birds || insects || An invasive predator. || medium
+BIO12-13 || Invasive weed species like carrot grass (Parthenium), Lantana and water hyacinth (Eichhornia) are examples of || alien species invasions || native species || endemic species || keystone species || They threaten native species. || easy
+BIO12-13 || The illegal introduction of African catfish Clarias gariepinus threatens || indigenous catfishes in Indian rivers || birds || corals || mangroves || An alien species threat. || medium
+BIO12-13 || When a host fish species becomes extinct, its unique parasites also become extinct. This is || co-extinction || alien invasion || over-exploitation || habitat loss || A plant–pollinator mutualism is another example. || easy
+BIO12-13 || In-situ conservation means || protecting species in their natural habitat || conserving species in zoos || seed banks || cryopreservation || e.g. national parks. || easy
+BIO12-13 || Ex-situ conservation means || conservation outside the natural habitat || in national parks || in sacred groves || in biosphere reserves || e.g. zoos, botanical gardens, seed banks. || easy
+BIO12-13 || Biodiversity hotspots are regions with || very high species richness and high endemism || few species || no endemism || only deserts || 34 hotspots in the world. || medium
+BIO12-13 || The total number of biodiversity hotspots in the world is || 34 || 3 || 12 || 89 || Covering less than 2% of land area. || medium
+BIO12-13 || Biodiversity hotspots found in India include || Western Ghats–Sri Lanka, Indo-Burma and Himalaya || Western Ghats only || Thar and Deccan || Sundarbans only || Three hotspots cover India. || medium
+BIO12-13 || Sacred groves in India are || tracts of forest protected by tribal communities for religious reasons || national parks || seed banks || botanical gardens || e.g. Khasi and Jaintia Hills, Aravalli Hills. || easy
+BIO12-13 || Gametes of threatened species can be preserved for long periods by || cryopreservation || drying || boiling || sun exposure || Stored in liquid nitrogen at −196 °C. || medium
+BIO12-13 || The Earth Summit on biodiversity was held in 1992 at || Rio de Janeiro || Johannesburg || Kyoto || Paris || It called on nations to conserve biodiversity. || medium
+BIO12-13 || The World Summit on Sustainable Development (2002) was held in || Johannesburg, South Africa || Rio de Janeiro || Geneva || New Delhi || Nations pledged to reduce biodiversity loss by 2010. || hard
+BIO12-13 || Endemic species are those found || only in a particular region || everywhere || only in zoos || only in seas || e.g. many Western Ghats amphibians. || easy
+BIO12-13 || Reasons to conserve biodiversity are grouped as || narrowly utilitarian, broadly utilitarian and ethical || economic only || political only || historical only || Each gives a different argument. || medium
+BIO12-13 || More than 25 percent of drugs currently sold in the market worldwide are derived from || plants || animals || bacteria only || minerals || A narrowly utilitarian reason for conservation. || medium
+BIO12-13 || Bioprospecting means || exploring molecular, genetic and species-level diversity for products of economic importance || mining || prospecting for oil || farming || Searching nature for useful products. || medium

@@ -1,0 +1,253 @@
+# Class 11 Biology (part C) — hand-written practice questions (Claude).
+# Top-ups
+BIO11-01 || Taxonomic hierarchy was introduced by || Linnaeus || Darwin || Mendel || Haeckel || He arranged categories in ranked levels. || medium
+BIO11-01 || The process of finding the correct name and place of an organism is || identification || nomenclature || classification || hybridisation || Identification comes before naming. || medium
+BIO11-01 || Naming an organism according to accepted rules is called || nomenclature || identification || characterisation || systematics || Names follow ICBN or ICZN. || easy
+BIO11-01 || A label on a herbarium sheet does not usually carry || the chemical formula of the plant || the date of collection || the local name || the collector's name || Labels record collection details. || medium
+BIO11-01 || Taxonomic keys are generally || analytical in nature || based on a single character || based on colours only || not used for identification || They lead step by step to a name. || hard
+BIO11-01 || Separate taxonomic keys are prepared for || each taxonomic category such as family, genus and species || only kingdoms || only living animals || only fossils || Keys exist at many levels. || medium
+BIO11-01 || The cockroach belongs to the class || Insecta || Mammalia || Aves || Arachnida || It has three pairs of legs. || easy
+BIO11-01 || Taxonomy based on chromosome number, structure and behaviour is called || cytotaxonomy || chemotaxonomy || numerical taxonomy || alpha taxonomy || It uses cytological information. || hard
+BIO11-01 || Taxonomy using chemical constituents of plants is called || chemotaxonomy || cytotaxonomy || numerical taxonomy || ecotaxonomy || Chemical compounds are compared. || hard
+BIO11-01 || Numerical taxonomy is || based on all observable characters, analysed with computers || based on one character || based on chemical tests only || based on chromosomes only || Each character gets equal weight. || hard
+BIO11-12 || The site of the electron transport system in prokaryotes corresponds to the || cell membrane || cytoplasm || ribosomes || cell wall || They lack mitochondria. || medium
+BIO11-12 || Oxidative phosphorylation means || ATP synthesis using energy from oxidation of NADH and FADH₂ || ATP synthesis using light || breaking ATP || formation of glucose || Electron flow powers the proton pump. || medium
+BIO11-12 || The chemiosmotic hypothesis of ATP synthesis was proposed by || Peter Mitchell || Hans Krebs || Melvin Calvin || Robert Hill || A proton gradient drives ATP synthase. || hard
+BIO11-12 || The F₀ part of ATP synthase acts as a || proton channel in the membrane || site of ATP synthesis only || cytochrome || electron carrier || F₁ is the catalytic head. || hard
+BIO11-12 || The Krebs cycle is also called the citric acid cycle and was described by || Hans Krebs || Calvin || Mitchell || Blackman || It is named after him. || easy
+BIO11-12 || How many molecules of pyruvate are formed from one glucose in glycolysis? || 2 || 1 || 4 || 6 || A six-carbon sugar splits into two three-carbon molecules. || easy
+BIO11-14 || Breathing becomes faster at high altitudes mainly because || the partial pressure of oxygen in air is lower || air is warmer || CO₂ is higher || lungs grow larger || Less oxygen reaches the alveoli. || medium
+BIO11-14 || The nasal passage helps respiration by || filtering, warming and moistening incoming air || producing hormones || digesting food || exchanging gases || Hairs and mucus trap dust. || easy
+BIO11-14 || In humans, the alveoli are surrounded by || a dense network of blood capillaries || cartilage rings || bone || muscles only || This allows quick diffusion. || easy
+BIO11-14 || Normal breathing in humans is called || eupnoea || apnoea || dyspnoea || hyperpnoea || Regular quiet breathing. || hard
+BIO11-14 || Temporary stoppage of breathing is called || apnoea || eupnoea || dyspnoea || asthma || Breathing stops briefly. || hard
+BIO11-14 || Difficulty in breathing is called || dyspnoea || eupnoea || apnoea || pneumonia || Laboured breathing. || hard
+BIO11-14 || The partial pressure of O₂ in atmospheric air at sea level is about || 159 mm Hg || 104 mm Hg || 40 mm Hg || 760 mm Hg || 21% of 760 mm Hg. || hard
+BIO11-14 || Carbaminohaemoglobin is formed when CO₂ binds to || the amino groups of haemoglobin || iron of haem || plasma water || bicarbonate || About 20–25% of CO₂ travels this way. || hard
+# BIO11-16 Excretory Products and their Elimination
+BIO11-16 || The most toxic nitrogenous waste is || ammonia || urea || uric acid || creatinine || It needs a lot of water to remove. || easy
+BIO11-16 || Animals that excrete mainly ammonia are called || ammonotelic || ureotelic || uricotelic || aminotelic || e.g. bony fishes and aquatic amphibians. || easy
+BIO11-16 || Animals that excrete mainly urea are called || ureotelic || ammonotelic || uricotelic || guanotelic || e.g. mammals and many terrestrial amphibians. || easy
+BIO11-16 || Animals that excrete mainly uric acid are called || uricotelic || ureotelic || ammonotelic || aminotelic || e.g. birds, reptiles and land snails. || easy
+BIO11-16 || Bony fishes are mainly || ammonotelic || ureotelic || uricotelic || guanotelic || Ammonia diffuses into water. || easy
+BIO11-16 || Birds and reptiles excrete uric acid because || it needs very little water for removal || it is most toxic || they drink a lot of water || they lack kidneys || Uric acid is excreted as a paste or pellet. || medium
+BIO11-16 || Urea is produced in the || liver || kidney || urinary bladder || lungs || The ornithine (urea) cycle runs in the liver. || easy
+BIO11-16 || Flame cells (protonephridia) are excretory structures of || flatworms such as Planaria || earthworms || cockroaches || fishes || They also help osmoregulation. || medium
+BIO11-16 || Nephridia are excretory structures of || annelids such as earthworms || insects || flatworms || crustaceans || They remove nitrogenous waste. || easy
+BIO11-16 || Green glands (antennal glands) are excretory organs of || crustaceans such as prawns || insects || earthworms || frogs || They lie near the antennae. || medium
+BIO11-16 || The structural and functional unit of the kidney is the || nephron || neuron || alveolus || sarcomere || Each kidney has about a million nephrons. || easy
+BIO11-16 || Each human kidney has about || one million nephrons || one thousand nephrons || one hundred nephrons || ten million nephrons || Roughly 10 lakh nephrons per kidney. || medium
+BIO11-16 || The glomerulus is a tuft of || capillaries formed by the afferent arteriole || nerve fibres || lymph vessels || muscle fibres || Filtration happens here. || easy
+BIO11-16 || The cup-shaped structure around the glomerulus is the || Bowman's capsule || loop of Henle || collecting duct || DCT || Together they form the Malpighian body. || easy
+BIO11-16 || The Malpighian body (renal corpuscle) consists of || the glomerulus and Bowman's capsule || the loop of Henle and DCT || PCT and DCT || the collecting duct and pelvis || It is the filtering part of the nephron. || medium
+BIO11-16 || The average glomerular filtration rate (GFR) in a healthy adult is about || 125 mL per minute || 1.5 L per minute || 12.5 mL per minute || 1250 mL per minute || That is about 180 L per day. || medium
+BIO11-16 || About how much filtrate is formed by the kidneys per day? || 180 L || 1.5 L || 18 L || 500 L || Nearly 99% of it is reabsorbed. || medium
+BIO11-16 || The volume of urine released by a healthy adult per day is about || 1 to 1.5 L || 180 L || 10 L || 100 mL || Most filtrate is reabsorbed. || easy
+BIO11-16 || The maximum reabsorption of useful substances occurs in the || proximal convoluted tubule (PCT) || distal convoluted tubule || collecting duct || Bowman's capsule || PCT has a brush-border epithelium. || medium
+BIO11-16 || The descending limb of the loop of Henle is || permeable to water but almost impermeable to electrolytes || impermeable to water || permeable to salts only || completely impermeable || Filtrate becomes concentrated as it descends. || hard
+BIO11-16 || The ascending limb of the loop of Henle is || impermeable to water but allows transport of electrolytes || permeable to water only || freely permeable to water and salts || the site of filtration || Filtrate becomes dilute as it ascends. || hard
+BIO11-16 || The mechanism that helps concentrate urine in mammals is the || counter-current mechanism || glomerular filtration only || tubular secretion only || micturition reflex || It involves the loop of Henle and vasa recta. || medium
+BIO11-16 || The vasa recta is || a capillary network running parallel to the loop of Henle || a part of the ureter || a part of the urinary bladder || a type of nephron || It helps maintain the medullary gradient. || hard
+BIO11-16 || The osmolarity of the medullary interstitium increases from 300 mOsmol/L in the cortex to about || 1200 mOsmol/L in the inner medulla || 600 mOsmol/L || 3000 mOsmol/L || 100 mOsmol/L || This gradient concentrates urine. || hard
+BIO11-16 || Human urine can be concentrated to about how many times the osmolarity of the initial filtrate? || 4 times || 10 times || 2 times || 100 times || Roughly 1200 vs 300 mOsmol/L. || hard
+BIO11-16 || ADH (vasopressin) acts on the || distal tubule and collecting duct to increase water reabsorption || glomerulus to increase filtration || liver to make urea || bladder to store urine || It reduces urine volume. || medium
+BIO11-16 || ADH is released from the || posterior pituitary || anterior pituitary || adrenal cortex || kidney || It is made in the hypothalamus. || medium
+BIO11-16 || Deficiency of ADH leads to || diabetes insipidus || diabetes mellitus || renal calculi || uraemia || Large volumes of dilute urine are passed. || medium
+BIO11-16 || The juxtaglomerular apparatus (JGA) releases || renin || ADH || aldosterone || insulin || It is triggered by a fall in GFR. || medium
+BIO11-16 || Renin converts angiotensinogen into || angiotensin I || angiotensin II directly || aldosterone || ADH || Angiotensin I is then converted to angiotensin II. || hard
+BIO11-16 || Angiotensin II || constricts blood vessels and raises blood pressure || lowers blood pressure || increases urine output || breaks down urea || It also stimulates aldosterone release. || medium
+BIO11-16 || Aldosterone causes || reabsorption of Na⁺ and water from the distal parts of the tubule || excretion of more sodium || loss of potassium only || breakdown of glucose || It increases blood pressure and GFR. || medium
+BIO11-16 || Atrial natriuretic factor (ANF) || causes vasodilation and lowers blood pressure || raises blood pressure || increases renin release || stimulates ADH || It is a check on the renin–angiotensin system. || hard
+BIO11-16 || ANF is secreted by the || atria of the heart || kidney || pituitary || adrenal medulla || It is released when blood volume rises. || medium
+BIO11-16 || The process of release of urine is called || micturition || filtration || reabsorption || secretion || It is a reflex controlled by the nervous system. || easy
+BIO11-16 || Urine is stored in the || urinary bladder || kidney || ureter || urethra || Stretch receptors signal fullness. || easy
+BIO11-16 || The tubes that carry urine from kidneys to the bladder are the || ureters || urethra || collecting ducts || vasa recta || One ureter per kidney. || easy
+BIO11-16 || Glucose in urine is a sign of || diabetes mellitus || diabetes insipidus || glomerulonephritis || renal calculi || The condition is called glycosuria. || easy
+BIO11-16 || Ketone bodies in urine is called || ketonuria || glycosuria || uraemia || haematuria || Often seen in uncontrolled diabetes. || medium
+BIO11-16 || Accumulation of urea in the blood is called || uraemia || glycosuria || ketonuria || nephritis || It occurs in kidney failure. || medium
+BIO11-16 || Haemodialysis uses || an artificial kidney to remove urea from blood || insulin injections || a heart-lung machine || lung transplant || Blood passes through a dialysing unit. || easy
+BIO11-16 || During haemodialysis, the anticoagulant added to blood is || heparin || thrombin || fibrinogen || vitamin K || It prevents clotting outside the body. || medium
+BIO11-16 || Renal calculi are || stones formed of crystallised salts in the kidney || kidney infections || blood clots || cysts || Often calcium oxalate. || easy
+BIO11-16 || Inflammation of the glomeruli of the kidney is called || glomerulonephritis || cystitis || nephrolithiasis || uraemia || It reduces filtration. || medium
+BIO11-16 || Besides kidneys, the lungs help in excretion by removing || CO₂ (and some water) || urea || uric acid || bile || Large amounts of CO₂ are exhaled. || easy
+BIO11-16 || The liver helps excretion by secreting || bile containing bilirubin and biliverdin || urea into urine directly || sweat || CO₂ || Bile pigments leave with faeces. || medium
+BIO11-16 || Sweat glands mainly help in || cooling the body, with removal of some salts and urea || removing CO₂ || digestion || producing hormones || Sweat is mostly water with NaCl. || easy
+BIO11-16 || Sebaceous glands secrete || sebum, which forms a protective oily layer on the skin || sweat || urea || bile || Sebum contains sterols and waxes. || medium
+BIO11-16 || The functional state where a kidney cannot filter well is managed finally by || kidney transplantation || drinking more water || insulin || antibiotics only || A donor kidney replaces function. || easy
+BIO11-16 || The outer region of the kidney is the || cortex || medulla || pelvis || hilum || Renal corpuscles lie in the cortex. || easy
+BIO11-16 || The conical masses in the kidney medulla are the || medullary pyramids || calyces || columns of Bertini || hilum || They project into the calyces. || medium
+BIO11-16 || Extensions of the cortex between medullary pyramids are the || columns of Bertini || calyces || hilum || pelvis || Also called renal columns. || hard
+BIO11-16 || The notch on the inner side of the kidney where vessels enter is the || hilum || cortex || pelvis || capsule || The ureter, vessels and nerves pass through it. || medium
+BIO11-16 || Nephrons whose loops of Henle are short and stay mostly in the cortex are || cortical nephrons || juxtamedullary nephrons || collecting ducts || vasa recta || Most nephrons are cortical. || hard
+BIO11-16 || Nephrons with very long loops of Henle running deep into the medulla are || juxtamedullary nephrons || cortical nephrons || loops of Bowman || renal columns || They help concentrate urine. || hard
+BIO11-16 || The glomerular filtrate is essentially || blood plasma minus proteins || whole blood || urine || pure water || Large proteins and cells stay behind. || medium
+BIO11-16 || Filtration in the glomerulus is || ultrafiltration driven by blood pressure || active transport || osmosis only || phagocytosis || Fine pores allow plasma through. || medium
+BIO11-16 || Tubular secretion helps maintain || ionic and acid-base balance by secreting H⁺, K⁺ and ammonia || glucose levels only || red blood cell count || bone strength || Tubule cells add substances to filtrate. || medium
+BIO11-16 || The collecting duct helps produce concentrated urine by || allowing water reabsorption and passing some urea into the medulla || filtering blood || secreting glucose || storing urine || Urea contributes to the medullary gradient. || hard
+BIO11-16 || In the counter-current mechanism, the substances maintaining medullary osmolarity are mainly || NaCl and urea || glucose and amino acids || proteins || bile salts || NaCl comes from the ascending limb. || hard
+BIO11-16 || Malpighian tubules are found in || insects such as cockroaches || earthworms || flatworms || prawns || They remove nitrogenous wastes into the gut. || easy
+BIO11-16 || Ammonia is removed in aquatic animals mainly by || diffusion across body surfaces or gills as NH₄⁺ ions || conversion to urea || forming pellets || storing it in the liver || It is highly soluble in water. || medium
+BIO11-16 || Uric acid crystals are excreted with minimal water loss in || birds || bony fishes || frogs (tadpoles) || earthworms || It is an adaptation to conserve water. || easy
+BIO11-16 || The renal artery brings blood to the kidney, and blood leaves by the || renal vein || renal portal vein || hepatic vein || pulmonary vein || Filtered blood returns to circulation. || easy
+BIO11-16 || A fall in blood volume and pressure stimulates the release of || ADH and renin || ANF || insulin || glucagon only || These help restore volume and pressure. || medium
+BIO11-16 || The efferent arteriole of the glomerulus forms the || peritubular capillaries || glomerulus || renal vein directly || ureter || It surrounds the renal tubule. || medium
+BIO11-16 || PCT reabsorbs nearly all || glucose and amino acids || urea || creatinine || ammonia || Useful substances are returned to blood. || easy
+BIO11-16 || Conditional reabsorption of Na⁺ and water takes place in the || distal convoluted tubule (DCT) || PCT only || Bowman's capsule || glomerulus || Hormones regulate it. || medium
+# BIO11-17 Locomotion and Movement
+BIO11-17 || The three types of movement shown by human cells are || amoeboid, ciliary and muscular || only muscular || only ciliary || flagellar and muscular only || e.g. macrophages, trachea cilia and limbs. || medium
+BIO11-17 || Amoeboid movement is shown by || macrophages and leucocytes || sperm cells || skeletal muscles || cilia of trachea || They move by pseudopodia. || easy
+BIO11-17 || The functional unit of contraction in skeletal muscle is the || sarcomere || myofibril || fascicle || sarcolemma || It lies between two Z-lines. || easy
+BIO11-17 || The thin filaments of a myofibril are made of || actin || myosin || keratin || collagen || They form the I-band. || easy
+BIO11-17 || The thick filaments of a myofibril are made of || myosin || actin || troponin || tropomyosin || They form the A-band. || easy
+BIO11-17 || The light band of a myofibril is the || I-band (isotropic) || A-band || H-zone || M-line || It contains only actin. || medium
+BIO11-17 || The dark band of a myofibril is the || A-band (anisotropic) || I-band || Z-line || H-zone only || It contains myosin. || medium
+BIO11-17 || During muscle contraction, the length of the A-band || remains the same || decreases || increases || disappears || I-bands and H-zone shorten. || medium
+BIO11-17 || During contraction, the I-band || shortens || stays the same || lengthens || doubles || Actin slides over myosin. || medium
+BIO11-17 || The sliding filament theory states that contraction occurs by || thin filaments sliding over thick filaments || filaments shortening themselves || myosin breaking down || Z-lines moving apart || Filament lengths remain constant. || easy
+BIO11-17 || Calcium ions released from the sarcoplasmic reticulum bind to || troponin || myosin heads || actin directly || ATP || This exposes the binding sites on actin. || medium
+BIO11-17 || The neurotransmitter at the neuromuscular junction is || acetylcholine || adrenaline || dopamine || serotonin || It generates an action potential in the sarcolemma. || medium
+BIO11-17 || The myosin head has || ATPase activity and actin-binding sites || only DNA || no binding sites || ribosomes || It splits ATP for the power stroke. || medium
+BIO11-17 || Muscle fatigue is due to accumulation of || lactic acid || urea || glucose || calcium || Anaerobic breakdown of glycogen. || easy
+BIO11-17 || Red muscle fibres are rich in || myoglobin and mitochondria || white colour pigment || glycogen only || fats only || They work aerobically. || medium
+BIO11-17 || The number of bones in the adult human skeleton is || 206 || 300 || 212 || 180 || 80 axial + 126 appendicular. || easy
+BIO11-17 || The axial skeleton has || 80 bones || 126 bones || 206 bones || 22 bones || Skull, vertebral column, sternum and ribs. || medium
+BIO11-17 || The appendicular skeleton has || 126 bones || 80 bones || 206 bones || 60 bones || Limbs and girdles. || medium
+BIO11-17 || The human skull has || 22 bones || 29 bones || 8 bones || 14 bones || 8 cranial + 14 facial. || medium
+BIO11-17 || The number of cranial bones is || 8 || 14 || 22 || 6 || They protect the brain. || medium
+BIO11-17 || The number of facial bones is || 14 || 8 || 22 || 6 || They form the front part of the skull. || medium
+BIO11-17 || The number of ear ossicles in each middle ear is || 3 || 2 || 4 || 1 || Malleus, incus and stapes. || easy
+BIO11-17 || The smallest bone of the human body is the || stapes || malleus || incus || hyoid || It is in the middle ear. || easy
+BIO11-17 || The U-shaped bone at the base of the buccal cavity is the || hyoid || atlas || sternum || clavicle || It is included in the skull count of 29 with the ear ossicles. || medium
+BIO11-17 || The human vertebral column has || 26 vertebrae (in adults) || 33 vertebrae || 24 vertebrae || 12 vertebrae || Some vertebrae fuse. || medium
+BIO11-17 || The number of cervical vertebrae in humans (and almost all mammals) is || 7 || 12 || 5 || 4 || Even the giraffe has seven. || easy
+BIO11-17 || The number of thoracic vertebrae is || 12 || 7 || 5 || 4 || Each bears a pair of ribs. || easy
+BIO11-17 || The number of lumbar vertebrae is || 5 || 7 || 12 || 1 || They are in the lower back. || easy
+BIO11-17 || The first cervical vertebra is the || atlas || axis || sacrum || coccyx || It supports the skull. || easy
+BIO11-17 || The number of pairs of ribs in humans is || 12 || 10 || 7 || 14 || 7 true, 3 false, 2 floating. || easy
+BIO11-17 || True ribs are || the first seven pairs attached directly to the sternum || attached to nothing ventrally || only the last two pairs || attached through the 7th rib's cartilage || They are vertebrosternal ribs. || medium
+BIO11-17 || The 11th and 12th pairs of ribs are called || floating ribs || true ribs || false ribs that join the 7th rib || cervical ribs || They are not attached ventrally. || medium
+BIO11-17 || The pectoral girdle consists of || clavicle and scapula || ilium, ischium and pubis || humerus and radius || sternum and ribs || It attaches the upper limbs. || medium
+BIO11-17 || The pelvic girdle consists of two coxal bones, each formed by fusion of || ilium, ischium and pubis || clavicle and scapula || femur and tibia || sacrum and coccyx || They join at the acetabulum. || medium
+BIO11-17 || The cavity of the pelvic girdle where the femur head fits is the || acetabulum || glenoid cavity || olecranon || patella || It forms the hip joint. || medium
+BIO11-17 || The longest bone of the human body is the || femur || tibia || humerus || fibula || The thigh bone. || easy
+BIO11-17 || The knee cap is the || patella || scapula || clavicle || carpal || It covers the knee joint ventrally. || easy
+BIO11-17 || The joint between the atlas and axis is a || pivot joint || ball and socket joint || hinge joint || saddle joint || It allows the head to turn. || medium
+BIO11-17 || The shoulder and hip joints are || ball and socket joints || hinge joints || pivot joints || gliding joints || They allow movement in many directions. || easy
+BIO11-17 || The knee and elbow joints are || hinge joints || ball and socket joints || pivot joints || saddle joints || Movement in one plane. || easy
+BIO11-17 || The joint between the carpal and metacarpal of the thumb is a || saddle joint || pivot joint || hinge joint || gliding joint || It gives the thumb a wide range of motion. || medium
+BIO11-17 || Joints between the carpals are || gliding joints || hinge joints || pivot joints || ball and socket joints || Bones slide over each other. || medium
+BIO11-17 || Fibrous joints such as the sutures of the skull || do not allow any movement || allow free movement || are ball and socket || are filled with fluid || Bones are joined by dense fibres. || easy
+BIO11-17 || Cartilaginous joints, such as between adjacent vertebrae, allow || limited movement || free movement || no movement at all || rotation || Bones are joined by cartilage. || medium
+BIO11-17 || Synovial joints are characterised by || a fluid-filled synovial cavity between bones || fixed bones || cartilage only || no ligaments || They allow considerable movement. || easy
+BIO11-17 || Myasthenia gravis is an autoimmune disorder affecting the || neuromuscular junction || bones || joints only || kidneys || It causes fatigue and paralysis of muscles. || medium
+BIO11-17 || Tetany is caused by || low Ca²⁺ in body fluid || high Ca²⁺ || low sodium || high glucose || It leads to rapid spasms. || medium
+BIO11-17 || Muscular dystrophy is || progressive degeneration of skeletal muscle, often genetic || inflammation of joints || weakening of bones || a viral infection || Muscles weaken over time. || medium
+BIO11-17 || Inflammation of joints is called || arthritis || osteoporosis || gout only || tetany || It causes pain and stiffness. || easy
+BIO11-17 || Osteoporosis is an age-related disorder of || decreased bone mass and increased chances of fractures || joint inflammation || muscle spasms || nerve damage || Low oestrogen is a common factor. || easy
+BIO11-17 || Gout is caused by || accumulation of uric acid crystals in joints || low calcium || bacteria || vitamin deficiency || It is a type of joint inflammation. || medium
+BIO11-17 || A motor unit consists of || a motor neuron and the muscle fibres it supplies || a sensory neuron and the brain || a sarcomere || a tendon and a bone || All fibres in a unit contract together. || medium
+BIO11-17 || The plasma membrane of a muscle fibre is called the || sarcolemma || sarcoplasm || sarcoplasmic reticulum || sarcomere || It conducts action potentials. || medium
+BIO11-17 || The cytoplasm of a muscle fibre is called the || sarcoplasm || sarcolemma || myofibril || fascia || It contains many myofibrils. || medium
+BIO11-17 || The store of calcium ions in muscle fibres is the || sarcoplasmic reticulum || sarcolemma || nucleus || mitochondria || Ca²⁺ is released on stimulation. || medium
+BIO11-17 || Each skeletal muscle is made of bundles of fibres called || fascicles || sarcomeres || myofilaments || Z-lines || The bundles are held by connective tissue. || hard
+BIO11-17 || Tropomyosin and troponin are || regulatory proteins on thin filaments || part of thick filaments || ATP molecules || carbohydrates || They mask actin binding sites at rest. || hard
+BIO11-17 || In resting muscle, the binding sites on actin are covered by || troponin–tropomyosin complex || myosin || ATP || calcium || Calcium removes this block. || hard
+BIO11-17 || A cross bridge forms when || the myosin head binds to actin || calcium binds myosin || Z-lines join || ATP is stored || The power stroke follows. || medium
+BIO11-17 || Relaxation of muscle occurs when || calcium is pumped back into the sarcoplasmic reticulum || more calcium is released || ATP is absent || acetylcholine accumulates || Actin sites get masked again. || hard
+BIO11-17 || Euglena moves using || flagella || pseudopodia || cilia || muscles || It has a whip-like flagellum. || easy
+BIO11-17 || Paramecium moves using || cilia || flagella || pseudopodia || setae || Cilia also help in feeding. || easy
+BIO11-17 || Ciliary movement in the female reproductive tract helps || move the ovum through the fallopian tube || digest food || filter blood || contract muscles || Cilia beat towards the uterus. || medium
+BIO11-17 || The sternum is || a flat bone on the ventral midline of the thorax || a long bone of the arm || a skull bone || a vertebra || Ribs attach to it. || easy
+BIO11-17 || The bones of the forelimb are || humerus, radius, ulna, carpals, metacarpals and phalanges || femur, tibia, fibula, tarsals and phalanges || clavicle and scapula || ilium and pubis || Each limb has 30 bones. || medium
+BIO11-17 || Each human limb has || 30 bones || 20 bones || 26 bones || 32 bones || Forelimb and hindlimb both have 30. || medium
+# BIO11-18 Neural Control and Coordination
+BIO11-18 || The structural and functional unit of the nervous system is the || neuron || nephron || sarcomere || alveolus || Neurons conduct impulses. || easy
+BIO11-18 || Nissl's granules are found in the || cell body and dendrites of neurons || axon terminals || myelin sheath || muscle fibres || They are clusters of ribosomes. || medium
+BIO11-18 || Neurons that have one axon and two or more dendrites are || multipolar || unipolar || bipolar || pseudounipolar || Found in the cerebral cortex. || medium
+BIO11-18 || Bipolar neurons, with one axon and one dendrite, are found in the || retina of the eye || cerebral cortex || spinal cord only || muscles || They relay visual signals. || medium
+BIO11-18 || Unipolar neurons are found mainly in the || embryonic stage || adult cortex || retina || muscles || They have only one process. || hard
+BIO11-18 || Myelinated nerve fibres are found in || spinal and cranial nerves || only the autonomic neural system || none of the body || only in the brain grey matter || Schwann cells form the myelin sheath. || hard
+BIO11-18 || The gaps between adjacent myelin sheaths are called || nodes of Ranvier || synapses || Nissl's bodies || dendrites || Impulses jump from node to node. || easy
+BIO11-18 || Conduction of impulses in myelinated fibres is || saltatory and faster || slower than unmyelinated || continuous and slow || absent || The impulse jumps between nodes. || medium
+BIO11-18 || In a resting neuron, the axonal membrane is || more permeable to K⁺ than Na⁺ || more permeable to Na⁺ || impermeable to all ions || freely permeable to proteins || This sets the resting potential. || hard
+BIO11-18 || At rest, the inside of the axon membrane is || negatively charged relative to the outside || positively charged || neutral || equal to the outside || It is polarised. || medium
+BIO11-18 || The sodium-potassium pump moves || 3 Na⁺ out and 2 K⁺ in per ATP || 2 Na⁺ out and 3 K⁺ in || 3 K⁺ out and 2 Na⁺ in || only Na⁺ in || It maintains ion gradients. || medium
+BIO11-18 || Depolarisation of the axon membrane is caused by a rapid influx of || Na⁺ ions || K⁺ ions || Cl⁻ ions || Ca²⁺ ions only || The inside becomes positive. || medium
+BIO11-18 || Repolarisation is caused mainly by || the outflow of K⁺ ions || the inflow of Na⁺ || the inflow of Cl⁻ || the inflow of Ca²⁺ || Resting potential is restored. || medium
+BIO11-18 || At a chemical synapse, the space between neurons is the || synaptic cleft || node of Ranvier || axon hillock || Schwann cell || Neurotransmitters cross this gap. || easy
+BIO11-18 || Neurotransmitters are stored in || synaptic vesicles at the axon terminal || dendrites || the nucleus || myelin sheath || They are released on stimulation. || easy
+BIO11-18 || Transmission of impulses at an electrical synapse is || faster than at a chemical synapse || slower than chemical || impossible || one-way only through chemicals || Ions flow directly between cells. || medium
+BIO11-18 || The human brain is protected by three membranes called || meninges || pleura || pericardium || peritoneum || Dura mater, arachnoid and pia mater. || easy
+BIO11-18 || The outermost meninx is the || dura mater || pia mater || arachnoid || corpus callosum || It is tough and thick. || medium
+BIO11-18 || The innermost meninx in contact with brain tissue is the || pia mater || dura mater || arachnoid || cortex || It is thin and delicate. || medium
+BIO11-18 || The two cerebral hemispheres are connected by the || corpus callosum || pons || cerebellum || medulla || A band of nerve fibres. || easy
+BIO11-18 || The cerebral cortex is also called grey matter because || it is made of neuron cell bodies || it has myelin || it has no cells || it is filled with blood || Cell bodies give the grey colour. || medium
+BIO11-18 || White matter of the brain is white due to || myelinated nerve fibres || blood || cell bodies || fat cells || Myelin looks whitish. || medium
+BIO11-18 || The centre for intelligence, memory and voluntary actions is the || cerebrum || cerebellum || medulla || pons || It is the largest part of the brain. || easy
+BIO11-18 || The part of the brain that maintains body balance and posture is the || cerebellum || cerebrum || medulla || thalamus || It coordinates muscular activity. || easy
+BIO11-18 || The medulla oblongata controls || respiration, heartbeat and gastric secretions || memory || vision || speech || It is part of the hindbrain. || easy
+BIO11-18 || The hypothalamus controls || body temperature, hunger and thirst || vision only || balance || hearing || It also makes hypothalamic hormones. || easy
+BIO11-18 || The thalamus is || a major relay centre for sensory and motor signals || the centre of balance || the hearing centre || part of the spinal cord || It lies under the cerebrum. || medium
+BIO11-18 || The limbic system, along with the hypothalamus, is involved in || emotions, motivation and sexual behaviour || vision || balance || digestion only || It includes the amygdala and hippocampus. || medium
+BIO11-18 || The brain stem consists of || midbrain, pons and medulla oblongata || cerebrum and cerebellum || thalamus and hypothalamus || spinal cord only || It connects the brain and spinal cord. || medium
+BIO11-18 || The hindbrain consists of || pons, cerebellum and medulla || cerebrum and thalamus || midbrain only || hypothalamus || These control vital functions and balance. || medium
+BIO11-18 || The corpora quadrigemina are found in the || midbrain || forebrain || hindbrain || spinal cord || Four round swellings for visual and auditory reflexes. || hard
+BIO11-18 || A reflex action is || a quick, involuntary response to a stimulus || a voluntary action || a learned skill || a hormonal response || e.g. knee jerk. || easy
+BIO11-18 || The pathway of a reflex action is called a || reflex arc || synapse || neuromuscular junction || ganglion || Receptor → afferent → CNS → efferent → effector. || easy
+BIO11-18 || The knee-jerk reflex is integrated in the || spinal cord || cerebrum || cerebellum || hypothalamus || It is a spinal reflex. || medium
+BIO11-18 || Afferent neurons carry impulses || from sense organs to the CNS || from the CNS to muscles || between two muscles || only in the brain || They are sensory neurons. || easy
+BIO11-18 || Efferent neurons carry impulses || from the CNS to effectors || from receptors to the CNS || within the receptor || only in the eye || They are motor neurons. || easy
+BIO11-18 || The autonomic nervous system controls || involuntary organs such as the heart and gut || skeletal muscles || voluntary actions || memory || It has sympathetic and parasympathetic parts. || easy
+BIO11-18 || The central nervous system consists of || the brain and spinal cord || cranial nerves || spinal nerves || ganglia || The PNS includes all other nerves. || easy
+BIO11-18 || Sensory and motor speech areas, and association areas, are located in the || cerebral cortex || cerebellum || medulla || pons || Association areas handle complex functions. || medium
+BIO11-18 || Cerebrospinal fluid || cushions the brain and spinal cord || carries oxygen to muscles || digests food || makes hormones || It fills ventricles and spaces. || medium
+BIO11-18 || The forebrain consists of || cerebrum, thalamus and hypothalamus || pons and medulla || cerebellum || midbrain only || It is the largest division. || medium
+BIO11-18 || The peripheral neural system includes || all nerves associated with the CNS || only the brain || only the spinal cord || only the eye || Somatic and autonomic divisions. || easy
+BIO11-18 || The somatic neural system relays impulses from the CNS to || skeletal muscles || the heart || smooth muscles || glands only || It controls voluntary actions. || medium
+# BIO11-19 Chemical Coordination and Integration
+BIO11-19 || Hormones are || non-nutrient chemicals acting as intercellular messengers in trace amounts || enzymes that digest food || vitamins || antibodies only || They act on target cells. || easy
+BIO11-19 || The 'master gland' is the || pituitary || thyroid || adrenal || pancreas || It controls many other glands. || easy
+BIO11-19 || The pituitary is controlled by the || hypothalamus || thyroid || pineal || kidneys || Releasing and inhibiting hormones. || easy
+BIO11-19 || Growth hormone is secreted by the || anterior pituitary || posterior pituitary || thyroid || adrenal medulla || Also called somatotropin. || easy
+BIO11-19 || Excess growth hormone in childhood causes || gigantism || dwarfism || cretinism || goitre || Abnormal increase in height. || easy
+BIO11-19 || Excess growth hormone in adults (especially middle age) causes || acromegaly || gigantism || cretinism || myxoedema || The face and hands enlarge. || medium
+BIO11-19 || Deficiency of growth hormone in childhood causes || pituitary dwarfism || gigantism || acromegaly || goitre || Growth is stunted. || medium
+BIO11-19 || Prolactin regulates || growth of mammary glands and milk production || blood sugar || ovulation directly || water balance || It acts after childbirth. || easy
+BIO11-19 || Oxytocin causes || contraction of uterine muscles during childbirth and milk ejection || milk production || ovulation || urine formation || It is released from the posterior pituitary. || easy
+BIO11-19 || The pineal gland secretes || melatonin || thyroxine || insulin || cortisol || It regulates sleep–wake cycles. || easy
+BIO11-19 || Thyroid hormones need || iodine for their synthesis || calcium || iron || sodium || Thyroxine (T4) contains iodine. || easy
+BIO11-19 || Deficiency of iodine in the diet causes || goitre (enlarged thyroid) || diabetes || Addison's disease || acromegaly || The thyroid enlarges. || easy
+BIO11-19 || Hypothyroidism during pregnancy can cause in the baby || cretinism (stunted growth, mental retardation) || gigantism || acromegaly || Graves' disease || Thyroid hormones are vital for development. || medium
+BIO11-19 || Exophthalmic goitre (Graves' disease) is a form of || hyperthyroidism || hypothyroidism || diabetes || Addison's disease || Eyeballs protrude. || medium
+BIO11-19 || Thyrocalcitonin (TCT) || lowers blood calcium || raises blood calcium || raises blood sugar || lowers blood sugar || It is made by the thyroid. || medium
+BIO11-19 || Parathyroid hormone (PTH) || raises blood calcium || lowers blood calcium || lowers blood sugar || raises blood sugar || It is hypercalcaemic. || medium
+BIO11-19 || The thymus gland helps in || development of T-lymphocytes for immunity || digestion || water balance || blood clotting || It secretes thymosins. || easy
+BIO11-19 || The thymus is large in children and || degenerates in old people || grows bigger with age || becomes the thyroid || is absent at birth || Immunity weakens with age. || medium
+BIO11-19 || Adrenaline and noradrenaline are secreted by the || adrenal medulla || adrenal cortex || thyroid || pituitary || They are 'emergency hormones'. || easy
+BIO11-19 || Adrenaline and noradrenaline are called the || hormones of fight or flight || sleep hormones || growth hormones || digestive hormones || They prepare the body for stress. || easy
+BIO11-19 || Cortisol (a glucocorticoid) is secreted by the || adrenal cortex || adrenal medulla || thyroid || pancreas || It is involved in carbohydrate metabolism. || medium
+BIO11-19 || Underproduction of adrenal cortex hormones causes || Addison's disease || Cushing's syndrome || goitre || diabetes insipidus || It alters carbohydrate metabolism and causes weakness. || medium
+BIO11-19 || Insulin is secreted by || β-cells of the islets of Langerhans || α-cells || the liver || the adrenal medulla || It lowers blood glucose. || easy
+BIO11-19 || Glucagon is secreted by || α-cells of the islets of Langerhans || β-cells || thyroid || pituitary || It raises blood glucose. || easy
+BIO11-19 || Insulin lowers blood glucose by || increasing glucose uptake by cells and glycogenesis || breaking glycogen || making glucose from proteins || stopping digestion || It acts on liver and muscle cells. || medium
+BIO11-19 || Glucagon raises blood glucose mainly by || glycogenolysis in the liver || glycogenesis || storing fat || increasing urine output || Glycogen is broken to glucose. || medium
+BIO11-19 || Prolonged high blood sugar due to insulin deficiency is || diabetes mellitus || diabetes insipidus || goitre || Addison's disease || Glucose appears in urine. || easy
+BIO11-19 || Testosterone is secreted by the || Leydig cells (interstitial cells) of the testis || Sertoli cells || ovary || adrenal medulla || It controls male secondary sexual characters. || medium
+BIO11-19 || The hormone produced by the corpus luteum is || progesterone || oestrogen only || FSH || LH || It supports pregnancy. || medium
+BIO11-19 || Oestrogen is mainly secreted by || growing ovarian follicles || the corpus luteum only || testes || the pituitary || It drives female secondary sexual characters. || medium
+BIO11-19 || The hormone of the heart, ANF, is secreted by the || atrial wall || ventricle || SA node || coronary arteries || It lowers blood pressure. || medium
+BIO11-19 || Erythropoietin is secreted by the || juxtaglomerular cells of the kidney || liver || heart || stomach || It stimulates RBC formation. || medium
+BIO11-19 || Gastrin stimulates || secretion of HCl and pepsinogen in the stomach || insulin release || urine formation || bile formation in the liver || It is a gastrointestinal hormone. || medium
+BIO11-19 || Secretin acts on the || exocrine pancreas to secrete water and bicarbonate || stomach to make HCl || kidney || thyroid || It is released by the duodenum. || hard
+BIO11-19 || Cholecystokinin (CCK) acts on || the pancreas and gall bladder || the kidney || the brain only || bones || It stimulates enzyme and bile release. || hard
+BIO11-19 || Hormones that act through cell-surface receptors and second messengers such as cAMP are usually || protein or peptide hormones || steroid hormones || thyroid hormones only || iodothyronines || They cannot enter the cell easily. || hard
+BIO11-19 || Steroid hormones act by || entering the cell and binding to intracellular receptors to regulate genes || binding only to the cell membrane || breaking DNA || acting as enzymes || They are lipid soluble. || hard
+BIO11-19 || Gonadotropins of the pituitary are || LH and FSH || TSH and ACTH || GH and prolactin || oxytocin and ADH || They act on the gonads. || medium
+BIO11-19 || ACTH stimulates the || adrenal cortex || thyroid || testes || pancreas || Adrenocorticotropic hormone. || medium
+BIO11-19 || TSH stimulates the || thyroid gland || adrenal medulla || ovary || pineal || Thyroid-stimulating hormone. || easy
+BIO11-19 || MSH (melanocyte-stimulating hormone) acts on || melanocytes, regulating skin pigmentation || bones || thyroid || kidney || It is from the middle lobe of the pituitary. || hard
+BIO11-19 || The pancreas is called a heterocrine gland because it is || both exocrine and endocrine || only endocrine || only exocrine || a lymph gland || It secretes juice and hormones. || medium
+BIO11-19 || The largest endocrine gland in the human body is the || thyroid || pituitary || adrenal || pineal || It lies in the neck. || medium
+BIO11-19 || Mineralocorticoids like aldosterone regulate || water and electrolyte balance || blood sugar || growth || sleep || They act on the kidney tubules. || medium
+BIO11-19 || In males, LH stimulates || synthesis and secretion of androgens from the testis || sperm motility directly || urine production || milk production || LH is also called ICSH in males. || hard
+BIO11-19 || In females, LH induces || ovulation and maintains the corpus luteum || milk ejection || menstruation only || puberty in males || An LH surge triggers ovulation. || medium

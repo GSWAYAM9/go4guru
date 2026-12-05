@@ -1,0 +1,147 @@
+# Class 11 Biology (part A) — hand-written practice questions (Claude).
+# BIO11-01 The Living World
+BIO11-01 || The defining characteristic of living organisms that has no exception is || metabolism || growth || reproduction || movement || All living things carry out metabolic reactions; growth and reproduction have exceptions. || medium
+BIO11-01 || Which property is shown by all living organisms but not by non-living things? || consciousness of surroundings (response to stimuli) || increase in mass || movement || having a definite shape || All organisms sense and respond to their environment. || medium
+BIO11-01 || Growth in non-living things such as mountains or sand mounds happens by || accumulation of material on the outside || cell division || increase in cell size || metabolism || External accumulation is not true growth. || easy
+BIO11-01 || Mules, sterile worker bees and infertile couples show that || reproduction is not a defining feature of life || they are non-living || reproduction is the main feature of life || growth is absent in them || They are living yet cannot reproduce. || medium
+BIO11-01 || The science of naming, describing and classifying organisms is || taxonomy || ecology || physiology || genetics || Taxonomy deals with identification, nomenclature and classification. || easy
+BIO11-01 || The study of the diversity of organisms and their evolutionary relationships is || systematics || anatomy || morphology || embryology || Systematics includes taxonomy plus phylogeny. || medium
+BIO11-01 || The system of binomial nomenclature was given by || Carolus Linnaeus || Charles Darwin || Ernst Mayr || R.H. Whittaker || Linnaeus introduced two-part scientific names. || easy
+BIO11-01 || In a scientific name, the first word denotes the || genus || species || family || order || e.g. Mangifera in Mangifera indica. || easy
+BIO11-01 || In a scientific name, the second word denotes the || specific epithet (species) || genus || family || kingdom || e.g. indica in Mangifera indica. || easy
+BIO11-01 || The correct way to write the scientific name of mango is || Mangifera indica || mangifera Indica || Mangifera Indica || MANGIFERA INDICA || Genus capitalised, species in lower case, both in italics. || easy
+BIO11-01 || When handwritten, a scientific name should be || underlined separately for genus and species || written in capital letters || put in quotation marks || written in bold || Underlining shows it would be italic in print. || easy
+BIO11-01 || Scientific names are generally derived from || Latin or Latinised words || Hindi || English only || Greek only || Latin is used as the common language of biology. || easy
+BIO11-01 || The rules for naming plants are given in || ICBN (International Code of Botanical Nomenclature) || ICZN || ICVN || ICNB || ICBN covers botanical names. || medium
+BIO11-01 || The rules for naming animals are given in || ICZN || ICBN || ICNCP || IUCN || International Code of Zoological Nomenclature. || medium
+BIO11-01 || The basic unit of classification is || species || genus || family || kingdom || Species is the lowest taxonomic category. || easy
+BIO11-01 || The correct sequence of taxonomic categories in ascending order is || species → genus → family → order → class → phylum → kingdom || species → family → genus → order → class → phylum → kingdom || genus → species → order → family → class → phylum → kingdom || kingdom → phylum → class → order → family → genus → species || From lowest to highest rank. || medium
+BIO11-01 || Related genera are grouped into a || family || class || order || phylum || Family is the category above genus. || easy
+BIO11-01 || Related families are grouped into an || order || class || genus || phylum || Order is the category above family. || easy
+BIO11-01 || Related orders are grouped into a || class || family || genus || species || Class is above order. || easy
+BIO11-01 || In plants, the category equivalent to phylum is || division || order || family || class || Botanists use 'division'. || easy
+BIO11-01 || A group of individuals capable of interbreeding to produce fertile offspring is a || species || genus || family || population of different species || The biological species concept. || easy
+BIO11-01 || Lion, tiger and leopard belong to the same || genus Panthera || species || family Canidae || order Primata || Panthera leo, P. tigris, P. pardus. || easy
+BIO11-01 || Man belongs to the family || Hominidae || Felidae || Canidae || Muscidae || Humans are Homo sapiens of family Hominidae. || easy
+BIO11-01 || Man belongs to the order || Primata || Carnivora || Diptera || Poales || Humans are primates. || easy
+BIO11-01 || The housefly belongs to the order || Diptera || Primata || Carnivora || Lepidoptera || Musca domestica is a dipteran insect. || medium
+BIO11-01 || The family of the housefly is || Muscidae || Felidae || Hominidae || Anacardiaceae || Musca domestica belongs to Muscidae. || medium
+BIO11-01 || Mango belongs to the family || Anacardiaceae || Poaceae || Solanaceae || Hominidae || Mangifera indica is in Anacardiaceae. || medium
+BIO11-01 || Wheat belongs to the family || Poaceae || Anacardiaceae || Solanaceae || Fabaceae || Triticum aestivum is a grass (Poaceae). || medium
+BIO11-01 || Potato and brinjal belong to the genus || Solanum || Panthera || Triticum || Mangifera || Solanum tuberosum and S. melongena. || easy
+BIO11-01 || As we go from species to kingdom, the number of common characteristics || decreases || increases || stays the same || first increases then decreases || Higher categories group more varied organisms. || medium
+BIO11-01 || As we go from species to kingdom, the number of organisms in each category || increases || decreases || stays the same || becomes one || Higher categories include more organisms. || medium
+BIO11-01 || A herbarium is a || store of pressed, dried and preserved plant specimens on sheets || garden of living plants || collection of animal skeletons || zoo for wild animals || Herbarium sheets carry labels with collection details. || easy
+BIO11-01 || The Indian Botanical Garden is located at || Howrah (Kolkata) || Kew, England || Lucknow || Delhi || The Acharya Jagadish Chandra Bose Indian Botanic Garden is at Howrah. || medium
+BIO11-01 || The famous Royal Botanical Garden is at || Kew, England || Howrah || Lucknow || Mumbai || Kew Gardens near London. || easy
+BIO11-01 || The National Botanical Research Institute is at || Lucknow || Kew || Howrah || Chennai || NBRI is in Lucknow. || medium
+BIO11-01 || A taxonomic key is based on || contrasting characters arranged in pairs (couplets) || colours of flowers only || alphabetical order of names || the age of organisms || Each choice in a couplet is a 'lead'. || medium
+BIO11-01 || Each statement in a taxonomic key is called a || lead || couplet || clade || taxon || A pair of leads makes a couplet. || medium
+BIO11-01 || Flora, manuals, monographs and catalogues are || taxonomical aids || living collections || preserved animal specimens || types of herbaria || They help identify and classify organisms. || easy
+BIO11-01 || A flora contains || the actual account of habitat and distribution of plants of an area || only animal names || preserved specimens || a key for one species only || A flora lists and describes plants of a region. || medium
+BIO11-01 || A monograph contains information on || any one taxon || all plants of a country || all animals of a zoo || one organism's cells || Monographs focus on a single taxon. || medium
+BIO11-01 || Insects and animals are preserved in museums mainly in || preservative solutions or as dried, stuffed specimens || living cages || herbarium sheets || seed banks only || Insects are pinned in boxes; larger animals are stuffed. || easy
+BIO11-01 || Zoological parks help taxonomists by || letting us study live animals' habits in near-natural conditions || preserving dead specimens only || storing seeds || naming plants || Wild animals are kept in protected environments. || easy
+BIO11-01 || A taxon is || a taxonomic group of any rank || only a species || only a kingdom || a type of herbarium || e.g. 'mammals' or 'Mangifera'. || medium
+BIO11-01 || Taxonomic categories are arranged in a hierarchy, called the || taxonomic hierarchy || food chain || phylogenetic tree only || binomial system || Categories in descending or ascending order. || easy
+BIO11-01 || The term 'systematics' comes from a Latin word meaning || systematic arrangement of organisms || naming || the study of cells || evolution only || Systema = systematic arrangement. || medium
+BIO11-01 || Reproduction in unicellular organisms like Amoeba often takes place by || binary fission || budding only || spore formation only || sexual reproduction only || The cell divides into two. || easy
+BIO11-01 || Fungi, filamentous algae and protonema of mosses multiply by || fragmentation || seeds || binary fission only || spores only || Broken fragments grow into new individuals. || medium
+BIO11-01 || In multicellular organisms, growth occurs by || cell division || accumulation of material outside || absorption of water only || evaporation || Cell number increases. || easy
+BIO11-01 || In plants, growth by cell division || continues throughout life || stops at maturity || happens only in seeds || never happens || Plants have meristems active lifelong. || medium
+BIO11-01 || Planaria is known for its ability of || regeneration || photosynthesis || flight || echolocation || Lost body parts can regrow. || easy
+BIO11-01 || The 'self-consciousness' property is unique to || human beings || all plants || bacteria || viruses || Humans are aware of themselves. || medium
+BIO11-01 || Number of species known and described ranges between || 1.7 and 1.8 million || 10 and 20 thousand || 1 and 2 billion || 100 and 200 || This number keeps increasing. || hard
+BIO11-01 || Biodiversity refers to || the number and types of organisms on Earth || only plant species || only extinct organisms || the number of humans || Variety of living forms. || easy
+BIO11-01 || Common names of organisms are confusing because || they differ from place to place and language to language || they are too long || they are in Latin || they never change || Scientific names are universal. || easy
+BIO11-01 || Taxonomy relies on characteristics such as || external and internal structure, development and ecology || only colour || only the habitat || only size || Many features are compared. || medium
+BIO11-01 || The term 'phylum' is used for animals; the corresponding plant term is || division || order || clade || tribe || Plant taxonomists use 'division'. || easy
+BIO11-01 || Felis and Panthera belong to the family || Felidae || Canidae || Hominidae || Muscidae || Cats and big cats are felids. || easy
+BIO11-01 || Cats and dogs both belong to the order || Carnivora || Primata || Diptera || Rodentia || Both are carnivores. || easy
+BIO11-01 || Insects, mammals and birds are examples of || classes || families || species || genera || Insecta, Mammalia and Aves are classes. || medium
+BIO11-01 || Botanical gardens contain || living plants grown for identification || dried plant sheets || stuffed animals || preserved insects || They are ex situ collections of live plants. || easy
+BIO11-01 || Classification is the process by which organisms are || grouped into categories based on observable characters || given random names || only counted || only drawn || It makes study easier. || easy
+BIO11-01 || The word 'Homo' in Homo sapiens represents the || genus || species || family || order || The first word is the genus. || easy
+BIO11-01 || Taxonomic studies help in || identifying organisms and understanding their relationships || cooking food || weather prediction || making medicines only || Accurate identification is basic to biology. || easy
+BIO11-01 || Isolated metabolic reactions outside the body (in a test tube) are || not living, though they are living reactions || living things || always impossible || called organisms || A cell-free reaction is not alive by itself. || hard
+BIO11-01 || The 'Species Plantarum' was written by || Linnaeus || Darwin || Mendel || Whittaker || Published in 1753, it started plant nomenclature. || hard
+BIO11-01 || A species name that is the same as the genus, e.g. Rattus rattus, is called a || tautonym || synonym || homonym || basionym || Tautonyms are allowed in zoology. || hard
+BIO11-01 || In plants, the category 'Monocotyledonae' or 'Dicotyledonae' represents a || class || family || genus || order || These are classes of angiosperms. || hard
+BIO11-01 || The name of the scientist who described a species is written || after the species name, in abbreviated form || before the genus || in capital letters in the middle || never || e.g. Mangifera indica L. (Linnaeus). || medium
+BIO11-01 || The order Poales includes the family || Poaceae || Anacardiaceae || Muscidae || Felidae || Wheat (Poaceae) is in order Poales. || hard
+BIO11-01 || Anacardiaceae (mango family) belongs to the order || Sapindales || Poales || Diptera || Primata || Mango is classified in Sapindales. || hard
+BIO11-01 || Wheat belongs to the class || Monocotyledonae || Dicotyledonae || Insecta || Mammalia || Wheat is a monocot. || medium
+BIO11-01 || Mango belongs to the class || Dicotyledonae || Monocotyledonae || Insecta || Aves || Mango is a dicot. || medium
+BIO11-01 || The housefly belongs to the phylum || Arthropoda || Chordata || Mollusca || Annelida || Insects are arthropods. || easy
+BIO11-01 || Human beings belong to the phylum || Chordata || Arthropoda || Mollusca || Porifera || Humans have a notochord in the embryo. || easy
+BIO11-01 || All living organisms are made of || cells || only proteins || crystals || minerals only || Cellular organisation is basic to life. || easy
+# BIO11-06 Anatomy of Flowering Plants
+BIO11-06 || The tissue responsible for growth in length at root and shoot tips is || apical meristem || lateral meristem || intercalary meristem || permanent tissue || Apical meristems lengthen the plant. || easy
+BIO11-06 || Intercalary meristems are found || at the base of leaves or internodes, e.g. in grasses || at root tips only || in the cork || in the pith || They help regrow grass after grazing. || medium
+BIO11-06 || Collenchyma gives || mechanical support to young stems and petioles || water conduction || food storage only in roots || protection as dead cells || Its cells have pectin-thickened corners. || medium
+BIO11-06 || Sclerenchyma cells are || dead with lignified walls || living with thin walls || living with pectin walls || photosynthetic always || Fibres and sclereids give hardness. || easy
+BIO11-06 || In angiosperms, the main water-conducting elements are || vessels || sieve tubes || companion cells || phloem fibres || Vessels are absent in most gymnosperms. || easy
+BIO11-06 || Sieve tube elements are associated with || companion cells || vessels || tracheids || guard cells || Companion cells control sieve tube functions. || easy
+BIO11-06 || In dicot stems, vascular bundles are || conjoint, collateral and open || radial and closed || conjoint and closed || scattered and closed || Cambium lies between xylem and phloem. || medium
+BIO11-06 || In monocot stems, vascular bundles are || scattered, conjoint and closed || in a ring and open || radial || absent || No cambium, so they are closed. || medium
+BIO11-06 || In roots, xylem and phloem are arranged || on alternate radii (radial bundles) || one above the other || in concentric rings only || together in collateral bundles || This is the radial arrangement. || medium
+BIO11-06 || Annual rings are formed due to the activity of || vascular cambium in different seasons || cork cambium only || apical meristem || intercalary meristem || Spring wood and autumn wood alternate. || medium
+BIO11-06 || Heartwood is || dark, dead central wood that does not conduct water || living outer wood || the bark || the pith || It is filled with tannins and resins. || medium
+BIO11-06 || Bulliform cells in grass leaves help in || rolling the leaf to reduce water loss || photosynthesis only || conduction || storage of starch || They lose turgor when water is short. || hard
+BIO11-06 || The endodermis of roots has || Casparian strips || stomata || chloroplasts in abundance || vessels || Suberin bands control water movement. || medium
+BIO11-06 || Lenticels help in || gaseous exchange through the bark || photosynthesis || food storage || absorption of water || They are pores in the periderm. || easy
+# BIO11-07 Structural Organisation in Animals
+BIO11-07 || The tissue that covers body surfaces and lines cavities is || epithelial tissue || connective tissue || muscular tissue || neural tissue || Epithelium forms coverings and linings. || easy
+BIO11-07 || Squamous epithelium is found in || walls of blood vessels and air sacs of lungs || the stomach lining || the skin's dermis || bones || Flat thin cells allow diffusion. || medium
+BIO11-07 || Cuboidal epithelium is found in || ducts of glands and tubular parts of nephrons || air sacs || skin surface || blood || Cube-shaped cells help secretion and absorption. || medium
+BIO11-07 || Ciliated epithelium in the bronchioles helps || move mucus and particles in one direction || digest food || produce hormones || carry oxygen || Cilia beat to clear the airway. || easy
+BIO11-07 || Compound epithelium has || more than one layer of cells || a single layer || no cells || only dead cells || Its main role is protection. || easy
+BIO11-07 || Tight junctions in epithelia || stop substances leaking across the tissue || allow ions to pass between cells || glue cells together || form bones || They seal neighbouring cells. || hard
+BIO11-07 || Gap junctions || connect the cytoplasm of adjoining cells || block all movement || form tendons || are found only in bones || They allow ions and small molecules to pass. || hard
+BIO11-07 || Adhering junctions || cement neighbouring cells together || allow rapid communication || produce mucus || conduct impulses || They keep cells attached. || hard
+BIO11-07 || Areolar connective tissue is found || beneath the skin || in bones || in blood || in the brain || It supports epithelium. || medium
+BIO11-07 || Adipose tissue mainly stores || fats || proteins || calcium || hormones || Fat cells store excess nutrients. || easy
+BIO11-07 || Tendons connect || muscle to bone || bone to bone || muscle to muscle || skin to muscle || Tendons are dense regular connective tissue. || easy
+BIO11-07 || Ligaments connect || bone to bone || muscle to bone || skin to bone || nerve to muscle || They hold joints together. || easy
+BIO11-07 || Cartilage is found in || the tip of the nose, outer ear and between vertebrae || only in teeth || in blood || in brain || It is a flexible specialised connective tissue. || easy
+BIO11-07 || The fluid connective tissue is || blood || bone || cartilage || tendon || Blood has plasma and cells. || easy
+BIO11-07 || The hard matrix of bone is rich in || calcium salts and collagen fibres || fat || keratin || chitin || Calcium gives hardness. || medium
+BIO11-07 || Skeletal muscle fibres are || striated and voluntary || unstriated and involuntary || branched and involuntary || absent in limbs || Attached to bones, they are under voluntary control. || easy
+BIO11-07 || Smooth muscles are found in || walls of the stomach, intestine and blood vessels || the heart || limbs || the tongue only || They are involuntary and unstriated. || easy
+BIO11-07 || Cardiac muscle cells communicate rapidly through || intercalated discs || tight junctions || tendons || synapses only || They allow the heart to contract as a unit. || medium
+BIO11-07 || The unit of neural tissue is the || neuron || nephron || alveolus || sarcomere || Neurons carry impulses. || easy
+BIO11-07 || Neuroglia || support and protect neurons || conduct impulses over long distances || contract muscles || carry oxygen || They make up over half the volume of neural tissue. || medium
+BIO11-07 || Goblet cells of the alimentary canal secrete || mucus || hormones || enzymes only || bile || They are unicellular glands. || easy
+BIO11-07 || Exocrine glands secrete their products || through ducts || directly into the blood || into the nucleus || only into the air || e.g. salivary glands. || easy
+BIO11-07 || Endocrine glands || lack ducts and release hormones into the blood || have ducts || secrete saliva || secrete mucus only || They are ductless. || easy
+BIO11-07 || The scientific name of the common Indian frog is || Rana tigrina || Periplaneta americana || Pheretima posthuma || Musca domestica || Rana tigrina is the common Indian frog. || medium
+BIO11-07 || Frogs are || cold-blooded (poikilotherms) || warm-blooded || always aquatic only || mammals || Their body temperature varies with surroundings. || easy
+BIO11-07 || The summer sleep of frogs is called || aestivation || hibernation || migration || moulting || Winter sleep is hibernation. || easy
+BIO11-07 || The winter sleep of frogs is called || hibernation || aestivation || metamorphosis || regeneration || They become inactive in cold. || easy
+BIO11-07 || Frogs respire through the skin when in water by || cutaneous respiration || pulmonary respiration only || gills always || tracheae || Oxygen diffuses through moist skin. || easy
+BIO11-07 || The heart of a frog has || three chambers (two atria and one ventricle) || four chambers || two chambers || one chamber || Frogs have a three-chambered heart. || easy
+BIO11-07 || The excretory product of frogs is mainly || urea (they are ureotelic) || ammonia || uric acid || creatinine only || Adult frogs excrete urea. || medium
+BIO11-07 || Fertilisation in frogs is || external || internal || absent || inside the egg only || It happens in water. || easy
+BIO11-07 || Frogs do not drink water but take it in || through the skin || through the mouth only || through gills || through eyes || Skin absorbs water. || medium
+BIO11-07 || The nictitating membrane of frogs || protects the eye in water || helps hearing || helps breathing || is a gill || It is a transparent third eyelid. || medium
+BIO11-07 || The tympanum of a frog helps in || receiving sound signals || smelling || vision || touch || It acts as the ear drum. || easy
+BIO11-07 || The scientific name of the earthworm studied commonly is || Pheretima posthuma || Rana tigrina || Periplaneta americana || Hydra vulgaris || A common Indian earthworm. || medium
+BIO11-07 || Earthworms breathe through their || moist body surface || lungs || gills || tracheae || Gas exchange occurs through the skin. || easy
+BIO11-07 || The clitellum of an earthworm helps in || forming the cocoon || digestion || breathing || locomotion || The clitellum secretes the cocoon. || medium
+BIO11-07 || Earthworms are called 'friends of farmers' because they || make burrows that aerate soil and add vermicompost || eat crops || spread disease || eat insects only || They improve soil fertility. || easy
+BIO11-07 || The scientific name of the cockroach is || Periplaneta americana || Pheretima posthuma || Rana tigrina || Apis indica || The American cockroach. || medium
+BIO11-07 || The excretory organs of the cockroach are || Malpighian tubules || nephridia || kidneys || flame cells || They remove nitrogenous waste. || easy
+BIO11-07 || Cockroaches breathe through || a network of tracheae opening by spiracles || lungs || gills || skin only || Air reaches cells through tracheae. || easy
+BIO11-07 || The blood of a cockroach is colourless because it || lacks a respiratory pigment like haemoglobin || has haemocyanin || has no plasma || is solid || Insect haemolymph does not carry oxygen. || hard
+BIO11-07 || The circulatory system of the cockroach is || open || closed || absent || double || Haemolymph flows in open spaces (haemocoel). || easy
+BIO11-07 || The development of the cockroach is || paurometabolous (incomplete metamorphosis) through nymphs || without any change || complete metamorphosis with pupa || direct like mammals || Nymphs look like adults. || medium
+BIO11-07 || The mosaic vision of the cockroach is due to its || compound eyes made of ommatidia || simple eyes only || ears || antennae || Each ommatidium forms part of the image. || medium
+BIO11-07 || The head of the cockroach has a pair of sensory || antennae || wings || legs || cerci || Antennae detect touch and smell. || easy
+BIO11-07 || The number of pairs of legs in a cockroach is || 3 || 2 || 4 || 5 || Insects have three pairs of legs. || easy
+BIO11-07 || A group of similar cells performing a common function is a || tissue || organ || organ system || organism || e.g. muscle tissue. || easy
+BIO11-07 || Organs are made of || two or more types of tissues || only one type of cell || only one tissue || organ systems || e.g. the stomach. || easy
+BIO11-07 || Mast cells in connective tissue secrete || histamine and heparin || insulin || bile || mucus || They are involved in allergy and clotting control. || hard
+BIO11-07 || Fibroblasts in connective tissue produce || collagen and elastin fibres || hormones || antibodies || blood cells || These fibres give strength and elasticity. || medium
+BIO11-07 || Osteocytes are found in || bone, in spaces called lacunae || cartilage || blood || tendons only || Bone cells sit in lacunae. || medium
+BIO11-07 || Chondrocytes are cells of || cartilage || bone || blood || fat || Cartilage cells lie in small cavities. || medium
+BIO11-07 || Blood platelets are concerned with || blood clotting || oxygen transport || immunity only || digestion || They release clotting factors. || easy
