@@ -1,0 +1,731 @@
+# Class 6 Science — fact tables (Claude). See gen_facts.py for the format.
+
+# ---------------- SCI06-01 The Wonderful World of Science
+@ SCI06-01 || branches of science
+Physics || the branch of science that studies matter, energy, force and motion
+Chemistry || the branch of science that studies substances and how they change
+Biology || the branch of science that studies living things
+Astronomy || the branch of science that studies stars, planets and space
+Geology || the branch of science that studies rocks and the Earth
+Ecology || the branch of science that studies living things and their surroundings
+
+@ SCI06-01 || scientific skills
+Observing || looking carefully and noticing details
+Questioning || asking how and why things happen
+Guessing with reason || making a hypothesis
+Experimenting || testing an idea by doing an activity
+Concluding || deciding what the results tell us
+Sharing || telling others what we found
+
+@ SCI06-01 || everyday science
+Rainbow || a band of colours seen when sunlight passes through raindrops
+Rusting || the brown coating formed on iron left in moist air
+Germination || a seed sprouting into a young plant
+Evaporation || puddles drying up after rain
+Magnet || an object that attracts iron
+
+@ SCI06-01 || science tools
+Hand lens || a tool that makes small things look bigger
+Measuring tape || a tool for measuring length of curved objects
+Weighing balance || a tool for measuring mass
+Notebook || what a scientist uses to record observations
+Stopwatch || a tool to measure time in races
+
+@ SCI06-01 || curiosity questions
+Why is the sky blue? || a question answered by the scattering of sunlight
+Why do we see lightning before thunder? || a question answered by light travelling faster than sound
+Why does ice float? || a question answered by ice being lighter than the same volume of water
+Why do leaves fall in autumn? || a question answered by trees saving water in dry seasons
+
+@ SCI06-01 || science around us
+Pressure cooker || a kitchen device that cooks faster using steam
+Refrigerator || an appliance that keeps food cool to slow spoilage
+Bicycle || a machine that uses gears and pedals to move
+Solar panel || a device that changes sunlight into electricity
+Mobile phone || a device that uses radio waves to communicate
+
+@ SCI06-01 || scientists
+Isaac Newton || the scientist known for laws of motion and gravity
+Galileo Galilei || the scientist who improved the telescope to observe the sky
+Marie Curie || the scientist who won two Nobel Prizes for radioactivity work
+C. V. Raman || the Indian scientist who explained why the sea looks blue
+Janaki Ammal || the Indian botanist known for her work on sugarcane
+
+# ---------------- SCI06-02 Diversity in the Living World
+@ SCI06-02 || plant types
+Herbs || small plants with soft green stems
+Shrubs || bushy plants with hard stems branching near the base
+Trees || tall plants with a thick, hard, woody trunk
+Climbers || weak-stemmed plants that climb using support
+Creepers || weak-stemmed plants that spread on the ground
+
+@ SCI06-02 || plant examples || Which kind of plant is {clue}? || {term} include
+Herbs || tulsi and wheat
+Shrubs || rose and hibiscus
+Trees || mango and neem
+Climbers || money plant and pea
+Creepers || pumpkin and watermelon
+
+@ SCI06-02 || leaf venation
+Reticulate venation || a net-like pattern of veins in a leaf
+Parallel venation || veins running side by side in a leaf
+Tap root || a root system with one main root and side roots
+Fibrous root || a root system with many similar thin roots
+
+@ SCI06-02 || root kinds || Which kind of root is described here: {clue}? || {term}:
+Tap root || reticulate venation, as in mustard
+Fibrous root || parallel venation, as in grass
+Aerial roots || hanging roots of the banyan tree
+Prop roots || supporting roots of maize
+
+@ SCI06-02 || animal habitats
+Camel || an animal adapted to deserts with long legs and humps
+Fish || an animal adapted to water with gills and fins
+Yak || an animal adapted to cold mountains with long hair
+Frog || an animal that lives both on land and in water
+Polar bear || an animal adapted to snowy regions with thick white fur
+
+@ SCI06-02 || habitat types
+Terrestrial habitat || a habitat on land
+Aquatic habitat || a habitat in water
+Desert || a dry habitat with very little rain
+Grassland || a habitat with mainly grasses and few trees
+Forest || a habitat with many trees
+Mountain || a high cold habitat with slopes
+
+@ SCI06-02 || animal groups
+Mammals || animals that feed their young on milk
+Birds || animals with feathers and beaks
+Reptiles || animals with dry scaly skin, like lizards
+Amphibians || animals that live both in water and on land
+Insects || small animals with six legs
+
+@ SCI06-02 || diversity terms
+Biodiversity || the variety of plants and animals in a place
+Adaptation || a feature that helps an organism survive in its habitat
+Classification || grouping living things by similarities
+Endemic species || a species found only in one region
+
+# ---------------- SCI06-03 Mindful Eating: A Path to a Healthy Body
+@ SCI06-03 || nutrients
+Carbohydrates || nutrients that are the main source of energy
+Proteins || nutrients needed for growth and repair
+Fats || nutrients that give more energy than carbohydrates
+Vitamins || nutrients that protect us from diseases
+Minerals || nutrients like calcium and iron needed in small amounts
+Dietary fibre || roughage that helps remove undigested food
+Water || what helps the body absorb nutrients and remove wastes
+
+@ SCI06-03 || food sources || Which nutrient is mainly provided by {clue}? || {term} is mainly provided by
+Carbohydrates || rice, wheat and potato
+Proteins || dal, paneer and eggs
+Fats || ghee, butter and oil
+Vitamin C || lemon, orange and amla
+Calcium || milk and curd
+
+@ SCI06-03 || food tests || Which test shows {clue}? || The {term} shows
+Iodine test || starch by turning blue-black
+Copper sulphate and caustic soda test || protein by turning violet
+Paper test || fat by leaving an oily patch
+Benedict's test || simple sugars by giving a brick-red colour
+
+@ SCI06-03 || deficiency diseases
+Scurvy || bleeding gums due to lack of vitamin C
+Rickets || soft and bent bones due to lack of vitamin D
+Night blindness || poor vision in dim light due to lack of vitamin A
+Anaemia || weakness due to lack of iron
+Goitre || swollen neck due to lack of iodine
+Kwashiorkor || swollen belly due to lack of protein
+
+@ SCI06-03 || healthy eating
+Balanced diet || a diet with all nutrients in the right amounts
+Millets || nutritious grains like ragi and jowar
+Junk food || food high in fat, salt and sugar but low in nutrients
+Overeating || eating more than needed, which can cause obesity
+Mindful eating || eating slowly and paying attention to hunger and fullness
+
+@ SCI06-03 || food habits
+Washing vegetables before cutting || a way to keep nutrients from being lost
+Steaming || a cooking method that keeps most nutrients
+Seasonal fruits || fresh fruits that grow at a particular time of year
+Local foods || foods grown nearby that are fresh and cheaper
+Drinking clean water || a habit that prevents water-borne diseases
+
+@ SCI06-03 || traditional foods
+Sprouts || germinated pulses rich in nutrients
+Curd || a probiotic food made from milk
+Jaggery || a sweetener that contains iron
+Khichdi || a light dish of rice and dal
+
+# ---------------- SCI06-04 Exploring Magnets
+@ SCI06-04 || magnet facts
+Magnetite || the natural magnet first found in rocks
+Magnetic materials || materials attracted by a magnet, like iron, nickel and cobalt
+Non-magnetic materials || materials not attracted by a magnet, like wood and plastic
+Poles || the ends of a magnet where attraction is strongest
+North pole || the end of a freely hanging magnet that points north
+South pole || the end of a freely hanging magnet that points south
+
+@ SCI06-04 || magnet shapes
+Bar magnet || a magnet shaped like a rectangular bar
+Horseshoe magnet || a U-shaped magnet
+Ring magnet || a circular magnet with a hole
+Cylindrical magnet || a magnet shaped like a cylinder
+Ball-ended magnet || a magnet with round balls at the ends
+
+@ SCI06-04 || magnet rules
+Like poles || poles that repel each other
+Unlike poles || poles that attract each other
+Repulsion || the surest test of whether something is a magnet
+Compass || a device with a magnetic needle that shows directions
+
+@ SCI06-04 || magnet uses
+Fridge door || a place where magnetic strips keep the door shut
+Crane magnet || a large magnet that lifts scrap iron
+Pencil box || a place where magnets keep the lid closed
+Magnetic toys || toys that stick or move using magnets
+Earphones || devices that contain small magnets to make sound
+
+@ SCI06-04 || magnet care
+Heating || something that weakens a magnet
+Hammering || another thing that weakens a magnet
+Dropping || a careless act that can weaken a magnet
+Keepers || soft iron pieces used to store bar magnets safely
+Keeping away from phones || a precaution because magnets can harm electronic devices
+
+@ SCI06-04 || magnet history
+Magnesia || the place in Greece linked to the story of natural magnets
+Lodestone || a natural magnet used by sailors to find direction
+Compass for navigation || an early use of magnets by sailors
+Earth || a huge magnet that makes compass needles point north
+
+@ SCI06-04 || magnet experiments
+Iron filings || what gathers most at the poles of a magnet
+Freely suspended magnet || a magnet that always rests in north-south direction
+Making a magnet || stroking an iron nail with a magnet in one direction
+Magnetic force through paper || a magnet attracting a pin through a sheet of paper
+
+# ---------------- SCI06-06 Materials Around Us
+@ SCI06-06 || material properties
+Lustre || the shine on the surface of some materials
+Hardness || resistance of a material to scratching
+Solubility || the ability of a substance to dissolve in water
+Transparency || the property of letting light pass through
+Buoyancy || the property of floating on water
+
+@ SCI06-06 || materials for objects
+Glass || a transparent material used in windows
+Wood || a material used for furniture
+Cotton || a natural fibre used for summer clothes
+Steel || a strong material used for utensils
+Clay || a material used to make pots
+Plastic || a light, mouldable material used for bottles
+
+@ SCI06-06 || solubility examples
+Sugar || a substance that dissolves in water
+Sand || a substance that does not dissolve in water
+Oil || a liquid that does not mix with water
+Vinegar || a liquid that mixes completely with water
+Oxygen || a gas slightly soluble in water that fish use
+
+@ SCI06-06 || transparency examples
+Transparent || a material like clean glass through which we see clearly
+Translucent || a material like frosted glass that lets some light through
+Opaque || a material like cardboard that blocks light
+Shiny || a property of metals like gold and silver
+
+@ SCI06-06 || natural and man-made
+Wool || a natural fibre from sheep
+Silk || a natural fibre from silkworms
+Nylon || a man-made fibre
+Jute || a plant fibre used for sacks
+Rubber || a material from the latex of trees
+
+@ SCI06-06 || sorting materials
+Grouping || arranging things in sets with common properties
+Hard materials || materials like stone and iron that are difficult to compress
+Soft materials || materials like cotton and sponge that are easy to compress
+Rough materials || materials like sandpaper with uneven surfaces
+Smooth materials || materials like glass with even surfaces
+
+# ---------------- SCI06-08 A Journey through States of Water
+@ SCI06-08 || states of water
+Ice || the solid state of water
+Water vapour || the gaseous state of water
+Liquid water || the state of water in rivers and taps
+Steam || hot water vapour seen escaping from a boiling kettle as mist
+
+@ SCI06-08 || water changes
+Melting || ice changing into water
+Freezing || water changing into ice
+Evaporation || water changing into vapour from its surface
+Condensation || vapour changing into water droplets
+Boiling || water changing into vapour rapidly at 100 °C
+
+@ SCI06-08 || water cycle
+Water cycle || the continuous movement of water between land, sea and air
+Clouds || tiny water droplets formed by condensation high in the sky
+Precipitation || water falling as rain, snow or hail
+Groundwater || water that seeps into the ground and is stored there
+Runoff || rain water that flows over land into rivers
+
+@ SCI06-08 || everyday examples || Which process explains {clue}? || {term} explains
+Evaporation || wet clothes drying in the sun
+Condensation || droplets forming on a cold glass of water
+Freezing || ice cubes forming in a freezer
+Melting || an ice cream turning liquid on a hot day
+Transpiration || water vapour given off by leaves
+
+@ SCI06-08 || evaporation factors
+Sunlight || what makes water evaporate faster by heating it
+Wind || what carries away water vapour and speeds drying
+Spreading out || what increases the area for evaporation
+Humid weather || conditions that slow down evaporation
+
+@ SCI06-08 || water facts
+0 °C || the temperature at which pure water freezes
+100 °C || the temperature at which pure water boils at sea level
+Dew || water drops on grass in the early morning
+Fog || tiny water drops hanging in air near the ground
+Frost || ice crystals formed on cold surfaces
+
+@ SCI06-08 || water conservation
+Rainwater harvesting || collecting rain for later use
+Drip irrigation || watering plant roots drop by drop
+Closing taps || a simple way to save water
+Recharge pits || pits that help rainwater soak into the ground
+
+# ---------------- SCI06-09 Methods of Separation in Everyday Life
+@ SCI06-09 || separation methods || Which method is used for {clue}? || {term} is used for
+Handpicking || removing stones from rice
+Threshing || separating grains from stalks
+Winnowing || separating husk from grain with wind
+Sieving || separating fine flour from bran
+Sedimentation || letting heavy particles settle in water
+Decantation || pouring out water after mud settles
+Filtration || removing fine solid particles using filter paper
+Evaporation || getting salt from sea water
+
+@ SCI06-09 || separation terms
+Mixture || two or more substances mixed together
+Sediment || the heavier solid that settles at the bottom
+Filtrate || the clear liquid that passes through a filter
+Residue || the solid left on the filter paper
+Loading || adding alum to help mud settle faster
+Churning || separating butter from curd
+
+@ SCI06-09 || mixture examples
+Salt and sand || separated by dissolving, filtering and evaporating
+Iron filings and sand || separated using a magnet
+Tea leaves and tea || separated using a strainer
+Chalk powder and water || separated by filtration
+Oil and water || separated using a separating funnel
+
+@ SCI06-09 || why separate
+Removing harmful parts || a reason like taking stones out of grains
+Getting useful parts || a reason like getting butter from milk
+Purifying water || a reason to make water safe to drink
+Separating different parts || a reason like sorting coins
+
+@ SCI06-09 || everyday tools
+Sieve || a tool with small holes to separate fine particles
+Strainer || a kitchen tool to separate tea leaves
+Filter paper || paper with very fine pores used to filter liquids
+Magnet || a tool that picks iron out of mixtures
+Winnowing basket || a flat basket used to separate husk
+
+# ---------------- SCI06-10 Living Creatures: Exploring their Characteristics
+@ SCI06-10 || characteristics of living things
+Growth || an increase in size and mass of a living thing
+Respiration || the release of energy from food
+Excretion || the removal of wastes from the body
+Reproduction || producing young ones of the same kind
+Movement || the ability to change position
+Response to stimuli || reacting to changes around
+
+@ SCI06-10 || examples || Which characteristic of life is shown by {clue}? || {term} is shown by
+Response to stimuli || a touch-me-not plant folding its leaves when touched
+Growth || a seedling becoming a tall plant
+Reproduction || a hen laying eggs
+Movement || a cat walking towards its food
+Respiration || a fish taking in oxygen with its gills
+Excretion || plants shedding old leaves with wastes
+
+@ SCI06-10 || seed germination
+Germination || the sprouting of a seed
+Water || what a seed needs to soften and swell
+Air || what a seed needs to respire
+Warmth || the suitable temperature a seed needs
+Seed coat || the outer covering of a seed
+
+@ SCI06-10 || life cycles
+Egg || the first stage in the life of a butterfly
+Larva || the caterpillar stage of a butterfly
+Pupa || the cocoon stage of a butterfly
+Adult || the final stage that can reproduce
+Tadpole || the young stage of a frog
+
+@ SCI06-10 || breathing in animals
+Lungs || the breathing organs of humans and dogs
+Gills || the breathing organs of fish
+Skin || the breathing surface of earthworms
+Spiracles || the tiny holes through which insects breathe
+Stomata || the tiny pores through which leaves exchange gases
+
+@ SCI06-10 || living or non-living
+Living things || things that grow, breathe and reproduce
+Non-living things || things that do not grow or reproduce on their own
+Seed || something that looks non-living but can grow into a plant
+Robot || something that moves but is not alive
+
+# ---------------- SCI06-11 Nature's Treasures
+@ SCI06-11 || natural resources
+Natural resources || materials from nature useful to humans
+Renewable resources || resources that can be replaced naturally, like sunlight
+Non-renewable resources || resources that get used up, like coal
+Fossil fuels || fuels formed from remains of ancient plants and animals
+Minerals || natural solids like iron ore and mica dug from the Earth
+
+@ SCI06-11 || resource examples || Which resource is {clue}? || {term} is
+Sunlight || a renewable source of energy for all life
+Wind || a renewable resource used to run windmills
+Coal || a fossil fuel formed from ancient plants
+Petroleum || a fossil fuel found deep under the ground and sea
+Natural gas || a fossil fuel used as CNG in vehicles
+
+@ SCI06-11 || forest products
+Timber || wood used for furniture and buildings
+Gum || a sticky product from trees
+Honey || a sweet product collected from forests
+Medicinal plants || plants like neem used in medicines
+Bamboo || a fast-growing grass used for baskets and houses
+
+@ SCI06-11 || conservation
+Reduce || using less of a resource
+Reuse || using things again instead of throwing them
+Recycle || making new things from used materials
+Afforestation || planting trees on bare land
+Saving electricity || switching off lights and fans when not needed
+
+@ SCI06-11 || air water soil
+Air || the mixture of gases that surrounds the Earth
+Soil || the top layer of earth in which plants grow
+Water || the resource that covers about 71% of the Earth
+Humus || decayed plant and animal matter in soil
+
+@ SCI06-11 || soil types
+Sandy soil || soil with large particles that drains water quickly
+Clayey soil || soil with fine particles that holds water
+Loamy soil || a mix of sand, clay and humus that is best for crops
+Black soil || soil that is good for growing cotton
+
+# ---------------- SCI06-12 Beyond Earth
+@ SCI06-12 || sky objects
+Star || a huge ball of hot gases that gives out light
+Planet || a body that moves around the Sun and has no light of its own
+Moon || the natural satellite of the Earth
+Constellation || a group of stars that forms a pattern
+Galaxy || a huge system of billions of stars
+Milky Way || the galaxy to which our solar system belongs
+
+@ SCI06-12 || planet facts
+Mercury || the smallest planet and nearest to the Sun
+Venus || the brightest planet seen from Earth
+Mars || the planet that looks red
+Jupiter || the biggest planet
+Saturn || the planet with prominent rings
+Uranus || the planet that rotates on its side
+
+@ SCI06-12 || constellations
+Ursa Major || the Great Bear, also called Saptarishi
+Orion || the Hunter, seen in winter skies
+Cassiopeia || a constellation shaped like W or M
+Leo || the Lion constellation
+
+@ SCI06-12 || space words
+Orbit || the path of a body around another
+Satellite || a body that revolves around a planet
+Artificial satellite || a man-made object orbiting the Earth
+Astronaut || a person trained to travel in space
+Space station || a large spacecraft where astronauts live and work
+
+@ SCI06-12 || indian space
+ISRO || India's space research organisation
+Aryabhata || India's first satellite, launched in 1975
+Chandrayaan-3 || the Indian mission that landed near the Moon's south pole
+Rakesh Sharma || the first Indian to travel to space
+Kalpana Chawla || the first woman of Indian origin to go to space
+
+@ SCI06-12 || sky watching
+Pole star || the star that stays almost fixed above the north
+Shooting star || a meteor burning in the sky
+Telescope || an instrument to see distant objects clearly
+Light pollution || bright city lights that make stars hard to see
+
+# ---------------- top-ups
+@ SCI07-09 || food passage
+Swallowing || pushing chewed food into the food pipe
+Chewing || breaking food into small pieces with teeth
+Taste buds || tiny structures on the tongue that sense taste
+Villi || finger-like projections in the small intestine that absorb food
+
+@ SCI08-03 || clean surroundings
+Stagnant water || water that lets mosquitoes breed
+Covered dustbins || bins that keep flies away from waste
+Clean toilets || what stops the spread of germs from faeces
+Mosquito nets || nets that protect against mosquito bites while sleeping
+Fly-proof food covers || covers that keep flies off food
+
+@ SCI06-01 || science words
+Hypothesis || a possible answer to a question that can be tested
+Result || what is found at the end of an experiment
+Variable || something that can change in an experiment
+Model || a small copy used to understand how something works
+
+@ SCI06-01 || senses in science
+Eyes || the sense organs used for seeing colours and shapes
+Ears || the sense organs used for hearing sounds
+Nose || the sense organ used for smelling
+Tongue || the sense organ used for tasting
+Skin || the sense organ used for feeling touch and heat
+
+@ SCI06-01 || science in nature
+Photosynthesis || how green plants make food using sunlight
+Pollination || how bees help plants make seeds
+Migration || birds flying long distances in certain seasons
+Hibernation || animals sleeping through winter
+
+@ SCI06-02 || stem and leaf parts
+Node || the point on a stem where a leaf grows
+Internode || the part of a stem between two nodes
+Petiole || the stalk of a leaf
+Lamina || the broad flat part of a leaf
+Bud || an undeveloped shoot on a stem
+
+@ SCI06-02 || seed types
+Monocot seeds || seeds with one cotyledon, like maize
+Dicot seeds || seeds with two cotyledons, like gram
+Cotyledon || the seed leaf that stores food
+Embryo || the baby plant inside a seed
+
+@ SCI06-02 || animal features
+Beak || the hard mouth part of a bird
+Fins || the parts that help fish swim
+Scales || the hard plates covering a snake's body
+Feathers || the light coverings that help birds fly
+Hooves || the hard feet of horses and cows
+
+@ SCI06-03 || meal planning
+Breakfast || the first meal of the day that gives energy for school
+Food pyramid || a chart showing how much of each food group to eat
+Portion size || the amount of food served at one time
+Hydration || drinking enough water during the day
+
+@ SCI06-03 || food groups
+Cereals || energy-giving foods like rice and wheat
+Pulses || body-building foods like dal and beans
+Fruits and vegetables || protective foods rich in vitamins and minerals
+Milk products || foods rich in calcium like paneer and curd
+Oils and nuts || foods rich in fats
+
+@ SCI06-03 || food safety
+Expiry date || the date after which packaged food should not be eaten
+Food adulteration || mixing cheap or harmful things into food
+Refrigeration || keeping food cold so it lasts longer
+Covering food || a way to protect food from flies and dust
+
+@ SCI06-04 || compass facts
+Compass needle || a tiny magnet that turns freely
+North-south direction || where a compass needle comes to rest
+Sailors || people who used magnetic compasses to find their way at sea
+Dial || the marked face of a compass showing directions
+
+@ SCI06-04 || magnetic or not
+Iron nail || an object attracted by a magnet
+Steel pin || an object attracted by a magnet because it contains iron
+Aluminium foil || a metal object not attracted by a magnet
+Copper wire || a metal wire not attracted by a magnet
+Rubber eraser || a non-metal object not attracted by a magnet
+
+@ SCI06-04 || magnet activities
+Floating magnet || a magnet hovering above another due to repulsion
+Magnetic maze game || a toy where a magnet under a board moves a steel ball
+Paper clip chain || clips hanging from a magnet one below another
+Testing a needle || checking repulsion to see if a needle is magnetised
+
+@ SCI06-04 || magnet words
+Attraction || the pull of a magnet on iron objects
+Magnetic field || the space around a magnet where it acts
+Magnetisation || making an object into a magnet
+Demagnetisation || removing the magnetism of an object
+
+@ SCI06-08 || clouds and rain
+Cumulus clouds || fluffy white clouds seen in fair weather
+Rain gauge || an instrument used to measure rainfall
+Monsoon || the season of heavy rains in India
+Snow || frozen water falling in cold places
+Hail || balls of ice that fall from clouds
+
+@ SCI06-08 || water sources
+Rivers || flowing fresh water on land
+Lakes || large bodies of still fresh water
+Wells || holes dug to reach groundwater
+Glaciers || slow-moving rivers of ice
+Oceans || huge bodies of salt water
+
+@ SCI06-08 || water in our lives
+Drinking || the most important use of water for our bodies
+Irrigation || supplying water to crops
+Hydroelectricity || electricity produced using flowing water
+Washing || using water to clean things
+Transport || moving goods by boats and ships on water
+
+@ SCI06-09 || more methods
+Magnetic separation || picking iron pins from sand with a magnet
+Condensation || turning steam back into water for collection
+Crystallisation || getting pure crystals from a solution
+Centrifugation || spinning to separate cream from milk
+Chromatography || separating colours in ink
+
+@ SCI06-09 || filtration in life
+Water filter || a home device that removes impurities from drinking water
+Tea strainer || a filter for tea leaves
+Face mask || a cloth filter that blocks dust from the air
+Sand filter || a layer used in water treatment plants
+Alum || a substance used to make mud settle in water
+
+@ SCI06-09 || farm separation
+Thresher || a machine that separates grain from stalks
+Combine harvester || a machine that cuts and threshes crops together
+Bullocks trampling || an old method of threshing
+Sun drying || drying grains before storing them
+
+@ SCI06-09 || dissolving facts
+Solvent || the liquid in which a substance dissolves
+Solute || the substance that dissolves
+Solution || a mixture of solute and solvent
+Saturated solution || a solution in which no more solute can dissolve
+
+@ SCI06-10 || plant responses
+Roots growing downward || a response to gravity
+Shoots bending to light || a response to light
+Tendrils coiling around support || a response to touch
+Flowers opening in the morning || a response to light and temperature
+
+@ SCI06-10 || animal responses
+Shivering || the body's response to cold
+Sweating || the body's response to heat
+Blinking || the eye's response to dust
+Running away || a response of animals to danger
+
+@ SCI06-10 || living things needs
+Food || what gives living things energy
+Water || what all living things need to survive
+Air || what most living things need to breathe
+Shelter || what protects animals from weather and enemies
+
+@ SCI06-10 || plant life cycle
+Seedling || a young plant grown from a seed
+Flowering || the stage when a plant produces flowers
+Fruiting || the stage when flowers turn into fruits
+Seed dispersal || spreading seeds away from the parent plant
+
+@ SCI06-11 || energy resources
+Solar energy || energy from the Sun
+Wind energy || energy from moving air
+Hydroelectric energy || energy from flowing water
+Biogas || fuel gas made from animal dung and waste
+Geothermal energy || heat energy from inside the Earth
+
+@ SCI06-11 || mineral uses
+Iron ore || a mineral used to make steel
+Bauxite || a mineral from which aluminium is obtained
+Mica || a mineral used in electrical equipment
+Limestone || a rock used to make cement
+Marble || a rock used in buildings like the Taj Mahal
+
+@ SCI06-11 || water resources
+Ponds || small water bodies used for bathing animals and irrigation
+Dams || walls built across rivers to store water
+Aquifers || underground layers of rock holding water
+Canals || man-made channels carrying water for irrigation
+
+@ SCI06-11 || saving resources
+Car pooling || sharing a vehicle to save fuel
+Using cloth bags || a way to reduce plastic use
+LED bulbs || lights that save electricity
+Composting || turning kitchen waste into manure
+
+@ SCI06-11 || pollution
+Air pollution || smoke and dust making air unclean
+Water pollution || waste and chemicals making water unsafe
+Soil pollution || harmful chemicals and plastics spoiling soil
+Noise pollution || loud sounds that disturb people and animals
+
+@ SCI06-12 || stars and sun
+Sun || the star nearest to the Earth
+Sirius || the brightest star in the night sky
+Twinkling || the flickering of stars
+Sunrise || the time when the Sun appears in the east
+
+@ SCI06-12 || moon and earth
+Phases of the Moon || the changing shapes of the bright part of the Moon
+Craters || round hollows on the Moon
+Earth's rotation || the spinning that causes day and night
+Earth's revolution || the movement that takes about 365 days
+
+# ---------------- top-ups 2
+@ SCI06-01 || measuring units
+Metre || the standard unit of length
+Kilogram || the standard unit of mass
+Second || the standard unit of time
+Litre || a common unit of volume for liquids
+
+@ SCI06-03 || cooking and nutrients
+Overcooking vegetables || a habit that destroys vitamins
+Polishing rice || a process that removes some vitamins and fibre
+Throwing away rice water || a habit that wastes some nutrients
+Eating raw salads || a way to get vitamins that heat can destroy
+
+@ SCI06-08 || water properties
+Universal solvent || a name for water because it dissolves many substances
+Colourless || how pure water looks
+Expands on freezing || why water pipes can burst in winter
+Tasteless || how pure water tastes
+
+@ SCI06-08 || states examples
+Iceberg || a huge floating mass of ice in the sea
+Mist on a mirror || water vapour condensing after a hot shower
+Melting glacier || ice turning into water in mountains
+Steam engine || a machine that uses water vapour to do work
+
+@ SCI06-09 || kitchen separation
+Draining rice || separating cooked rice from excess water
+Picking curry leaves || separating them from food while eating
+Sifting flour || separating flour from lumps and bran
+Skimming cream || removing cream from the top of boiled milk
+
+@ SCI06-09 || separation basis
+Difference in size || the basis of sieving
+Difference in weight || the basis of winnowing
+Magnetic property || the basis of separating iron filings
+Solubility in water || the basis of separating salt from sand
+
+@ SCI06-10 || life processes words
+Nutrition || taking in and using food
+Digestion || breaking down food in the body
+Circulation || moving blood around the body
+Breathing || taking air in and out of the lungs
+
+@ SCI06-10 || animal young ones
+Calf || the young one of a cow
+Cub || the young one of a lion
+Kid || the young one of a goat
+Puppy || the young one of a dog
+Chick || the young one of a hen
+
+@ SCI06-12 || space exploration
+Space shuttle || a reusable spacecraft
+Rocket || a vehicle that launches satellites into space
+Hubble || a famous space telescope
+Mangalyaan || India's mission to Mars

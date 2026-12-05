@@ -280,3 +280,49 @@ def inclined_mirrors(rng: random.Random):
     return mcq(rng, f"Two plane mirrors are placed at {a}° to each other. How many images of an object between them are formed?",
                n, [n + 1, n - 1 if n > 1 else n + 2, 360 // a, n + 2], solution=f"Number of images = 360/{a} − 1 = {n}.",
                difficulty="medium")
+
+
+PLANETS = ["Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"]
+ORD = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"]
+
+
+@chapter("SCI06-12")
+def planet_order(rng: random.Random):
+    from gen_sci10 import text_mcq
+    i = rng.randrange(8)
+    if rng.random() < 0.5:
+        return text_mcq(rng, f"Counting outwards from the Sun, which is the {ORD[i]} planet?", PLANETS[i],
+                        [p for p in PLANETS if p != PLANETS[i]], solution="Order: " + ", ".join(PLANETS) + ".", difficulty="easy")
+    return text_mcq(rng, f"What is the position of {PLANETS[i]} counting outwards from the Sun?", ORD[i],
+                    [o for o in ORD if o != ORD[i]], solution="Order: " + ", ".join(PLANETS) + ".", difficulty="easy")
+
+
+@chapter("SCI06-12")
+def planet_between(rng: random.Random):
+    from gen_sci10 import text_mcq
+    i = rng.randrange(1, 7)
+    return text_mcq(rng, f"Which planet lies between {PLANETS[i - 1]} and {PLANETS[i + 1]}?", PLANETS[i],
+                    [p for p in PLANETS if p != PLANETS[i]], solution="Order: " + ", ".join(PLANETS) + ".", difficulty="easy")
+
+
+@chapter("SCI06-06")
+def float_or_sink(rng: random.Random):
+    from gen_sci10 import text_mcq
+    mass = rng.choice([20, 30, 45, 60, 80, 90, 120, 150, 200])
+    vol = rng.choice([25, 40, 50, 75, 100, 150, 250])
+    d = mass / vol
+    if abs(d - 1) < 1e-9:
+        return None
+    right = "It will float" if d < 1 else "It will sink"
+    return text_mcq(rng, f"A solid block has a mass of {mass} g and a volume of {vol} cm³. What happens when it is put in water (density 1 g/cm³)?",
+                    right, ["It will float", "It will sink", "It will dissolve", "It will stay exactly halfway forever"],
+                    solution=f"Density = {mass}/{vol} = {d:.2f} g/cm³, which is {'less' if d < 1 else 'more'} than water.",
+                    difficulty="medium")
+
+
+@chapter("SCI06-06")
+def density_calc(rng: random.Random):
+    vol = rng.choice([2, 4, 5, 8, 10, 20, 25])
+    d = rng.choice([0.5, 0.8, 1.5, 2.7, 7.8, 11.3, 19.3])
+    return numerical(f"A piece of material of volume {vol} cm³ has a mass of {vol * d:g} g. What is its density (in g/cm³)?", d,
+                     solution="Density = mass ÷ volume.", difficulty="medium", tolerance=0.01, unit="g/cm³")
