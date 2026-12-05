@@ -77,6 +77,55 @@ def _label_key(label: str) -> str:
     return re.sub(r"[^0-9a-z]", "", key)
 
 
+_QUESTION_WORDS = (
+    "solve",
+    "find",
+    "calculate",
+    "compute",
+    "evaluate",
+    "explain",
+    "write",
+    "prove",
+    "show",
+    "define",
+    "describe",
+    "state",
+    "simplify",
+    "balance",
+    "change",
+    "give",
+    "correct",
+    "name",
+    "what",
+    "why",
+    "how",
+    "who",
+    "when",
+    "where",
+    "which",
+    "fill",
+    "choose",
+    "match",
+    "draw",
+    "list",
+    "convert",
+    "factorise",
+    "factorize",
+    "expand",
+    "differentiate",
+    "integrate",
+)
+
+
+def _looks_like_title(text: str) -> bool:
+    """A short heading such as "Class 9 Maths Worksheet" or "English Homework"."""
+    t = text.strip()
+    if not t or "?" in t or "=" in t or len(t.split()) > 8:
+        return False
+    first = re.sub(r"[^a-z]", "", t.split()[0].lower())
+    return first not in _QUESTION_WORDS
+
+
 def _norm_text(text: str) -> str:
     return re.sub(r"[^0-9a-z]+", " ", text.lower()).strip()
 
@@ -117,6 +166,8 @@ def merge_page_items(
             label = str(raw.get("label") or "").strip()
             question = str(raw.get("question") or "").strip()
             answer = str(raw.get("student_answer") or "").strip()
+            if not label and not answer and _looks_like_title(question):
+                continue  # page or section title, not a question
             key = _label_key(label)
             target: QuestionItem | None = None
             if raw.get("continues_previous") and merged and groups[-1] == group:
@@ -170,6 +221,20 @@ def merge_page_items(
 # ---------------------------------------------------------------------------
 
 
+_CLEAN_EQUATION = re.compile(r"^[0-9a-z\s+\-*/^().=,]+$")
+
+
+def _trustworthy_check(check: dict[str, Any]) -> bool:
+    """A check result we can rely on without AI: a chemical equation, or a clean maths
+    equation (numbers, operators and single-letter variables only, no words)."""
+    if check.get("kind") == "chem_stoichiometry":
+        return True
+    expr = str(check.get("expression") or "").strip().lower()
+    if "=" not in expr or not _CLEAN_EQUATION.match(expr):
+        return False
+    return not re.search(r"[a-z]{2,}", expr)
+
+
 _RULE_STATUS = {
     "correct": "correct",
     "partially_correct": "partially_correct",
@@ -201,20 +266,69 @@ def _verify_one(subject: HomeworkSubjectArea, question: str, answer: str) -> dic
             for c in checks
         ][:4]
     }
-    # A rule-based verdict, used only if the AI marker cannot mark this question.
-    status = _RULE_STATUS.get(draft.overall_status)
-    if status and checks:
+    # A rule-based verdict, used only if the AI marker cannot mark this question. Only the
+    # student's own steps count, and only checks we can trust (a clean equation or a chemical
+    # equation); otherwise no verdict is given and the question stays "not marked".
+    q_norm = re.sub(r"\s+", "", question.lower())
+    student_checks = [
+        c
+        for c in out["checks"]
+        if c["expression"] and re.sub(r"\s+", "", c["expression"].lower()) not in q_norm
+    ]
+    # The question's own equation (if any) gives the expected solution set, e.g. "x = [5]".
+    expected = next(
+        (
+            c["computed_value"]
+            for c in out["checks"]
+            if c["expression"]
+            and re.sub(r"\s+", "", c["expression"].lower()) in q_norm
+            and c["status"] == "verified"
+            and "[" in c["computed_value"]
+        ),
+        "",
+    )
+    passed: list[dict[str, Any]] = []
+    failed: list[dict[str, Any]] = []
+    for c in student_checks:
+        if not _trustworthy_check(c):
+            continue
+        if c["kind"] == "chem_stoichiometry" or not re.search(r"[a-z]", c["expression"].lower()):
+            # Balanced-or-not, or a pure number fact like 2^5 = 32: the status is the verdict.
+            if c["status"] == "verified":
+                passed.append(c)
+            elif c["status"] == "verification_failed":
+                failed.append(c)
+        elif expected and c["status"] == "verified" and "[" in c["computed_value"]:
+            # A step with unknowns is right only if it keeps the question's solution set.
+            (passed if c["computed_value"] == expected else failed).append(c)
+    trusted = passed + failed
+    category = "equation" if subject == "chemistry" else "arithmetic"
+    if subject == "physics":
+        category = "calculation"
+    if failed:
+        step = failed[0]["expression"]
         out["rules"] = {
-            "status": status,
-            "score": {"correct": 1.0, "partially_correct": 0.5}.get(status, 0.0),
-            "feedback": draft.feedback_summary,
-            "hint": draft.hints[0].content_markdown if draft.hints else "",
+            "status": "incorrect",
+            "score": 0.0,
+            "feedback": f"The automatic check found a mistake in this step: `{step}`.",
+            "hint": f"Recheck the step `{step}` carefully before moving on.",
             "mistakes": [
-                {"category": e.category, "summary": e.summary} for e in draft.error_classifications
+                {"category": category, "summary": f"This step does not check out: {step}"}
             ],
             "correct_answer": "",
-            "solution_markdown": draft.complete_solution_markdown,
-            "confidence": min(0.7, draft.confidence),
+            "solution_markdown": "",
+            "confidence": 0.6,
+        }
+    elif passed and len(passed) == len(trusted):
+        out["rules"] = {
+            "status": "correct",
+            "score": 1.0,
+            "feedback": "Your working checks out with Go4Guru's automatic check.",
+            "hint": "",
+            "mistakes": [],
+            "correct_answer": "",
+            "solution_markdown": "",
+            "confidence": 0.6,
         }
     return out
 

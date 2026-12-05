@@ -434,7 +434,6 @@ def test_two_files_numbered_1_2_3_are_not_mixed_up() -> None:
     assert [i.question for i in items] == [
         "Solve 3x+5=20",
         "Find 2^5",
-        "English Homework",
         "Change into passive voice",
         "Antonym of ancient",
     ]
@@ -556,3 +555,37 @@ def test_adobe_scan_style_page_attachments_are_removed() -> None:
     assert count == 2 and warnings
     for token in (b"/EmbeddedFile", b"/OpenAction", b"/JavaScript"):
         assert token not in cleaned
+
+
+@pytest.mark.parametrize(
+    ("subject", "question", "answer", "expected"),
+    [
+        ("mathematics", "Find the value of 2^5", "2^5 = 10", "incorrect"),
+        ("mathematics", "Find the value of 2^5", "2^5 = 32", "correct"),
+        ("mathematics", "Solve 3x + 5 = 20", "3x = 15, x = 5", "correct"),
+        ("mathematics", "Solve 4(x-2)=12", "x = 4", "incorrect"),
+        ("mathematics", "Solve 2x + 4 = 10", "2x = 14\nx = 7", "incorrect"),
+        ("chemistry", "Balance: H2 + O2 -> H2O", "H2 + O2 -> 2H2O", "incorrect"),
+        ("chemistry", "Balance: H2 + O2 -> H2O", "2H2 + O2 -> 2H2O", "correct"),
+        # Not checkable reliably without AI: no verdict rather than a wrong one.
+        ("mathematics", "Solve x^2 - 5x + 6 = 0", "(x-2)(x-3)=0 so x = 2 or x = 3", None),
+        ("mathematics", "Area of a circle of radius 7 cm (pi = 22/7)", "area = 154 cm^2", None),
+    ],
+)
+def test_rule_fallback_only_gives_trustworthy_verdicts(
+    subject: str, question: str, answer: str, expected: str | None
+) -> None:
+    from src.modules.homework.multi_evaluator import _verify_one
+
+    assert (_verify_one(subject, question, answer).get("rules") or {}).get("status") == expected  # type: ignore[arg-type]
+
+
+def test_page_titles_are_not_counted_as_questions() -> None:
+    page = [
+        {"label": "", "question": "Class 9 Maths Worksheet", "student_answer": ""},
+        {"label": "Q1", "question": "Solve 3x+5=20", "student_answer": "x = 5"},
+        {"label": "", "question": "Explain photosynthesis", "student_answer": ""},
+    ]
+    items, _ = merge_page_items([(1, page, "f")], max_questions=60)
+    assert [i.question for i in items] == ["Solve 3x+5=20", "Explain photosynthesis"]
+    assert items[0].label == "Q1"

@@ -261,5 +261,7 @@ async def test_staged_upload_pages_and_question_marking(
             )
             assert reveal.status_code == 200
             got = await client.get(f"/api/v1/homework/submissions/{sub_id}", headers=me)
-            results = got.json()["latest_evaluation"]["question_results"]
-            assert any(q["solution_markdown"] for q in results)
+            latest = got.json()["latest_evaluation"]
+            assert latest["solution_revealed"] is True
+            # Without an AI provider no worked solutions are invented; the summary says so.
+            assert latest["complete_solution_markdown"]

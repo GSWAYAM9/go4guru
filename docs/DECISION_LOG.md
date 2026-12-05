@@ -230,3 +230,9 @@ Records significant architectural, security, legal, cost, and data decisions wit
      - Re-check reuses already-marked results and only marks `not_marked` questions;
      - the browser re-checks once automatically after 20 s.
   4. Adobe Scan PDFs attach a JSON file to every page (`/AF`). Page `/AF` entries are now removed with page actions and annotations. The user's real 9-page Adobe Scan PDF now validates and splits in 0.1 s.
+- **Amendment (2026-12-05, second live check):** The Gemini free daily quota ran out, so the rule-based fallback did most of the marking. That exposed two problems, both now fixed:
+  - **Wrong verdicts from the fallback.** It marked a correct factorised answer "incorrect", because "verified" only meant a step was solvable. It now judges only the student's own steps:
+    - a step with unknowns must keep the question's solution set;
+    - pure number facts and chemical equations are judged directly;
+    - wordy or partial expressions give no verdict, so the question stays "not marked".
+  - **Page titles counted as unanswered questions.** Unlabelled, unanswered short lines without a question word (for example "Class 9 Maths Worksheet") are now skipped.
