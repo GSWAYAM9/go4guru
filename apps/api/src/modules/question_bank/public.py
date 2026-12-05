@@ -172,6 +172,8 @@ def evaluate_practice_response(
 __all__ = [
     "PackSeedResult",
     "seed_question_pack",
+    "QuestionPreviewContract",
+    "get_question_previews",
     "MODULE_NAME",
     "MODULE_PHASE",
     "MODULE_STATUS",
@@ -289,6 +291,44 @@ async def select_questions_for_assessment(
     version_ids = [qv.id for _, qv in chosen[:limit]]
     pinned_map = await get_pinned_versions_map(db, version_ids)
     return [pinned_map[vid] for vid in version_ids if vid in pinned_map]
+
+
+@dataclass(frozen=True, slots=True)
+class QuestionPreviewContract:
+    """Current published wording of a question, for lists such as bookmarks."""
+
+    question_id: UUID
+    stem_markdown: str
+    question_type: str
+    difficulty: str
+    chapter_id: UUID
+    concept_id: UUID | None
+
+
+async def get_question_previews(
+    db: AsyncSession, question_ids: list[UUID]
+) -> dict[UUID, QuestionPreviewContract]:
+    """Question id -> preview of its current version (missing or deleted questions are omitted)."""
+    if not question_ids:
+        return {}
+    rows = (
+        await db.execute(
+            select(Question, QuestionVersion)
+            .join(QuestionVersion, QuestionVersion.id == Question.current_version_id)
+            .where(Question.id.in_(question_ids), Question.deleted_at.is_(None))
+        )
+    ).all()
+    return {
+        q.id: QuestionPreviewContract(
+            question_id=q.id,
+            stem_markdown=qv.stem_markdown,
+            question_type=q.question_type,
+            difficulty=qv.difficulty,
+            chapter_id=qv.chapter_id,
+            concept_id=qv.concept_id,
+        )
+        for q, qv in rows
+    }
 
 
 async def get_pinned_versions_map(

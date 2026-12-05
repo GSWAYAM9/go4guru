@@ -197,7 +197,13 @@ class AdaptiveLearningService:
 
             cnode = graph.concepts.get(cid)
             cname = cnode.title if cnode else "Concept"
-            if comp.attempts_count >= 1 and comp.band in {"novice", "developing"}:
+            # Alert only when a concept first becomes weak, not on every recompute (the page now
+            # recomputes each time it opens).
+            if (
+                comp.attempts_count >= 1
+                and comp.band in {"novice", "developing"}
+                and prev_band not in {"novice", "developing"}
+            ):
                 await emit_in_app_notification(
                     self.db,
                     user_id=caller.id,

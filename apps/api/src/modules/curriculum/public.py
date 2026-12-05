@@ -262,6 +262,7 @@ __all__ = [
     "curriculum_router",
     "get_chapter_and_subject_labels",
     "get_concept_graph_snapshot",
+    "get_concept_labels",
     "get_curriculum_catalog_maps",
     "get_exam_track_by_code",
     "get_exam_tracks_map",
@@ -431,17 +432,53 @@ class PublishedChapterRef:
     grade_id: UUID
     subject_id: UUID
     curriculum_version_id: UUID
+    topic_id: UUID | None = None
+    concept_id: UUID | None = None
 
 
 async def published_chapter_refs(db: AsyncSession) -> dict[str, PublishedChapterRef]:
-    """Chapter code (e.g. "PHY12-01") -> ids needed to file a question under that chapter."""
+    """Chapter code (e.g. "PHY12-01") -> ids needed to file a question under that chapter.
+
+    ``topic_id``/``concept_id`` point at the chapter-level concept (same code as the chapter),
+    or are None if it has not been seeded.
+    """
     rows = await db.execute(
-        select(Chapter.code, Chapter.id, Book.grade_id, Book.subject_id, Book.curriculum_version_id)
+        select(
+            Chapter.code,
+            Chapter.id,
+            Book.grade_id,
+            Book.subject_id,
+            Book.curriculum_version_id,
+            Concept.topic_id,
+            Concept.id,
+        )
         .join(Book, Book.id == Chapter.book_id)
         .join(CurriculumVersion, CurriculumVersion.id == Book.curriculum_version_id)
+        .outerjoin(
+            Concept,
+            (Concept.curriculum_version_id == Book.curriculum_version_id)
+            & (Concept.code == Chapter.code),
+        )
         .where(CurriculumVersion.status == "published")
     )
     return {
-        code: PublishedChapterRef(cid, gid, sid, vid) for code, cid, gid, sid, vid in rows.all()
+        code: PublishedChapterRef(cid, gid, sid, vid, tid, kid)
+        for code, cid, gid, sid, vid, tid, kid in rows.all()
     }
 
+
+async def get_concept_labels(
+    db: AsyncSession, concept_ids: list[UUID]
+) -> dict[UUID, tuple[str, str | None]]:
+    """Concept id -> (concept title, subject name) for display; unknown ids are omitted."""
+    if not concept_ids:
+        return {}
+    rows = await db.execute(
+        select(Concept.id, Concept.title, Subject.name)
+        .join(Topic, Topic.id == Concept.topic_id)
+        .join(Chapter, Chapter.id == Topic.chapter_id)
+        .join(Book, Book.id == Chapter.book_id)
+        .join(Subject, Subject.id == Book.subject_id, isouter=True)
+        .where(Concept.id.in_(concept_ids))
+    )
+    return {cid: (title, subj) for cid, title, subj in rows.all()}

@@ -301,3 +301,29 @@ Records significant architectural, security, legal, cost, and data decisions wit
   - The 752 templates and the high-risk written facts (every fact with a number, date or superlative) were checked by hand. Wrong or textbook-only claims were corrected or reworded. Examples: the first Peshwa, the builder of Hauz Khas, Madhapur as "the largest solar plant", India's rank in cotton, and the year of James Watt's patent.
   - Duplicates are removed by canonical hash of the stem. The final pack has 0 repeated stems.
 - **Consequences:** The pack has 32,691 questions: 3,143 licensed (Biology and Science only), 15,248 computed and 14,300 Claude-written. All 315 chapters still have 100 or more. The checks above reduce errors but do not prove every item correct, so AI-written items stay flagged `needs_human_review` and licensed items stay `unverified` until a subject expert has reviewed them.
+
+## ADR-025: Chapter-level concepts so My Progress works on pack questions
+
+- **Date:** 2026-12-05
+- **Status:** Accepted
+- **Context:** The owner reported that the My Progress pages did not work. A local end-to-end probe (register, practise, then call each endpoint) found these problems:
+  - The curriculum seed created chapters but no topics or concepts, and no pack question had a `concept_id`. Concept mastery skips attempts without a concept, so "Tracked Concepts" stayed at 0 for every student. Recommendations and study plans were generic for the same reason.
+  - Mastery was only recomputed when the student pressed "Recompute Mastery".
+  - Missed-question cards were only created after pressing "Sync". Their backs said "Option B" without the option text, and their fronts did not list the options.
+  - The analytics feed printed raw event JSON.
+  - Bookmarks showed only a question UUID.
+- **Decision:**
+  - **Curriculum seed.** It creates one chapter-level topic and one concept per chapter. The concept code is the chapter code and the title is the chapter title. It is idempotent: the unique `(curriculum_version_id, code)` constraint holds, and concepts that already exist are skipped. Finer concepts and prerequisites are still for content authors to add. None are invented here.
+  - **Pack seed.** New questions are filed under their chapter's topic and concept. `link_chapter_concepts` backfills question versions whose `concept_id` is null, so existing production databases are fixed on the next deploy. It only touches rows with a null concept and is safe to re-run.
+  - **Recommendations.** They link to `/practice?conceptId=…`, so practice opens on the weak chapter.
+  - **Notifications.** The weak-concept alert is sent only when a concept first becomes weak, because the adaptive page now recomputes on every visit.
+  - **Missed-question cards.**
+    - The card front lists the options, and the back names the correct option with its text.
+    - Whole-number answers are shown without ".0".
+    - The revision page syncs missed questions when it opens.
+  - **Analytics events.** Each event carries `concept_title` and `subject_name` (new curriculum contract `get_concept_labels`). The page describes each event in plain words.
+  - **Bookmarks.** Each bookmark returns the current question wording, difficulty, chapter and concept (new question-bank contract `get_question_previews`). The notes page shows the question and a "Practise this chapter" link.
+- **Consequences:**
+  - Mastery is tracked per chapter until finer concepts are authored.
+  - Cards created before this change keep their old text.
+  - The API response shapes only gain optional fields, so existing clients are unaffected.

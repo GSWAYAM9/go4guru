@@ -76,7 +76,18 @@ export default function RevisionPage() {
     let active = true;
     setLoading(true);
     setError(null);
-    loadAll(token)
+    // Turn any newly missed practice/test questions into revision cards before loading, so
+    // the queue is current without the student having to press "Sync" first.
+    syncMissedFlashcards(token)
+      .then((res) => {
+        if (active && res.created_count > 0) {
+          setStatusNotice(
+            `${res.created_count} new revision card(s) added from questions you missed.`
+          );
+        }
+      })
+      .catch(() => undefined)
+      .then(() => loadAll(token))
       .catch((err) => {
         if (active) {
           setError(
@@ -304,7 +315,7 @@ export default function RevisionPage() {
                   <div className="text-xs font-semibold uppercase tracking-wide text-indigo-700">
                     Front Prompt {activeCard.concept_title ? `· ${activeCard.concept_title}` : ""}
                   </div>
-                  <div className="mt-2 text-base font-medium text-slate-900">
+                  <div className="mt-2 text-base font-medium text-slate-900 whitespace-pre-wrap">
                     <MathText text={activeCard.front_markdown} />
                   </div>
                   {activeCard.hint_markdown && (
@@ -326,7 +337,7 @@ export default function RevisionPage() {
                   <div className="space-y-4">
                     <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-slate-900">
                       <div className="text-xs font-semibold uppercase tracking-wide text-emerald-800">
-                        Verified Solution / Card Back
+                        Answer &amp; Explanation
                       </div>
                       <div className="mt-2 whitespace-pre-wrap">
                         <MathText text={activeCard.back_markdown} />

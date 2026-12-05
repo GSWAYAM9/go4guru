@@ -1,8 +1,10 @@
 """Idempotent seed of the published NCERT curriculum skeleton (ADR-014).
 
 Data lives in seed_data/ncert_rationalised.json (chapter titles only; no NCERT text). Running the
-seed again only adds what is missing, so it is safe on every deploy. Topics are not seeded here:
-they are added by content authors or importers.
+seed again only adds what is missing, so it is safe on every deploy. Each chapter also gets one
+chapter-level topic and concept (concept code = chapter code, ADR-025) so that adaptive mastery,
+missed-question cards and study plans can track every chapter. Finer topics and concepts are added
+by content authors or importers.
 """
 
 from __future__ import annotations
@@ -22,9 +24,11 @@ from src.modules.curriculum.models import (
     Board,
     Book,
     Chapter,
+    Concept,
     CurriculumVersion,
     Grade,
     Subject,
+    Topic,
 )
 
 SEED_FILE = Path(__file__).parent / "seed_data" / "ncert_rationalised.json"
@@ -110,6 +114,12 @@ async def seed_ncert_curriculum(
         subjects[sd["code"]] = subj
 
     grades = {g.number: g for g in (await db.scalars(select(Grade))).all()}
+    concepts_by_code = {
+        c.code: c
+        for c in (
+            await db.scalars(select(Concept).where(Concept.curriculum_version_id == cv.id))
+        ).all()
+    }
     chapters_out: list[SeededChapter] = []
     for bd in data["books"]:
         grade = grades.get(int(bd["grade"]))
@@ -151,6 +161,8 @@ async def seed_ncert_curriculum(
                 db.add(ch)
                 created += 1
                 await db.flush()
+            if cd["code"] not in concepts_by_code:
+                created += await _ensure_chapter_concept(db, cv.id, ch, concepts_by_code)
             chapters_out.append(
                 SeededChapter(
                     chapter_id=ch.id,
@@ -164,6 +176,33 @@ async def seed_ncert_curriculum(
     return CurriculumSeedResult(
         curriculum_version_id=cv.id, created_rows=created, chapters=tuple(chapters_out)
     )
+
+
+async def _ensure_chapter_concept(
+    db: AsyncSession, version_id: UUID, ch: Chapter, by_code: dict[str, Concept]
+) -> int:
+    """Create the chapter-level topic and concept for one chapter; returns rows created."""
+    made = 0
+    topic = await db.scalar(
+        select(Topic).where(Topic.chapter_id == ch.id).order_by(Topic.sequence_no).limit(1)
+    )
+    if topic is None:
+        topic = Topic(chapter_id=ch.id, sequence_no=1, title=ch.title)
+        db.add(topic)
+        made += 1
+        await db.flush()
+    concept = Concept(
+        topic_id=topic.id,
+        curriculum_version_id=version_id,
+        code=ch.code,
+        title=ch.title,
+        skill_tags_jsonb=["chapter"],
+        exam_tags_jsonb=[],
+    )
+    db.add(concept)
+    await db.flush()
+    by_code[ch.code] = concept
+    return made + 1
 
 
 @dataclass(frozen=True, slots=True)

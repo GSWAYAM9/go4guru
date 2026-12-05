@@ -146,6 +146,8 @@ describe("Phase 5 Adaptive Mastery & Spaced Repetition UI", () => {
     expect(screen.getByText(/remediate_prerequisite/i)).toBeInTheDocument();
     expect(screen.getByText(/Dropped negative in 4ac/i)).toBeInTheDocument();
     expect(screen.getByText(/phase5_multi_signal_v1/i)).toBeInTheDocument();
+    // Opening the page recomputes mastery from the latest attempts.
+    expect(String(fetchMock.mock.calls[0][0])).toContain("/api/v1/learning/recompute");
   });
 
   it("renders SM-2+ due revision deck, analytics KPIs, and study planner", async () => {
@@ -174,6 +176,13 @@ describe("Phase 5 Adaptive Mastery & Spaced Repetition UI", () => {
     };
 
     fetchMock
+      // The page first turns newly missed questions into cards (auto-sync on open).
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({ created_count: 1, existing_count: 0, flashcards: [sampleCard] }),
+          { status: 200, headers: { "Content-Type": "application/json" } }
+        )
+      )
       .mockResolvedValueOnce(
         new Response(JSON.stringify([sampleCard]), {
           status: 200,
@@ -215,6 +224,10 @@ describe("Phase 5 Adaptive Mastery & Spaced Repetition UI", () => {
       expect(screen.getByText(/Due Revision Queue \(1\)/i)).toBeInTheDocument()
     );
     expect(screen.getByText(/Missed-Q Cards/i)).toBeInTheDocument();
+    expect(String(fetchMock.mock.calls[0][0])).toContain("/api/v1/revision/flashcards/sync-missed");
+    expect(
+      screen.getByText(/1 new revision card\(s\) added from questions you missed/i)
+    ).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: /Reveal Answer/i })
     ).toBeEnabled();

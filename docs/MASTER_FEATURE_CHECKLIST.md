@@ -85,3 +85,4 @@ A feature is marked **`COMPLETED`** ONLY when ALL 12 criteria are verified:
 - **In Progress:** 15 (`F-003`, `F-004`, `F-013`, `F-014`, `F-015`, `F-016`, `F-025`, `F-029`, `F-031`, `F-032`, `F-033`, `F-035`, `F-036`, `F-038`, `F-039`)
 - **Not Started:** 2 (`F-006`, `F-040`)
 - **Question bank content (F-008, ADR-023, ADR-024):** 32,691 auto-marked questions are seeded at deploy, and all 315 chapters (Classes 6–12) have 100 or more. A quality gate drops broken licensed items and excludes licensed Maths, Physics and Chemistry, whose chapters use computed questions instead. The 14,300 AI-written items are flagged for academic review.
+- **My Progress (F-010, F-026, F-027, F-028, F-034; ADR-025):** Mastery, missed-question cards, study plans, analytics and bookmarks were verified end to end on pack questions. Concepts are chapter-level until authors add finer ones.

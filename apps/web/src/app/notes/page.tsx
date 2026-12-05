@@ -2,6 +2,7 @@
 
 import type { BookmarkOut, StudentNoteOut } from "@go4guru/contracts";
 import { EmptyState, ErrorBanner, LoadingCard } from "@go4guru/ui";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { MathText } from "@/components/math-text";
@@ -162,12 +163,33 @@ export default function NotesAndBookmarksPage() {
                 {bookmarks.map((b) => (
                   <li
                     key={b.question_id}
-                    className="flex items-center justify-between rounded-lg border border-slate-200 bg-white p-3 text-sm"
+                    className="flex items-start justify-between gap-3 rounded-lg border border-slate-200 bg-white p-3 text-sm"
                   >
-                    <div>
-                      <p className="font-medium text-slate-900">{b.folder_name}</p>
-                      <p className="font-mono text-xs text-slate-500">
-                        Question ID: {b.question_id}
+                    <div className="min-w-0 flex-1 space-y-1">
+                      {b.stem_markdown ? (
+                        <div className="line-clamp-3 text-slate-900">
+                          <MathText text={b.stem_markdown} />
+                        </div>
+                      ) : (
+                        <p className="text-slate-500">This question is no longer available.</p>
+                      )}
+                      <p className="text-xs text-slate-500">
+                        {[b.folder_name, b.difficulty].filter(Boolean).join(" · ")}
+                        {b.concept_id || b.chapter_id ? (
+                          <>
+                            {" · "}
+                            <Link
+                              href={
+                                b.concept_id
+                                  ? `/practice?conceptId=${b.concept_id}`
+                                  : `/practice?chapterId=${b.chapter_id}`
+                              }
+                              className="font-medium text-indigo-700 hover:underline"
+                            >
+                              Practise this chapter
+                            </Link>
+                          </>
+                        ) : null}
                       </p>
                     </div>
                     <button

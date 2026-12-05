@@ -15,6 +15,7 @@ from src.core.auth_context import AuthenticatedUser, get_db_session, require_per
 from src.modules.analytics.models import AnalyticsSnapshot, LearningEvent
 from src.modules.analytics.service import process_outbox_learning_events
 from src.modules.assessment.public import get_cohort_assessment_metrics
+from src.modules.curriculum.public import get_concept_labels
 
 analytics_router = APIRouter(prefix="/api/v1/analytics", tags=["analytics"])
 
@@ -26,6 +27,8 @@ class LearningEventOut(BaseModel):
     entity_id: UUID | None
     metrics_jsonb: dict[str, Any]
     occurred_at: datetime
+    concept_title: str | None = None
+    subject_name: str | None = None
 
 
 class StudentAnalyticsOverviewResponse(BaseModel):
@@ -69,6 +72,7 @@ async def get_student_analytics_overview(
         ).all()
     )
 
+    labels = await get_concept_labels(db, list({e.concept_id for e in events if e.concept_id}))
     m = snap.metrics_jsonb if snap else {}
     return StudentAnalyticsOverviewResponse(
         assessments_completed=int(m.get("assessments_completed", 0)),
@@ -85,6 +89,8 @@ async def get_student_analytics_overview(
                 entity_id=e.entity_id,
                 metrics_jsonb=e.metrics_jsonb,
                 occurred_at=e.occurred_at,
+                concept_title=labels[e.concept_id][0] if e.concept_id in labels else None,
+                subject_name=labels[e.concept_id][1] if e.concept_id in labels else None,
             )
             for e in events
         ],

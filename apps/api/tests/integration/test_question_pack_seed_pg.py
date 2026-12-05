@@ -7,7 +7,7 @@ from typing import Any
 from httpx import AsyncClient
 from sqlalchemy import func, select
 from src.modules.curriculum.public import seed_ncert_curriculum
-from src.modules.question_bank.models import Question, QuestionProvenance, QuestionVersion
+from src.modules.question_bank.models import QuestionProvenance, QuestionVersion
 from src.modules.question_bank.pack_seed import seed_question_pack, validate_record
 
 from tests.integration.conftest import register_and_login
@@ -50,13 +50,24 @@ async def test_pack_seed_inserts_publishes_and_is_idempotent(
     again = await seed_question_pack(db_session, PACK)
     assert again.inserted == 0 and again.skipped_existing == 3
 
-    assert await db_session.scalar(select(func.count(Question.id))) == 3
+    stems = [r["stem"] for r in PACK]
+    assert (
+        await db_session.scalar(
+            select(func.count(QuestionVersion.id)).where(QuestionVersion.stem_markdown.in_(stems))
+        )
+        == 3
+    )
     written = await db_session.scalar(
         select(QuestionVersion).where(QuestionVersion.stem_markdown.like("Which material%"))
     )
     assert written.ai_generated is True
     assert written.ai_metadata_jsonb["needs_human_review"] is True
-    provs = (await db_session.scalars(select(QuestionProvenance))).all()
+    ours = select(QuestionVersion.question_id).where(QuestionVersion.stem_markdown.in_(stems))
+    provs = (
+        await db_session.scalars(
+            select(QuestionProvenance).where(QuestionProvenance.question_id.in_(ours))
+        )
+    ).all()
     assert {p.source_type for p in provs} == {"licensed", "original", "ai_generated"}
     assert not any(p.is_pyq for p in provs)  # never presented as a verified past-year question
 
@@ -64,8 +75,9 @@ async def test_pack_seed_inserts_publishes_and_is_idempotent(
     headers, _ = await register_and_login(client, "student")
     chapters = (await client.get("/api/v1/questions/chapters", headers=headers)).json()
     counts = {c["title"]: c["published"] for c in chapters if c["published"]}
-    assert counts == {"Electric Charges and Fields": 1, "Arithmetic Progressions": 1,
-                      "Exploring Magnets": 1}
+    # Other integration tests may share this database, so check our three chapters only.
+    for title in ("Electric Charges and Fields", "Arithmetic Progressions", "Exploring Magnets"):
+        assert counts.get(title, 0) >= 1
     ap = next(c for c in chapters if c["title"] == "Arithmetic Progressions")
     quiz = await client.post(
         "/api/v1/quizzes/generate",

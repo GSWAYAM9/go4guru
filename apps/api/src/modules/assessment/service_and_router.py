@@ -35,8 +35,10 @@ from src.modules.assessment.schemas import (
     StudentNoteUpdate,
 )
 from src.modules.question_bank.public import (
+    QuestionPreviewContract,
     evaluate_practice_response,
     get_question_hint,
+    get_question_previews,
     get_question_solution_after_attempt,
     list_published_questions_for_practice,
 )
@@ -449,6 +451,20 @@ async def delete_note(
     await db.commit()
 
 
+def _bookmark_out(b: SavedQuestion, previews: dict[UUID, QuestionPreviewContract]) -> BookmarkOut:
+    p = previews.get(b.question_id)
+    return BookmarkOut(
+        question_id=b.question_id,
+        folder_name=b.folder_name,
+        created_at=b.created_at,
+        stem_markdown=p.stem_markdown if p else None,
+        question_type=p.question_type if p else None,
+        difficulty=p.difficulty if p else None,
+        chapter_id=p.chapter_id if p else None,
+        concept_id=p.concept_id if p else None,
+    )
+
+
 @bookmarks_router.get("", response_model=list[BookmarkOut])
 async def list_bookmarks(
     caller: AuthenticatedUser = Depends(require_permissions("notes:manage_own")),  # noqa: B008
@@ -463,14 +479,8 @@ async def list_bookmarks(
             )
         ).all()
     )
-    return [
-        BookmarkOut(
-            question_id=b.question_id,
-            folder_name=b.folder_name,
-            created_at=b.created_at,
-        )
-        for b in rows
-    ]
+    previews = await get_question_previews(db, [b.question_id for b in rows])
+    return [_bookmark_out(b, previews) for b in rows]
 
 
 @bookmarks_router.post("", response_model=BookmarkOut, status_code=status.HTTP_201_CREATED)
@@ -484,11 +494,7 @@ async def save_bookmark(
         existing.folder_name = payload.folder_name
         await db.commit()
         await db.refresh(existing)
-        return BookmarkOut(
-            question_id=existing.question_id,
-            folder_name=existing.folder_name,
-            created_at=existing.created_at,
-        )
+        return _bookmark_out(existing, await get_question_previews(db, [existing.question_id]))
     bm = SavedQuestion(
         student_id=caller.id,
         question_id=payload.question_id,
@@ -497,11 +503,7 @@ async def save_bookmark(
     db.add(bm)
     await db.commit()
     await db.refresh(bm)
-    return BookmarkOut(
-        question_id=bm.question_id,
-        folder_name=bm.folder_name,
-        created_at=bm.created_at,
-    )
+    return _bookmark_out(bm, await get_question_previews(db, [bm.question_id]))
 
 
 @bookmarks_router.delete("/{question_id}", status_code=status.HTTP_204_NO_CONTENT)

@@ -8,7 +8,6 @@ import {
   EmptyState,
   ErrorBanner,
   LoadingCard,
-  StatusBadge,
 } from "@go4guru/ui";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -19,6 +18,14 @@ import {
   fetchStudentAnalyticsOverview,
 } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-context";
+import { describeLearningEvent, type EventTone } from "@/lib/progress-helpers";
+
+const EVENT_TONE_STYLES: Record<EventTone, string> = {
+  success: "border-emerald-700/30 bg-emerald-50 text-emerald-900",
+  danger: "border-red-700/30 bg-red-50 text-red-900",
+  info: "border-indigo-700/30 bg-indigo-50 text-indigo-900",
+  neutral: "border-slate-300 bg-slate-100 text-slate-800",
+};
 
 const COHORT_ROLES = new Set([
   "teacher",
@@ -95,7 +102,7 @@ export default function AnalyticsPage() {
             Learning Analytics & Event Stream
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Authoritative metrics projected idempotently from committed outbox events in PostgreSQL.
+            Your practice and test results, updated each time you answer a question or submit a test.
           </p>
         </div>
         <Link
@@ -148,7 +155,7 @@ export default function AnalyticsPage() {
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
               <p className="text-xs font-medium uppercase text-slate-500">
-                Projected Events
+                Learning Events
               </p>
               <p className="mt-2 text-3xl font-bold text-slate-900">
                 {overview.total_learning_events}
@@ -188,22 +195,27 @@ export default function AnalyticsPage() {
               />
             ) : (
               <ul className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
-                {overview.recent_events.map((ev) => (
-                  <li
-                    key={ev.id}
-                    className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm"
-                  >
-                    <div className="flex items-center gap-3">
-                      <StatusBadge tone="neutral">{ev.event_type}</StatusBadge>
-                      <span className="text-slate-700">
-                        {JSON.stringify(ev.metrics_jsonb)}
-                      </span>
-                    </div>
-                    <time className="text-xs text-slate-500">
-                      {new Date(ev.occurred_at).toLocaleString()}
-                    </time>
-                  </li>
-                ))}
+                {overview.recent_events.map((ev) => {
+                  const d = describeLearningEvent(ev);
+                  return (
+                    <li
+                      key={ev.id}
+                      className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm"
+                    >
+                      <div className="flex min-w-0 items-center gap-3">
+                        <span
+                          className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${EVENT_TONE_STYLES[d.tone]}`}
+                        >
+                          {d.label}
+                        </span>
+                        <span className="truncate text-slate-700">{d.detail}</span>
+                      </div>
+                      <time className="text-xs text-slate-500">
+                        {new Date(ev.occurred_at).toLocaleString()}
+                      </time>
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </section>

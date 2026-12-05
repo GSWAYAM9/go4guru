@@ -7,6 +7,19 @@
 
 > **2026-12-02 — Content and end-to-end verification (ADR-014):** Published NCERT curriculum skeleton (Class 11–12 PCMB, 106 chapters) and 277 exam-syllabus mappings are seeded on deploy; verified AI question generation (Content Studio + on-demand per chapter) and a Practice chapter picker were added. Exam mocks now respect the track syllabus and section subjects. Full stack verified locally (Next.js + FastAPI + PostgreSQL + Better Auth email sign-up): every learner page loaded with zero failing API calls, and practice grading, notes, flashcards, study plans, mastery recompute, quiz creation, JEE/NEET timed mocks, tutor (deterministic fallback without keys), classroom lesson, homework evaluation and teacher class creation all worked. Tests after final edit: API unit/API 109 passed, 14 skipped; PostgreSQL integration 13/13 files; web 79 passed. Open: homework object storage, exam-syllabus audit, a Class 10 CBSE board track.
 
+> **2026-12-05 — My Progress pages made functional (ADR-025):**
+> - Each chapter now has a chapter-level concept. Pack questions link to it, and existing databases are backfilled on deploy.
+> - Adaptive mastery is recomputed whenever the page opens. Recommendations link straight to practice for that chapter.
+> - Missed-question cards are created automatically and show the options and the correct option's text.
+> - The analytics feed is in plain language and names the chapter. Bookmarks show the question text.
+> - Tests after the final edit:
+>   - API unit: 140 passed.
+>   - New `test_my_progress_flow_pg.py` and the pack seed test: 4 passed.
+>   - Full integration run on one shared database: 20 passed, 1 skipped, 1 failed. The failure is `test_phase1_e2e_pg`, which creates a "CBSE" board that an earlier test has already seeded. It also fails without this change, where the same run had 2 failures. It passes when run on its own.
+>   - Web: 127 passed (26 files).
+>   - `tsc` clean. ESLint and ruff clean for the changed files.
+> - Debt: integration tests share one database without isolation, and `src/lib/*.test.ts` files are outside the Vitest include pattern, so they never run.
+
 > **2026-12-05 — Question pack verification pass (ADR-024):**
 > - The licensed quality gate drops broken items (76 with lost symbols, 19 exam debris, 11 missing content, 3 case-study, 10 with an unclear chapter, 4 by hand review) and excludes licensed Maths, Physics and Chemistry (3,567 items). Those chapters are refilled with computed Physics and Chemistry templates.
 > - The 752 templates were hand-checked and fixed. Template output is tidied. 131 giveaway facts are skipped. High-risk written facts were corrected.

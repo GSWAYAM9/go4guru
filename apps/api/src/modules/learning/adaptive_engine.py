@@ -337,7 +337,7 @@ def build_adaptive_recommendations(
                             reason=(
                                 f"Strengthen prerequisite '{p_title}' before remediating '{title}'."
                             ),
-                            action_route="/practice",
+                            action_route=f"/practice?conceptId={pid}",
                         )
                     )
 
@@ -362,7 +362,7 @@ def build_adaptive_recommendations(
                     item_type="remediate_concept",
                     priority_score=round(priority, 2),
                     reason=f"Remediate '{title}': {', '.join(reason_parts)}.",
-                    action_route="/practice",
+                    action_route=f"/practice?conceptId={cid}",
                 )
             )
             if m.correct_count < m.attempts_count:
@@ -394,7 +394,7 @@ def build_adaptive_recommendations(
                                 f"{int(m.independent_solve_ratio * 100)}% independent): "
                                 f"advance to '{d_title}'."
                             ),
-                            action_route="/practice",
+                            action_route=f"/practice?conceptId={did}",
                         )
                     )
                     unlocked = True

@@ -352,6 +352,12 @@ export interface BookmarkOut {
   question_id: string;
   folder_name: string;
   created_at: string;
+  /** Current wording of the question; null if the question was removed. */
+  stem_markdown?: string | null;
+  question_type?: string | null;
+  difficulty?: string | null;
+  chapter_id?: string | null;
+  concept_id?: string | null;
 }
 
 export interface StudentDashboardResponse {
@@ -565,6 +571,9 @@ export interface LearningEventOut {
   entity_id: string | null;
   metrics_jsonb: Record<string, unknown>;
   occurred_at: string;
+  /** Chapter/concept name when the event is linked to one. */
+  concept_title?: string | null;
+  subject_name?: string | null;
 }
 
 export interface StudentAnalyticsOverviewResponse {

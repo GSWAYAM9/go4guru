@@ -47,7 +47,11 @@ export default function AdaptiveMasteryPage() {
   const [error, setError] = useState<string | null>(null);
 
   const loadAll = useCallback(async (authToken: string) => {
-    const ov = await fetchAdaptiveOverview(authToken);
+    // Recompute from the latest practice/test attempts so the page is never stale; fall back
+    // to the last stored scores if the recompute fails.
+    const ov = await recomputeAdaptiveMastery(authToken).catch(() =>
+      fetchAdaptiveOverview(authToken)
+    );
     const [lpList, notifs] = await Promise.all([
       listLearningPaths(authToken),
       listNotifications(authToken),
@@ -286,7 +290,10 @@ export default function AdaptiveMasteryPage() {
                       </div>
                       <div className="text-xs text-slate-500">
                         {c.subject_name ?? "General STEM"}
-                        {c.chapter_title ? ` · ${c.chapter_title}` : ""} ·{" "}
+                        {c.chapter_title && c.chapter_title !== c.concept_title
+                          ? ` · ${c.chapter_title}`
+                          : ""}{" "}
+                        ·{" "}
                         {c.attempts_count} attempt(s)
                       </div>
                     </div>

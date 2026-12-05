@@ -30,7 +30,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import insert, select
+from sqlalchemy import bindparam, func, insert, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.modules.content.public import ensure_source_with_license
@@ -79,6 +79,7 @@ class PackSeedResult:
     skipped_existing: int = 0
     skipped_invalid: int = 0
     unknown_chapters: set[str] = field(default_factory=set)
+    linked_to_concepts: int = 0
 
 
 def iter_pack(paths: Iterable[Path] | None = None) -> Iterator[dict[str, Any]]:
@@ -132,7 +133,14 @@ async def _rights(db: AsyncSession) -> dict[str, tuple[uuid.UUID, uuid.UUID, str
 async def _chapter_map(db: AsyncSession) -> dict[str, tuple[uuid.UUID, ...]]:
     refs = await published_chapter_refs(db)
     return {
-        code: (r.chapter_id, r.grade_id, r.subject_id, r.curriculum_version_id)
+        code: (
+            r.chapter_id,
+            r.grade_id,
+            r.subject_id,
+            r.curriculum_version_id,
+            r.topic_id,
+            r.concept_id,
+        )
         for code, r in refs.items()
     }
 
@@ -145,7 +153,7 @@ def _rows_for(
     created_by: uuid.UUID,
     canonical_hash: str,
 ) -> dict[str, list[dict[str, Any]]]:
-    chapter_id, grade_id, subject_id, version_id = chapter
+    chapter_id, grade_id, subject_id, version_id, topic_id, concept_id = chapter
     source_id, license_id, source_type = rights
     qid, vid = uuid.uuid4(), uuid.uuid4()
     written = rec["source"] == "written"
@@ -180,6 +188,8 @@ def _rows_for(
                 "grade_id": grade_id,
                 "subject_id": subject_id,
                 "chapter_id": chapter_id,
+                "topic_id": topic_id,
+                "concept_id": concept_id,
                 "stem_markdown": rec["stem"].strip(),
                 "media_jsonb": [],
                 "answer_schema_jsonb": schema,
@@ -302,4 +312,45 @@ async def seed_question_pack(
         if len(pending["questions"]) >= BATCH:
             await flush()
     await flush()
+    result.linked_to_concepts = await link_chapter_concepts(db, chapters)
     return result
+
+
+async def link_chapter_concepts(
+    db: AsyncSession, chapters: dict[str, tuple[uuid.UUID | None, ...]] | None = None
+) -> int:
+    """Point question versions that have no concept at their chapter-level concept (ADR-025).
+
+    Safe to re-run: only rows with ``concept_id IS NULL`` are touched. Returns rows updated.
+    """
+    chapters = chapters if chapters is not None else await _chapter_map(db)
+    params = [
+        {"cid": c[0], "tid": c[4], "kid": c[5]} for c in chapters.values() if c[5] is not None
+    ]
+    if not params:
+        return 0
+    stmt = (
+        update(QuestionVersion)
+        .where(
+            QuestionVersion.chapter_id == bindparam("cid"),
+            QuestionVersion.concept_id.is_(None),
+        )
+        .values(topic_id=bindparam("tid"), concept_id=bindparam("kid"))
+        .execution_options(synchronize_session=False)
+    )
+    # asyncpg reports no row count for batched updates, so count the rows first.
+    pending = int(
+        await db.scalar(
+            select(func.count(QuestionVersion.id)).where(
+                QuestionVersion.concept_id.is_(None),
+                QuestionVersion.chapter_id.in_([p["cid"] for p in params]),
+            )
+        )
+        or 0
+    )
+    if pending == 0:
+        return 0
+    conn = await db.connection()
+    await conn.execute(stmt, params)
+    await db.commit()
+    return pending

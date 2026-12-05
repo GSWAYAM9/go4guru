@@ -37,7 +37,8 @@ async def seed() -> None:
         unknown = sorted(pack.unknown_chapters)
         print(
             f"deploy: question pack read {pack.read}, added {pack.inserted}, "
-            f"already present {pack.skipped_existing}, invalid {pack.skipped_invalid}"
+            f"already present {pack.skipped_existing}, invalid {pack.skipped_invalid}, "
+            f"linked to chapter concepts {pack.linked_to_concepts}"
             + (f", unknown chapters {unknown}" if unknown else "")
         )
     finally:

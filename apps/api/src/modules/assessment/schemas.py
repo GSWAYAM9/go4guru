@@ -111,3 +111,8 @@ class BookmarkOut(BaseModel):
     question_id: UUID
     folder_name: str
     created_at: datetime
+    stem_markdown: str | None = None
+    question_type: str | None = None
+    difficulty: str | None = None
+    chapter_id: UUID | None = None
+    concept_id: UUID | None = None

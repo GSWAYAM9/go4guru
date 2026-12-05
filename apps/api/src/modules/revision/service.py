@@ -15,7 +15,7 @@ from src.modules.assessment.public import get_student_attempt_evidence
 from src.modules.curriculum.public import ConceptGraphSnapshot, get_concept_graph_snapshot
 from src.modules.learning.public import get_concept_mastery_scores_map, list_weak_concept_summaries
 from src.modules.notifications.public import emit_in_app_notification
-from src.modules.question_bank.public import get_pinned_versions_map
+from src.modules.question_bank.public import PinnedQuestionContract, get_pinned_versions_map
 from src.modules.revision.models import (
     Flashcard,
     FlashcardReview,
@@ -151,13 +151,7 @@ class RevisionService:
                 existing_count += 1
                 continue
 
-            ans_summary = qv.correct_answer_jsonb
-            if "correct_key" in ans_summary:
-                ans_text = f"Correct Answer: Option {ans_summary['correct_key']}"
-            elif "expected_value" in ans_summary:
-                ans_text = f"Correct Answer: {ans_summary['expected_value']}"
-            else:
-                ans_text = f"Correct Answer: {ans_summary}"
+            front_md, ans_text = _missed_card_text(qv)
             back_parts = [ans_text]
             if qv.explanation_markdown:
                 back_parts.append(qv.explanation_markdown)
@@ -170,7 +164,7 @@ class RevisionService:
                 subject_id=qv.subject_id,
                 source_question_id=qv.question_id,
                 language_code="en",
-                front_markdown=qv.stem_markdown,
+                front_markdown=front_md,
                 back_markdown="\n\n".join(back_parts),
                 hint_markdown=qv.common_mistakes_markdown,
                 tags_jsonb=[qv.difficulty, qv.question_type, ev.source_context],
@@ -612,3 +606,35 @@ class RevisionService:
             status=it.status,
             completed_at=it.completed_at,
         )
+
+
+def _format_number(value: object) -> str:
+    """Show 30.0 as 30 and keep other values as written."""
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    return str(value)
+
+
+def _missed_card_text(qv: PinnedQuestionContract) -> tuple[str, str]:
+    """Card front (stem, plus the options for choice questions) and the correct-answer line."""
+    ans = qv.correct_answer_jsonb or {}
+    options = list(qv.options)
+    front = qv.stem_markdown
+    if options:
+        front += "\n\n" + "\n".join(f"({key}) {text}" for key, text, _ in options)
+    text_by_key = {key: text for key, text, _ in options}
+    if "correct_key" in ans:
+        key = str(ans["correct_key"])
+        label = f"({key}) {text_by_key[key]}" if key in text_by_key else f"Option {key}"
+        return front, f"Correct answer: {label}"
+    if "correct_keys" in ans:
+        keys = [str(k) for k in ans["correct_keys"]]
+        labels = [f"({k}) {text_by_key.get(k, '')}".rstrip() for k in keys]
+        return front, "Correct answers: " + "; ".join(labels)
+    if "expected_value" in ans:
+        return front, f"Correct answer: {_format_number(ans['expected_value'])}"
+    keyed = [k for k, _, ok in options if ok]
+    if keyed:
+        return front, "Correct answer: " + "; ".join(f"({k}) {text_by_key[k]}" for k in keyed)
+    return front, "Correct answer: see the explanation below."
+
