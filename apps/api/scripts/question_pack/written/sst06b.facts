@@ -1,0 +1,219 @@
+# Class 6 Social Science (part B) — fact tables (Claude). See gen_facts.py for the format.
+
+# ---------------- SST06-12 Grassroots Democracy - Part 3: Local Government in Urban Areas
+@ SST06-12 || urban bodies
+Municipal Corporation || the local government of a big city
+Municipal Council || the local government of a smaller town
+Nagar Panchayat || the local government of an area changing from rural to urban
+Ward Committee || a body for citizens' participation in a ward
+74th Amendment || the 1992 amendment that gave urban local bodies constitutional status
+
+@ SST06-12 || officials
+Mayor || the elected head of a municipal corporation
+Municipal Commissioner || the officer who runs a corporation's administration
+Councillor || the elected member from a ward
+Chairperson || the head of a municipal council
+
+@ SST06-12 || city services
+Water supply || a service of the municipality to homes
+Garbage collection || a service that keeps the city clean
+Public parks || green spaces maintained by the municipality
+Street lighting || lamps on roads maintained by the municipality
+Public health || hospitals and vaccination drives run by the city
+
+@ SST06-12 || funding
+Property tax || a tax on houses and buildings collected by the city
+Water tax || a charge for water supply
+Grants || money given by state and central governments
+Trade licence fee || a fee paid by shops to the municipality
+
+@ SST06-12 || citizen roles
+Paying taxes on time || a way to support city services
+Segregating waste || separating wet and dry waste at home
+Reporting problems || informing the municipality about issues
+Taking part in ward meetings || a way to share ideas for the area
+
+# ---------------- SST06-13 The Value of Work
+@ SST06-13 || work types
+Economic activity || work done to earn money
+Non-economic activity || work done out of love, care or service without payment
+Paid work || work for which a person gets money
+Unpaid work || work like household chores done without payment
+Self-employed || a person working for himself or herself
+
+@ SST06-13 || rewards
+Wages || payment for work, often daily or weekly
+Salary || fixed monthly payment for work
+Profit || earning of a business owner
+Rent || payment for use of land or buildings
+Payment in kind || payment in goods instead of money
+
+@ SST06-13 || dignity of labour
+Dignity of labour || respect for all kinds of work
+Child labour || making children work, which is banned in hazardous jobs
+Equal pay || the same pay for the same work for men and women
+Skill || ability gained by training and practice
+
+@ SST06-13 || occupations
+Farmer || a person who grows crops
+Weaver || a person who makes cloth on a loom
+Potter || a person who makes pots from clay
+Carpenter || a person who works with wood
+Blacksmith || a person who works with iron
+
+# ---------------- SST06-14 Economic Activities Around Us
+@ SST06-14 || sectors
+Primary sector || activities using natural resources directly, like farming
+Secondary sector || activities that make goods from raw materials
+Tertiary sector || activities that provide services
+Interdependence of sectors || the way each sector depends on the others
+
+@ SST06-14 || examples || Which sector includes {clue}? || The {term} includes
+Primary sector || fishing and mining
+Secondary sector || making sugar from sugarcane
+Tertiary sector || banking and transport
+Quaternary activity || research and information services
+
+@ SST06-14 || economic terms
+Raw material || a basic material used to make goods
+Finished goods || products ready for use
+Market || a place where goods are bought and sold
+Consumer || a person who buys goods for use
+Producer || a person who makes goods
+
+@ SST06-14 || village and city
+Village economy || an economy mainly based on farming
+City economy || an economy mainly based on industry and services
+Cottage industry || small-scale production at home
+Handicrafts || goods made by hand with skill
+
+# ---------------- top-ups for other chapters
+@ SST06-01 || india facts
+New Delhi || the capital of India
+28 states || the number of states in India
+Tiger || the national animal of India
+Peacock || the national bird of India
+Lotus || the national flower of India
+
+@ SST06-02 || directions
+Cardinal directions || north, south, east and west
+Intermediate directions || north-east, north-west, south-east and south-west
+Compass || an instrument used to find directions
+Pole Star || the star that shows the north at night
+
+@ SST06-03 || climate of landforms
+Cold || the typical climate of high mountains
+Hot and dry || the typical climate of hot deserts
+Fertile and warm || the typical condition of river plains
+Snowfall || what high mountains receive in winter
+
+@ SST06-04 || historical periods
+Prehistory || the time before writing
+Ancient period || the period of early civilisations and kingdoms
+Medieval period || the period after the ancient age
+Modern period || the most recent period of history
+
+@ SST06-05 || our country
+Indian subcontinent || India with its neighbours in South Asia
+Diversity of landforms || mountains, plains, plateaus, deserts and coasts in India
+National language policy || recognition of many languages in the Eighth Schedule
+Jana Gana Mana || the national anthem of India
+
+@ SST06-06 || harappan religion and culture
+Pashupati seal || a seal showing a figure surrounded by animals
+Mother goddess figurines || clay figures found at Harappan sites
+Fire altars || structures found at Kalibangan and Lothal
+Unicorn seal || the most common animal motif on Harappan seals
+
+@ SST06-06 || harappan agriculture
+Wheat and barley || the main cereals grown by the Harappans
+Cotton || the fibre crop of the Harappans
+Plough || the tool shown by the ploughed field at Kalibangan
+Cattle and sheep || animals domesticated by the Harappans
+
+@ SST06-07 || vedic society
+Sabha and samiti || assemblies mentioned in the Vedas
+Rishis || sages who composed the Vedic hymns
+Yajna || a Vedic fire ritual
+Gurukul || the ancient system of learning at a teacher's home
+
+@ SST06-07 || thinkers
+Gargi || a woman philosopher in the Upanishads
+Patanjali || the sage associated with the Yoga Sutras
+Charaka || a physician of Ayurveda
+Sushruta || an ancient surgeon
+
+@ SST06-08 || languages
+22 || the number of languages in the Eighth Schedule
+Tamil || a classical language of south India
+Sanskrit || an ancient classical language
+Bengali || the language of Rabindranath Tagore
+Hindi || the most widely spoken language in India
+
+@ SST06-08 || music and dance
+Bharatanatyam || a classical dance of Tamil Nadu
+Kathak || a classical dance of north India
+Bhangra || a folk dance of Punjab
+Garba || a folk dance of Gujarat
+Ghoomar || a folk dance of Rajasthan
+
+@ SST06-08 || crafts
+Pottery || a craft of making objects from clay
+Weaving || a craft of making cloth on looms
+Bidriware || metal craft from Bidar in Karnataka
+Blue pottery || a craft famous in Jaipur
+
+@ SST06-09 || values
+Respect for elders || a value taught in families
+Sharing || a value that strengthens families and communities
+Empathy || understanding others' feelings
+Responsibility || doing one's duties well
+
+@ SST06-09 || community spaces
+Panchayat ghar || the village meeting place
+Temple, mosque, church or gurdwara || places of worship that bring people together
+Playground || a space for children to play
+Library || a place to borrow books
+
+@ SST06-10 || duties of government
+Defence || protecting the country from attack
+Law and order || keeping peace in society
+Education || running schools for children
+Health care || running hospitals and clinics
+Infrastructure || building roads, bridges and power lines
+
+@ SST06-10 || election facts
+18 years || the minimum voting age
+Election Commission || the body that conducts elections
+EVM || the machine used for voting
+Voter ID card || the identity card for voting
+
+@ SST06-10 || ancient democracy
+Vaishali || an ancient republic in Bihar ruled by an assembly
+Uttaramerur || a village whose inscriptions describe local elections
+Sabha || an assembly of villagers in ancient times
+Lichchhavis || the clan that ruled Vaishali
+
+@ SST06-11 || gram sabha powers
+Approving plans || the Gram Sabha's role in village development
+Social audit || checking how the panchayat spent money
+Selecting beneficiaries || choosing who gets help from government schemes
+Questioning the panchayat || the Gram Sabha's right to ask about work done
+
+@ SST06-12 || city problems
+Traffic jams || too many vehicles on roads
+Waterlogging || water collecting on streets after rain
+Slums || crowded areas with poor services
+Air pollution || dirty air from vehicles and factories
+
+@ SST06-13 || women's work
+Homemaker || a person who manages household work
+Care work || looking after children, elders and the sick
+Self-help group || a group of women who save and start small businesses
+Double burden || doing both paid work and household work
+
+@ SST06-14 || money in daily life
+Income || money earned
+Expenditure || money spent
+Savings || money kept aside for the future
+Budget || a plan of income and spending

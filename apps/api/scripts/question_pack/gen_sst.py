@@ -574,3 +574,143 @@ def emi_total(rng: random.Random):
     loan = emi * months * rng.choice([80, 85, 90]) // 100
     return numerical(f"A loan of ₹{loan} is repaid in {months} monthly instalments of ₹{emi}. How much extra (interest) is paid in total (in ₹)?",
                      emi * months - loan, solution="Total paid − loan amount.", difficulty="medium", tolerance=0.01, unit="₹")
+
+
+# --------------------------------------------------------------------------- Class 6
+def _yr(y: int) -> str:
+    return f"{-y} BCE" if y < 0 else f"{y} CE"
+
+
+@chapter("SST06-04")
+def years_between(rng: random.Random):
+    a = rng.choice([-2600, -1500, -600, -326, -261, -100, -50])
+    b = rng.choice([50, 320, 600, 1206, 1526, 1857, 1947])
+    gap = b - a - 1  # there is no year zero
+    return numerical(f"How many years passed between {_yr(a)} and {_yr(b)}? (Remember there is no year 0.)", gap,
+                     solution=f"{-a} years BCE + {b} years CE − 1 = {gap}.", difficulty="hard", tolerance=0.01)
+
+
+@chapter("SST06-04")
+def years_ce(rng: random.Random):
+    a = rng.choice([320, 606, 1206, 1336, 1526, 1757, 1857])
+    b = rng.choice([1885, 1919, 1947, 1950, 2000, 2024])
+    if b <= a:
+        return None
+    return numerical(f"How many years are there between {a} CE and {b} CE?", b - a, solution="Subtract the earlier year from the later one.",
+                     difficulty="easy", tolerance=0.01)
+
+
+@chapter("SST06-04")
+def years_bce(rng: random.Random):
+    a, b = sorted(rng.sample([2600, 1900, 1500, 600, 563, 327, 268, 185, 100], 2), reverse=True)
+    return numerical(f"How many years are there between {a} BCE and {b} BCE?", a - b,
+                     solution="In BCE, earlier years have larger numbers; subtract.", difficulty="medium", tolerance=0.01)
+
+
+@chapter("SST06-04")
+def century_of(rng: random.Random):
+    y = rng.choice([45, 120, 199, 320, 476, 606, 999, 1001, 1206, 1498, 1526, 1757, 1857, 1900, 1947, 2001, 2024])
+    c = (y - 1) // 100 + 1
+    sfx = {1: "st", 2: "nd", 3: "rd"}.get(c % 10 if c % 100 not in (11, 12, 13) else 0, "th")
+    right = f"{c}{sfx} century CE"
+    def name(n):
+        s = {1: "st", 2: "nd", 3: "rd"}.get(n % 10 if n % 100 not in (11, 12, 13) else 0, "th")
+        return f"{n}{s} century CE"
+    return text_mcq(rng, f"In which century does the year {y} CE fall?", right, [name(c - 1), name(c + 1), name(c + 2)] if c > 1 else [name(2), name(3), name(4)],
+                    solution="The 1st century is years 1–100, the 2nd is 101–200, and so on.", difficulty="medium")
+
+
+@chapter("SST06-04")
+def bce_century(rng: random.Random):
+    y = rng.choice([50, 150, 326, 563, 600, 1500, 2600])
+    c = (y - 1) // 100 + 1
+    def name(n):
+        s = {1: "st", 2: "nd", 3: "rd"}.get(n % 10 if n % 100 not in (11, 12, 13) else 0, "th")
+        return f"{n}{s} century BCE"
+    return text_mcq(rng, f"In which century does the year {y} BCE fall?", name(c), [name(c - 1) if c > 1 else name(c + 3), name(c + 1), name(c + 2)],
+                    solution="Counting backwards: 1–100 BCE is the 1st century BCE.", difficulty="medium")
+
+
+@chapter("SST06-02")
+def time_diff(rng: random.Random):
+    a = rng.choice([0, 15, 30, 45, 60, 75, 82.5, 90])
+    b = rng.choice([0, 15, 30, 45, 60, 75, 90, 120])
+    if a == b:
+        return None
+    d = abs(a - b) * 4
+    return numerical(f"Two places are at {a:g}° E and {b:g}° E. What is the difference in their local times (in minutes)?", d,
+                     solution="Each degree of longitude equals 4 minutes of time.", difficulty="medium", tolerance=0.01, unit="min")
+
+
+@chapter("SST06-02")
+def map_scale(rng: random.Random):
+    cm = rng.choice([1, 2, 3, 4, 5, 7.5])
+    km = rng.choice([5, 10, 20, 50, 100])
+    d = rng.choice([2, 3, 4.5, 6, 8, 10])
+    return numerical(f"On a map, {cm:g} cm represents {km} km. Two towns are {d:g} cm apart on the map. What is the real distance (in km)?",
+                     d * km / cm, solution="Real distance = map distance × (ground distance per cm).", difficulty="medium", tolerance=0.01, unit="km")
+
+
+@chapter("SST06-02")
+def hemisphere(rng: random.Random):
+    lat = rng.choice([-45, -30, -23.5, -10, 10, 23.5, 30, 45, 66.5])
+    lon = rng.choice([-120, -75, -45, 30, 77, 90, 140])
+    ns = "Northern" if lat > 0 else "Southern"
+    ew = "Eastern" if lon > 0 else "Western"
+    right = f"{ns} and {ew} hemispheres"
+    opts = [f"{a} and {b} hemispheres" for a in ("Northern", "Southern") for b in ("Eastern", "Western")]
+    return text_mcq(rng, f"A place lies at {abs(lat):g}° {'N' if lat > 0 else 'S'}, {abs(lon)}° {'E' if lon > 0 else 'W'}. In which hemispheres is it?",
+                    right, [o for o in opts if o != right], solution="N/S of the equator and E/W of the prime meridian.", difficulty="easy")
+
+
+@chapter("SST06-11")
+def women_seats(rng: random.Random):
+    n = rng.choice([9, 12, 15, 18, 21, 24, 30])
+    return numerical(f"A gram panchayat has {n} seats. At least one-third must be reserved for women. How many seats is that?", n // 3,
+                     solution="One-third of the seats.", difficulty="easy", tolerance=0.01)
+
+
+@chapter("SST06-11")
+def quorum(rng: random.Random):
+    voters = rng.choice([300, 600, 900, 1200, 1500])
+    frac = rng.choice([10, 20])
+    return numerical(f"A village has {voters} voters. If a Gram Sabha meeting needs at least {frac}% of voters present, how many must attend?",
+                     voters * frac // 100, solution="Take the given percentage of all voters.", difficulty="easy", tolerance=0.01)
+
+
+@chapter("SST06-13")
+def daily_wage(rng: random.Random):
+    w = rng.choice([250, 300, 350, 400, 500])
+    d = rng.choice([6, 10, 15, 20, 26])
+    return numerical(f"A worker earns ₹{w} a day and works {d} days in a month. What is the monthly income (in ₹)?", w * d,
+                     solution="Income = daily wage × days worked.", difficulty="easy", tolerance=0.01, unit="₹")
+
+
+@chapter("SST06-13")
+def unpaid_hours(rng: random.Random):
+    h = rng.choice([3, 4, 5, 6])
+    d = 7
+    return numerical(f"A homemaker spends {h} hours a day on cooking, cleaning and care, every day of the week. How many hours of unpaid work is that in a week?",
+                     h * d, solution="Hours per day × 7.", difficulty="easy", tolerance=0.01)
+
+
+@chapter("SST06-14")
+def sales_income(rng: random.Random):
+    p = rng.choice([10, 15, 20, 30, 40])
+    q = rng.choice([30, 50, 60, 80, 100])
+    c = rng.choice([200, 300, 500])
+    return numerical(f"A potter sells {q} pots at ₹{p} each. The clay and fuel cost ₹{c}. What does the potter earn (in ₹)?",
+                     p * q - c, solution="Earning = sales − cost.", difficulty="easy", tolerance=0.01, unit="₹")
+
+
+@chapter("SST06-14")
+def sector_classify(rng: random.Random):
+    acts = {"Fishing": "Primary", "Mining coal": "Primary", "Growing wheat": "Primary", "Rearing cattle": "Primary",
+            "Making bread in a bakery": "Secondary", "Weaving cloth in a mill": "Secondary", "Building a house": "Secondary",
+            "Making furniture": "Secondary", "Teaching in a school": "Tertiary", "Driving a bus": "Tertiary",
+            "Working in a bank": "Tertiary", "Treating patients in a hospital": "Tertiary", "Selling goods in a shop": "Tertiary"}
+    a = rng.choice(sorted(acts))
+    right = f"{acts[a]} sector"
+    return text_mcq(rng, f"'{a}' is an economic activity of which sector?", right,
+                    ["Primary sector", "Secondary sector", "Tertiary sector", "Household sector"],
+                    solution="Primary uses nature directly; secondary makes goods; tertiary provides services.", difficulty="easy")

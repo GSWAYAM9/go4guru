@@ -1,0 +1,374 @@
+# Class 6 Social Science (part C, top-ups) — fact tables (Claude).
+
+@ SST07-17 || indian scripts
+Devanagari || the script of Hindi, Marathi and Sanskrit
+Gurmukhi || the script of Punjabi in India
+Perso-Arabic script || the script of Urdu
+Bengali script || the script of Bengali and Assamese
+
+@ SST08-08 || world rivers
+Mississippi || a major river of the USA
+Yangtze || the longest river of Asia
+Danube || a river that flows through many European countries
+Congo || a river of central Africa crossing the equator twice
+Murray || a major river of Australia
+
+@ SST08-08 || climate zones
+Torrid zone || the hot zone between the tropics
+Temperate zones || the moderate zones between the tropics and polar circles
+Frigid zones || the cold zones near the poles
+Polar night || months of darkness near the poles in winter
+
+@ SST09-01 || social science careers
+Urban planner || a person who designs cities and land use
+Economist || a person who studies production and markets
+Diplomat || a person who represents a country abroad
+Journalist || a person who reports news
+
+@ SST09-04 || indian neolithic sites
+Mehrgarh || an early farming site with wheat and barley
+Koldihwa || a site with early evidence of rice
+Daojali Hading || a Neolithic site in Assam
+Paiyampalli || a Neolithic site in Tamil Nadu
+
+@ SST06-01 || maps and directions
+North || the direction usually at the top of a map
+Map scale || the ratio of map distance to real distance
+Symbols || signs used on maps for features
+Sketch || a rough drawing made without scale
+Plan || a drawing of a small area on a large scale
+
+@ SST06-01 || social science in daily life
+Reading the newspaper || a way to learn about current events
+Visiting a museum || a way to see objects from the past
+Talking to grandparents || a way to learn oral history
+Exploring the neighbourhood || a way to understand local geography
+Following a budget || a way to manage money
+
+@ SST06-01 || indian states and capitals || Which state has the capital {clue}? || The capital of {term} is
+Maharashtra || Mumbai
+Tamil Nadu || Chennai
+West Bengal || Kolkata
+Karnataka || Bengaluru
+Uttar Pradesh || Lucknow
+Odisha || Bhubaneswar
+Kerala || Thiruvananthapuram
+
+@ SST06-01 || national symbols
+Ashoka Chakra || the wheel in the national flag
+Vande Mataram || the national song
+Banyan || the national tree of India
+Mango || the national fruit of India
+Ganga || the national river of India
+
+@ SST06-01 || human-environment
+Agriculture || using land to grow crops
+Deforestation || cutting down forests
+Conservation || protecting natural resources
+Pollution || making air, water or land dirty
+Recycling || using waste to make new things
+
+@ SST06-03 || himalayan life
+Pashmina goats || goats that give fine wool in Ladakh
+Apple orchards || fruit farms in Himachal and Kashmir
+Hill stations || cool towns like Shimla and Darjeeling
+Monasteries || Buddhist centres in Ladakh and Sikkim
+Stone houses || homes built to keep warm in the mountains
+
+@ SST06-03 || desert life
+Oasis || a place in a desert with water and plants
+Camel || the animal called the ship of the desert
+Sand dunes || hills of sand formed by wind
+Cactus || a desert plant that stores water
+Kuchha houses with thick walls || homes that keep cool in deserts
+
+@ SST06-03 || plateau and plain life
+Minerals || resources often found in plateaus
+Waterfalls || features common on plateau edges
+Dense villages || settlements common on fertile plains
+Canals || channels used for irrigation on plains
+
+@ SST06-03 || natural hazards
+Landslides || sudden falls of rock and soil on slopes
+Avalanches || sudden falls of snow on mountains
+Floods || overflow of rivers onto plains
+Droughts || long periods without rain in dry areas
+
+@ SST06-05 || modern india
+28 states and 8 union territories || the units of India in 2024
+Delhi || the National Capital Territory
+Rajasthan || the largest state by area
+Goa || the smallest state by area
+Uttar Pradesh || the most populous state
+
+@ SST06-05 || ancient regions
+Kashi || the ancient name of Varanasi
+Pataliputra || the ancient name of Patna
+Indraprastha || the ancient city linked with Delhi
+Ujjayini || the ancient name of Ujjain
+Kamarupa || the ancient name of Assam
+
+@ SST06-05 || travellers' names for india
+Hindu || the Persian name for the land beyond the Sindhu
+Indoi || the Greek name for the people of the Indus region
+Tianzhu || a Chinese name for India
+Al-Hind || the Arabic name for India
+
+@ SST06-05 || unity of the land
+Char Dham || four pilgrimage sites at the four corners of India
+Twelve jyotirlingas || Shiva shrines spread across India
+Shakti peethas || goddess shrines across the subcontinent
+Kumbh Mela || a gathering held in four cities by turn
+
+@ SST06-05 || borders
+Himalayas || the natural northern boundary of India
+Arabian Sea || the sea to the west of India
+Bay of Bengal || the sea to the east of India
+Indian Ocean || the ocean to the south of India
+
+@ SST06-05 || national identity
+Tricolour || India's national flag
+Republic Day || the day the Constitution came into force
+Independence Day || the day India became free in 1947
+Constitution || the supreme law of India
+
+@ SST06-06 || harappan cities
+Grid pattern || streets crossing at right angles
+Great Bath || a large water tank at Mohenjo-daro
+Wells || water sources found in many houses
+Bricks in fixed ratio || a sign of standardisation
+Warehouses || buildings for storing goods
+
+@ SST06-06 || discoveries
+Daya Ram Sahni || the archaeologist who excavated Harappa
+R. D. Banerji || the archaeologist who excavated Mohenjo-daro
+John Marshall || the head of the ASI who announced the discovery
+Archaeological Survey of India || the body that protects ancient monuments
+
+@ SST06-06 || harappan trade
+Mesopotamia || a distant land that traded with the Harappans
+Oman || a region from which copper may have come
+Lapis lazuli || a blue stone from Afghanistan
+Carnelian || a red stone used for beads
+
+@ SST06-07 || festivals of knowledge
+Guru Purnima || a day to honour teachers
+Buddha Purnima || the day marking the Buddha's birth and enlightenment
+Mahavir Jayanti || the birthday of Mahavira
+International Yoga Day || 21 June
+
+@ SST06-07 || buddhist and jain terms
+Sangha || the community of Buddhist monks and nuns
+Vihara || a Buddhist monastery
+Stupa || a dome-shaped Buddhist monument
+Tirthankara || a great teacher in Jainism
+Digambara || a Jain sect whose monks wear no clothes
+
+@ SST06-07 || vedic culture
+Sanskrit || the language of the Vedas
+Rishikas || women seers who composed hymns
+Agni || the god of fire in the Vedas
+Indra || the god of rain and thunder in the Vedas
+
+@ SST06-07 || cultural roots
+Philosophy || deep thinking about life and the world
+Ritual || a set of actions performed in worship
+Pilgrimage || a journey to a sacred place
+Meditation || focusing the mind for peace
+
+@ SST06-08 || unity factors
+Constitution || the document that binds all Indians with equal rights
+National festivals || days like Independence Day celebrated by all
+Sports || games like cricket that unite people
+Cinema || films enjoyed across languages
+Indian Railways || a network that connects the country
+
+@ SST06-08 || diversity in religion
+Gurdwara || the place of worship of Sikhs
+Church || the place of worship of Christians
+Mosque || the place of worship of Muslims
+Temple || the place of worship of Hindus
+Fire temple || the place of worship of Parsis
+
+@ SST06-08 || regional houses
+Houseboats || floating homes on Dal Lake in Kashmir
+Bamboo houses || homes on stilts in the north-east
+Havelis || large decorated houses of Rajasthan
+Nalukettu || traditional houses of Kerala with a courtyard
+
+@ SST06-09 || family changes
+Migration for work || moving to cities for jobs
+Urban families || families living in cities, often nuclear
+Rural families || families in villages, often joint
+Old-age homes || places where some elders live
+
+@ SST06-09 || community institutions
+Self-help groups || groups that save money together
+Cooperatives || groups that work together, like milk cooperatives
+Youth clubs || groups of young people doing community work
+Resident welfare associations || groups that look after housing colonies
+
+@ SST06-09 || festivals and families
+Raksha Bandhan || a festival of the bond between siblings
+Karva Chauth || a festival of married women in north India
+Bhai Dooj || a festival for brothers and sisters
+Family reunion || gathering of relatives on special days
+
+@ SST06-09 || roles in a community
+Leader || a person who guides others
+Volunteer || a person who offers help freely
+Mediator || a person who helps settle disputes
+Caretaker || a person who looks after others
+
+@ SST06-09 || care for others
+Elders' care || looking after grandparents
+Child care || looking after young children
+Disability inclusion || making spaces accessible to all
+Respecting neighbours || being kind to people around
+
+@ SST06-10 || parliament basics
+Lok Sabha || the house of the people
+Rajya Sabha || the council of states
+Prime Minister || the head of the government
+President || the head of the state
+Member of Parliament || an elected representative in Parliament
+
+@ SST06-10 || state basics
+Legislative Assembly || the law-making body of a state
+Chief Minister || the head of a state government
+Governor || the constitutional head of a state
+MLA || a member of a state assembly
+
+@ SST06-10 || rights in democracy
+Right to vote || the right of adults to choose leaders
+Freedom of speech || the right to express opinions
+Right to equality || equal treatment by law
+Right to education || free schooling for children aged 6 to 14
+
+@ SST06-10 || good governance
+Transparency || openness in government work
+Responsiveness || acting on people's needs
+Rule of law || everyone following the same laws
+Efficiency || doing work well without waste
+
+@ SST06-11 || panchayat samiti and zila parishad
+Block || the area covered by a panchayat samiti
+Block Development Officer || the official who runs block-level work
+District || the area covered by a zila parishad
+Chief Executive Officer || the officer of the zila parishad
+
+@ SST06-11 || village development
+MGNREGA works || village works like ponds and roads giving jobs
+Anganwadi || a centre for children's nutrition and preschool
+Primary school || a school for children in the village
+Health sub-centre || a basic health facility in a village
+Panchayat Bhawan || the office building of the panchayat
+
+@ SST06-11 || panchayat sources of money
+House tax || a tax collected by the panchayat on houses
+Market fees || charges collected from village markets
+Government grants || funds from state and central governments
+Water charges || fees for water supply
+
+@ SST06-11 || reservations
+Scheduled Castes and Tribes || communities for whom seats are reserved in panchayats
+Women || the group for whom at least one-third seats are reserved
+Rotation of reserved seats || changing which seats are reserved in each election
+Women sarpanches || women heads of gram panchayats
+
+@ SST06-12 || municipal departments
+Health department || the department that runs clinics and checks diseases
+Engineering department || the department that builds roads and drains
+Education department || the department that runs municipal schools
+Sanitation department || the department that keeps the city clean
+
+@ SST06-12 || urban governance tools
+Ward sabha || a meeting of residents of a ward
+Online complaint portal || a website to report city problems
+Citizen charter || a list of services and timelines promised to citizens
+Budget meeting || where the council approves spending
+
+@ SST06-12 || city types
+Metropolitan city || a city with over a million people
+Smart city || a city using technology for services
+Planned city || a city built with a design, like Chandigarh
+Old city || the historic core of a town
+
+@ SST06-12 || city life services
+Fire brigade || the service that puts out fires
+Public transport || buses and metros run for citizens
+Birth certificates || documents issued by the municipality
+Building permission || approval needed to construct houses
+
+@ SST06-12 || environment in cities
+Composting || turning wet waste into manure
+Rainwater harvesting || collecting rain from rooftops
+Tree planting || greening city streets
+Plastic ban || stopping single-use plastics
+
+@ SST06-13 || work and value
+Volunteer work || work done to help others without pay
+Professional work || work done by doctors, teachers and engineers
+Manual work || work done with hands, like carrying loads
+Creative work || work like painting and music
+
+@ SST06-13 || fair work
+Minimum wage || the lowest pay fixed by law
+Working hours || the time a worker spends at work
+Holidays || days off from work
+Safety at work || protection from accidents at workplaces
+
+# ---------------- final top-ups
+@ SST06-07 || ancient learning centres
+Takshashila || an ancient centre of learning in the north-west
+Nalanda || a great Buddhist university in Bihar
+Kanchipuram || a centre of learning in the south
+Valabhi || a centre of learning in Gujarat
+
+@ SST06-10 || local democracy words
+Grassroots || the level closest to ordinary people
+Decentralisation || sharing power with local bodies
+Self-government || people managing their own affairs
+Public meeting || a gathering where citizens discuss issues
+
+@ SST06-11 || panchayat meetings
+Agenda || the list of topics for a meeting
+Resolution || a formal decision taken at a meeting
+Minutes || the written record of a meeting
+Quorum || the minimum members needed for a valid meeting
+
+@ SST06-11 || village officials
+Patwari || the official who keeps land records
+Gram Sevak || a village-level worker for development schemes
+ASHA worker || a community health worker
+Anganwadi worker || the person who runs the anganwadi centre
+
+@ SST06-12 || who to contact
+Water pipe leak || a problem reported to the water department
+Uncollected garbage || a problem reported to the sanitation department
+Broken streetlight || a problem reported to the electrical department
+Stray dog problem || a problem reported to the veterinary or health department
+
+@ SST06-12 || city elections
+Ward election || the election of a councillor for each ward
+State Election Commission || the body that conducts municipal elections
+Reserved wards || wards set aside for women, SCs and STs
+Five-year term || the term of a municipal body
+
+@ SST06-13 || traditional occupations
+Fisherfolk || people who catch fish for a living
+Artisans || skilled workers who make crafts by hand
+Shepherds || people who rear sheep
+Traders || people who buy and sell goods
+
+@ SST06-13 || work and economy
+Employment || having a paid job
+Unemployment || being without work while wanting it
+Seasonal work || work available only at certain times of year
+Migrant worker || a person who moves elsewhere for work
+
+@ SST06-13 || modern work
+Gig work || short-term jobs like food delivery through apps
+Work from home || doing office work at home using computers
+Start-up || a new business started by young entrepreneurs
+Skill India || a mission to train young people in skills

@@ -1,0 +1,381 @@
+# Class 6 Social Science (part A) — fact tables (Claude). See gen_facts.py for the format.
+
+# ---------------- SST06-01 Why Social Science?
+@ SST06-01 || themes
+India and the world || the theme about land and people of India and the world
+Tapestry of the past || the theme about history
+Our cultural heritage || the theme about traditions and knowledge passed down
+Governance and democracy || the theme about how society is run
+Economic life around us || the theme about how people earn and use money
+
+@ SST06-01 || subjects
+History || the subject that studies the past
+Geography || the subject that studies the Earth and its people
+Political science || the subject that studies government and power
+Economics || the subject that studies how people make, buy and sell things
+Sociology || the subject that studies society and groups
+
+@ SST06-01 || why study
+Understanding our past || learning how people lived long ago
+Knowing our country || learning about India's land, people and cultures
+Being good citizens || learning our rights and duties
+Making choices || learning how to use resources wisely
+Respecting others || learning to value different ways of life
+
+@ SST06-01 || learning tools
+Map || a drawing of the Earth or part of it on a flat surface
+Globe || a model of the Earth
+Atlas || a book of maps
+Timeline || a line showing events in order of time
+Field trip || a visit to a place to learn directly
+
+@ SST06-01 || sources of knowledge
+Monuments || old buildings that tell us about the past
+Manuscripts || handwritten texts from long ago
+Elders || family members who share memories and stories
+Newspapers || daily sources of current events
+Museums || places that keep and display old objects
+
+# ---------------- SST06-02 Oceans and Continents
+@ SST06-02 || continents
+Asia || the largest continent, where India is located
+Africa || the second largest continent
+North America || the continent with the USA and Canada
+South America || the continent with the Andes
+Antarctica || the ice-covered continent at the South Pole
+Europe || the continent west of Asia
+Australia || the smallest continent
+
+@ SST06-02 || oceans
+Pacific Ocean || the largest ocean
+Atlantic Ocean || the ocean between the Americas and Europe-Africa
+Indian Ocean || the ocean south of India
+Southern Ocean || the ocean surrounding Antarctica
+Arctic Ocean || the smallest ocean, near the North Pole
+
+@ SST06-02 || globe lines
+Equator || the line of 0° latitude
+Prime meridian || the line of 0° longitude through Greenwich
+Latitudes || lines running east-west parallel to the equator
+Longitudes || lines running from pole to pole
+Grid || the network of latitudes and longitudes
+
+@ SST06-02 || earth facts
+71 per cent || the share of Earth's surface covered by water
+Blue planet || a name for Earth because of its oceans
+Hemisphere || one half of the Earth
+North Pole || the northernmost point of the Earth
+South Pole || the southernmost point of the Earth
+
+@ SST06-02 || water bodies
+Bay || a large area of sea partly surrounded by land
+Gulf || a large deep bay
+Strait || a narrow strip of water joining two seas
+Island || land surrounded by water on all sides
+Peninsula || land surrounded by water on three sides
+
+# ---------------- SST06-03 Landforms and Life
+@ SST06-03 || landforms
+Mountain || a high landform with steep slopes and a peak
+Plateau || a raised flat-topped land
+Plain || a large flat stretch of low land
+Valley || low land between hills or mountains
+Desert || a dry area with very little rain
+Glacier || a slow-moving river of ice
+
+@ SST06-03 || life on landforms
+Terrace farming || farming on steps cut into hill slopes
+Yak herding || a livelihood in the high Himalayas
+Rice farming || a major activity on fertile river plains
+Mining || an activity common on mineral-rich plateaus
+Camel rearing || a livelihood in deserts
+
+@ SST06-03 || indian examples || Which landform is {clue}? || {term} is an example of
+Himalayas || an example of high mountains
+Deccan || an example of a plateau
+Indo-Gangetic plain || an example of a plain
+Thar || an example of a hot desert
+Ladakh || an example of a cold desert
+
+@ SST06-03 || mountain people
+Gaddis || shepherds of Himachal Pradesh
+Bhotias || traders and herders of the Uttarakhand Himalayas
+Sherpas || mountain people known as expert climbers
+Changpas || nomadic herders of Ladakh
+
+@ SST06-03 || landform facts
+Mount Everest || the highest mountain peak in the world
+Tenzing Norgay and Edmund Hillary || the first climbers to reach the top of Everest in 1953
+Kangchenjunga || the highest peak in India
+Chota Nagpur plateau || a plateau rich in minerals
+Bachendri Pal || the first Indian woman to climb Everest
+
+@ SST06-03 || plains and rivers
+Floodplain || flat land formed by river deposits
+Delta || land formed at a river's mouth
+Fertile soil || what makes plains good for farming
+Dense population || a feature of river plains
+
+# ---------------- SST06-04 Timeline and Sources of History
+@ SST06-04 || terms
+BCE || Before Common Era
+CE || Common Era
+Century || a period of 100 years
+Millennium || a period of 1,000 years
+Decade || a period of 10 years
+Timeline || events shown in order of time
+
+@ SST06-04 || sources
+Inscriptions || writings carved on stone or metal
+Coins || money that tells about rulers and trade
+Manuscripts || handwritten books on palm leaves or birch bark
+Archaeology || the study of past material remains
+Oral history || history passed on through stories and songs
+
+@ SST06-04 || specialists
+Archaeologist || a person who digs for and studies material remains
+Historian || a person who studies the past using sources
+Epigraphist || a person who reads inscriptions
+Numismatist || a person who studies coins
+
+@ SST06-04 || dating
+Carbon dating || a method of finding the age of ancient organic material
+Layers of soil || what archaeologists study to know older and newer remains
+Stratigraphy || the study of layers in excavation
+Excavation || digging carefully to find remains
+
+@ SST06-04 || early humans
+Hunter-gatherers || the earliest humans who hunted and gathered food
+Stone tools || the first tools made by humans
+Bhimbetka || rock shelters in Madhya Pradesh with paintings
+Fire || what early humans learnt to control for warmth and cooking
+
+# ---------------- SST06-05 India, That Is Bharat
+@ SST06-05 || names of india
+Bharat || the name used in the Constitution along with India
+Jambudvipa || an ancient name meaning the land of the jambu tree
+Hindustan || a name used by Persian and Arab writers
+Sindhu || the river from which the words Hindu and India come
+Indus || the Greek form of the name Sindhu
+
+@ SST06-05 || sources of the names
+Rig Veda || the oldest text that mentions the Bharatas
+Vishnu Purana || the text that describes Bharatavarsha between the sea and the Himalayas
+Megasthenes || the Greek writer who wrote about India
+Xuanzang || the Chinese traveller who called India Yindu
+Constitution || the document that says 'India, that is Bharat'
+
+@ SST06-05 || article 1
+Article 1 || the article that says India, that is Bharat, shall be a Union of States
+Union of States || how the Constitution describes India
+States and Union Territories || the units of the Indian Union
+Republic || India's status since 26 January 1950
+
+@ SST06-05 || geography of bharat
+Himalayas || the mountains in the north of Bharatavarsha
+Indian Ocean || the sea to the south of the country
+Sapta Sindhu || the land of seven rivers in Vedic texts
+Kanyakumari || the southern tip of mainland India
+
+@ SST06-05 || meaning
+Bharata || a legendary king and also a Vedic tribe
+Varsha || a region or land in ancient texts
+Aryavarta || the land of the Aryas in ancient texts
+Dravida || a term for south India in some texts
+
+# ---------------- SST06-06 The Beginnings of Indian Civilisation
+@ SST06-06 || sites || Which site is known for {clue}? || {term} is known for
+Mohenjo-daro || the Great Bath
+Lothal || a dockyard
+Dholavira || water reservoirs and a signboard
+Kalibangan || fire altars and a ploughed field
+Rakhigarhi || being one of the largest sites, in Haryana
+Harappa || being the first site excavated
+
+@ SST06-06 || harappan features
+Town planning || cities laid out on a grid
+Drainage system || covered drains along streets
+Burnt bricks || bricks of standard size used in buildings
+Seals || stamps with animal figures and script
+Granary || a building for storing grain
+Citadel || the raised part of a city
+
+@ SST06-06 || harappan crafts
+Beads || ornaments made from carnelian and other stones
+Terracotta toys || toys made of baked clay
+Bronze dancing girl || a famous metal figure from Mohenjo-daro
+Cotton cloth || a fabric Harappans made
+Weights || cube-shaped stones used in trade
+
+@ SST06-06 || names
+Indus Valley Civilisation || the civilisation named after the Indus river
+Harappan civilisation || the civilisation named after its first excavated site
+Sarasvati river || a river associated with many Harappan sites, now dry
+Ghaggar-Hakra || the river system often identified with the Sarasvati
+
+@ SST06-06 || life and trade
+Farmers || people who grew wheat, barley and cotton
+Traders || people who traded with Mesopotamia
+Craftspeople || people who made beads, pots and metal tools
+Scribes || people who could write the Harappan script
+
+@ SST06-06 || decline
+Climate change || a possible reason for the decline of cities
+Drying of rivers || a reason that affected settlements
+Floods || another possible reason for decline
+Deurbanisation || the shift from cities to villages
+
+# ---------------- SST06-07 India's Cultural Roots
+@ SST06-07 || vedic texts
+Rig Veda || the oldest of the four Vedas, with hymns to gods
+Sama Veda || the Veda of melodies
+Yajur Veda || the Veda of sacrificial formulas
+Atharva Veda || the Veda with charms and spells
+Upanishads || texts that discuss deep questions about life and the self
+
+@ SST06-07 || schools of thought
+Buddhism || the path taught by Gautama Buddha
+Jainism || the path taught by Mahavira
+Yoga || the practice of uniting body and mind
+Ayurveda || the traditional Indian system of medicine
+Vedanta || the philosophy based on the Upanishads
+
+@ SST06-07 || buddha and mahavira
+Lumbini || the birthplace of the Buddha
+Bodh Gaya || where the Buddha attained enlightenment
+Sarnath || where the Buddha gave his first sermon
+Kushinagar || where the Buddha passed away
+Vaishali || near the birthplace of Mahavira
+
+@ SST06-07 || teachings
+Ahimsa || the principle of non-violence
+Eightfold Path || the Buddha's path to end suffering
+Four Noble Truths || the Buddha's teaching about suffering
+Anekantavada || the Jain idea of many viewpoints
+Dharma || duty and right conduct
+
+@ SST06-07 || folk and tribal traditions
+Oral traditions || knowledge passed down by speech
+Tribal deities || gods and goddesses worshipped by tribal communities
+Sacred groves || forests protected as holy
+Folk songs || songs sung by ordinary people about life and nature
+
+# ---------------- SST06-08 Unity in Diversity
+@ SST06-08 || diversity
+Diversity || differences in language, food, dress, festivals and religion
+Unity || a feeling of oneness despite differences
+Unity in diversity || living together happily with differences
+Heritage || traditions and monuments passed down
+Culture || the way of life of a group of people
+
+@ SST06-08 || festivals
+Onam || a harvest festival of Kerala
+Pongal || a harvest festival of Tamil Nadu
+Baisakhi || a harvest festival of Punjab
+Bihu || a harvest festival of Assam
+Makar Sankranti || a festival marking the Sun's northward journey
+
+@ SST06-08 || clothing
+Saree || an unstitched garment worn in many styles across India
+Dhoti || an unstitched lower garment worn by men
+Mekhela chador || a traditional dress of Assam
+Phiran || a long woollen garment of Kashmir
+
+@ SST06-08 || food
+Rice || the staple food in the east and south
+Wheat || the staple food in the north-west
+Millets || grains like bajra and ragi
+Fish curry || a common food in coastal regions
+
+@ SST06-08 || shared epics
+Ramayana || the epic told in many languages across India and Asia
+Mahabharata || the epic with the Bhagavad Gita
+Panchatantra || animal fables with moral lessons
+Jataka tales || stories of the Buddha's earlier lives
+
+# ---------------- SST06-09 Family and Community
+@ SST06-09 || family types
+Nuclear family || a family of parents and their children
+Joint family || a family with grandparents, uncles, aunts and cousins living together
+Extended family || relatives beyond the immediate family
+Single-parent family || a family with one parent and children
+
+@ SST06-09 || community terms
+Community || a group of people living in the same place or sharing interests
+Neighbourhood || the area around one's home
+Cooperation || working together for a common goal
+Interdependence || depending on each other for needs
+Volunteering || helping others without payment
+
+@ SST06-09 || roles
+Caregiving || looking after children, elders and the sick
+Sharing chores || dividing household work among family members
+Elders || family members who share wisdom and stories
+Children || family members who learn and help at home
+
+@ SST06-09 || community help
+Postman || a person who delivers letters
+Doctor || a person who treats sick people
+Farmer || a person who grows food
+Teacher || a person who helps children learn
+Sanitation worker || a person who keeps the neighbourhood clean
+
+@ SST06-09 || community traditions
+Harvest festivals || celebrations after crops are gathered
+Community kitchens || places where food is cooked for all
+Village fair || a gathering for trade and fun
+Shramdaan || voluntary community labour
+
+# ---------------- SST06-10 Grassroots Democracy - Part 1: Governance
+@ SST06-10 || governance terms
+Government || the system that makes and enforces rules for a country
+Democracy || government by the people through elected representatives
+Governance || the way decisions are made and carried out
+Election || the process of choosing representatives
+Constitution || the basic law of the country
+
+@ SST06-10 || organs
+Legislature || the organ that makes laws
+Executive || the organ that implements laws
+Judiciary || the organ that settles disputes and interprets laws
+Separation of powers || dividing power among three organs
+
+@ SST06-10 || levels
+Union government || the government for the whole country
+State government || the government of a state
+Local government || government at the village and city level
+Three-tier system || the panchayat system at village, block and district levels
+
+@ SST06-10 || democracy ideas
+Universal adult franchise || the right to vote for all adults
+Representation || elected people acting for others
+Participation || people taking part in decisions
+Accountability || leaders answering to the people
+Equality || equal rights for every citizen
+
+# ---------------- SST06-11 Grassroots Democracy - Part 2: Local Government in Rural Areas
+@ SST06-11 || panchayat terms
+Gram Sabha || all adult voters of a village who meet to discuss plans
+Gram Panchayat || the elected village council
+Sarpanch || the head of a gram panchayat
+Panch || a member of a gram panchayat
+Panchayat secretary || the official who keeps records of the panchayat
+Ward || a small area of a village represented by a panch
+
+@ SST06-11 || three tiers
+Gram Panchayat || the village level of the panchayati raj
+Panchayat Samiti || the block level of the panchayati raj
+Zila Parishad || the district level of the panchayati raj
+73rd Amendment || the 1992 amendment that gave panchayats constitutional status
+
+@ SST06-11 || panchayat work
+Village roads || roads built and repaired by the panchayat
+Drinking water || water supply arranged by the panchayat
+Street lights || lights maintained by the panchayat
+Birth and death registration || records kept by the panchayat
+
+@ SST06-11 || panchayat facts
+Five years || the term of a panchayat
+One-third || the minimum share of seats reserved for women
+State Election Commission || the body that holds panchayat elections
+Nyaya panchayat || a village body for settling small disputes
