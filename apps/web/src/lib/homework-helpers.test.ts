@@ -8,7 +8,7 @@ import {
   formatErrorCategoryLabel,
   formatOverallStatus,
   HOMEWORK_MAX_FILE_BYTES,
-  HOMEWORK_MAX_PAGES,
+  HOMEWORK_MAX_FILES,
   HOMEWORK_MAX_TOTAL_BYTES,
   reorderPageQueue,
   SUBJECT_ERROR_TAXONOMY,
@@ -39,29 +39,28 @@ test("validateHomeworkFileQueue rejects empty queues, unsupported files, oversiz
   assert.equal(badFormat.errors.length, 2);
 
   const tooLargeSingle = validateHomeworkFileQueue([
-    { name: "huge.png", size: HOMEWORK_MAX_FILE_BYTES + 1, type: "image/png" },
+    { name: "huge.pdf", size: HOMEWORK_MAX_FILE_BYTES + 1, type: "application/pdf" },
   ]);
   assert.equal(tooLargeSingle.valid, false);
   assert.match(tooLargeSingle.errors[0] ?? "", /10 MB/i);
 
   const tooLargeTotal = validateHomeworkFileQueue([
-    { name: "p1.png", size: 9 * 1024 * 1024, type: "image/png" },
-    { name: "p2.png", size: 9 * 1024 * 1024, type: "image/png" },
-    { name: "p3.png", size: 9 * 1024 * 1024, type: "image/png" },
+    { name: "p1.pdf", size: 6 * 1024 * 1024, type: "application/pdf" },
+    { name: "p2.pdf", size: 6 * 1024 * 1024, type: "application/pdf" },
   ]);
   assert.equal(tooLargeTotal.valid, false);
   assert.ok(tooLargeTotal.totalBytes > HOMEWORK_MAX_TOTAL_BYTES);
-  assert.match(tooLargeTotal.errors.join(" "), /25 MB/i);
+  assert.match(tooLargeTotal.errors.join(" "), /10 MB/i);
 
   const tooManyPages = validateHomeworkFileQueue(
-    Array.from({ length: HOMEWORK_MAX_PAGES + 1 }, (_, i) => ({
+    Array.from({ length: HOMEWORK_MAX_FILES + 1 }, (_, i) => ({
       name: `page_${i + 1}.jpg`,
       size: 50_000,
       type: "image/jpeg",
     }))
   );
   assert.equal(tooManyPages.valid, false);
-  assert.match(tooManyPages.errors[0] ?? "", /Maximum 10 files/i);
+  assert.match(tooManyPages.errors[0] ?? "", /Maximum 20 files/i);
 });
 
 test("reorderPageQueue moves items immutably and ignores out-of-bounds moves", () => {

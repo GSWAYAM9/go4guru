@@ -5,6 +5,8 @@ import { ErrorBanner } from "@go4guru/ui";
 import { useRef, useState } from "react";
 import {
   formatBytes,
+  HOMEWORK_ACCEPT_ATTR,
+  HOMEWORK_MAX_FILES,
   HOMEWORK_MAX_PAGES,
   reorderPageQueue,
   SUBJECT_OPTIONS,
@@ -105,12 +107,13 @@ export function HomeworkUploaderPanel({
           New Homework Check
         </h2>
         <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
-          Up to {HOMEWORK_MAX_PAGES} pages · JPG, PNG, WebP, PDF
+          Up to 10 MB · {HOMEWORK_MAX_PAGES} pages · {HOMEWORK_MAX_FILES} files · photos, PDF, Word
+          (.docx), text
         </p>
       </div>
       <p className="mt-1.5 text-xs text-slate-600">
-        EXIF metadata is stripped and active PDF scripts are blocked before OCR
-        and subject-aware evaluation.
+        Add as many questions as you like. Photo location data is removed and PDF scripts are
+        stripped before anything is read.
       </p>
 
       <form onSubmit={(e) => void handleFormSubmit(e)} className="mt-4 space-y-4">
@@ -179,7 +182,7 @@ export function HomeworkUploaderPanel({
             id="homework-file-input"
             type="file"
             multiple
-            accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf"
+            accept={HOMEWORK_ACCEPT_ATTR}
             onChange={(e) => {
               if (e.target.files) {
                 addFiles(e.target.files);
@@ -188,10 +191,10 @@ export function HomeworkUploaderPanel({
             className="sr-only"
           />
           <p className="text-sm font-medium text-slate-800">
-            Drop notebook photos or PDF pages here
+            Drop notebook photos, PDFs or Word files here
           </p>
           <p className="mt-1 text-xs text-slate-500">
-            Photos are resized automatically · about 4 MB per upload · page order preserved
+            Photos are compressed automatically · up to 10 MB in total · file order is kept
           </p>
           <button
             type="button"
@@ -213,7 +216,7 @@ export function HomeworkUploaderPanel({
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs text-slate-600">
               <span className="font-medium text-slate-800 tabular-nums">
-                Queued pages ({files.length})
+                Files ({files.length})
               </span>
               <span className="tabular-nums">{formatBytes(totalBytes)}</span>
             </div>
@@ -226,7 +229,7 @@ export function HomeworkUploaderPanel({
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-medium text-slate-900">
                       <span className="mr-1.5 text-slate-500 tabular-nums">
-                        P{idx + 1}.
+                        {idx + 1}.
                       </span>
                       {file.name}
                     </p>
@@ -238,7 +241,7 @@ export function HomeworkUploaderPanel({
                     <button
                       type="button"
                       disabled={idx === 0}
-                      aria-label={`Move page ${idx + 1} up`}
+                      aria-label={`Move file ${idx + 1} up`}
                       onClick={() => handleMoveFile(idx, idx - 1)}
                       className="rounded border border-slate-200 px-1.5 py-0.5 text-slate-600 hover:bg-slate-100 disabled:opacity-40"
                     >
@@ -247,7 +250,7 @@ export function HomeworkUploaderPanel({
                     <button
                       type="button"
                       disabled={idx === files.length - 1}
-                      aria-label={`Move page ${idx + 1} down`}
+                      aria-label={`Move file ${idx + 1} down`}
                       onClick={() => handleMoveFile(idx, idx + 1)}
                       className="rounded border border-slate-200 px-1.5 py-0.5 text-slate-600 hover:bg-slate-100 disabled:opacity-40"
                     >
@@ -275,8 +278,8 @@ export function HomeworkUploaderPanel({
             className="text-xs font-medium text-indigo-700 hover:text-indigo-800"
           >
             {showTranscriptHelper
-              ? "Hide optional handwriting transcript"
-              : "+ Add optional typed transcript (helpful for faint handwriting)"}
+              ? "Hide optional typed text"
+              : "+ Add optional typed text (helpful for faint handwriting)"}
           </button>
           {showTranscriptHelper && (
             <div className="mt-2">
@@ -304,8 +307,8 @@ export function HomeworkUploaderPanel({
           className="w-full rounded-lg bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {submitting
-            ? "Scanning & Evaluating Homework..."
-            : "Upload & Evaluate Step-by-Step"}
+            ? "Checking homework…"
+            : "Upload & Check Every Question"}
         </button>
       </form>
     </section>

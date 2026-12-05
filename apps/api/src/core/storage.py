@@ -53,6 +53,10 @@ class PrivateStorage(Protocol):
         """Return the stored bytes; raise ``FileNotFoundError`` when the key is missing."""
         ...
 
+    async def delete(self, storage_keys: list[str]) -> None:
+        """Best-effort removal of temporary objects (e.g. upload chunks); never raises."""
+        ...
+
 
 class LocalPrivateStorage:
     """Stores immutable uploaded originals outside webroot with path-traversal protection."""
@@ -88,6 +92,13 @@ class LocalPrivateStorage:
 
     async def read(self, storage_key: str) -> bytes:
         return await asyncio.to_thread(self.read_bytes, storage_key)
+
+    async def delete(self, storage_keys: list[str]) -> None:
+        for key in storage_keys:
+            try:
+                self._resolve_key(key).unlink(missing_ok=True)
+            except (OSError, ValueError):
+                continue
 
 
 class VercelBlobPrivateStorage:
@@ -135,6 +146,16 @@ class VercelBlobPrivateStorage:
         except blob.BlobNotFoundError as exc:
             raise FileNotFoundError(storage_key) from exc
         return bytes(result.body)
+
+    async def delete(self, storage_keys: list[str]) -> None:
+        from vercel import blob
+
+        if not storage_keys:
+            return
+        try:
+            await blob.delete_blob([self._pathname(k) for k in storage_keys])
+        except Exception:
+            logger.warning("Could not delete %d temporary blob(s)", len(storage_keys))
 
 
 def blob_store_connected() -> bool:

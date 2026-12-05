@@ -21,10 +21,10 @@ describe("homework photo preparation", () => {
     expect(scaledDimensions(1200, 900)).toEqual({ width: 1200, height: 900 });
   });
 
-  it("explains when an upload is over the hosted request limit", () => {
+  it("explains when a homework is over the 10 MB limit", () => {
     expect(uploadBudgetError([{ size: 1_000_000 }, { size: 1_000_000 }])).toBeNull();
     const msg = uploadBudgetError([{ size: HOMEWORK_UPLOAD_BUDGET_BYTES + 1 }]);
-    expect(msg).toMatch(/fewer pages/);
+    expect(msg).toMatch(/up to 10 MB/);
   });
 
   it("passes a large PDF through unchanged and reports the size problem", async () => {

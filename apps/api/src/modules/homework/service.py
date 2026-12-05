@@ -2,7 +2,12 @@
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
+import asyncio
+import hashlib
+import re
+from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
+from typing import Any
 from uuid import UUID, uuid4
 
 from fastapi import status
@@ -15,6 +20,13 @@ from src.core.errors import AppError
 from src.core.outbox import OutboxEvent
 from src.core.storage import get_private_storage
 from src.modules.ai.public import AIRouterGateway, scrub_pii_text
+from src.modules.homework.documents import (
+    DocumentError,
+    PagePayload,
+    PageSource,
+    logical_pages,
+    page_payload,
+)
 from src.modules.homework.evaluator import (
     EvaluationDraft,
     classify_confidence_band,
@@ -24,6 +36,7 @@ from src.modules.homework.file_security import (
     FileValidationError,
     ValidatedHomeworkFile,
     build_private_homework_storage_key,
+    sanitize_display_filename,
     validate_and_sanitize_upload,
 )
 from src.modules.homework.models import (
@@ -31,8 +44,15 @@ from src.modules.homework.models import (
     HomeworkFile,
     HomeworkOcrResult,
     HomeworkSubmission,
+    HomeworkUploadSession,
 )
-from src.modules.homework.ocr import HomeworkOcrPipeline
+from src.modules.homework.multi_evaluator import (
+    _label_key,
+    aggregate_results,
+    evaluate_questions,
+    merge_page_items,
+)
+from src.modules.homework.ocr import HomeworkOcrPipeline, PageOcrOutcome, split_into_questions
 from src.modules.homework.schemas import (
     ErrorClassificationOut,
     ExtractedStepOut,
@@ -46,8 +66,12 @@ from src.modules.homework.schemas import (
     HomeworkSubmissionDetailOut,
     HomeworkSubmissionSummaryOut,
     OcrCorrectionRequest,
+    QuestionResultOut,
     RevisionRecommendationOut,
+    StagedSubmissionRequest,
     StepEvaluationOut,
+    UploadSessionCreateRequest,
+    UploadSessionOut,
 )
 from src.modules.notifications.public import emit_in_app_notification
 
@@ -127,6 +151,10 @@ def _serialize_ocr_page(row: HomeworkOcrResult) -> HomeworkOcrPageOut:
         student_corrected_text=row.student_corrected_text,
         effective_text=effective,
         warnings=[str(w) for w in (row.warnings_jsonb or [])],
+        read_status="pending" if _is_pending(row) else "done",
+        file_id=row.file_id,
+        source_label=str(((row.raw_jsonb or {}).get("source") or {}).get("label") or "") or None,
+        question_count=len(_page_items(row)) if not _is_pending(row) else 0,
     )
 
 
@@ -186,7 +214,35 @@ def _serialize_evaluation(row: HomeworkEvaluation) -> HomeworkEvaluationOut:
         is_fallback=bool(row.is_fallback),
         safety_verdict=row.safety_verdict,
         created_at=row.created_at,
+        question_results=_serialize_question_results(row),
+        questions_total=len(row.question_results_jsonb or []),
+        questions_marked=sum(
+            1 for q in (row.question_results_jsonb or []) if q.get("status") != "not_marked"
+        ),
+        score_awarded=(
+            round(sum(float(q.get("score") or 0) for q in row.question_results_jsonb), 2)
+            if row.question_results_jsonb
+            else None
+        ),
     )
+
+
+def _serialize_question_results(row: HomeworkEvaluation) -> list[QuestionResultOut]:
+    """Per-question results; the answer and worked solution stay hidden until revealed."""
+    out: list[QuestionResultOut] = []
+    for q in row.question_results_jsonb or []:
+        data = dict(q)
+        if not row.solution_revealed:
+            data["correct_answer"] = None
+            data["solution_markdown"] = None
+        else:
+            data["correct_answer"] = data.get("correct_answer") or None
+            data["solution_markdown"] = data.get("solution_markdown") or None
+        try:
+            out.append(QuestionResultOut.model_validate(data))
+        except ValueError:
+            continue
+    return out
 
 
 def _persist_evaluation_row(
@@ -286,6 +342,445 @@ async def _load_submission_detail(
     )
 
 
+# ---------------------------------------------------------------------------
+# Validation, storage and logical pages
+# ---------------------------------------------------------------------------
+
+
+@dataclass(slots=True)
+class _PreparedPage:
+    """One logical page ready to store: media bytes (photo / single PDF page) or typed text."""
+
+    source: PageSource
+    mime_type: str | None
+    media: bytes | None
+    text: str | None
+
+
+def _validate_uploads(
+    settings: Settings,
+    uploaded_files: list[tuple[str | None, str | None, bytes]],
+) -> list[tuple[ValidatedHomeworkFile, list[_PreparedPage]]]:
+    """Validate every file and expand it into logical pages, enforcing all submission caps."""
+    if not uploaded_files:
+        raise AppError(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            code="NO_FILES_UPLOADED",
+            message="Please attach at least one photo, PDF, Word (.docx) or text file.",
+        )
+    if len(uploaded_files) > settings.homework_max_files:
+        raise AppError(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            code="MAX_FILES_EXCEEDED",
+            message=f"You can upload at most {settings.homework_max_files} files per submission.",
+        )
+    total_bytes = sum(len(raw) for _, _, raw in uploaded_files)
+    if total_bytes > settings.homework_max_total_bytes:
+        limit_mb = round(settings.homework_max_total_bytes / (1024 * 1024), 1)
+        raise AppError(
+            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+            code="TOTAL_UPLOAD_SIZE_EXCEEDED",
+            message=f"All files together must be under {limit_mb} MB.",
+        )
+
+    prepared: list[tuple[ValidatedHomeworkFile, list[_PreparedPage]]] = []
+    total_pages = 0
+    for idx, (filename, content_type, raw_bytes) in enumerate(uploaded_files, start=1):
+        try:
+            vf = validate_and_sanitize_upload(
+                filename=filename,
+                raw_bytes=raw_bytes,
+                declared_content_type=content_type,
+                max_file_bytes=settings.homework_max_file_bytes,
+                max_pdf_pages=settings.homework_max_pages,
+                page_index=idx,
+            )
+            pages: list[_PreparedPage] = []
+            for src in logical_pages(
+                vf.detected_format, vf.sanitized_bytes, pdf_page_count=vf.pdf_page_count
+            ):
+                payload = page_payload(vf.detected_format, vf.sanitized_bytes, src, vf.mime_type)
+                pages.append(_PreparedPage(src, payload.mime_type, payload.media, payload.text))
+        except FileValidationError as exc:
+            raise AppError(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                code=exc.code,
+                message=exc.message,
+                details={"file_index": idx},
+            ) from exc
+        except DocumentError as exc:
+            raise AppError(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                code=exc.code,
+                message=f"File {idx}: {exc.message}",
+                details={"file_index": idx},
+            ) from exc
+        if not pages:
+            raise AppError(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                code="EMPTY_DOCUMENT",
+                message=f"File '{vf.original_filename}' has nothing to read.",
+                details={"file_index": idx},
+            )
+        total_pages += len(pages)
+        if total_pages > settings.homework_max_pages:
+            raise AppError(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                code="TOTAL_PAGE_LIMIT_EXCEEDED",
+                message=(
+                    f"This homework has more than {settings.homework_max_pages} pages in total. "
+                    "Split it into two submissions."
+                ),
+            )
+        prepared.append((vf, pages))
+    return prepared
+
+
+_PAGE_EXT = {
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp",
+    "application/pdf": "pdf",
+}
+
+
+async def _create_submission_records(
+    db: AsyncSession,
+    *,
+    settings: Settings,
+    caller: AuthenticatedUser,
+    prepared: list[tuple[ValidatedHomeworkFile, list[_PreparedPage]]],
+    title: str,
+    selected_subject: HomeworkSubjectSelection,
+    language_code: str,
+    manual_transcript: str | None,
+    subject_id: UUID | None = None,
+    chapter_id: UUID | None = None,
+    concept_id: UUID | None = None,
+) -> tuple[HomeworkSubmission, list[HomeworkOcrResult]]:
+    """Store files and per-page media privately; create the submission and pending page rows."""
+    clean_title = scrub_pii_text(title.strip())[:200] or "Untitled Homework Submission"
+    submission_id = uuid4()
+    total_pages = sum(len(pages) for _, pages in prepared)
+    manual_clean = scrub_pii_text(manual_transcript.strip())[:20000] if manual_transcript else None
+    submission = HomeworkSubmission(
+        id=submission_id,
+        tenant_id=caller.tenant_id,
+        student_id=caller.id,
+        subject_id=subject_id,
+        chapter_id=chapter_id,
+        concept_id=concept_id,
+        title=clean_title,
+        selected_subject=selected_subject,
+        language_code=(language_code or "en").strip()[:16],
+        status="ocr_processing",
+        page_count=total_pages,
+        retry_count=0,
+        needs_ocr_review=False,
+        metadata_jsonb={
+            "logical_page_count": total_pages,
+            "file_count": len(prepared),
+            "flow": "multi_question",
+            **({"manual_transcript": manual_clean} if manual_clean else {}),
+        },
+    )
+    db.add(submission)
+    await db.flush()
+
+    storage = get_private_storage(settings)
+    sem = asyncio.Semaphore(6)
+
+    async def put(key: str, data: bytes, mime: str) -> None:
+        async with sem:
+            await storage.put_immutable(key, data, mime)
+
+    uploads: list[Any] = []
+    ocr_rows: list[HomeworkOcrResult] = []
+    page_no = 0
+    for file_no, (vf, pages) in enumerate(prepared, start=1):
+        storage_key = build_private_homework_storage_key(
+            student_id=caller.id,
+            submission_id=submission_id,
+            page_no=file_no,
+            sha256=vf.sha256,
+            detected_format=vf.detected_format,
+        )
+        uploads.append(put(storage_key, vf.sanitized_bytes, vf.mime_type))
+        file_row = HomeworkFile(
+            submission_id=submission_id,
+            page_no=file_no,
+            original_filename=vf.original_filename,
+            storage_key=storage_key,
+            mime_type=vf.mime_type,
+            detected_format=vf.detected_format,
+            size_bytes=vf.size_bytes,
+            sha256=vf.sha256,
+            exif_stripped=vf.exif_stripped,
+            pdf_page_count=vf.pdf_page_count,
+            scan_status=vf.scan_status,
+            validation_metadata_jsonb={
+                "warnings": list(vf.warnings),
+                "logical_pages": len(pages),
+            },
+        )
+        db.add(file_row)
+        await db.flush()
+
+        for page in pages:
+            page_no += 1
+            page_key = None
+            if page.media is not None and page.mime_type:
+                digest = hashlib.sha256(page.media).hexdigest()[:16]
+                ext = _PAGE_EXT.get(page.mime_type, "bin")
+                page_key = (
+                    f"homework/{caller.id}/{submission_id}/pages/p{page_no:03d}_{digest}.{ext}"
+                )
+                uploads.append(put(page_key, page.media, page.mime_type))
+            label = page.source.label
+            if len(prepared) > 1:
+                label = f"{vf.original_filename} · {label}"
+            row = HomeworkOcrResult(
+                submission_id=submission_id,
+                file_id=file_row.id,
+                page_no=page_no,
+                ocr_provider="pending",
+                extracted_text="",
+                extracted_latex=None,
+                handwriting_detected=False,
+                handwriting_supported=False,
+                confidence=0.0,
+                needs_review=False,
+                warnings_jsonb=[],
+                raw_jsonb={
+                    "read_status": "pending",
+                    "source": {
+                        "kind": page.source.kind,
+                        "index": page.source.index,
+                        "label": label[:200],
+                    },
+                    "page_key": page_key,
+                    "page_mime": page.mime_type,
+                    "page_text": page.text,
+                },
+            )
+            db.add(row)
+            ocr_rows.append(row)
+
+    await asyncio.gather(*uploads)
+    await db.flush()
+    return submission, ocr_rows
+
+
+def _is_pending(row: HomeworkOcrResult) -> bool:
+    return (row.raw_jsonb or {}).get("read_status") == "pending"
+
+
+async def _read_page_outcome(
+    *,
+    settings: Settings,
+    pipeline: HomeworkOcrPipeline,
+    row: HomeworkOcrResult,
+    language_code: str,
+    manual_hint: str | None,
+) -> PageOcrOutcome:
+    """Load one stored page and read it. Never raises for content problems."""
+    raw = row.raw_jsonb or {}
+    try:
+        media = None
+        if raw.get("page_key"):
+            media = await get_private_storage(settings).read(str(raw["page_key"]))
+        payload = PagePayload(raw.get("page_mime"), media, raw.get("page_text"))
+        return await pipeline.read_page(
+            payload=payload,
+            page_no=row.page_no,
+            language_code=language_code,
+            manual_hint_text=manual_hint,
+        )
+    except FileNotFoundError:
+        reason = "The stored page could not be found; please upload this homework again."
+    except DocumentError as exc:
+        reason = exc.message
+    return PageOcrOutcome(
+        ocr_provider="unavailable_manual_review_required",
+        extracted_text="",
+        extracted_latex=None,
+        handwriting_detected=False,
+        handwriting_supported=False,
+        confidence=0.0,
+        needs_review=True,
+        warnings=(reason,),
+        raw_metadata={"reason": "page_unreadable"},
+    )
+
+
+def _apply_outcome(row: HomeworkOcrResult, outcome: PageOcrOutcome) -> None:
+    row.ocr_provider = outcome.ocr_provider[:64]
+    row.extracted_text = outcome.extracted_text
+    row.extracted_latex = outcome.extracted_latex
+    row.handwriting_detected = outcome.handwriting_detected
+    row.handwriting_supported = outcome.handwriting_supported
+    row.confidence = outcome.confidence
+    row.needs_review = outcome.needs_review
+    row.warnings_jsonb = list(outcome.warnings)
+    raw = dict(row.raw_jsonb or {})
+    raw.update(
+        {
+            "read_status": "done",
+            "items": list(outcome.items),
+            "segmentation": outcome.segmentation,
+            "reader": outcome.raw_metadata,
+        }
+    )
+    row.raw_jsonb = raw
+
+
+def _page_items(row: HomeworkOcrResult) -> list[dict[str, Any]]:
+    raw = row.raw_jsonb or {}
+    if row.student_corrected_text and row.student_corrected_text.strip():
+        items = raw.get("corrected_items")
+        if isinstance(items, list):
+            return items
+        return split_into_questions(row.student_corrected_text)
+    items = raw.get("items")
+    if isinstance(items, list):
+        return items
+    return split_into_questions(row.extracted_text or "")
+
+
+async def _load_ocr_rows(db: AsyncSession, submission_id: UUID) -> list[HomeworkOcrResult]:
+    return list(
+        (
+            await db.scalars(
+                select(HomeworkOcrResult)
+                .where(HomeworkOcrResult.submission_id == submission_id)
+                .order_by(HomeworkOcrResult.page_no.asc())
+            )
+        ).all()
+    )
+
+
+async def _evaluate_and_persist(
+    db: AsyncSession,
+    *,
+    settings: Settings,
+    submission: HomeworkSubmission,
+    caller: AuthenticatedUser,
+    gateway: AIRouterGateway,
+    ocr_rows: list[HomeworkOcrResult],
+    previous_errors: list[str] | None = None,
+    attempt_no: int | None = None,
+) -> HomeworkEvaluation:
+    """Mark every question in the read pages and store a new evaluation attempt."""
+    texts = [
+        (r.student_corrected_text or r.extracted_text or "").strip()
+        for r in ocr_rows
+        if (r.student_corrected_text or r.extracted_text or "").strip()
+    ]
+    combined_text = "\n\n".join(texts)
+    confidences = [float(r.confidence) for r in ocr_rows]
+    avg_conf = round(sum(confidences) / len(confidences), 3) if confidences else 0.0
+
+    items, dropped = merge_page_items(
+        [(r.page_no, _page_items(r)) for r in ocr_rows],
+        max_questions=settings.homework_max_questions,
+    )
+    multi = await evaluate_questions(
+        items,
+        combined_text=combined_text,
+        selected_subject=submission.selected_subject,  # type: ignore[arg-type]
+        ocr_avg_confidence=avg_conf,
+        settings=settings,
+        is_minor=caller.is_minor,
+        ai_gateway=gateway,
+        previous_errors=previous_errors,
+        dropped_questions=dropped,
+    )
+    draft = multi.draft
+
+    if attempt_no is None:
+        latest = await db.scalar(
+            select(HomeworkEvaluation.attempt_no)
+            .where(HomeworkEvaluation.submission_id == submission.id)
+            .order_by(desc(HomeworkEvaluation.attempt_no))
+            .limit(1)
+        )
+        attempt_no = (latest or 0) + 1
+
+    submission.detected_subject = multi.subject
+    submission.subject_confidence = multi.subject_confidence
+    submission.needs_ocr_review = any(r.needs_review for r in ocr_rows) or (
+        draft.overall_status == "unreadable_or_uncertain"
+    )
+    if not combined_text:
+        submission.status = "needs_review"
+    elif draft.overall_status == "correct":
+        submission.status = "completed"
+    else:
+        submission.status = "feedback_ready"
+
+    eval_row = _persist_evaluation_row(
+        db,
+        submission_id=submission.id,
+        attempt_no=attempt_no,
+        draft=draft,
+        validation_report=multi.report,
+    )
+    eval_row.question_results_jsonb = multi.results or None
+
+    db.add(
+        OutboxEvent(
+            tenant_id=caller.tenant_id,
+            aggregate_type="homework_submission",
+            aggregate_id=str(submission.id),
+            topic="HOMEWORK_EVALUATED",
+            idempotency_key=f"hw_eval:{submission.id}:attempt:{attempt_no}",
+            payload_jsonb={
+                "submission_id": str(submission.id),
+                "student_id": str(caller.id),
+                "subject_area": multi.subject,
+                "overall_status": draft.overall_status,
+                "error_categories": [e.category for e in draft.error_classifications],
+                "attempt_no": attempt_no,
+                "questions": len(multi.results),
+            },
+            available_at=datetime.now(UTC),
+        )
+    )
+    write_audit_log(
+        db,
+        actor_id=caller.id,
+        actor_role=caller.roles[0] if caller.roles else "student",
+        action="homework.submission.evaluated",
+        resource_type="homework_submission",
+        resource_id=str(submission.id),
+        tenant_id=caller.tenant_id,
+        metadata={
+            "attempt_no": attempt_no,
+            "page_count": len(ocr_rows),
+            "questions": len(multi.results),
+            "detected_subject": multi.subject,
+            "overall_status": draft.overall_status,
+        },
+    )
+    if attempt_no == 1:
+        await emit_in_app_notification(
+            db,
+            user_id=caller.id,
+            tenant_id=caller.tenant_id,
+            notification_type="homework_feedback",
+            title=f"Homework feedback ready: {submission.title}",
+            body=draft.student_work_summary[:300],
+            action_url=f"/homework?submission={submission.id}",
+            metadata={"submission_id": str(submission.id), "subject_area": multi.subject},
+        )
+    return eval_row
+
+
+# ---------------------------------------------------------------------------
+# One-request submission (small uploads, whiteboard modal, tests)
+# ---------------------------------------------------------------------------
+
+
 async def create_submission_and_evaluate(
     db: AsyncSession,
     *,
@@ -301,237 +796,337 @@ async def create_submission_and_evaluate(
     concept_id: UUID | None = None,
     ai_gateway: AIRouterGateway | None = None,
 ) -> HomeworkSubmissionDetailOut:
-    """Validate multi-page uploads, store privately, run OCR, and generate subject-aware evaluation."""
-    if not uploaded_files:
-        raise AppError(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            code="NO_FILES_UPLOADED",
-            message="Please attach at least one image (JPEG, PNG, WebP) or PDF page.",
-        )
-
-    if len(uploaded_files) > settings.homework_max_pages:
-        raise AppError(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            code="MAX_PAGES_EXCEEDED",
-            message=f"You can upload at most {settings.homework_max_pages} pages per submission.",
-        )
-
-    validated_files: list[ValidatedHomeworkFile] = []
-    total_bytes = 0
-    total_logical_pages = 0
-
-    for idx, (filename, content_type, raw_bytes) in enumerate(uploaded_files, start=1):
-        try:
-            vf = validate_and_sanitize_upload(
-                filename=filename,
-                raw_bytes=raw_bytes,
-                declared_content_type=content_type,
-                max_file_bytes=settings.homework_max_file_bytes,
-                max_pdf_pages=settings.homework_max_pages,
-                page_index=idx,
-            )
-        except FileValidationError as exc:
-            raise AppError(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                code=exc.code,
-                message=exc.message,
-                details={"file_index": idx},
-            ) from exc
-
-        total_bytes += vf.size_bytes
-        total_logical_pages += vf.pdf_page_count or 1
-        if total_bytes > settings.homework_max_total_bytes:
-            limit_mb = round(settings.homework_max_total_bytes / (1024 * 1024), 1)
-            raise AppError(
-                status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
-                code="TOTAL_UPLOAD_SIZE_EXCEEDED",
-                message=f"Combined upload size exceeds the {limit_mb} MB submission limit.",
-            )
-        if total_logical_pages > settings.homework_max_pages:
-            raise AppError(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                code="TOTAL_PAGE_LIMIT_EXCEEDED",
-                message=(
-                    f"Combined document pages ({total_logical_pages}) exceed the maximum "
-                    f"allowed {settings.homework_max_pages} pages per submission."
-                ),
-            )
-        validated_files.append(vf)
-
-    clean_title = scrub_pii_text(title.strip())[:200] or "Untitled Homework Submission"
-    submission_id = uuid4()
-    submission = HomeworkSubmission(
-        id=submission_id,
-        tenant_id=caller.tenant_id,
-        student_id=caller.id,
+    """Validate, store, read every page (in parallel) and mark every question in one request."""
+    prepared = _validate_uploads(settings, uploaded_files)
+    submission, ocr_rows = await _create_submission_records(
+        db,
+        settings=settings,
+        caller=caller,
+        prepared=prepared,
+        title=title,
+        selected_subject=selected_subject,
+        language_code=language_code,
+        manual_transcript=manual_transcript,
         subject_id=subject_id,
         chapter_id=chapter_id,
         concept_id=concept_id,
-        title=clean_title,
-        selected_subject=selected_subject,
-        language_code=(language_code or "en").strip()[:16],
-        status="ocr_processing",
-        page_count=len(validated_files),
-        retry_count=0,
-        needs_ocr_review=False,
-        metadata_jsonb={"logical_page_count": total_logical_pages},
     )
-    db.add(submission)
-    await db.flush()
-
-    storage = get_private_storage(settings)
     gateway = ai_gateway or AIRouterGateway(settings)
-    ocr_pipeline = HomeworkOcrPipeline(settings, ai_gateway=gateway)
+    pipeline = HomeworkOcrPipeline(settings, ai_gateway=gateway)
+    sem = asyncio.Semaphore(settings.homework_ocr_concurrency)
+    manual = (submission.metadata_jsonb or {}).get("manual_transcript")
 
-    ocr_texts: list[str] = []
-    ocr_confidences: list[float] = []
-    any_needs_review = False
+    async def read(row: HomeworkOcrResult) -> PageOcrOutcome:
+        async with sem:
+            return await _read_page_outcome(
+                settings=settings,
+                pipeline=pipeline,
+                row=row,
+                language_code=submission.language_code,
+                manual_hint=manual if row.page_no == 1 else None,
+            )
 
-    for page_no, vf in enumerate(validated_files, start=1):
-        storage_key = build_private_homework_storage_key(
-            student_id=caller.id,
-            submission_id=submission_id,
-            page_no=page_no,
-            sha256=vf.sha256,
-            detected_format=vf.detected_format,
-        )
-        await storage.put_immutable(storage_key, vf.sanitized_bytes, vf.mime_type)
+    outcomes = await asyncio.gather(*(read(r) for r in ocr_rows))
+    for row, outcome in zip(ocr_rows, outcomes, strict=True):
+        _apply_outcome(row, outcome)
 
-        file_row = HomeworkFile(
-            submission_id=submission_id,
-            page_no=page_no,
-            original_filename=vf.original_filename,
-            storage_key=storage_key,
-            mime_type=vf.mime_type,
-            detected_format=vf.detected_format,
-            size_bytes=vf.size_bytes,
-            sha256=vf.sha256,
-            exif_stripped=vf.exif_stripped,
-            pdf_page_count=vf.pdf_page_count,
-            scan_status=vf.scan_status,
-            validation_metadata_jsonb={"warnings": list(vf.warnings)},
-        )
-        db.add(file_row)
-        await db.flush()
-
-        # Pass companion transcript only on page 1 if student typed fallback notes
-        page_hint = manual_transcript if page_no == 1 else None
-        ocr_outcome = await ocr_pipeline.extract_page(
-            raw_bytes=vf.sanitized_bytes,
-            detected_format=vf.detected_format,
-            mime_type=vf.mime_type,
-            page_no=page_no,
-            language_code=submission.language_code,
-            manual_hint_text=page_hint,
-        )
-        ocr_row = HomeworkOcrResult(
-            submission_id=submission_id,
-            file_id=file_row.id,
-            page_no=page_no,
-            ocr_provider=ocr_outcome.ocr_provider,
-            extracted_text=ocr_outcome.extracted_text,
-            extracted_latex=ocr_outcome.extracted_latex,
-            handwriting_detected=ocr_outcome.handwriting_detected,
-            handwriting_supported=ocr_outcome.handwriting_supported,
-            confidence=ocr_outcome.confidence,
-            needs_review=ocr_outcome.needs_review,
-            warnings_jsonb=list(ocr_outcome.warnings),
-            raw_jsonb=ocr_outcome.raw_metadata,
-        )
-        db.add(ocr_row)
-
-        if ocr_outcome.extracted_text.strip():
-            ocr_texts.append(ocr_outcome.extracted_text.strip())
-        ocr_confidences.append(ocr_outcome.confidence)
-        if ocr_outcome.needs_review:
-            any_needs_review = True
-
-    combined_text = "\n\n".join(ocr_texts).strip()
-    avg_ocr_conf = round(sum(ocr_confidences) / len(ocr_confidences), 3) if ocr_confidences else 0.0
-
-    draft, validation_report, detected_subject, subject_conf = await evaluate_homework_submission(
-        combined_text=combined_text,
-        selected_subject=selected_subject,
-        ocr_avg_confidence=avg_ocr_conf,
-        settings=settings,
-        is_minor=caller.is_minor,
-        ai_gateway=gateway,
-    )
-
-    submission.detected_subject = detected_subject
-    submission.subject_confidence = subject_conf
-    submission.needs_ocr_review = any_needs_review or (
-        draft.overall_status == "unreadable_or_uncertain"
-    )
-    if submission.needs_ocr_review and not combined_text:
-        submission.status = "needs_review"
-    elif draft.overall_status == "correct":
-        submission.status = "completed"
-    else:
-        submission.status = "feedback_ready"
-
-    _persist_evaluation_row(
+    await _evaluate_and_persist(
         db,
-        submission_id=submission_id,
+        settings=settings,
+        submission=submission,
+        caller=caller,
+        gateway=gateway,
+        ocr_rows=ocr_rows,
         attempt_no=1,
-        draft=draft,
-        validation_report=validation_report,
+    )
+    await db.commit()
+    await db.refresh(submission)
+    return await _load_submission_detail(db, submission)
+
+
+# ---------------------------------------------------------------------------
+# Staged flow: chunked upload -> create -> read each page -> evaluate
+# ---------------------------------------------------------------------------
+
+
+def _session_out(session: HomeworkUploadSession) -> UploadSessionOut:
+    return UploadSessionOut(
+        upload_id=session.id,
+        chunk_size=session.chunk_size,
+        chunk_count=session.chunk_count,
+        received_chunks=sorted(int(k) for k in (session.chunk_keys_jsonb or {})),
+        expires_at=session.expires_at,
     )
 
-    db.add(
-        OutboxEvent(
-            tenant_id=caller.tenant_id,
-            aggregate_type="homework_submission",
-            aggregate_id=str(submission_id),
-            topic="HOMEWORK_EVALUATED",
-            idempotency_key=f"hw_eval:{submission_id}:attempt:1",
-            payload_jsonb={
-                "submission_id": str(submission_id),
-                "student_id": str(caller.id),
-                "subject_area": detected_subject,
-                "overall_status": draft.overall_status,
-                "error_categories": [e.category for e in draft.error_classifications],
-                "attempt_no": 1,
-            },
-            available_at=datetime.now(UTC),
+
+async def create_upload_session(
+    db: AsyncSession,
+    *,
+    settings: Settings,
+    caller: AuthenticatedUser,
+    payload: UploadSessionCreateRequest,
+) -> UploadSessionOut:
+    """Start uploading one file in chunks (each chunk is a separate small request)."""
+    if payload.size_bytes > settings.homework_max_total_bytes:
+        limit_mb = round(settings.homework_max_total_bytes / (1024 * 1024), 1)
+        raise AppError(
+            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+            code="FILE_TOO_LARGE",
+            message=f"Files must be under {limit_mb} MB in total.",
         )
+    chunk = settings.homework_upload_chunk_bytes
+    session = HomeworkUploadSession(
+        student_id=caller.id,
+        original_filename=sanitize_display_filename(payload.filename, fallback_index=1),
+        declared_content_type=(payload.content_type or "")[:150] or None,
+        size_bytes=payload.size_bytes,
+        chunk_size=chunk,
+        chunk_count=max(1, -(-payload.size_bytes // chunk)),
+        chunk_keys_jsonb={},
+        status="open",
+        expires_at=datetime.now(UTC)
+        + timedelta(minutes=settings.homework_upload_session_ttl_minutes),
     )
+    db.add(session)
+    await db.commit()
+    await db.refresh(session)
+    return _session_out(session)
 
+
+async def _owned_open_session(
+    db: AsyncSession, upload_id: UUID, caller: AuthenticatedUser
+) -> HomeworkUploadSession:
+    session = await db.get(HomeworkUploadSession, upload_id, with_for_update=True)
+    if session is None or session.student_id != caller.id:
+        raise AppError(
+            status_code=status.HTTP_404_NOT_FOUND,
+            code="UPLOAD_NOT_FOUND",
+            message="Upload not found. Please start the upload again.",
+        )
+    expires = session.expires_at
+    if expires.tzinfo is None:
+        expires = expires.replace(tzinfo=UTC)
+    if session.status != "open" or expires < datetime.now(UTC):
+        raise AppError(
+            status_code=status.HTTP_410_GONE,
+            code="UPLOAD_EXPIRED",
+            message="This upload has expired or was already used. Please upload the file again.",
+        )
+    return session
+
+
+async def put_upload_chunk(
+    db: AsyncSession,
+    *,
+    settings: Settings,
+    caller: AuthenticatedUser,
+    upload_id: UUID,
+    index: int,
+    data: bytes,
+) -> UploadSessionOut:
+    """Store one chunk privately. Re-sending a chunk replaces the earlier copy."""
+    session = await _owned_open_session(db, upload_id, caller)
+    if not 0 <= index < session.chunk_count:
+        raise AppError(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            code="BAD_CHUNK_INDEX",
+            message="Chunk number is out of range.",
+        )
+    expected = (
+        session.chunk_size
+        if index < session.chunk_count - 1
+        else session.size_bytes - session.chunk_size * (session.chunk_count - 1)
+    )
+    if len(data) != expected:
+        raise AppError(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            code="BAD_CHUNK_SIZE",
+            message=f"Chunk {index} should be {expected} bytes but was {len(data)} bytes.",
+        )
+    key = f"homework-staging/{caller.id}/{session.id}/c{index:04d}_{uuid4().hex[:12]}.bin"
+    await get_private_storage(settings).put_immutable(key, data, "application/octet-stream")
+    keys = dict(session.chunk_keys_jsonb or {})
+    old = keys.get(str(index))
+    keys[str(index)] = key
+    session.chunk_keys_jsonb = keys
+    await db.commit()
+    if old:
+        await get_private_storage(settings).delete([old])
+    await db.refresh(session)
+    return _session_out(session)
+
+
+async def create_submission_from_uploads(
+    db: AsyncSession,
+    *,
+    settings: Settings,
+    caller: AuthenticatedUser,
+    payload: StagedSubmissionRequest,
+) -> HomeworkSubmissionDetailOut:
+    """Assemble uploaded files, validate them, store pages, and return pages to be read."""
+    if len(set(payload.upload_ids)) != len(payload.upload_ids):
+        raise AppError(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            code="DUPLICATE_UPLOAD",
+            message="The same upload was listed twice.",
+        )
+    storage = get_private_storage(settings)
+    sessions: list[HomeworkUploadSession] = []
+    for upload_id in payload.upload_ids:
+        sessions.append(await _owned_open_session(db, upload_id, caller))
+
+    files: list[tuple[str | None, str | None, bytes]] = []
+    for session in sessions:
+        keys = session.chunk_keys_jsonb or {}
+        missing = [i for i in range(session.chunk_count) if str(i) not in keys]
+        if missing:
+            raise AppError(
+                status_code=status.HTTP_409_CONFLICT,
+                code="UPLOAD_INCOMPLETE",
+                message=f"'{session.original_filename}' did not finish uploading. Try again.",
+                details={"upload_id": str(session.id), "missing_chunks": missing[:20]},
+            )
+        try:
+            parts = await asyncio.gather(
+                *(storage.read(keys[str(i)]) for i in range(session.chunk_count))
+            )
+        except FileNotFoundError as exc:
+            raise AppError(
+                status_code=status.HTTP_409_CONFLICT,
+                code="UPLOAD_INCOMPLETE",
+                message=f"Part of '{session.original_filename}' is missing. Upload it again.",
+            ) from exc
+        data = b"".join(parts)
+        if len(data) != session.size_bytes:
+            raise AppError(
+                status_code=status.HTTP_409_CONFLICT,
+                code="UPLOAD_SIZE_MISMATCH",
+                message=f"'{session.original_filename}' arrived incomplete. Upload it again.",
+            )
+        files.append((session.original_filename, session.declared_content_type, data))
+
+    prepared = _validate_uploads(settings, files)
+    submission, _rows = await _create_submission_records(
+        db,
+        settings=settings,
+        caller=caller,
+        prepared=prepared,
+        title=payload.title,
+        selected_subject=payload.selected_subject,
+        language_code=payload.language_code,
+        manual_transcript=payload.manual_transcript,
+    )
+    chunk_keys: list[str] = []
+    for session in sessions:
+        chunk_keys.extend((session.chunk_keys_jsonb or {}).values())
+        session.status = "consumed"
+        session.submission_id = submission.id
     write_audit_log(
         db,
         actor_id=caller.id,
         actor_role=caller.roles[0] if caller.roles else "student",
         action="homework.submission.created",
         resource_type="homework_submission",
-        resource_id=str(submission_id),
+        resource_id=str(submission.id),
         tenant_id=caller.tenant_id,
-        metadata={
-            "page_count": len(validated_files),
-            "detected_subject": detected_subject,
-            "overall_status": draft.overall_status,
-            "needs_ocr_review": submission.needs_ocr_review,
-        },
+        metadata={"files": len(files), "page_count": submission.page_count, "flow": "staged"},
     )
+    await db.commit()
+    await storage.delete(chunk_keys)
+    await db.refresh(submission)
+    return await _load_submission_detail(db, submission)
 
-    await emit_in_app_notification(
+
+async def read_submission_page(
+    db: AsyncSession,
+    *,
+    settings: Settings,
+    submission_id: UUID,
+    page_no: int,
+    caller: AuthenticatedUser,
+    force: bool = False,
+    ai_gateway: AIRouterGateway | None = None,
+) -> HomeworkOcrPageOut:
+    """Read one page (OCR + question split). Already-read pages are returned unless forced."""
+    submission = _assert_submission_access(
+        await db.get(HomeworkSubmission, submission_id), caller, require_owner=True
+    )
+    row = await db.scalar(
+        select(HomeworkOcrResult)
+        .where(
+            HomeworkOcrResult.submission_id == submission.id,
+            HomeworkOcrResult.page_no == page_no,
+        )
+        .with_for_update()
+    )
+    if row is None:
+        raise AppError(
+            status_code=status.HTTP_404_NOT_FOUND,
+            code="OCR_PAGE_NOT_FOUND",
+            message=f"Page {page_no} was not found in this homework.",
+        )
+    if not _is_pending(row) and not force:
+        return _serialize_ocr_page(row)
+
+    gateway = ai_gateway or AIRouterGateway(settings)
+    outcome = await _read_page_outcome(
+        settings=settings,
+        pipeline=HomeworkOcrPipeline(settings, ai_gateway=gateway),
+        row=row,
+        language_code=submission.language_code,
+        manual_hint=(submission.metadata_jsonb or {}).get("manual_transcript")
+        if page_no == 1
+        else None,
+    )
+    reader_meta = outcome.raw_metadata or {}
+    if reader_meta.get("busy") and not outcome.extracted_text:
+        # Leave the page pending so the client can retry it after a pause.
+        await db.rollback()
+        raise AppError(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            code="AI_READER_BUSY",
+            message="The AI reader is busy right now. This page will be retried.",
+            details={"page_no": page_no},
+        )
+    _apply_outcome(row, outcome)
+    await db.commit()
+    await db.refresh(row)
+    return _serialize_ocr_page(row)
+
+
+async def evaluate_submission(
+    db: AsyncSession,
+    *,
+    settings: Settings,
+    submission_id: UUID,
+    caller: AuthenticatedUser,
+    subject_override: HomeworkSubjectSelection | None = None,
+    ai_gateway: AIRouterGateway | None = None,
+) -> HomeworkSubmissionDetailOut:
+    """Mark every question once all pages have been read (a new attempt each time)."""
+    submission = _assert_submission_access(
+        await db.get(HomeworkSubmission, submission_id), caller, require_owner=True
+    )
+    ocr_rows = await _load_ocr_rows(db, submission.id)
+    pending = [r.page_no for r in ocr_rows if _is_pending(r)]
+    if pending:
+        raise AppError(
+            status_code=status.HTTP_409_CONFLICT,
+            code="PAGES_NOT_READ",
+            message=f"{len(pending)} page(s) have not been read yet.",
+            details={"pending_pages": pending},
+        )
+    if subject_override is not None:
+        submission.selected_subject = subject_override
+    submission.status = "analyzing"
+    await _evaluate_and_persist(
         db,
-        user_id=caller.id,
-        tenant_id=caller.tenant_id,
-        notification_type="homework_feedback",
-        title=(
-            f"Review OCR for '{clean_title}'"
-            if submission.needs_ocr_review
-            else f"Homework feedback ready: {clean_title}"
-        ),
-        body=(
-            "Some handwritten or low-confidence text needs quick confirmation before finalizing feedback."
-            if submission.needs_ocr_review
-            else f"Step-by-step {detected_subject.replace('_', ' ').title()} evaluation and Hint Level 1 are ready."
-        ),
-        action_url=f"/homework?submission={submission_id}",
-        metadata={"submission_id": str(submission_id), "subject_area": detected_subject},
+        settings=settings,
+        submission=submission,
+        caller=caller,
+        gateway=ai_gateway or AIRouterGateway(settings),
+        ocr_rows=ocr_rows,
     )
-
     await db.commit()
     await db.refresh(submission)
     return await _load_submission_detail(db, submission)
@@ -695,50 +1290,41 @@ async def correct_ocr_and_reevaluate(
     submission.needs_ocr_review = any(r.needs_review for r in ocr_rows)
 
     if payload.re_evaluate:
-        combined_text = "\n\n".join(
-            (r.student_corrected_text or r.extracted_text or "").strip()
-            for r in ocr_rows
-            if (r.student_corrected_text or r.extracted_text or "").strip()
+        gateway = ai_gateway or AIRouterGateway(settings)
+        pipeline = HomeworkOcrPipeline(settings, ai_gateway=gateway)
+        corrected_rows = [by_page[p.page_no] for p in payload.pages]
+        segmented = await asyncio.gather(
+            *(pipeline.segment_text(r.student_corrected_text or "") for r in corrected_rows)
         )
-        avg_conf = (
-            round(sum(float(r.confidence) for r in ocr_rows) / len(ocr_rows), 3)
-            if ocr_rows
-            else 0.95
-        )
-        existing_evals = list(
-            (
-                await db.scalars(
-                    select(HomeworkEvaluation)
-                    .where(HomeworkEvaluation.submission_id == submission.id)
-                    .order_by(desc(HomeworkEvaluation.attempt_no))
-                )
-            ).all()
-        )
-        next_attempt = (existing_evals[0].attempt_no + 1) if existing_evals else 1
-
-        (
-            draft,
-            validation_report,
-            detected_subject,
-            subject_conf,
-        ) = await evaluate_homework_submission(
-            combined_text=combined_text,
-            selected_subject=submission.selected_subject,  # type: ignore[arg-type]
-            ocr_avg_confidence=avg_conf,
-            settings=settings,
-            is_minor=caller.is_minor,
-            ai_gateway=ai_gateway,
-        )
-        submission.detected_subject = detected_subject
-        submission.subject_confidence = subject_conf
-        submission.status = "completed" if draft.overall_status == "correct" else "feedback_ready"
-        _persist_evaluation_row(
+        for row, (items, how, _errors) in zip(corrected_rows, segmented, strict=True):
+            raw = dict(row.raw_jsonb or {})
+            raw.update(
+                {"corrected_items": items, "corrected_segmentation": how, "read_status": "done"}
+            )
+            row.raw_jsonb = raw
+        pending = [r.page_no for r in ocr_rows if _is_pending(r)]
+        if pending:
+            raise AppError(
+                status_code=status.HTTP_409_CONFLICT,
+                code="PAGES_NOT_READ",
+                message=f"{len(pending)} page(s) have not been read yet.",
+                details={"pending_pages": pending},
+            )
+        await _evaluate_and_persist(
             db,
-            submission_id=submission.id,
-            attempt_no=next_attempt,
-            draft=draft,
-            validation_report=validation_report,
+            settings=settings,
+            submission=submission,
+            caller=caller,
+            gateway=gateway,
+            ocr_rows=ocr_rows,
         )
+    else:
+        for item in payload.pages:
+            row = by_page[item.page_no]
+            raw = dict(row.raw_jsonb or {})
+            raw.pop("corrected_items", None)
+            raw["read_status"] = "done"
+            row.raw_jsonb = raw
 
     write_audit_log(
         db,
@@ -797,6 +1383,20 @@ async def submit_student_retry(
     )
 
     revised_clean = scrub_pii_text(payload.revised_work_text.strip())
+
+    if latest_eval is not None and latest_eval.question_results_jsonb:
+        return await _retry_multi_question(
+            db,
+            settings=settings,
+            submission=submission,
+            caller=caller,
+            latest_eval=latest_eval,
+            revised_text=revised_clean,
+            reflection=payload.student_reflection,
+            next_attempt=next_attempt,
+            ai_gateway=ai_gateway,
+        )
+
     question_prefix = (
         latest_eval.detected_question.strip()
         if latest_eval and latest_eval.detected_question
@@ -889,6 +1489,130 @@ async def submit_student_retry(
     await db.commit()
     await db.refresh(submission)
     return await _load_submission_detail(db, submission)
+
+
+async def _retry_multi_question(
+    db: AsyncSession,
+    *,
+    settings: Settings,
+    submission: HomeworkSubmission,
+    caller: AuthenticatedUser,
+    latest_eval: HomeworkEvaluation,
+    revised_text: str,
+    reflection: str | None,
+    next_attempt: int,
+    ai_gateway: AIRouterGateway | None,
+) -> HomeworkSubmissionDetailOut:
+    """Re-mark revised answers for a multi-question submission.
+
+    The student may resend only the questions they redid ("3. ..."). Questions they did not
+    resend keep their previous result; the original question text is reused by label.
+    """
+    gateway = ai_gateway or AIRouterGateway(settings)
+    pipeline = HomeworkOcrPipeline(settings, ai_gateway=gateway)
+    new_items, _how, _errors = await pipeline.segment_text(revised_text)
+    previous = latest_eval.question_results_jsonb or []
+    by_label = {_label_norm(q.get("label", "")): q for q in previous}
+    if len(previous) == 1 and new_items and not any(_label_norm(i.get("label", "")) in by_label for i in new_items):
+        # One-question homework: the whole revised text is the new answer to that question.
+        only = previous[0]
+        new_items = [
+            {
+                "label": only.get("label", "1"),
+                "question": only.get("question", ""),
+                "student_answer": revised_text,
+                "continues_previous": False,
+            }
+        ]
+    for it in new_items:
+        prev = by_label.get(_label_norm(it.get("label", "")))
+        if prev and not it.get("question"):
+            it["question"] = prev.get("question", "")
+        it["continues_previous"] = False
+    items, dropped = merge_page_items(
+        [(1, new_items)], max_questions=settings.homework_max_questions
+    )
+    previous_errors = [
+        f"Q{q.get('label')}: {m.get('category')}: {m.get('summary')}"
+        for q in previous
+        for m in (q.get("mistakes") or [])
+    ][:30]
+    multi = await evaluate_questions(
+        items,
+        combined_text=revised_text,
+        selected_subject=(submission.detected_subject or submission.selected_subject),  # type: ignore[arg-type]
+        ocr_avg_confidence=0.98,
+        settings=settings,
+        is_minor=caller.is_minor,
+        ai_gateway=gateway,
+        previous_errors=previous_errors,
+        dropped_questions=dropped,
+    )
+    redone = {_label_norm(r["label"]) for r in multi.results}
+    kept = [q for q in previous if _label_norm(q.get("label", "")) not in redone]
+    combined = sorted(
+        multi.results + kept,
+        key=lambda q: (_label_sort(q.get("label", "")), q.get("number", 0)),
+    )
+
+    if multi.results:
+        draft, report, _subj, _conf = aggregate_results(
+            combined,
+            main_subject=multi.subject,
+            subject_conf=multi.subject_confidence,
+            provider=None if multi.draft.is_fallback else multi.draft.provider_used,
+            model_id=None if multi.draft.is_fallback else multi.draft.model_id,
+            provider_errors=[],
+            issues=list(multi.report.issues),
+            ocr_avg_confidence=0.98,
+            settings=settings,
+            dropped_questions=dropped,
+        )
+        multi.draft, multi.report = draft, report
+    prev_wrong = sum(1 for q in previous if q.get("status") in ("incorrect", "partially_correct"))
+    now_wrong = sum(1 for q in combined if q.get("status") in ("incorrect", "partially_correct"))
+    multi.draft.verifier_results["retry_comparison"] = {
+        "previous_attempt_no": latest_eval.attempt_no,
+        "previous_error_count": prev_wrong,
+        "current_error_count": now_wrong,
+        "errors_resolved": max(0, prev_wrong - now_wrong),
+        "improved": now_wrong < prev_wrong,
+        "student_reflection_present": bool(reflection and reflection.strip()),
+        "questions_redone": len(multi.results),
+    }
+    submission.retry_count += 1
+    submission.needs_ocr_review = False
+    submission.status = "completed" if now_wrong == 0 else "retry_pending"
+    eval_row = _persist_evaluation_row(
+        db,
+        submission_id=submission.id,
+        attempt_no=next_attempt,
+        draft=multi.draft,
+        validation_report=multi.report,
+    )
+    eval_row.question_results_jsonb = combined
+    write_audit_log(
+        db,
+        actor_id=caller.id,
+        actor_role=caller.roles[0] if caller.roles else "student",
+        action="homework.retry.submitted",
+        resource_type="homework_submission",
+        resource_id=str(submission.id),
+        tenant_id=caller.tenant_id,
+        metadata={"attempt_no": next_attempt, "questions_redone": len(multi.results)},
+    )
+    await db.commit()
+    await db.refresh(submission)
+    return await _load_submission_detail(db, submission)
+
+
+def _label_norm(label: str) -> str:
+    return _label_key(str(label))
+
+
+def _label_sort(label: str) -> tuple[int, str]:
+    m = re.search(r"\d+", str(label))
+    return (int(m.group()) if m else 10_000, str(label))
 
 
 async def unlock_next_hint(

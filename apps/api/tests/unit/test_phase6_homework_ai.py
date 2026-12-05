@@ -123,6 +123,39 @@ class _StubGateway:
         return None, ["no_provider_configured"]
 
 
+def _make_real_pdf(*, pages: int = 1, with_script: bool = False) -> bytes:
+    import io
+
+    from pypdf import PdfWriter
+    from pypdf.generic import ArrayObject, DictionaryObject, NameObject, TextStringObject
+
+    writer = PdfWriter()
+    for _ in range(pages):
+        writer.add_blank_page(width=200, height=200)
+    if with_script:
+        action = DictionaryObject(
+            {
+                NameObject("/S"): NameObject("/JavaScript"),
+                NameObject("/JS"): TextStringObject("this.print();"),
+            }
+        )
+        writer._root_object[NameObject("/OpenAction")] = action
+        names = DictionaryObject(
+            {
+                NameObject("/JavaScript"): DictionaryObject(
+                    {NameObject("/Names"): ArrayObject([TextStringObject("js1"), action])}
+                )
+            }
+        )
+        writer._root_object[NameObject("/Names")] = names
+    out = io.BytesIO()
+    writer.write(out)
+    data = out.getvalue()
+    if with_script:
+        assert b"/OpenAction" in data
+    return data
+
+
 def test_upload_security_magic_bytes_exif_stripping_and_pdf_blocks() -> None:
     # 1. JPEG EXIF stripped
     jpg = _make_minimal_jpeg(with_exif=True)
@@ -165,23 +198,38 @@ def test_upload_security_magic_bytes_exif_stripping_and_pdf_blocks() -> None:
         )
     assert svg_exc.value.code == "UNSAFE_FILE_TYPE"
 
-    # 4. PDF with embedded JavaScript rejected
-    with pytest.raises(FileValidationError) as pdf_js_exc:
+    # 4. PDF with embedded JavaScript / auto-print action is cleaned, not rejected
+    cleaned = validate_and_sanitize_upload(
+        filename="scan.pdf",
+        raw_bytes=_make_real_pdf(pages=2, with_script=True),
+        declared_content_type="application/pdf",
+        max_file_bytes=10_000_000,
+        max_pdf_pages=10,
+        page_index=1,
+    )
+    assert cleaned.detected_format == "pdf"
+    assert cleaned.pdf_page_count == 2
+    for token in (b"/JavaScript", b"/OpenAction", b"/JS "):
+        assert token not in cleaned.sanitized_bytes
+    assert any("Removed scripts" in w for w in cleaned.warnings)
+
+    # 4b. A damaged PDF is rejected honestly
+    with pytest.raises(FileValidationError) as bad_pdf_exc:
         validate_and_sanitize_upload(
-            filename="exploit.pdf",
-            raw_bytes=_make_minimal_pdf("Solve x+1=2", active_js=True),
+            filename="broken.pdf",
+            raw_bytes=b"%PDF-1.4\n" + b"x" * 200,
             declared_content_type="application/pdf",
             max_file_bytes=10_000_000,
             max_pdf_pages=10,
             page_index=1,
         )
-    assert pdf_js_exc.value.code == "UNSAFE_PDF_PAYLOAD"
+    assert bad_pdf_exc.value.code == "MALFORMED_PDF"
 
     # 5. PDF exceeding page limit rejected
     with pytest.raises(FileValidationError) as pdf_pages_exc:
         validate_and_sanitize_upload(
             filename="huge.pdf",
-            raw_bytes=_make_minimal_pdf("Page text", pages=12),
+            raw_bytes=_make_real_pdf(pages=12),
             declared_content_type="application/pdf",
             max_file_bytes=10_000_000,
             max_pdf_pages=10,

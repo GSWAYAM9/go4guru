@@ -1171,6 +1171,48 @@ export interface HomeworkOcrPageOut {
   student_corrected_text: string | null;
   effective_text: string;
   warnings: string[];
+  /** Staged flow: "pending" until the page has been read. */
+  read_status?: "pending" | "done";
+  file_id?: string | null;
+  source_label?: string | null;
+  question_count?: number;
+}
+
+export type HomeworkQuestionStatus =
+  | "correct"
+  | "partially_correct"
+  | "incorrect"
+  | "unanswered"
+  | "unreadable"
+  | "not_marked";
+
+/** One question of a multi-question homework. Answer and solution stay null until revealed. */
+export interface HomeworkQuestionResultOut {
+  number: number;
+  label: string;
+  subject: HomeworkSubjectArea;
+  question: string;
+  student_answer: string;
+  pages: number[];
+  status: HomeworkQuestionStatus;
+  score: number | null;
+  feedback: string;
+  mistakes: { category: string; summary: string }[];
+  hint: string;
+  verifier_note: string | null;
+  verified_by_rules: boolean;
+  marked_by: "ai" | "rules" | null;
+  confidence: number;
+  correct_answer: string | null;
+  solution_markdown: string | null;
+}
+
+export interface HomeworkUploadSessionOut {
+  upload_id: string;
+  chunk_size: number;
+  chunk_count: number;
+  received_chunks: number[];
+  expires_at: string;
 }
 
 export interface HomeworkExtractedStepOut {
@@ -1256,6 +1298,10 @@ export interface HomeworkEvaluationOut {
   is_fallback: boolean;
   safety_verdict: string;
   created_at: string;
+  question_results?: HomeworkQuestionResultOut[];
+  questions_total?: number;
+  questions_marked?: number;
+  score_awarded?: number | null;
 }
 
 export interface HomeworkSubmissionSummaryOut {

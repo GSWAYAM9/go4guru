@@ -166,3 +166,55 @@ Records significant architectural, security, legal, cost, and data decisions wit
   - rescues 13 rows whose real answer sat in the question text after "Ans." or "Solution".
 
   Only NCERT Solutions sections changed. Counts: Class 10 1,437, Class 9 1,134, Class 8 1,000, Class 7 784, Class 6 1,067; total 46,046. Some promotional sentences inside otherwise real answers may remain; the script reports none of the known headings.
+
+### ADR-020 — Homework AI for large, multi-question homework (2026-12-05)
+
+**Context.** Students upload whole worksheets: many questions, many pages, as photos, scanned PDFs or Word files. The previous flow had five problems:
+- It sent every file in one request. Vercel caps a request body at about 4.5 MB, so the advertised 10 MB limit was unreachable.
+- It read a whole multi-page PDF in one 1,500-token OCR call, which truncated long PDFs.
+- It rejected any PDF carrying a script (for example, Adobe Scan adds an auto-print action).
+- It accepted only images and PDF.
+- It marked the text as a single question.
+
+**Decision.**
+1. **Staged flow.** The browser drives these steps, each one a short request:
+   - `POST /homework/uploads` starts an upload; `PUT /uploads/{id}/chunks/{n}` sends 3 MB chunks.
+   - `POST /submissions/staged` validates the files and splits them into pages, which start as pending.
+   - `POST /submissions/{id}/pages/{n}/read` reads one page. The browser runs three at a time and retries `503 AI_READER_BUSY` after a pause.
+   - `POST /submissions/{id}/evaluate` marks every question; each call is a new attempt.
+
+   The one-request multipart endpoint stays, for small uploads and existing callers; it reads pages in parallel.
+2. **Formats.**
+   - Photos (JPEG/PNG/WebP).
+   - PDF: rewritten page by page with **pypdf**. Document actions, JavaScript, attachments, page actions and annotations are dropped, then the result is re-checked for active content. Each page is read separately. A PDF that pypdf cannot parse is accepted whole only if the byte scan finds no active content.
+   - **Word .docx**: text, tables and equations are read, and embedded pictures become pages with EXIF stripped. A ZIP entry-count and size cap protects against zip bombs, XML with a DTD or entities is refused, and macro files (.docm) are refused.
+   - **.txt**.
+   - Old .doc/.odt get a clear "save as .docx or PDF" message.
+3. **Limits.**
+   - 10 MB per homework in total.
+   - 40 logical pages: PDF pages, photos, Word pictures and Word text parts.
+   - 20 files.
+   - 60 questions marked; extra questions are reported, not dropped silently.
+   - Photos are compressed in the browser first.
+4. **Question-by-question marking** (`multi_evaluator.py`).
+   - The page reader returns the page's questions with the student's answers. Typed text is split by the AI, with a numbered-line rule splitter as fallback.
+   - Items are merged across pages: continuations, and answer sheets written separately from the question paper, are matched by label.
+   - The deterministic SymPy/unit/equation verifiers run per question, and their findings go to the model as ground truth.
+   - Questions are marked in parallel batches of 5.
+   - Results are validated:
+     - status and score are clamped;
+     - error categories are checked against the subject taxonomy;
+     - the answer is removed from hints (anti-spoiler);
+     - output passes the safety screen;
+     - when a verifier check fails on an answer the AI called correct, it is downgraded.
+   - If the AI cannot mark a maths/physics/chemistry question, the rule-based verdict is used and labelled. Otherwise the question is honestly `not_marked`, with a Re-check button.
+   - Per-question answers and worked solutions are redacted from the API until the student confirms "reveal solution".
+5. **Storage and schema.**
+   - Each logical page is stored once as private media, so a page read does not re-download the whole file.
+   - Upload chunks are deleted after assembly.
+   - Migration `0013` (expand-only) adds `homework_upload_sessions` and the nullable `homework_evaluations.question_results_jsonb`.
+   - Existing single-question evaluations are unchanged.
+
+**Consequences.**
+- AI use grows with homework size: about one Gemini call per page plus one per 5 questions. On the free tier, large homework can hit the per-minute or daily quota; pages then wait and retry, and questions may show "not marked yet" until Re-check.
+- Hosting stays on Vercel Hobby. No request is long-running except marking, which is batched in parallel.

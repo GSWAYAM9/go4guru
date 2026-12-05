@@ -1,13 +1,14 @@
 /**
  * Shrink homework photos in the browser before upload.
  *
- * Requests to the hosted API are capped at about 4.5 MB (Vercel), while a phone photo is often
- * 3-6 MB. Photos are re-encoded as JPEG with the longest side capped, which keeps handwriting
- * legible for OCR and usually brings a page well under 1 MB. PDFs are sent unchanged.
+ * Phone photos are often 3-6 MB. Photos are re-encoded as JPEG with the longest side capped,
+ * which keeps handwriting legible for OCR and usually brings a page well under 1 MB, so more
+ * pages fit in one homework. PDFs, Word and text files are sent unchanged. Files are uploaded
+ * in chunks (see homework-check.ts), so no single request carries more than a few MB.
  */
 
-/** Bytes one upload request may carry, leaving room for the multipart envelope. */
-export const HOMEWORK_UPLOAD_BUDGET_BYTES = 4 * 1024 * 1024;
+/** All files of one homework together, after compression (matches the server limit). */
+export const HOMEWORK_UPLOAD_BUDGET_BYTES = 10 * 1024 * 1024;
 export const HOMEWORK_IMAGE_MAX_SIDE = 2000;
 const SMALL_ENOUGH_BYTES = 900 * 1024;
 const RESIZABLE = new Set(["image/jpeg", "image/png", "image/webp"]);
@@ -32,8 +33,8 @@ export function uploadBudgetError(files: Array<{ size: number }>): string | null
   if (total <= HOMEWORK_UPLOAD_BUDGET_BYTES) return null;
   const mb = (total / (1024 * 1024)).toFixed(1);
   return (
-    `These pages are ${mb} MB after compression; one upload can carry about 4 MB. ` +
-    "Submit fewer pages at a time, or use photos instead of a large PDF."
+    `These files are ${mb} MB after compressing photos; one homework can be up to 10 MB. ` +
+    "Split it into two checks with fewer pages each."
   );
 }
 

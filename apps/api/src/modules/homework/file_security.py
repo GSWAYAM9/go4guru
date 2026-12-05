@@ -9,13 +9,24 @@ from dataclasses import dataclass
 from typing import Literal
 from uuid import UUID
 
-SupportedFormat = Literal["jpeg", "png", "webp", "pdf"]
+from src.modules.homework.documents import (
+    DocumentError,
+    decode_plain_text,
+    legacy_office_format,
+    looks_like_docx,
+    read_docx,
+    sanitize_pdf,
+)
+
+SupportedFormat = Literal["jpeg", "png", "webp", "pdf", "docx", "txt"]
 
 ALLOWED_MIME_BY_FORMAT: dict[SupportedFormat, str] = {
     "jpeg": "image/jpeg",
     "png": "image/png",
     "webp": "image/webp",
     "pdf": "application/pdf",
+    "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "txt": "text/plain",
 }
 
 ALLOWED_EXT_BY_FORMAT: dict[SupportedFormat, str] = {
@@ -23,6 +34,8 @@ ALLOWED_EXT_BY_FORMAT: dict[SupportedFormat, str] = {
     "png": "png",
     "webp": "webp",
     "pdf": "pdf",
+    "docx": "docx",
+    "txt": "txt",
 }
 
 # Dangerous PDF active-content tokens rejected before storage/OCR
@@ -308,11 +321,25 @@ def validate_and_sanitize_upload(
             f"File '{safe_name}' contains active markup/SVG and is rejected for security.",
         )
 
-    detected = detect_magic_format(raw_bytes)
+    detected: SupportedFormat | None = detect_magic_format(raw_bytes)
+    if detected is None and looks_like_docx(raw_bytes):
+        detected = "docx"
+    if detected is None:
+        legacy = legacy_office_format(raw_bytes)
+        if legacy:
+            raise FileValidationError(
+                "UNSUPPORTED_FILE_FORMAT",
+                f"File '{safe_name}' is a {legacy} file. Save it as .docx or PDF and upload again.",
+            )
+        declared = (declared_content_type or "").split(";")[0].strip().lower()
+        says_text = declared.startswith("text/") or safe_name.lower().endswith(".txt")
+        if says_text and decode_plain_text(raw_bytes) is not None:
+            detected = "txt"
     if detected is None:
         raise FileValidationError(
             "UNSUPPORTED_FILE_FORMAT",
-            f"File '{safe_name}' is not a valid JPEG, PNG, WebP image, or PDF document.",
+            f"File '{safe_name}' is not a supported file. Upload photos (JPEG, PNG, WebP), "
+            "PDF, Word (.docx) or plain text (.txt).",
         )
 
     warnings: list[str] = []
@@ -335,7 +362,31 @@ def validate_and_sanitize_upload(
     elif detected == "webp":
         sanitized, exif_stripped = strip_webp_metadata(raw_bytes)
     elif detected == "pdf":
-        pdf_pages = inspect_pdf_security_and_pages(raw_bytes, max_pages=max_pdf_pages)
+        try:
+            sanitized, pdf_pages, pdf_warnings = sanitize_pdf(raw_bytes, max_pages=max_pdf_pages)
+            warnings.extend(pdf_warnings)
+        except DocumentError as exc:
+            if exc.code != "MALFORMED_PDF":
+                raise FileValidationError(exc.code, f"File '{safe_name}': {exc.message}") from exc
+            # The page splitter could not parse it. Accept it whole only if the byte-level scan
+            # finds no active content (scripts, launch actions, attachments).
+            pdf_pages = inspect_pdf_security_and_pages(raw_bytes, max_pages=max_pdf_pages)
+            sanitized = raw_bytes
+            warnings.append("This PDF could not be split into pages, so it will be read as a whole.")
+    elif detected == "docx":
+        try:
+            content = read_docx(raw_bytes)
+        except DocumentError as exc:
+            raise FileValidationError(exc.code, f"File '{safe_name}': {exc.message}") from exc
+        if not content.text and not content.images:
+            raise FileValidationError(
+                "EMPTY_DOCUMENT", f"File '{safe_name}' has no text or pictures to read."
+            )
+    elif detected == "txt":
+        text = decode_plain_text(raw_bytes) or ""
+        if not text.strip():
+            raise FileValidationError("EMPTY_DOCUMENT", f"File '{safe_name}' has no text.")
+        sanitized = text.encode("utf-8")
 
     sha256 = hashlib.sha256(sanitized).hexdigest()
     return ValidatedHomeworkFile(

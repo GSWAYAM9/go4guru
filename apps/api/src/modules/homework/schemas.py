@@ -118,6 +118,11 @@ class HomeworkOcrPageOut(BaseModel):
     student_corrected_text: str | None = None
     effective_text: str
     warnings: list[str] = Field(default_factory=list)
+    # Staged flow: "pending" until the page has been read, then "done".
+    read_status: Literal["pending", "done"] = "done"
+    file_id: UUID | None = None
+    source_label: str | None = None
+    question_count: int = 0
 
 
 class ExtractedStepOut(BaseModel):
@@ -176,6 +181,39 @@ class FeedbackValidationReportOut(BaseModel):
     issues: list[str] = Field(default_factory=list)
 
 
+QuestionResultStatus = Literal[
+    "correct", "partially_correct", "incorrect", "unanswered", "unreadable", "not_marked"
+]
+
+
+class QuestionMistakeOut(BaseModel):
+    category: str
+    summary: str
+
+
+class QuestionResultOut(BaseModel):
+    """One question of a multi-question submission. The answer and worked solution stay
+    hidden (None) until the student explicitly reveals solutions."""
+
+    number: int
+    label: str
+    subject: HomeworkSubjectArea
+    question: str
+    student_answer: str
+    pages: list[int] = Field(default_factory=list)
+    status: QuestionResultStatus
+    score: float | None = None
+    feedback: str
+    mistakes: list[QuestionMistakeOut] = Field(default_factory=list)
+    hint: str = ""
+    verifier_note: str | None = None
+    verified_by_rules: bool = False
+    marked_by: Literal["ai", "rules"] | None = None
+    confidence: float = 0.0
+    correct_answer: str | None = None
+    solution_markdown: str | None = None
+
+
 class HomeworkEvaluationOut(BaseModel):
     id: UUID
     attempt_no: int
@@ -204,6 +242,10 @@ class HomeworkEvaluationOut(BaseModel):
     is_fallback: bool
     safety_verdict: str
     created_at: datetime
+    question_results: list[QuestionResultOut] = Field(default_factory=list)
+    questions_total: int = 0
+    questions_marked: int = 0
+    score_awarded: float | None = None
 
 
 class HomeworkSubmissionSummaryOut(BaseModel):
@@ -251,7 +293,7 @@ class OcrPageCorrectionItem(BaseModel):
 
 
 class OcrCorrectionRequest(BaseModel):
-    pages: list[OcrPageCorrectionItem] = Field(min_length=1, max_length=25)
+    pages: list[OcrPageCorrectionItem] = Field(min_length=1, max_length=100)
     subject_override: HomeworkSubjectSelection | None = None
     re_evaluate: bool = True
 
@@ -270,3 +312,32 @@ class RevealSolutionRequest(BaseModel):
         default=False,
         description="Must be explicitly true so complete solutions are never revealed accidentally.",
     )
+
+
+# --- Staged (chunked) uploads ----------------------------------------------
+
+
+class UploadSessionCreateRequest(BaseModel):
+    filename: str = Field(min_length=1, max_length=255)
+    content_type: str | None = Field(default=None, max_length=150)
+    size_bytes: int = Field(ge=1)
+
+
+class UploadSessionOut(BaseModel):
+    upload_id: UUID
+    chunk_size: int
+    chunk_count: int
+    received_chunks: list[int] = Field(default_factory=list)
+    expires_at: datetime
+
+
+class StagedSubmissionRequest(BaseModel):
+    upload_ids: list[UUID] = Field(min_length=1, max_length=50)
+    title: str = Field(default="Homework Submission", min_length=1, max_length=200)
+    selected_subject: HomeworkSubjectSelection = "auto"
+    language_code: str = Field(default="en", min_length=2, max_length=16)
+    manual_transcript: str | None = Field(default=None, max_length=20000)
+
+
+class EvaluateRequest(BaseModel):
+    subject_override: HomeworkSubjectSelection | None = None

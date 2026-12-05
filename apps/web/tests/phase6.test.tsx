@@ -354,7 +354,7 @@ describe("Phase 6 Homework AI Workspace UI", () => {
     fireEvent.change(fileInput, { target: { files: [svgFile] } });
 
     expect(
-      screen.getByText(/is not a supported format\. Upload JPEG, PNG, WebP, or PDF/i)
+      screen.getByText(/is not supported\. Upload photos \(JPG, PNG, WebP\), PDF, Word/i)
     ).toBeInTheDocument();
   });
 

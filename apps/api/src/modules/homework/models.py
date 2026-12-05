@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any
 from uuid import UUID
 
 from sqlalchemy import (
     Boolean,
     CheckConstraint,
+    DateTime,
     Float,
     ForeignKey,
     Index,
@@ -203,3 +205,39 @@ class HomeworkEvaluation(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     teacher_override_jsonb: Mapped[dict[str, Any] | None] = mapped_column(
         JSONBVariant, nullable=True
     )
+    # Per-question marking for multi-question submissions (migration 0013). None for older rows.
+    question_results_jsonb: Mapped[list[dict[str, Any]] | None] = mapped_column(
+        JSONBVariant, nullable=True
+    )
+
+
+class HomeworkUploadSession(UUIDPrimaryKeyMixin, TimestampMixin, Base):
+    """One file being uploaded in chunks (each request stays under the platform body limit)."""
+
+    __tablename__ = "homework_upload_sessions"
+    __table_args__ = (
+        CheckConstraint("status IN ('open', 'consumed')", name="ck_hw_upload_status"),
+        CheckConstraint("size_bytes > 0", name="ck_hw_upload_size"),
+        CheckConstraint("chunk_count >= 1", name="ck_hw_upload_chunks"),
+        Index("ix_hw_upload_sessions_student_created", "student_id", "created_at"),
+    )
+
+    student_id: Mapped[UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    original_filename: Mapped[str] = mapped_column(String(255), nullable=False)
+    declared_content_type: Mapped[str | None] = mapped_column(String(150), nullable=True)
+    size_bytes: Mapped[int] = mapped_column(Integer, nullable=False)
+    chunk_size: Mapped[int] = mapped_column(Integer, nullable=False)
+    chunk_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    # {"<chunk index>": "<private storage key>"}
+    chunk_keys_jsonb: Mapped[dict[str, str]] = mapped_column(
+        JSONBVariant, nullable=False, default=dict
+    )
+    status: Mapped[str] = mapped_column(String(16), nullable=False, default="open")
+    submission_id: Mapped[UUID | None] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("homework_submissions.id", ondelete="SET NULL"),
+        nullable=True,
+    )
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)

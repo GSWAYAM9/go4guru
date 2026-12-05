@@ -104,8 +104,20 @@ class Settings(BaseSettings):
 
     # Phase 6 Homework AI (Upload Security, OCR & Graduated Coaching)
     homework_max_file_bytes: int = Field(default=10 * 1024 * 1024, ge=1024)
-    homework_max_total_bytes: int = Field(default=25 * 1024 * 1024, ge=1024)
-    homework_max_pages: int = Field(default=10, ge=1, le=25)
+    # One submission (all files together) may be up to 10 MB.
+    homework_max_total_bytes: int = Field(default=10 * 1024 * 1024, ge=1024)
+    # Logical pages per submission (PDF pages + photos + Word pictures + text parts).
+    homework_max_pages: int = Field(default=40, ge=1, le=100)
+    homework_max_files: int = Field(default=20, ge=1, le=50)
+    homework_max_questions: int = Field(default=60, ge=1, le=200)
+    # Staged (chunked) uploads keep each request under the hosting platform's body limit.
+    homework_upload_chunk_bytes: int = Field(
+        default=3 * 1024 * 1024, ge=64 * 1024, le=4 * 1024 * 1024
+    )
+    homework_upload_session_ttl_minutes: int = Field(default=120, ge=5, le=24 * 60)
+    homework_ocr_concurrency: int = Field(default=3, ge=1, le=8)
+    homework_eval_batch_size: int = Field(default=5, ge=1, le=10)
+    homework_eval_concurrency: int = Field(default=3, ge=1, le=8)
     homework_ocr_provider: Literal[
         "auto", "gemini_vision", "openai_vision", "tesseract", "builtin"
     ] = Field(default="auto")

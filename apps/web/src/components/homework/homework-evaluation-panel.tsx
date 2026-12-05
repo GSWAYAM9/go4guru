@@ -8,6 +8,7 @@ import type {
 import { StatusBadge } from "@go4guru/ui";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { HomeworkQuestionResults } from "@/components/homework/homework-question-results";
 import { MathText } from "@/components/math-text";
 import {
   computeRetryProgress,
@@ -33,6 +34,8 @@ interface HomeworkEvaluationPanelProps {
   }) => Promise<boolean>;
   onUnlockHint: (nextLevel: 1 | 2 | 3) => Promise<void>;
   onRevealSolution: () => Promise<void>;
+  /** Finish reading unread pages, or re-mark every question. */
+  onContinueCheck?: () => Promise<void>;
 }
 
 const STEP_STATUS_STYLES: Record<
@@ -68,6 +71,7 @@ export function HomeworkEvaluationPanel({
   onSubmitRetry,
   onUnlockHint,
   onRevealSolution,
+  onContinueCheck,
 }: HomeworkEvaluationPanelProps) {
   const [selectedAttemptNo, setSelectedAttemptNo] = useState<number>(
     submission.latest_evaluation?.attempt_no ?? 1
@@ -110,6 +114,10 @@ export function HomeworkEvaluationPanel({
     activeEvaluation.attempt_no === submission.latest_evaluation.attempt_no;
 
   const retryProgress = computeRetryProgress(submission.evaluation_history);
+  const unreadPages = submission.ocr_pages.filter((p) => p.read_status === "pending").length;
+  const questionResults = activeEvaluation?.question_results ?? [];
+  const notMarked = questionResults.filter((q) => q.status === "not_marked").length;
+  const hasQuestionResults = questionResults.length > 0;
 
   async function handleOcrSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -190,7 +198,7 @@ export function HomeworkEvaluationPanel({
         {activeEvaluation && (
           <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50/80 p-3.5">
             <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-              Detected Question
+              {hasQuestionResults ? "Summary" : "Detected Question"}
             </p>
             <div className="mt-1 text-sm font-medium text-slate-900">
               <MathText text={activeEvaluation.detected_question} />
@@ -203,6 +211,39 @@ export function HomeworkEvaluationPanel({
               {activeEvaluation.validation_report.verifier_agreement === "verified" &&
                 " · Deterministic math/science verifier confirmed"}
             </p>
+          </div>
+        )}
+
+        {onContinueCheck && unreadPages > 0 && (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-sky-200 bg-sky-50 px-3.5 py-3">
+            <p className="text-sm text-sky-900">
+              {unreadPages} of {submission.ocr_pages.length} page
+              {submission.ocr_pages.length === 1 ? "" : "s"} have not been read yet.
+            </p>
+            <button
+              type="button"
+              disabled={busyAction !== null}
+              onClick={() => void onContinueCheck()}
+              className="rounded-lg bg-sky-700 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-sky-800 disabled:opacity-50"
+            >
+              {busyAction === "continue" ? "Checking…" : "Continue checking"}
+            </button>
+          </div>
+        )}
+        {onContinueCheck && unreadPages === 0 && notMarked > 0 && isLatestAttempt && (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-sky-200 bg-sky-50 px-3.5 py-3">
+            <p className="text-sm text-sky-900">
+              {notMarked} question{notMarked === 1 ? " was" : "s were"} not marked because the AI
+              marker was busy.
+            </p>
+            <button
+              type="button"
+              disabled={busyAction !== null}
+              onClick={() => void onContinueCheck()}
+              className="rounded-lg bg-sky-700 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-sky-800 disabled:opacity-50"
+            >
+              {busyAction === "continue" ? "Re-checking…" : "Re-check"}
+            </button>
           </div>
         )}
 
@@ -239,6 +280,10 @@ export function HomeworkEvaluationPanel({
         )}
       </section>
 
+      {activeEvaluation && hasQuestionResults && (
+        <HomeworkQuestionResults evaluation={activeEvaluation} />
+      )}
+
       {/* 2. OCR Extraction & Correction Drawer */}
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -270,7 +315,7 @@ export function HomeworkEvaluationPanel({
                     key={f.id}
                     className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 tabular-nums"
                   >
-                    Page {f.page_no}: {f.original_filename} ({f.detected_format.toUpperCase()} ·{" "}
+                    File {f.page_no}: {f.original_filename} ({f.detected_format.toUpperCase()} ·{" "}
                     {formatBytes(f.size_bytes)}
                     {f.exif_stripped ? " · EXIF stripped" : ""})
                   </span>
@@ -285,7 +330,12 @@ export function HomeworkEvaluationPanel({
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="font-semibold text-slate-800 tabular-nums">
-                    Page {page.page_no} · {page.ocr_provider.replace(/_/g, " ")}
+                    Page {page.page_no}
+                    {page.source_label ? ` · ${page.source_label}` : ""}
+                    {page.read_status === "pending"
+                      ? " · not read yet"
+                      : ` · ${page.ocr_provider.replace(/_/g, " ")}`}
+                    {page.question_count ? ` · ${page.question_count} question(s)` : ""}
                   </span>
                   <span className="text-slate-600 tabular-nums">
                     Confidence {Math.round(page.confidence * 100)}%
@@ -360,6 +410,7 @@ export function HomeworkEvaluationPanel({
         <>
           {/* 3. Step-by-Step Evaluation & Error Classifications */}
           <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+            {!hasQuestionResults && (
             <section
               aria-labelledby="steps-eval-heading"
               className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs xl:col-span-7"
@@ -426,11 +477,14 @@ export function HomeworkEvaluationPanel({
                 </div>
               )}
             </section>
+            )}
 
             {/* Subject-Aware Error Classifications */}
             <section
               aria-labelledby="errors-heading"
-              className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs xl:col-span-5"
+              className={`rounded-xl border border-slate-200 bg-white p-5 shadow-xs ${
+                hasQuestionResults ? "xl:col-span-12" : "xl:col-span-5"
+              }`}
             >
               <h3
                 id="errors-heading"

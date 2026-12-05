@@ -7,14 +7,24 @@ import type {
 } from "@go4guru/contracts";
 
 export const HOMEWORK_MAX_FILE_BYTES = 10 * 1024 * 1024;
-export const HOMEWORK_MAX_TOTAL_BYTES = 25 * 1024 * 1024;
-export const HOMEWORK_MAX_PAGES = 10;
+/** All files of one homework together (after photos are compressed in the browser). */
+export const HOMEWORK_MAX_TOTAL_BYTES = 10 * 1024 * 1024;
+export const HOMEWORK_MAX_FILES = 20;
+/** Pages the server reads per homework: PDF pages + photos + Word pictures + text parts. */
+export const HOMEWORK_MAX_PAGES = 40;
+/** Photos are re-encoded before upload; this is a safe upper estimate of their size after. */
+const PHOTO_SIZE_AFTER_COMPRESSION = 1.5 * 1024 * 1024;
+
+export const DOCX_MIME =
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 
 export const ALLOWED_UPLOAD_MIME_TYPES = new Set([
   "image/jpeg",
   "image/png",
   "image/webp",
   "application/pdf",
+  DOCX_MIME,
+  "text/plain",
 ]);
 
 export const ALLOWED_UPLOAD_EXTENSIONS = new Set([
@@ -23,7 +33,15 @@ export const ALLOWED_UPLOAD_EXTENSIONS = new Set([
   ".png",
   ".webp",
   ".pdf",
+  ".docx",
+  ".txt",
 ]);
+
+export const HOMEWORK_ACCEPT_ATTR =
+  ".jpg,.jpeg,.png,.webp,.pdf,.docx,.txt,image/jpeg,image/png,image/webp,application/pdf," +
+  `${DOCX_MIME},text/plain`;
+
+const COMPRESSIBLE_PHOTO_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 
 export interface UploadCandidateLike {
   name: string;
@@ -47,49 +65,59 @@ export function validateHomeworkFileQueue(
   opts: {
     maxFileBytes?: number;
     maxTotalBytes?: number;
-    maxPages?: number;
+    maxFiles?: number;
   } = {}
 ): FileQueueValidationResult {
   const maxFileBytes = opts.maxFileBytes ?? HOMEWORK_MAX_FILE_BYTES;
   const maxTotalBytes = opts.maxTotalBytes ?? HOMEWORK_MAX_TOTAL_BYTES;
-  const maxPages = opts.maxPages ?? HOMEWORK_MAX_PAGES;
+  const maxFiles = opts.maxFiles ?? HOMEWORK_MAX_FILES;
   const errors: string[] = [];
 
   if (files.length === 0) {
     return {
       valid: false,
-      errors: ["Attach at least one homework image (JPG, PNG, WebP) or PDF page."],
+      errors: ["Attach at least one photo, PDF, Word (.docx) or text file."],
       totalBytes: 0,
     };
   }
 
-  if (files.length > maxPages) {
-    errors.push(`Maximum ${maxPages} files can be queued per submission.`);
+  if (files.length > maxFiles) {
+    errors.push(`Maximum ${maxFiles} files can be added to one homework.`);
   }
 
   let totalBytes = 0;
+  let estimatedUploadBytes = 0;
   for (const file of files) {
     const ext = getFileExtension(file.name);
-    const mimeOk = file.type ? ALLOWED_UPLOAD_MIME_TYPES.has(file.type.toLowerCase()) : false;
+    const type = (file.type || "").toLowerCase();
+    const mimeOk = type ? ALLOWED_UPLOAD_MIME_TYPES.has(type) : false;
     const extOk = ALLOWED_UPLOAD_EXTENSIONS.has(ext);
+    const isPhoto = COMPRESSIBLE_PHOTO_TYPES.has(type);
 
-    if (!mimeOk && !extOk) {
+    if (ext === ".doc") {
+      errors.push(`'${file.name}' is an old Word file. Save it as .docx or PDF first.`);
+    } else if (!mimeOk && !extOk) {
       errors.push(
-        `'${file.name}' is not a supported format. Upload JPEG, PNG, WebP, or PDF files only.`
+        `'${file.name}' is not supported. Upload photos (JPG, PNG, WebP), PDF, Word (.docx) or .txt files.`
       );
     }
     if (file.size <= 0) {
       errors.push(`'${file.name}' is empty (0 bytes).`);
-    } else if (file.size > maxFileBytes) {
+    } else if (!isPhoto && file.size > maxFileBytes) {
       const limitMb = (maxFileBytes / (1024 * 1024)).toFixed(0);
-      errors.push(`'${file.name}' exceeds the ${limitMb} MB per-file limit.`);
+      errors.push(`'${file.name}' is larger than ${limitMb} MB.`);
     }
     totalBytes += Math.max(0, file.size);
+    estimatedUploadBytes += isPhoto
+      ? Math.min(Math.max(0, file.size), PHOTO_SIZE_AFTER_COMPRESSION)
+      : Math.max(0, file.size);
   }
 
-  if (totalBytes > maxTotalBytes) {
+  if (estimatedUploadBytes > maxTotalBytes) {
     const limitMb = (maxTotalBytes / (1024 * 1024)).toFixed(0);
-    errors.push(`Combined upload size exceeds the ${limitMb} MB submission limit.`);
+    errors.push(
+      `These files add up to more than ${limitMb} MB. Split the homework into two checks.`
+    );
   }
 
   return {

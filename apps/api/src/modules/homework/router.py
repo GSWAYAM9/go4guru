@@ -15,16 +15,22 @@ from src.core.auth_context import (
     require_permissions,
 )
 from src.core.config import Settings, get_settings
+from src.core.errors import AppError
 from src.modules.homework import service
 from src.modules.homework.schemas import (
+    EvaluateRequest,
     HomeworkEvaluationOut,
+    HomeworkOcrPageOut,
     HomeworkRetryRequest,
     HomeworkSubmissionDetailOut,
     HomeworkSubmissionSummaryOut,
     HomeworkSubjectSelection,
     OcrCorrectionRequest,
     RevealSolutionRequest,
+    StagedSubmissionRequest,
     UnlockHintRequest,
+    UploadSessionCreateRequest,
+    UploadSessionOut,
 )
 
 homework_router = APIRouter(prefix="/api/v1/homework", tags=["homework"])
@@ -41,7 +47,10 @@ def _resolve_settings(request: Request) -> Settings:
 )
 async def upload_homework_submission(
     request: Request,
-    files: Annotated[list[UploadFile], File(description="One or more homework images (JPEG/PNG/WebP) or PDF files")],
+    files: Annotated[
+        list[UploadFile],
+        File(description="Homework photos (JPEG/PNG/WebP), PDF, Word (.docx) or .txt files"),
+    ],
     title: Annotated[str, Form(min_length=1, max_length=200)] = "Homework Submission",
     selected_subject: Annotated[HomeworkSubjectSelection, Form()] = "auto",
     language_code: Annotated[str, Form(min_length=2, max_length=16)] = "en",
@@ -74,6 +83,124 @@ async def upload_homework_submission(
         subject_id=subject_id,
         chapter_id=chapter_id,
         concept_id=concept_id,
+    )
+
+
+# --- Staged flow for large / many-page homework ------------------------------------------
+# Each request stays small and short: files go up in chunks, then every page is read in its
+# own request, then all questions are marked. The browser drives the steps and shows progress.
+
+
+@homework_router.post(
+    "/uploads",
+    response_model=UploadSessionOut,
+    status_code=status.HTTP_201_CREATED,
+)
+async def start_homework_upload(
+    request: Request,
+    payload: UploadSessionCreateRequest,
+    caller: AuthenticatedUser = Depends(require_permissions("homework:manage_own")),  # noqa: B008
+    db: AsyncSession = Depends(get_db_session),  # noqa: B008
+) -> UploadSessionOut:
+    """Start a chunked upload for one file; returns the chunk size and count to send."""
+    return await service.create_upload_session(
+        db, settings=_resolve_settings(request), caller=caller, payload=payload
+    )
+
+
+@homework_router.put(
+    "/uploads/{upload_id}/chunks/{index}",
+    response_model=UploadSessionOut,
+)
+async def put_homework_upload_chunk(
+    request: Request,
+    upload_id: UUID,
+    index: int,
+    caller: AuthenticatedUser = Depends(require_permissions("homework:manage_own")),  # noqa: B008
+    db: AsyncSession = Depends(get_db_session),  # noqa: B008
+) -> UploadSessionOut:
+    """Send one chunk as the raw request body (application/octet-stream)."""
+    settings = _resolve_settings(request)
+    limit = settings.homework_upload_chunk_bytes
+    declared = request.headers.get("content-length")
+    if declared and declared.isdigit() and int(declared) > limit:
+        raise AppError(
+            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+            code="CHUNK_TOO_LARGE",
+            message=f"Each chunk must be at most {limit} bytes.",
+        )
+    data = bytearray()
+    async for part in request.stream():
+        data.extend(part)
+        if len(data) > limit:
+            raise AppError(
+                status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+                code="CHUNK_TOO_LARGE",
+                message=f"Each chunk must be at most {limit} bytes.",
+            )
+    return await service.put_upload_chunk(
+        db, settings=settings, caller=caller, upload_id=upload_id, index=index, data=bytes(data)
+    )
+
+
+@homework_router.post(
+    "/submissions/staged",
+    response_model=HomeworkSubmissionDetailOut,
+    status_code=status.HTTP_201_CREATED,
+)
+async def create_homework_from_uploads(
+    request: Request,
+    payload: StagedSubmissionRequest,
+    caller: AuthenticatedUser = Depends(require_permissions("homework:manage_own")),  # noqa: B008
+    db: AsyncSession = Depends(get_db_session),  # noqa: B008
+) -> HomeworkSubmissionDetailOut:
+    """Assemble the uploaded files and create the submission; its pages start as pending."""
+    return await service.create_submission_from_uploads(
+        db, settings=_resolve_settings(request), caller=caller, payload=payload
+    )
+
+
+@homework_router.post(
+    "/submissions/{submission_id}/pages/{page_no}/read",
+    response_model=HomeworkOcrPageOut,
+)
+async def read_homework_page(
+    request: Request,
+    submission_id: UUID,
+    page_no: int,
+    force: Annotated[bool, Query()] = False,
+    caller: AuthenticatedUser = Depends(require_permissions("homework:manage_own")),  # noqa: B008
+    db: AsyncSession = Depends(get_db_session),  # noqa: B008
+) -> HomeworkOcrPageOut:
+    """Read one page (OCR + split into questions). 503 AI_READER_BUSY means retry shortly."""
+    return await service.read_submission_page(
+        db,
+        settings=_resolve_settings(request),
+        submission_id=submission_id,
+        page_no=page_no,
+        caller=caller,
+        force=force,
+    )
+
+
+@homework_router.post(
+    "/submissions/{submission_id}/evaluate",
+    response_model=HomeworkSubmissionDetailOut,
+)
+async def evaluate_homework_submission(
+    request: Request,
+    submission_id: UUID,
+    payload: EvaluateRequest | None = None,
+    caller: AuthenticatedUser = Depends(require_permissions("homework:manage_own")),  # noqa: B008
+    db: AsyncSession = Depends(get_db_session),  # noqa: B008
+) -> HomeworkSubmissionDetailOut:
+    """Mark every question once all pages are read. Each call is a new attempt (Re-check)."""
+    return await service.evaluate_submission(
+        db,
+        settings=_resolve_settings(request),
+        submission_id=submission_id,
+        caller=caller,
+        subject_override=payload.subject_override if payload else None,
     )
 
 

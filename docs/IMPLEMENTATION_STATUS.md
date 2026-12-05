@@ -7,6 +7,16 @@
 
 > **2026-12-02 — Content and end-to-end verification (ADR-014):** Published NCERT curriculum skeleton (Class 11–12 PCMB, 106 chapters) and 277 exam-syllabus mappings are seeded on deploy; verified AI question generation (Content Studio + on-demand per chapter) and a Practice chapter picker were added. Exam mocks now respect the track syllabus and section subjects. Full stack verified locally (Next.js + FastAPI + PostgreSQL + Better Auth email sign-up): every learner page loaded with zero failing API calls, and practice grading, notes, flashcards, study plans, mastery recompute, quiz creation, JEE/NEET timed mocks, tutor (deterministic fallback without keys), classroom lesson, homework evaluation and teacher class creation all worked. Tests after final edit: API unit/API 109 passed, 14 skipped; PostgreSQL integration 13/13 files; web 79 passed. Open: homework object storage, exam-syllabus audit, a Class 10 CBSE board track.
 
+> **2026-12-05 — Homework AI for large, multi-question homework (ADR-020):**
+> - Uploads accept photos, PDF, Word (.docx) and .txt, up to 10 MB / 40 pages / 20 files per homework, sent in 3 MB chunks.
+> - Each page is read separately (scripts are stripped from PDFs instead of rejecting them), and every question is marked with status, score, feedback, mistakes and a hint. Answers stay hidden until revealed.
+> - Rule-based maths/science marking is used when the AI is unavailable; busy pages and unmarked questions can be resumed or re-checked.
+> - Migration `0013` (expand-only).
+> - Tests:
+>   - API unit: 119 passed (11 new).
+>   - PG integration: homework one-request flow and new staged flow passed. The full API suite has 1 failure that also fails without these changes: `test_phase1_e2e_pg` re-creates the CBSE board that an earlier test already created on a shared database.
+>   - Web: 109 passed.
+
 > **2026-12-05 — Publisher names hidden (ADR-019):**
 > - No ALLEN, Vedantu or examside name reaches students: source labels, solution intros, print-module page footers, ids and figure URLs were cleaned. Figures are now served through `/api/pyq/figure`.
 > - 64 publisher marketing rows that were not questions were removed, leaving 46,224 questions. NCERT Solutions: Class 12 3,837, Class 11 3,055, Class 9 1,142, Class 6 1,126.

@@ -54,7 +54,9 @@ import type {
   GradeOut,
   GuardianLinkOut,
   HomeworkEvaluationOut,
+  HomeworkOcrPageOut,
   HomeworkSubmissionDetailOut,
+  HomeworkUploadSessionOut,
   HomeworkSubmissionSummaryOut,
   HomeworkSubjectSelection,
   ImportBatchOut,
@@ -1307,6 +1309,75 @@ export async function uploadHomeworkSubmission(
     token,
     body: form,
   });
+}
+
+// Staged flow for large / many-page homework: each request stays small and short.
+
+export async function startHomeworkUpload(
+  token: string,
+  payload: { filename: string; content_type: string | null; size_bytes: number }
+): Promise<HomeworkUploadSessionOut> {
+  return apiFetch<HomeworkUploadSessionOut>("/api/v1/homework/uploads", {
+    method: "POST",
+    token,
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function putHomeworkUploadChunk(
+  token: string,
+  uploadId: string,
+  index: number,
+  chunk: Blob
+): Promise<HomeworkUploadSessionOut> {
+  return apiFetch<HomeworkUploadSessionOut>(
+    `/api/v1/homework/uploads/${uploadId}/chunks/${index}`,
+    {
+      method: "PUT",
+      token,
+      headers: { "Content-Type": "application/octet-stream" },
+      body: chunk,
+    }
+  );
+}
+
+export async function createHomeworkFromUploads(
+  token: string,
+  payload: {
+    upload_ids: string[];
+    title: string;
+    selected_subject?: HomeworkSubjectSelection;
+    language_code?: string;
+    manual_transcript?: string;
+  }
+): Promise<HomeworkSubmissionDetailOut> {
+  return apiFetch<HomeworkSubmissionDetailOut>("/api/v1/homework/submissions/staged", {
+    method: "POST",
+    token,
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function readHomeworkPage(
+  token: string,
+  submissionId: string,
+  pageNo: number,
+  force = false
+): Promise<HomeworkOcrPageOut> {
+  return apiFetch<HomeworkOcrPageOut>(
+    `/api/v1/homework/submissions/${submissionId}/pages/${pageNo}/read${force ? "?force=true" : ""}`,
+    { method: "POST", token }
+  );
+}
+
+export async function evaluateHomeworkSubmission(
+  token: string,
+  submissionId: string
+): Promise<HomeworkSubmissionDetailOut> {
+  return apiFetch<HomeworkSubmissionDetailOut>(
+    `/api/v1/homework/submissions/${submissionId}/evaluate`,
+    { method: "POST", token, body: JSON.stringify({}) }
+  );
 }
 
 export async function listHomeworkSubmissions(

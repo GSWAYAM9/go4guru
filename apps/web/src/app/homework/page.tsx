@@ -14,16 +14,56 @@ import { HomeworkUploaderPanel } from "@/components/homework/homework-uploader-p
 import {
   ApiClientError,
   correctHomeworkOcr,
+  createHomeworkFromUploads,
+  evaluateHomeworkSubmission,
   getHomeworkSubmission,
   listHomeworkSubmissions,
+  putHomeworkUploadChunk,
+  readHomeworkPage,
   revealHomeworkSolution,
+  startHomeworkUpload,
   submitHomeworkRetry,
   unlockHomeworkHint,
-  uploadHomeworkSubmission,
 } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-context";
+import {
+  hasUnreadPages,
+  type HomeworkCheckApi,
+  type HomeworkCheckProgress,
+  type HomeworkCheckResult,
+  readAndMark,
+  runHomeworkCheck,
+} from "@/lib/homework-check";
 import { formatOverallStatus, SUBJECT_LABELS } from "@/lib/homework-helpers";
 import { prepareHomeworkUpload } from "@/lib/homework-image";
+
+function homeworkApi(token: string): HomeworkCheckApi {
+  return {
+    startUpload: (payload) => startHomeworkUpload(token, payload),
+    putChunk: (uploadId, index, chunk) => putHomeworkUploadChunk(token, uploadId, index, chunk),
+    createSubmission: (payload) => createHomeworkFromUploads(token, payload),
+    readPage: (submissionId, pageNo) => readHomeworkPage(token, submissionId, pageNo),
+    evaluate: (submissionId) => evaluateHomeworkSubmission(token, submissionId),
+    getSubmission: (submissionId) => getHomeworkSubmission(token, submissionId),
+  };
+}
+
+function checkNotice(result: HomeworkCheckResult): string {
+  if (result.unreadPages.length > 0) {
+    return (
+      `${result.unreadPages.length} page(s) could not be read yet because the AI reader is busy. ` +
+      "Press “Continue checking” in a minute to finish."
+    );
+  }
+  const ev = result.submission.latest_evaluation;
+  const total = ev?.questions_total ?? 0;
+  if (total > 0) {
+    return `Checked ${total} question${total === 1 ? "" : "s"}. See each answer's feedback below.`;
+  }
+  return result.submission.needs_ocr_review
+    ? "Some pages need a quick look: check the transcription below and re-evaluate."
+    : "Homework checked. Review the feedback and Hint Level 1 below.";
+}
 
 export default function HomeworkPage() {
   const router = useRouter();
@@ -36,6 +76,7 @@ export default function HomeworkPage() {
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [submittingUpload, setSubmittingUpload] = useState(false);
   const [busyAction, setBusyAction] = useState<string | null>(null);
+  const [checkProgress, setCheckProgress] = useState<HomeworkCheckProgress | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [statusNotice, setStatusNotice] = useState<string | null>(null);
 
@@ -131,23 +172,24 @@ export default function HomeworkPage() {
     setErrorMsg(null);
     setStatusNotice(null);
     try {
+      setCheckProgress({ stage: "preparing", fraction: 0, message: "Preparing files…" });
       const upload = await prepareHomeworkUpload(payload.files);
       if (upload.error) {
         setErrorMsg(upload.error);
         return false;
       }
-      const created = await uploadHomeworkSubmission(accessToken, {
-        files: upload.files,
-        title: payload.title,
-        selected_subject: payload.selected_subject,
-        manual_transcript: payload.manual_transcript || undefined,
-      });
-      setActiveSubmission(created);
-      setStatusNotice(
-        created.needs_ocr_review
-          ? "Upload stored securely. Confirm the OCR transcription below to run full step evaluation."
-          : "Homework evaluated. Review your step breakdown and Hint Level 1 below."
+      const result = await runHomeworkCheck(
+        homeworkApi(accessToken),
+        {
+          files: upload.files,
+          title: payload.title,
+          selected_subject: payload.selected_subject,
+          manual_transcript: payload.manual_transcript || undefined,
+        },
+        { onProgress: setCheckProgress }
       );
+      setActiveSubmission(result.submission);
+      setStatusNotice(checkNotice(result));
       await refreshHistoryOnly(accessToken);
       return true;
     } catch (err) {
@@ -159,6 +201,35 @@ export default function HomeworkPage() {
       return false;
     } finally {
       setSubmittingUpload(false);
+      setCheckProgress(null);
+    }
+  }
+
+  /** Finish an interrupted check (unread pages) or re-mark every question. */
+  async function handleContinueCheck() {
+    if (!accessToken || !activeSubmission) return;
+    setBusyAction("continue");
+    setErrorMsg(null);
+    setStatusNotice(null);
+    try {
+      const result = hasUnreadPages(activeSubmission)
+        ? await readAndMark(homeworkApi(accessToken), activeSubmission, {
+            onProgress: setCheckProgress,
+          })
+        : {
+            submission: await evaluateHomeworkSubmission(accessToken, activeSubmission.id),
+            unreadPages: [],
+          };
+      setActiveSubmission(result.submission);
+      setStatusNotice(checkNotice(result));
+      await refreshHistoryOnly(accessToken);
+    } catch (err) {
+      setErrorMsg(
+        err instanceof ApiClientError ? err.message : "Could not finish checking. Please retry."
+      );
+    } finally {
+      setBusyAction(null);
+      setCheckProgress(null);
     }
   }
 
@@ -324,8 +395,8 @@ export default function HomeworkPage() {
             Homework AI Evaluator
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Upload photos or PDFs of your work for subject-aware step checking,
-            error classification, graduated hints, and guided retries.
+            Upload photos, PDFs, Word or text files with any number of questions (up to 10 MB).
+            Every question is checked, with hints first and answers only when you ask.
           </p>
         </div>
         <div className="text-xs text-slate-500">
@@ -438,12 +509,37 @@ export default function HomeworkPage() {
 
         {/* Right column: Active Evaluation Workbench */}
         <div className="lg:col-span-8">
-          {loadingDetail ? (
+          {checkProgress ? (
+            <section
+              aria-live="polite"
+              className="rounded-xl border border-indigo-200 bg-white p-6 shadow-xs"
+            >
+              <p className="text-sm font-semibold text-slate-900">Checking your homework</p>
+              <p className="mt-1 text-sm text-slate-600">{checkProgress.message}</p>
+              <div
+                role="progressbar"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(checkProgress.fraction * 100)}
+                className="mt-4 h-2 w-full overflow-hidden rounded-full bg-slate-100"
+              >
+                <div
+                  className="h-full rounded-full bg-indigo-600 transition-all duration-500"
+                  style={{ width: `${Math.max(4, Math.round(checkProgress.fraction * 100))}%` }}
+                />
+              </div>
+              <p className="mt-3 text-xs text-slate-500">
+                Long homework is read page by page. You can keep this tab open; if it stops, open
+                the homework from the history and press “Continue checking”.
+              </p>
+            </section>
+          ) : loadingDetail ? (
             <LoadingCard message="Loading evaluation details..." />
           ) : activeSubmission ? (
             <HomeworkEvaluationPanel
               submission={activeSubmission}
               busyAction={busyAction}
+              onContinueCheck={handleContinueCheck}
               onSaveOcr={handleSaveOcr}
               onSubmitRetry={handleSubmitRetry}
               onUnlockHint={handleUnlockHint}
@@ -452,7 +548,7 @@ export default function HomeworkPage() {
           ) : (
             <EmptyState
               title="Ready to Check Your Homework"
-              description="Upload a photo or PDF of your Mathematics, Physics, Chemistry, English, or Social Science work to get step-by-step verification, error diagnostics, and graduated hints without spoiling the answer."
+              description="Upload photos, a PDF, a Word file or a text file of your Mathematics, Physics, Chemistry, English, or Social Science homework. Every question gets marked with feedback and a hint, without spoiling the answer."
             />
           )}
         </div>
