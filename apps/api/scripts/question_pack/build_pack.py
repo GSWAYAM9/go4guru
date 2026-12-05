@@ -30,6 +30,7 @@ import gen_math_6_9  # noqa: E402,F401
 import gen_math_10  # noqa: E402,F401
 import gen_math_11  # noqa: E402,F401
 import gen_math_12  # noqa: E402,F401
+import gen_sci6_9  # noqa: E402,F401
 import gen_sci10  # noqa: E402,F401
 import gen_science  # noqa: E402,F401
 from gen_core import fill_chapter  # noqa: E402

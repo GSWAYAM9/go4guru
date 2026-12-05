@@ -1,0 +1,477 @@
+# Class 9 Science — fact tables (Claude). See gen_facts.py for the format.
+
+# ---------------- SCI09-01 Exploration: Entering the World of Secondary Science
+@ SCI09-01 || scientific method
+Observation || noticing and recording something with the senses or instruments
+Hypothesis || a testable explanation proposed for an observation
+Experiment || a controlled test of a hypothesis
+Inference || a conclusion drawn from evidence and reasoning
+Theory || a well-tested explanation supported by much evidence
+Variable || a factor that can change in an experiment
+
+@ SCI09-01 || variables
+Independent variable || the factor the experimenter deliberately changes
+Dependent variable || the factor measured to see the effect of a change
+Controlled variable || a factor kept the same so the test is fair
+Control set-up || the set-up without the treatment, used for comparison
+
+@ SCI09-01 || SI base units || Which quantity has the SI unit {clue}? || The SI unit of {term} is
+Length || metre
+Mass || kilogram
+Time || second
+Temperature || kelvin
+Electric current || ampere
+Amount of substance || mole
+Luminous intensity || candela
+
+@ SCI09-01 || measuring instruments
+Vernier calipers || an instrument that measures small lengths to 0.1 mm
+Measuring cylinder || a graduated glass vessel for measuring liquid volume
+Stopwatch || an instrument for measuring short time intervals
+Thermometer || an instrument for measuring temperature
+Beam balance || an instrument that compares masses
+Spring balance || an instrument that measures force or weight
+
+@ SCI09-01 || prefixes || Which prefix means {clue}? || The prefix {term} means
+kilo || 1000 times
+centi || one-hundredth
+milli || one-thousandth
+micro || one-millionth
+mega || one million times
+nano || one-billionth
+
+@ SCI09-01 || measurement terms
+Precision || how close repeated measurements are to each other
+Accuracy || how close a measurement is to the true value
+Least count || the smallest value an instrument can measure
+Parallax error || an error from viewing a scale at an angle
+Zero error || an error when an instrument does not read zero at the start
+
+# ---------------- SCI09-02 Cell: The Building Block of Life
+@ SCI09-02 || cell discoverers
+Robert Hooke || the scientist who first saw cells in a slice of cork in 1665
+Leeuwenhoek || the scientist who first saw free-living cells in pond water
+Robert Brown || the scientist who discovered the nucleus in 1831
+Purkinje || the scientist who coined the term protoplasm
+Schleiden and Schwann || the scientists who proposed the cell theory
+Virchow || the scientist who said all cells arise from pre-existing cells
+
+@ SCI09-02 || organelles
+Nucleus || the organelle that controls cell activities and contains chromosomes
+Mitochondria || the powerhouses of the cell
+Ribosomes || the sites of protein synthesis
+Lysosomes || the suicide bags of the cell
+Golgi apparatus || the organelle that packages and dispatches materials
+Endoplasmic reticulum || a network of membrane tubes for transport inside the cell
+Plastids || organelles found only in plant cells, such as chloroplasts
+Vacuole || the large storage sac that gives turgidity to plant cells
+
+@ SCI09-02 || cell boundaries
+Plasma membrane || the selectively permeable outer covering of every cell
+Cell wall || the rigid outer layer of plant cells made of cellulose
+Nuclear membrane || the double membrane around the nucleus
+Cytoplasm || the jelly-like fluid inside the plasma membrane
+
+@ SCI09-02 || cell types
+Prokaryotic cell || a cell without a well-defined nucleus, as in bacteria
+Eukaryotic cell || a cell with a nucleus bounded by a membrane
+Unicellular organism || an organism made of a single cell, like Amoeba
+Multicellular organism || an organism made of many cells, like humans
+Nerve cell || a long branched cell that carries messages
+White blood cell || a cell that changes shape and fights germs
+
+@ SCI09-02 || transport across membranes
+Diffusion || spontaneous movement of a substance from high to low concentration
+Osmosis || movement of water through a selectively permeable membrane
+Endocytosis || engulfing of food by the flexible plasma membrane
+Plasmolysis || shrinking of the cell contents away from the wall in a strong solution
+
+@ SCI09-02 || solutions and cells
+Hypotonic solution || a dilute solution that makes a cell swell
+Hypertonic solution || a concentrated solution that makes a cell shrink
+Isotonic solution || a solution with the same concentration as the cell, causing no change
+Turgidity || the stiffness of a plant cell full of water
+
+@ SCI09-02 || cell components
+Chromosomes || rod-shaped structures carrying genes, seen during cell division
+DNA || the molecule that carries hereditary information
+Chloroplast || the plastid that contains chlorophyll
+Leucoplast || a colourless plastid that stores starch, oil or protein
+Nucleoid || the poorly defined nuclear region of a bacterial cell
+
+@ SCI09-02 || cell division
+Mitosis || cell division that gives two identical daughter cells for growth and repair
+Meiosis || cell division that forms gametes with half the chromosomes
+Cell || the basic structural and functional unit of life
+Organelle || a membrane-bound structure that does a specific job in a cell
+
+# ---------------- SCI09-03 Tissues in Action
+@ SCI09-03 || plant tissues
+Meristematic tissue || a plant tissue of actively dividing cells
+Apical meristem || the meristem at root and stem tips that increases length
+Lateral meristem || the meristem that increases the girth of stem and root
+Intercalary meristem || the meristem at the base of leaves or internodes
+Permanent tissue || cells that have lost the ability to divide
+
+@ SCI09-03 || simple permanent tissues
+Parenchyma || simple living cells with thin walls that often store food
+Chlorenchyma || parenchyma containing chlorophyll
+Aerenchyma || parenchyma with large air spaces that helps aquatic plants float
+Collenchyma || living cells with corner thickening that give flexibility
+Sclerenchyma || dead cells with lignin that make plant parts hard
+
+@ SCI09-03 || complex tissues
+Xylem || the complex tissue that conducts water and minerals
+Phloem || the complex tissue that conducts food
+Tracheids and vessels || the tube-like water-conducting cells of xylem
+Sieve tubes || the food-conducting tubes of phloem
+Companion cells || living cells that help sieve tubes
+Epidermis || the outermost protective layer of a plant
+Cork || the dead bark cells with suberin that protect older stems
+
+@ SCI09-03 || animal tissue types
+Epithelial tissue || the tissue that covers and protects body surfaces
+Connective tissue || the tissue that binds and supports other tissues
+Muscular tissue || the tissue that contracts to cause movement
+Nervous tissue || the tissue that carries messages
+Blood || a fluid connective tissue
+
+@ SCI09-03 || epithelia
+Squamous epithelium || flat thin cells lining blood vessels and lung alveoli
+Stratified squamous epithelium || layers of flat cells in the skin
+Columnar epithelium || tall cells lining the inner side of the intestine
+Ciliated epithelium || cells with cilia in the respiratory tract
+Cuboidal epithelium || cube-shaped cells lining kidney tubules and glands
+
+@ SCI09-03 || connective tissues
+Bone || a hard connective tissue with calcium and phosphorus
+Cartilage || a flexible connective tissue at the nose, ear and joints
+Ligament || tissue that connects bone to bone
+Tendon || tissue that connects muscle to bone
+Areolar tissue || tissue that fills spaces inside organs and lies under the skin
+Adipose tissue || fat-storing tissue that also insulates
+
+@ SCI09-03 || muscles
+Striated muscle || voluntary muscle attached to bones
+Smooth muscle || involuntary spindle-shaped muscle in the alimentary canal
+Cardiac muscle || involuntary branched muscle that contracts rhythmically in the heart
+Muscle fibre || a long contractile cell of muscle tissue
+
+@ SCI09-03 || nerve and blood parts
+Neuron || a nerve cell
+Plasma || the fluid part of blood
+Red blood cells || blood cells that carry oxygen
+White blood cells || blood cells that fight infection
+Platelets || blood cell fragments that help clotting
+Stomata || pores in the leaf epidermis for gas exchange
+
+# ---------------- SCI09-05 Exploring Mixtures and their Separation
+@ SCI09-05 || mixture types
+Homogeneous mixture || a mixture with uniform composition, like salt solution
+Heterogeneous mixture || a mixture with non-uniform composition, like sand in water
+Suspension || a heterogeneous mixture whose particles settle on standing
+Colloid || a mixture whose tiny particles scatter light but do not settle
+True solution || a mixture with particles smaller than 1 nm
+
+@ SCI09-05 || separation methods || Which method separates {clue}? || {term} is used to separate
+Evaporation || salt from salt solution
+Sublimation || ammonium chloride from common salt
+Distillation || pure water from salty water
+Fractional distillation || liquids with close boiling points, like gases of air
+Chromatography || the dyes in black ink
+Centrifugation || cream from milk
+Separating funnel || oil from water
+Magnetic separation || iron filings from sand
+
+@ SCI09-05 || colloid examples
+Fog || a colloid of liquid in gas
+Smoke || a colloid of solid in gas
+Milk || a colloid of liquid in liquid (emulsion)
+Foam || a colloid of gas in liquid
+Jelly || a colloid of liquid in solid
+
+@ SCI09-05 || purity terms
+Pure substance || matter made of a single type of particle
+Element || a substance that cannot be split into simpler substances by chemical means
+Compound || a substance of two or more elements combined in a fixed ratio
+Tyndall effect || the scattering of a beam of light by colloid particles
+Crystallisation || a method of purifying a solid by forming crystals from solution
+Solubility || the maximum amount of solute that dissolves in 100 g of solvent at a temperature
+
+@ SCI09-05 || mixture vs compound
+Mixture || a substance whose components keep their own properties
+Iron sulphide || the compound formed when iron and sulphur are heated together
+Variable composition || a feature of mixtures, not compounds
+Fixed melting point || a feature of a pure substance
+
+# ---------------- SCI09-08 Journey Inside the Atom
+@ SCI09-08 || atom discoverers
+J. J. Thomson || the scientist who discovered the electron
+E. Goldstein || the scientist who discovered canal rays
+Ernest Rutherford || the scientist whose gold foil experiment showed the nucleus
+James Chadwick || the scientist who discovered the neutron
+Neils Bohr || the scientist who proposed fixed energy shells for electrons
+
+# ---------------- SCI09-11 Reproduction: How Life Continues
+@ SCI09-11 || reproduction terms
+Reproduction || the production of new individuals of the same kind
+Asexual reproduction || reproduction from a single parent without gametes
+Sexual reproduction || reproduction involving fusion of male and female gametes
+Gamete || a reproductive cell, such as sperm or egg
+Zygote || the cell formed after fertilisation
+Clone || an organism genetically identical to its single parent
+
+@ SCI09-11 || asexual examples
+Binary fission || the splitting of Amoeba into two
+Budding || the outgrowth that forms a new Hydra or yeast cell
+Fragmentation || the breaking of Spirogyra filaments into pieces that grow
+Spore formation || reproduction of bread mould through sporangia
+Regeneration || the regrowth of a complete Planaria from a piece
+
+@ SCI09-11 || vegetative parts || Which plant is usually propagated by {clue}? || {term} is usually propagated by
+Potato || stem tubers with eyes
+Bryophyllum || buds on leaf margins
+Sugarcane || stem cuttings
+Ginger || rhizomes
+Onion || bulbs
+Rose || cuttings and grafting
+
+@ SCI09-11 || flower parts
+Stamen || the male part of a flower made of anther and filament
+Carpel || the female part of a flower made of stigma, style and ovary
+Petals || the often brightly coloured parts that attract insects
+Sepals || the green outer parts that protect the bud
+Pollen grain || the structure that carries the male gamete
+Ovule || the structure in the ovary that contains the egg cell
+
+@ SCI09-11 || pollination agents
+Wind || the agent that pollinates maize and grasses
+Insects || the agents that pollinate brightly coloured, scented flowers
+Water || the agent that pollinates some aquatic plants like Vallisneria
+Birds || agents like sunbirds that pollinate some flowers
+
+@ SCI09-11 || animal reproduction
+External fertilisation || fusion of gametes outside the body, as in frogs and fish
+Internal fertilisation || fusion of gametes inside the female body, as in humans
+Viviparous animals || animals that give birth to young ones
+Oviparous animals || animals that lay eggs
+Metamorphosis || the change from larva to adult, as from tadpole to frog
+Embryo || the early stage of development of a new organism
+
+@ SCI09-11 || seed and fruit
+Seed dispersal || the scattering of seeds away from the parent plant
+Winged seeds || seeds like those of drumstick and maple dispersed by wind
+Spiny fruits || fruits like Xanthium that stick to animal fur
+Exploding fruits || fruits like balsam that burst to scatter seeds
+Coconut || a fibrous fruit dispersed by water
+
+# ---------------- SCI09-12 Patterns in Life: Diversity and Classification
+@ SCI09-12 || classification terms
+Classification || grouping organisms by similarities and differences
+Species || the basic unit of classification
+Binomial nomenclature || the two-word naming system for organisms
+Carolus Linnaeus || the scientist who introduced binomial nomenclature
+Robert Whittaker || the scientist who proposed the five-kingdom classification
+Genus || the first part of a scientific name
+
+@ SCI09-12 || kingdoms
+Monera || the kingdom of prokaryotes like bacteria
+Protista || the kingdom of unicellular eukaryotes like Amoeba and Paramecium
+Fungi || the kingdom of heterotrophs with chitin cell walls
+Plantae || the kingdom of multicellular autotrophs with cellulose walls
+Animalia || the kingdom of multicellular heterotrophs without cell walls
+
+@ SCI09-12 || plant groups
+Thallophyta || plants without a differentiated body, like algae
+Bryophyta || the amphibians of the plant kingdom, like mosses
+Pteridophyta || plants with roots, stems and leaves but no seeds, like ferns
+Gymnosperms || plants with naked seeds, like pines
+Angiosperms || plants with seeds enclosed in fruits
+
+@ SCI09-12 || animal phyla
+Porifera || animals with pores, like sponges
+Cnidaria || animals with a body cavity and tentacles, like Hydra
+Platyhelminthes || flatworms, like tapeworm
+Nematoda || roundworms, like Ascaris
+Annelida || segmented worms, like earthworm
+Arthropoda || animals with jointed legs, the largest phylum
+Mollusca || soft-bodied animals often with a shell, like snail
+Echinodermata || spiny-skinned marine animals, like starfish
+
+@ SCI09-12 || vertebrate classes
+Pisces || cold-blooded vertebrates with gills and fins
+Amphibia || vertebrates living on land and in water, like frogs
+Reptilia || cold-blooded vertebrates with scales that lay shelled eggs on land
+Aves || warm-blooded vertebrates with feathers
+Mammalia || warm-blooded vertebrates with mammary glands and hair
+
+@ SCI09-12 || angiosperm types
+Monocots || flowering plants with one cotyledon and parallel venation
+Dicots || flowering plants with two cotyledons and reticulate venation
+Fibrous root || the root system typical of monocots
+Tap root || the root system typical of dicots
+
+# ---------------- SCI09-13 Earth as a System: Energy, Matter, and Life
+@ SCI09-13 || Earth spheres
+Atmosphere || the layer of gases around the Earth
+Hydrosphere || all the water on Earth
+Lithosphere || the solid rocky outer layer of the Earth
+Biosphere || the zone of Earth where life exists
+Cryosphere || the frozen water part of the Earth
+
+@ SCI09-13 || atmospheric layers
+Troposphere || the lowest layer of the atmosphere where weather occurs
+Stratosphere || the layer containing the ozone layer
+Mesosphere || the layer where meteors burn up
+Thermosphere || the layer where temperature rises with height and auroras occur
+
+@ SCI09-13 || air composition || Which gas makes up {clue}? || {term} makes up
+Nitrogen || about 78% of dry air
+Oxygen || about 21% of dry air
+Argon || about 0.93% of dry air
+Carbon dioxide || about 0.04% of dry air
+
+@ SCI09-13 || cycles
+Water cycle || the continuous movement of water by evaporation, condensation and precipitation
+Carbon cycle || the movement of carbon through photosynthesis, respiration and combustion
+Nitrogen cycle || the movement of nitrogen through fixation, decay and denitrification
+Oxygen cycle || the movement of oxygen through photosynthesis and respiration
+
+@ SCI09-13 || cycle processes
+Evaporation || water changing into vapour from oceans
+Condensation || water vapour cooling to form clouds
+Precipitation || water falling as rain, snow or hail
+Transpiration || water vapour released by plant leaves
+Nitrogen fixation || conversion of atmospheric nitrogen into compounds plants can use
+Denitrification || return of nitrogen gas to the air by bacteria
+
+@ SCI09-13 || energy terms
+Greenhouse effect || trapping of heat by gases like carbon dioxide in the atmosphere
+Global warming || the rise in Earth's average temperature
+Solar energy || the main source of energy for the Earth system
+Photosynthesis || the process that stores solar energy in food
+Ozone layer || the layer that absorbs harmful ultraviolet radiation
+
+@ SCI09-13 || earth materials
+Soil || the upper layer of earth made from weathered rock and humus
+Humus || decayed organic matter in soil
+Weathering || breaking down of rocks by wind, water and temperature
+Erosion || removal of topsoil by wind and water
+Fossil fuels || coal, petroleum and natural gas formed from ancient organisms
+
+# ---------------- top-ups
+@ SCI09-02 || cell sizes and shapes
+Ostrich egg || the largest single cell
+Bacterium || a cell about 1–2 micrometres long, among the smallest
+Nerve cell || the longest cell in the human body
+Red blood cell || a biconcave disc-shaped cell without a nucleus in mammals
+Compound microscope || the instrument used to see cells in a school laboratory
+Electron microscope || the instrument that shows the fine structure of organelles
+
+@ SCI09-02 || organelle facts
+Mitochondria || organelles that have their own DNA and ribosomes and make ATP
+Smooth endoplasmic reticulum || the ER without ribosomes that makes lipids
+Rough endoplasmic reticulum || the ER with ribosomes that makes proteins
+Membrane biogenesis || the making of the cell membrane with help of the ER
+Chromatin || the thread-like material in the nucleus of a non-dividing cell
+Cellulose || the main component of the plant cell wall
+
+@ SCI09-03 || tissue facts
+Lignin || the chemical that hardens the walls of sclerenchyma
+Suberin || the chemical in cork cells that makes them impermeable to gases and water
+Husk of coconut || a plant part made of sclerenchyma fibres
+Guard cells || kidney-shaped cells around a stoma
+Cuticle || the waxy coating on leaves of desert plants that reduces water loss
+Bone marrow || the soft tissue inside bones where blood cells are made
+
+@ SCI09-03 || tissue locations || Which tissue is found {clue}? || {term} is found
+Stratified squamous epithelium || in the outer layer of the skin
+Ciliated columnar epithelium || in the lining of the windpipe
+Smooth muscle || in the walls of the stomach and intestine
+Cardiac muscle || only in the heart
+Cartilage || in the external ear and nose tip
+Phloem || in the veins of a leaf, carrying food
+
+@ SCI09-11 || human reproduction
+Testes || the male organs that make sperms
+Ovaries || the female organs that make eggs
+Oviduct || the tube where the sperm meets the egg
+Uterus || the organ where the foetus develops
+Foetus || the embryo after it develops recognisable body parts
+Placenta || the connection through which the embryo gets food and oxygen
+
+@ SCI09-11 || life cycles
+Tadpole || the larval stage of a frog
+Caterpillar || the larval stage of a butterfly
+Pupa || the resting stage between larva and adult in a butterfly
+Silkworm || the caterpillar stage of the silk moth
+Chick || the young one that hatches from a hen's egg after about 21 days
+
+@ SCI09-11 || reproduction facts
+Hen || a bird that lays eggs after internal fertilisation
+Frog || an amphibian that lays eggs in water with external fertilisation
+Cow || a mammal that gives birth to live young
+Fish || animals that release many eggs and sperms into water
+Hydra || an animal that reproduces by budding
+
+@ SCI09-12 || scientific names || Whose scientific name is {clue}? || The scientific name of {term} is
+Human || Homo sapiens
+Mango || Mangifera indica
+Tiger || Panthera tigris
+Lion || Panthera leo
+Housefly || Musca domestica
+Frog || Rana tigrina
+Pea || Pisum sativum
+
+@ SCI09-12 || example organisms || Which group does {clue} belong to? || {term} includes
+Algae || Spirogyra
+Fungi || mushroom
+Bryophytes || Marchantia
+Pteridophytes || Marsilea
+Gymnosperms || Cycas
+Angiosperms || mango
+
+@ SCI09-12 || animal examples
+Earthworm || an annelid
+Starfish || an echinoderm
+Octopus || a mollusc
+Spider || an arthropod with eight legs
+Jellyfish || a cnidarian
+Sponge || a poriferan
+Tapeworm || a flatworm
+
+@ SCI09-12 || chordate features
+Notochord || the rod-like support along the back of chordates
+Vertebral column || the backbone that replaces the notochord in vertebrates
+Warm-blooded || having a constant body temperature
+Cold-blooded || having a body temperature that changes with surroundings
+Bilateral symmetry || a body that can be divided into two identical halves along one plane
+
+@ SCI09-13 || earth layers
+Crust || the thin outermost layer of the Earth
+Mantle || the thick layer below the crust
+Core || the innermost part of the Earth made mostly of iron and nickel
+Tectonic plates || the large moving pieces of the lithosphere
+Magma || molten rock below the Earth's surface
+Lava || molten rock that flows out on the surface
+
+@ SCI09-13 || natural resources
+Renewable resource || a resource that is replenished naturally, like sunlight
+Non-renewable resource || a resource that takes millions of years to form, like coal
+Groundwater || water stored in soil and rock layers below the surface
+Aquifer || a layer of rock that holds and lets groundwater flow
+Topsoil || the uppermost fertile layer of soil
+
+@ SCI09-13 || pollution and change
+Acid rain || rain made acidic by oxides of sulphur and nitrogen
+Smog || a mixture of smoke and fog
+Eutrophication || excess growth of algae due to fertiliser run-off in water
+Deforestation || the large-scale cutting of forests
+Carbon dioxide || the main greenhouse gas from burning fossil fuels
+Methane || a greenhouse gas released from paddy fields and cattle
+
+@ SCI09-13 || energy flow terms
+Producers || organisms that capture solar energy, like green plants
+Consumers || organisms that eat other organisms
+Decomposers || organisms that break down dead matter and return nutrients
+Food chain || the path of food energy from one organism to the next
