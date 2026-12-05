@@ -164,3 +164,163 @@ def compare_price(rng: random.Random):
     return text_mcq(rng, f"An Indian toy costs ₹{local}. A similar imported toy costs ₹{imp} before a {duty}% import tax. Which is cheaper after the tax?",
                     right, ["The imported toy", "The Indian toy", "Both cost the same", "Cannot be said"],
                     solution=f"Imported price after tax = ₹{after:g}.", difficulty="medium")
+
+
+# --------------------------------------------------------------------------- Class 9
+@chapter("SST09-03")
+def lapse_rate(rng: random.Random):
+    base = rng.choice([20, 25, 28, 30, 32, 35])
+    h = rng.choice([500, 1000, 1500, 2000, 3000, 4000])
+    t = base - 6.5 * h / 1000
+    return numerical(f"The temperature at sea level is {base} °C. Using the normal lapse rate of 6.5 °C per 1000 m, what is the temperature at {h} m?",
+                     t, solution=f"{base} − 6.5 × {h}/1000 = {t:g} °C.", difficulty="medium", tolerance=0.01, unit="°C")
+
+
+@chapter("SST09-03")
+def temp_range(rng: random.Random):
+    hi = rng.randint(25, 46)
+    lo = rng.randint(2, hi - 5)
+    return numerical(f"A place recorded a maximum temperature of {hi} °C and a minimum of {lo} °C in a day. What is the diurnal range of temperature (in °C)?",
+                     hi - lo, solution="Range = maximum − minimum.", difficulty="easy", tolerance=0.01, unit="°C")
+
+
+@chapter("SST09-03")
+def mean_temp(rng: random.Random):
+    hi = rng.randint(20, 44)
+    lo = rng.randint(0, hi - 4)
+    return numerical(f"On a day the maximum temperature was {hi} °C and the minimum {lo} °C. What was the mean daily temperature (in °C)?",
+                     (hi + lo) / 2, solution="Mean = (maximum + minimum) ÷ 2.", difficulty="easy", tolerance=0.01, unit="°C")
+
+
+@chapter("SST09-03")
+def annual_rain(rng: random.Random):
+    months = [rng.choice([0, 2, 5, 10, 20, 40, 80, 150, 250, 300]) for _ in range(12)]
+    return numerical(f"Monthly rainfall (mm) at a station from January to December was {', '.join(map(str, months))}. What is the total annual rainfall (in mm)?",
+                     sum(months), solution="Add the rainfall of all twelve months.", difficulty="easy", tolerance=0.01, unit="mm")
+
+
+@chapter("SST09-07")
+def fptp_winner(rng: random.Random):
+    names = ["Asha", "Bharat", "Chitra", "Dev"]
+    votes = rng.sample(range(8000, 60000, 500), 4)
+    win = names[votes.index(max(votes))]
+    listing = ", ".join(f"{n}: {v}" for n, v in zip(names, votes))
+    return text_mcq(rng, f"In a constituency using first-past-the-post, the votes polled were {listing}. Who wins?", win,
+                    [n for n in names if n != win], solution="The candidate with the most votes wins, even without a majority.",
+                    difficulty="easy")
+
+
+@chapter("SST09-07")
+def vote_share(rng: random.Random):
+    total = rng.choice([50000, 80000, 100000, 120000, 200000])
+    got = rng.choice(range(5000, total // 2, 2500))
+    share = round(100 * got / total, 2)
+    return numerical(f"A candidate received {got} votes out of {total} valid votes. What was the vote share (in %)?", share,
+                     solution=f"{got} ÷ {total} × 100 = {share}%.", difficulty="easy", tolerance=0.01, unit="%")
+
+
+@chapter("SST09-07")
+def turnout(rng: random.Random):
+    voters = rng.choice([100000, 150000, 200000, 250000])
+    pct = rng.choice([52, 58, 60, 64, 67, 70, 75])
+    cast = voters * pct // 100
+    return numerical(f"A constituency has {voters} registered voters and {cast} people voted. What was the voter turnout (in %)?", pct,
+                     solution="Turnout = votes cast ÷ registered voters × 100.", difficulty="easy", tolerance=0.01, unit="%")
+
+
+@chapter("SST09-07")
+def margin(rng: random.Random):
+    a, b = sorted(rng.sample(range(20000, 70000, 250), 2), reverse=True)
+    return numerical(f"The winner got {a} votes and the runner-up {b} votes. What was the winning margin?", a - b,
+                     solution="Margin = winner's votes − runner-up's votes.", difficulty="easy", tolerance=0.01)
+
+
+@chapter("SST09-07")
+def deposit(rng: random.Random):
+    total = rng.choice([60000, 90000, 120000, 150000])
+    got = rng.choice(range(5000, total // 3, 1000))
+    lose = got < total / 6
+    right = "Loses the security deposit" if lose else "Keeps the security deposit"
+    return text_mcq(rng, f"A candidate gets {got} of {total} valid votes. A candidate who gets less than one-sixth of the valid votes forfeits the deposit. What happens?",
+                    right, ["Loses the security deposit", "Keeps the security deposit", "Wins the seat", "Is disqualified from voting"],
+                    solution=f"One-sixth of {total} = {total // 6}.", difficulty="medium")
+
+
+@chapter("SST09-08")
+def opportunity_cost(rng: random.Random):
+    options = rng.sample([("tuition earnings", 3000), ("working at a shop", 2500), ("selling vegetables", 1800), ("delivery job", 4000),
+                          ("painting walls", 2200), ("data entry work", 3500)], 3)
+    chosen, others = options[0], options[1:]
+    best = max(o[1] for o in others)
+    return mcq(rng, f"Riya chooses {chosen[0]} for the weekend. Her other options were {others[0][0]} (₹{others[0][1]}) and {others[1][0]} (₹{others[1][1]}). "
+               "What is the opportunity cost of her choice?", best, [min(o[1] for o in others), chosen[1], sum(o[1] for o in others), 0],
+               solution="Opportunity cost is the value of the next best alternative given up.", difficulty="medium", unit="₹")
+
+
+@chapter("SST09-08")
+def budget_choice(rng: random.Random):
+    budget = rng.choice([200, 300, 500, 600, 1000])
+    a = rng.choice([20, 25, 40, 50])
+    b = rng.choice([10, 20, 25])
+    n = rng.randint(1, budget // a - 1)
+    left = budget - n * a
+    return numerical(f"With ₹{budget}, Arjun buys {n} notebooks at ₹{a} each and spends the rest on pens at ₹{b} each. How many pens can he buy?",
+                     left // b, solution=f"Money left = ₹{left}; pens = {left} ÷ {b}, rounded down.", difficulty="easy", tolerance=0.01)
+
+
+@chapter("SST09-08")
+def ppf_trade(rng: random.Random):
+    a = rng.choice([100, 120, 200, 240])
+    b = rng.choice([50, 60, 80, 100])
+    k = rng.choice([10, 20, 25])
+    give = k * b / a
+    return numerical(f"A farmer can grow either {a} kg of wheat or {b} kg of pulses on her land, trading off at a constant rate. "
+                     f"How many kg of pulses must she give up to grow {k} more kg of wheat?", give,
+                     solution=f"Each kg of wheat costs {b}/{a} kg of pulses: {k} × {b}/{a} = {give:g}.", difficulty="hard", tolerance=0.01, unit="kg")
+
+
+@chapter("SST09-09")
+def equilibrium(rng: random.Random):
+    p = rng.randint(10, 40)
+    q = rng.randint(50, 200)
+    bd = rng.choice([1, 2, 3, 4])
+    bs = rng.choice([1, 2, 3, 5])
+    a = q + bd * p
+    c = q - bs * p
+    if c < -200:
+        return None
+    k = lambda n: "" if n == 1 else str(n)  # noqa: E731
+    supply = f"{c} + {k(bs)}P" if c > 0 else (f"{k(bs)}P" if c == 0 else f"{k(bs)}P − {-c}")
+    return numerical(f"Demand for a good is Qd = {a} − {k(bd)}P and supply is Qs = {supply}. What is the equilibrium price P?",
+                     p, solution=f"Set Qd = Qs: {a} − {bd}P = {c} + {bs}P, so P = {p}.", difficulty="hard", tolerance=0.01)
+
+
+@chapter("SST09-09")
+def excess(rng: random.Random):
+    qd = rng.randint(40, 200)
+    qs = rng.randint(40, 200)
+    if qd == qs:
+        return None
+    right = "Shortage (excess demand); price tends to rise" if qd > qs else "Surplus (excess supply); price tends to fall"
+    return text_mcq(rng, f"At the current price, buyers want {qd} units and sellers offer {qs} units. What is the situation?", right,
+                    ["Shortage (excess demand); price tends to rise", "Surplus (excess supply); price tends to fall",
+                     "Equilibrium; price stays the same", "Price must fall to zero"],
+                    solution="Compare quantity demanded with quantity supplied.", difficulty="medium")
+
+
+@chapter("SST09-09")
+def price_change(rng: random.Random):
+    old = rng.choice([20, 25, 40, 50, 80, 100, 120])
+    pct = rng.choice([5, 10, 20, 25, 50])
+    up = rng.random() < 0.5
+    new = old * (1 + pct / 100) if up else old * (1 - pct / 100)
+    return numerical(f"The price of onions {'rises' if up else 'falls'} by {pct}% from ₹{old} per kg. What is the new price (in ₹ per kg)?",
+                     new, solution="Apply the percentage change to the old price.", difficulty="easy", tolerance=0.01, unit="₹")
+
+
+@chapter("SST09-09")
+def total_revenue(rng: random.Random):
+    p = rng.choice([10, 15, 20, 30, 40, 50])
+    q = rng.choice([100, 150, 200, 250, 400])
+    return numerical(f"A seller sells {q} units at ₹{p} each. What is the total revenue (in ₹)?", p * q,
+                     solution="Total revenue = price × quantity sold.", difficulty="easy", tolerance=0.01, unit="₹")

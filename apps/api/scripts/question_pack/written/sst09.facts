@@ -1,0 +1,514 @@
+# Class 9 Social Science — fact tables (Claude). See gen_facts.py for the format.
+
+# ---------------- SST09-01 Understanding Social Science
+@ SST09-01 || disciplines
+History || the study of the past through sources
+Geography || the study of the Earth's surface, places and the relationship between people and environment
+Political science || the study of government, power and the state
+Economics || the study of how people use scarce resources to meet their wants
+Sociology || the study of society, groups and social relationships
+Anthropology || the study of human beings, their cultures and their development
+
+@ SST09-01 || sources
+Primary source || evidence created at the time of an event, like an inscription
+Secondary source || a later account based on primary sources, like a textbook
+Oral tradition || knowledge passed by word of mouth across generations
+Archaeological source || material remains like pottery, tools and buildings
+Census || the official count of a country's population, held every ten years in India
+
+@ SST09-01 || methods
+Fieldwork || collecting data by visiting places and meeting people
+Survey || collecting information by asking many people the same questions
+Interview || a conversation to gather information from a person
+Map reading || interpreting symbols, scale and directions on a map
+Case study || a detailed study of one example
+
+@ SST09-01 || specialists
+Archaeologist || a person who studies the past through excavated material remains
+Epigraphist || a person who studies inscriptions
+Numismatist || a person who studies coins
+Cartographer || a person who makes maps
+Demographer || a person who studies population
+Historian || a person who reconstructs the past from evidence
+
+@ SST09-01 || skills and values
+Critical thinking || questioning and evaluating information before accepting it
+Empathy || understanding the feelings and situations of others
+Evidence || facts and data that support a claim
+Bias || an unfair tendency to favour one side
+Perspective || a particular way of looking at an issue
+
+@ SST09-01 || map elements
+Scale || the ratio between distance on a map and on the ground
+Legend || the key that explains map symbols
+Compass rose || the symbol showing directions on a map
+Latitude || the angular distance north or south of the equator
+Longitude || the angular distance east or west of the prime meridian
+
+@ SST09-01 || time words
+Century || a period of one hundred years
+Millennium || a period of one thousand years
+Decade || a period of ten years
+BCE || before the Common Era
+CE || the Common Era
+
+# ---------------- SST09-02 Shaping of the Earth's Surface
+@ SST09-02 || earth interior
+Crust || the outermost solid layer of the Earth
+Mantle || the layer below the crust that extends to about 2,900 km
+Core || the innermost layer made mostly of nickel and iron
+Asthenosphere || the soft upper mantle layer on which plates move
+Lithosphere || the crust and the uppermost mantle together
+
+@ SST09-02 || forces
+Endogenic forces || forces from within the Earth, like earthquakes and volcanoes
+Exogenic forces || forces acting on the surface, like wind, water and ice
+Weathering || the breaking down of rocks in place
+Erosion || the wearing away and transport of surface material
+Deposition || the laying down of eroded material
+
+@ SST09-02 || plate movements
+Convergent boundary || where two plates move towards each other
+Divergent boundary || where two plates move apart
+Transform boundary || where two plates slide past each other
+Plate tectonics || the theory that the lithosphere is broken into moving plates
+Continental drift || the idea proposed by Alfred Wegener that continents move
+
+@ SST09-02 || landforms by river || Which agent forms {clue}? || {term} forms
+River || meanders, oxbow lakes and deltas
+Glacier || cirques, moraines and U-shaped valleys
+Wind || sand dunes and mushroom rocks
+Sea waves || sea caves, arches and stacks
+Groundwater || stalactites and stalagmites in limestone caves
+
+@ SST09-02 || river landforms
+Waterfall || water falling from a height over hard rock
+Meander || a large bend in a river
+Oxbow lake || a cut-off meander lake
+Delta || a triangular deposit at a river mouth
+Flood plain || flat land built of deposits beside a river
+Gorge || a deep narrow valley with steep sides
+
+@ SST09-02 || earthquakes and volcanoes
+Focus || the place inside the Earth where an earthquake starts
+Epicentre || the point on the surface directly above the focus
+Seismograph || the instrument that records earthquakes
+Richter scale || a scale that measures the magnitude of earthquakes
+Magma || molten rock inside the Earth
+Tsunami || a huge sea wave caused by an undersea earthquake
+
+@ SST09-02 || rocks
+Igneous rocks || rocks formed from cooling molten material, like granite
+Sedimentary rocks || rocks formed from layers of deposits, like sandstone
+Metamorphic rocks || rocks changed by heat and pressure, like marble
+Fossils || remains of ancient organisms found in sedimentary rocks
+Rock cycle || the continuous change of rocks from one type to another
+
+@ SST09-02 || mountains
+Fold mountains || mountains formed by folding of rock layers, like the Himalayas
+Block mountains || mountains formed when large areas are broken and displaced
+Volcanic mountains || mountains formed by volcanic eruptions
+Residual mountains || old worn-down mountains like the Aravallis
+
+# ---------------- SST09-03 Atmosphere and Climate
+@ SST09-03 || weather and climate
+Weather || the state of the atmosphere at a place at a given time
+Climate || the average weather conditions over a long period
+Humidity || the amount of water vapour in the air
+Air pressure || the weight of air pressing on the Earth's surface
+Insolation || incoming solar radiation
+
+@ SST09-03 || winds
+Trade winds || winds blowing from subtropical highs towards the equator
+Westerlies || winds blowing from subtropical highs towards subpolar lows
+Monsoon winds || seasonal winds that reverse direction
+Jet streams || fast narrow winds in the upper troposphere
+Loo || hot dry wind of north India in summer
+
+@ SST09-03 || instruments
+Barometer || an instrument that measures air pressure
+Anemometer || an instrument that measures wind speed
+Wind vane || an instrument that shows wind direction
+Hygrometer || an instrument that measures humidity
+Rain gauge || an instrument that measures rainfall
+
+@ SST09-03 || climate factors
+Latitude || the distance from the equator that affects temperature
+Altitude || height above sea level; temperature falls as it rises
+Distance from the sea || what makes coastal climates moderate
+Ocean currents || what warms or cools coastal areas
+Relief || mountains that block winds and cause rain on one side
+
+@ SST09-03 || indian seasons
+Cold weather season || December to February in India
+Hot weather season || March to May in India
+Advancing monsoon || June to September in India
+Retreating monsoon || October and November in India
+
+# ---------------- SST09-04 Early Humans and Beginning of Civilisation
+@ SST09-04 || ages
+Palaeolithic || the Old Stone Age of hunter-gatherers
+Mesolithic || the Middle Stone Age with microliths
+Neolithic || the New Stone Age with farming and polished tools
+Chalcolithic || the period when copper was used along with stone
+Iron Age || the period when iron tools and weapons became common
+
+@ SST09-04 || early sites || Which site is known for {clue}? || {term} is known for
+Bhimbetka || rock shelters with prehistoric paintings in Madhya Pradesh
+Mehrgarh || one of the earliest farming villages, in present-day Pakistan
+Burzahom || pit houses in Kashmir
+Hunsgi || Palaeolithic sites in Karnataka
+Chirand || a Neolithic site in Bihar
+
+@ SST09-04 || harappan sites || Which Harappan site is known for {clue}? || {term} is known for
+Mohenjo-daro || the Great Bath
+Lothal || a dockyard
+Kalibangan || a ploughed field and fire altars
+Dholavira || a large water reservoir system and a signboard
+Harappa || the first site of the civilisation to be excavated
+Rakhigarhi || being one of the largest Harappan sites, in Haryana
+
+@ SST09-04 || harappan features
+Planned cities || towns with grid-patterned streets and drains
+Citadel || the raised part of a Harappan city
+Lower town || the residential part of a Harappan city
+Seals || square objects with animal figures and script
+Harappan script || writing that has not yet been deciphered
+Standardised weights || cubical stone weights used in trade
+
+@ SST09-04 || early human life
+Hunter-gatherers || people who lived by hunting animals and collecting plants
+Domestication || taming plants and animals for human use
+Pastoralism || a way of life based on herding animals
+Fire || the discovery that helped early humans cook and stay warm
+Wheel || an invention that changed transport and pottery
+
+@ SST09-04 || river civilisations || Which civilisation grew along {clue}? || {term} grew along
+Mesopotamian civilisation || the Tigris and Euphrates
+Egyptian civilisation || the Nile
+Harappan civilisation || the Indus and Sarasvati systems
+Chinese civilisation || the Huang He
+
+@ SST09-04 || discoverers and dates
+Daya Ram Sahni || the archaeologist who excavated Harappa in 1921
+R. D. Banerji || the archaeologist who excavated Mohenjo-daro in 1922
+John Marshall || the Director-General of ASI who announced the civilisation in 1924
+About 2600 BCE || the start of the mature Harappan phase
+
+# ---------------- SST09-05 State and Society up to 1000 CE
+@ SST09-05 || dynasties || Which dynasty had its capital at {clue}? || {term} had its capital at
+Mauryas || Pataliputra
+Kushanas || Purushapura
+Pallavas || Kanchipuram
+Chalukyas of Badami || Vatapi
+Rashtrakutas || Manyakheta
+Cholas || Thanjavur
+
+@ SST09-05 || rulers
+Chandragupta Maurya || the founder of the Maurya empire
+Ashoka || the Mauryan emperor who adopted dhamma after the Kalinga war
+Kanishka || the Kushana ruler who patronised Buddhism
+Samudragupta || the Gupta ruler praised in the Prayag prashasti
+Harshavardhana || the ruler of Kannauj visited by Xuanzang
+Pulakeshin II || the Chalukya king who defeated Harshavardhana
+
+@ SST09-05 || texts and authors
+Arthashastra || the text on statecraft attributed to Kautilya
+Indica || the account of India by Megasthenes
+Harshacharita || the biography of Harsha written by Banabhatta
+Prayag prashasti || the inscription composed by Harishena
+Abhijnanashakuntalam || the play by Kalidasa
+
+@ SST09-05 || terms
+Mahajanapadas || the sixteen great states of the 6th century BCE
+Dhamma || Ashoka's message of tolerance and non-violence
+Prashasti || an inscription in praise of a ruler
+Sangha || the community of Buddhist monks and nuns
+Varna || the fourfold social order described in texts
+Agrahara || land granted to brahmanas
+
+@ SST09-05 || travellers
+Megasthenes || the Greek ambassador at Chandragupta Maurya's court
+Faxian || the Chinese pilgrim who visited India during the Gupta period
+Xuanzang || the Chinese pilgrim who studied at Nalanda in Harsha's time
+Al-Biruni || the scholar from Central Asia who wrote Kitab-ul-Hind
+
+@ SST09-05 || centres of learning
+Nalanda || the great Buddhist university in Bihar
+Takshashila || an ancient centre of learning in the north-west
+Vikramashila || a Buddhist university founded by the Pala king Dharmapala
+Ujjain || a centre of astronomy in ancient India
+
+@ SST09-05 || economy and society
+Guilds || associations of traders and craftspersons
+Silk Route || the trade route linking China with the west
+Coins || evidence of trade, such as punch-marked coins
+Land grants || grants recorded on copper plates
+
+# ---------------- SST09-06 Democracy
+@ SST09-06 || democracy features
+Democracy || a form of government in which rulers are elected by the people
+Universal adult franchise || the right of every adult citizen to vote
+Rule of law || the principle that everyone is equal before the law
+Fundamental rights || basic rights guaranteed by the Constitution
+Independent judiciary || courts free from control of the executive
+
+@ SST09-06 || types
+Direct democracy || citizens directly taking all decisions
+Representative democracy || citizens electing representatives to take decisions
+Monarchy || rule by a hereditary king or queen
+Dictatorship || rule by one person who is not accountable
+Military rule || rule by the armed forces
+
+@ SST09-06 || country examples
+Myanmar || a country where the army took control in 2021
+China || a country where only the Communist Party controls the government
+Mexico || a country where one party won every election from 1930 to 2000
+Zimbabwe || a country where one leader ruled from 1980 to 2017
+
+@ SST09-06 || arguments
+Accountability || an argument for democracy: rulers must answer to the people
+Better decisions || an argument for democracy based on discussion
+Dignity of citizens || an argument that democracy respects every citizen
+Correct mistakes || an argument that democracy allows changing wrong decisions
+Instability || an argument against democracy: leaders keep changing
+
+@ SST09-06 || constitution facts
+Constituent Assembly || the body that drafted the Indian Constitution
+26 January 1950 || the date the Indian Constitution came into force
+Dr B. R. Ambedkar || the chairman of the Drafting Committee
+Preamble || the introduction to the Constitution stating its values
+Sovereign || a nation with supreme power to decide on internal and external matters
+
+@ SST09-06 || institutions
+Parliament || the national legislature of India
+Executive || the body that implements laws
+Judiciary || the system of courts
+President || the head of the Indian state
+Prime Minister || the head of the Union government
+
+# ---------------- SST09-07 Elections
+@ SST09-07 || election terms
+Constituency || an area whose voters elect one representative
+Voters' list || the list of people eligible to vote, also called the electoral roll
+Nomination || filing papers to contest an election
+Campaign || the period when candidates seek votes
+Polling || the act of casting votes
+EVM || electronic voting machine
+
+@ SST09-07 || election bodies
+Election Commission of India || the independent body that conducts national and state elections
+Chief Election Commissioner || the head of the Election Commission
+Model Code of Conduct || rules that parties and candidates must follow during elections
+Reserved constituencies || seats reserved for Scheduled Castes and Tribes
+EPIC || the voter identity card
+
+@ SST09-07 || age rules
+18 years || the minimum age to vote in India
+25 years || the minimum age to contest Lok Sabha elections
+30 years || the minimum age to be a Rajya Sabha member
+35 years || the minimum age to be President of India
+
+@ SST09-07 || house facts
+543 || the number of elected constituencies in the Lok Sabha
+Five years || the normal term of the Lok Sabha
+Rajya Sabha || the house elected indirectly by state legislatures
+Lok Sabha || the house directly elected by the people
+
+@ SST09-07 || fair election features
+Secret ballot || voting in private so no one knows the choice
+NOTA || the option to reject all candidates
+VVPAT || the paper slip that lets voters verify their vote
+Indelible ink || ink applied on the finger to prevent double voting
+
+# ---------------- SST09-08 Building Blocks in Economics: The Problem of Choice
+@ SST09-08 || core ideas
+Scarcity || limited resources compared with unlimited wants
+Choice || selecting among alternatives because of scarcity
+Opportunity cost || the value of the next best alternative given up
+Wants || desires for goods and services
+Resources || things used to produce goods and services
+
+@ SST09-08 || factors of production
+Land || natural resources used in production
+Labour || human effort used in production
+Capital || man-made goods like tools and machines used to produce other goods
+Entrepreneur || the person who organises the other factors and takes risks
+
+@ SST09-08 || economic questions
+What to produce || the question of choosing which goods to make
+How to produce || the question of choosing the technique of production
+For whom to produce || the question of who gets the goods
+Production possibility frontier || a curve showing combinations that can be produced with given resources
+
+@ SST09-08 || goods
+Free goods || goods available without cost, like sunlight
+Economic goods || goods that are scarce and have a price
+Consumer goods || goods used directly by consumers
+Capital goods || goods used to produce other goods
+
+@ SST09-08 || economic agents
+Households || units that consume goods and supply factors of production
+Firms || units that produce goods and services
+Government || the agent that provides public services and makes rules
+Market || a place or system where buyers and sellers exchange
+
+# ---------------- SST09-09 The Price Puzzle: What Drives the Market
+@ SST09-09 || market terms
+Demand || the quantity buyers are willing and able to buy at a price
+Supply || the quantity sellers are willing to sell at a price
+Equilibrium price || the price at which demand equals supply
+Law of demand || when price rises, quantity demanded usually falls
+Law of supply || when price rises, quantity supplied usually rises
+
+@ SST09-09 || causes of price change
+Crop failure || a supply shock that raises vegetable prices
+Festival season || a time of higher demand that raises prices of sweets
+Bumper harvest || a large supply that lowers prices
+New technology || what often lowers costs and raises supply
+Hoarding || storing goods to create artificial scarcity
+
+@ SST09-09 || market types
+Competitive market || many buyers and sellers with similar goods
+Monopoly || a market with a single seller
+Weekly market (haat) || a local market held on a fixed day of the week
+Online market || buying and selling over the internet
+
+@ SST09-09 || government and prices
+Minimum support price || the price at which the government buys crops from farmers
+Price ceiling || a maximum price set by the government
+Ration shop || a fair price shop of the public distribution system
+Consumer protection || rules that protect buyers from unfair practices
+
+@ SST09-09 || related goods
+Substitutes || goods used in place of each other, like tea and coffee
+Complements || goods used together, like cars and petrol
+Normal goods || goods whose demand rises as income rises
+Inferior goods || goods whose demand falls as income rises
+
+# ---------------- top-ups
+@ SST09-01 || social science uses
+Understanding society || learning how people live together and organise themselves
+Active citizenship || taking part in community and civic life
+Informed decisions || choices based on knowledge of society and economy
+Respect for diversity || valuing different cultures, languages and religions
+
+@ SST09-01 || indian heritage sources
+Vedas || the oldest Indian texts, composed in Sanskrit
+Inscriptions || writings carved on stone or metal
+Coins || metal money that tells about rulers and trade
+Travellers' accounts || descriptions of places by visitors from other lands
+Manuscripts || handwritten texts on palm leaf or birch bark
+
+@ SST09-01 || data tools
+Bar graph || a chart that compares quantities with bars
+Pie chart || a circle divided to show proportions
+Table || data arranged in rows and columns
+Timeline || a line showing events in order of time
+
+@ SST09-02 || major plates
+Indo-Australian plate || the plate on which India lies
+Eurasian plate || the plate the Indian plate collided with to form the Himalayas
+Pacific plate || the largest tectonic plate
+Ring of Fire || the belt of volcanoes and earthquakes around the Pacific
+
+@ SST09-02 || weathering types
+Physical weathering || breaking of rocks by temperature changes without chemical change
+Chemical weathering || decay of rocks by chemical reactions like oxidation
+Biological weathering || breaking of rocks by plant roots and animals
+Exfoliation || peeling of rock layers due to heating and cooling
+
+@ SST09-04 || harappan life
+Cotton || a crop grown by Harappans for cloth
+Terracotta || baked clay used for toys and figurines
+Bead making || a craft practised at Chanhudar
+Dancing girl || the famous bronze figure from Mohenjo-daro
+Priest-king || the famous stone bust from Mohenjo-daro
+
+@ SST09-04 || harappan decline
+Climate change || a possible cause of decline, as rivers dried up
+Floods || another possible cause of the decline of cities
+Deforestation || cutting of forests for fuel that may have harmed the environment
+About 1900 BCE || when the mature Harappan cities began to decline
+
+@ SST09-04 || tools and materials
+Microliths || tiny stone tools of the Mesolithic age
+Hand axe || a large stone tool of the Palaeolithic age
+Polished stone tools || tools typical of the Neolithic age
+Copper || the first metal used by humans for tools
+
+@ SST09-05 || later dynasties
+Guptas || the dynasty whose period saw great progress in art and science
+Satavahanas || a dynasty of the Deccan known for trade
+Palas || a dynasty of Bengal that patronised Buddhism
+Pratiharas || a dynasty that ruled from Kannauj
+
+@ SST09-05 || scholars
+Aryabhata || the astronomer who wrote Aryabhatiya
+Varahamihira || the astronomer who wrote Brihat Samhita
+Charaka || a physician associated with Ayurveda
+Panini || the grammarian who wrote Ashtadhyayi
+
+@ SST09-05 || art and architecture
+Sanchi stupa || a Buddhist stupa in Madhya Pradesh
+Ajanta caves || caves with famous paintings in Maharashtra
+Iron pillar of Delhi || a rust-resistant pillar from the Gupta period
+Mahabalipuram || the site of Pallava rock-cut temples
+
+@ SST09-06 || rights
+Right to equality || equal treatment before law for all citizens
+Right to freedom || freedoms such as speech, assembly and movement
+Right against exploitation || protection from forced labour and child labour
+Right to constitutional remedies || the right to approach courts if rights are violated
+Right to freedom of religion || the right to follow any religion
+
+@ SST09-06 || democratic institutions
+Free press || newspapers and media free to report and criticise
+Opposition || parties that question the government
+Election Commission || the body that holds free and fair elections
+Civil society || citizens' groups that raise public issues
+
+@ SST09-06 || democracy around the world
+Athens || the ancient Greek city known for early democracy
+Britain || a democracy with a constitutional monarch
+USA || a democracy with a directly elected president system
+India || the world's largest democracy
+
+@ SST09-06 || participation
+Voting || the basic way citizens take part in democracy
+Protest || a peaceful way to express disagreement
+Petition || a written request to authorities signed by many people
+Public meeting || a gathering to discuss public issues
+
+# ---------------- top-ups 2
+@ SST09-01 || directions
+North || the direction towards the Pole Star
+East || the direction of sunrise
+Prime meridian || the 0° longitude passing through Greenwich
+Equator || the 0° latitude
+
+@ SST09-02 || erosion features
+Mushroom rock || a rock shaped by wind erosion at its base
+Sand dune || a hill of sand made by wind
+Moraine || debris deposited by a glacier
+Sea arch || an arch carved by waves in a headland
+
+@ SST09-04 || mesopotamia and egypt
+Cuneiform || the wedge-shaped script of Mesopotamia
+Hieroglyphics || the picture script of ancient Egypt
+Pyramids || royal tombs of ancient Egypt
+Ziggurat || a stepped temple tower of Mesopotamia
+
+@ SST09-05 || ashoka's empire
+Kalinga war || the war after which Ashoka gave up conquest
+Rock edicts || inscriptions with Ashoka's messages
+Prakrit || the language of most Ashokan inscriptions
+Brahmi || the script of most Ashokan inscriptions
+Lion capital of Sarnath || the source of India's national emblem
+
+@ SST09-06 || democracy challenges
+Corruption || misuse of public office for private gain
+Low participation || citizens not taking part in voting and public life
+Money power || the influence of wealth in elections
+Criminalisation of politics || people with criminal records contesting elections
+Social inequality || unequal access to rights based on caste, gender or wealth
