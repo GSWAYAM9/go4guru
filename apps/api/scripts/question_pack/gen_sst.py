@@ -324,3 +324,127 @@ def total_revenue(rng: random.Random):
     q = rng.choice([100, 150, 200, 250, 400])
     return numerical(f"A seller sells {q} units at ₹{p} each. What is the total revenue (in ₹)?", p * q,
                      solution="Total revenue = price × quantity sold.", difficulty="easy", tolerance=0.01, unit="₹")
+
+
+# --------------------------------------------------------------------------- Class 8
+@chapter("SST08-05")
+def majority_mark(rng: random.Random):
+    n = rng.choice([40, 60, 70, 90, 117, 140, 175, 224, 230, 243, 288, 403, 543])
+    return numerical(f"A legislature has {n} elected members. What is the minimum number of seats a party needs for a simple majority?",
+                     n // 2 + 1, solution="More than half the seats: ⌊n/2⌋ + 1.", difficulty="medium", tolerance=0.01)
+
+
+@chapter("SST08-05")
+def seat_share(rng: random.Random):
+    n = rng.choice([60, 90, 140, 200, 288, 543])
+    w = rng.randint(n // 6, n // 2)
+    return numerical(f"A party wins {w} of the {n} seats in an assembly. What percentage of seats did it win (to two decimals)?",
+                     round(100 * w / n, 2), solution="Seat share = seats won ÷ total seats × 100.", difficulty="easy", tolerance=0.01, unit="%")
+
+
+@chapter("SST08-05")
+def coalition_need(rng: random.Random):
+    n = rng.choice([90, 140, 200, 288, 543])
+    have = rng.randint(n // 4, n // 2)
+    need = n // 2 + 1 - have
+    return numerical(f"In a house of {n}, a party has {have} seats. How many more seats must it get from allies to form a majority government?",
+                     need, solution=f"Majority = {n // 2 + 1}; {n // 2 + 1} − {have} = {need}.", difficulty="medium", tolerance=0.01)
+
+
+@chapter("SST08-06")
+def special_majority(rng: random.Random):
+    present = rng.choice([300, 360, 420, 450, 480, 510])
+    need = -(-2 * present // 3)
+    return numerical(f"For a constitutional amendment, a two-thirds majority of members present and voting is needed. If {present} members vote, at least how many must vote in favour?",
+                     need, solution=f"2/3 of {present} = {2 * present / 3:g}; round up to {need}.", difficulty="hard", tolerance=0.01)
+
+
+@chapter("SST08-06")
+def bill_result(rng: random.Random):
+    total = rng.choice([250, 300, 400, 450, 500])
+    yes = rng.randint(total // 3, total - total // 3)
+    no = total - yes
+    if yes == no:
+        return None
+    right = "The bill is passed" if yes > no else "The bill is defeated"
+    return text_mcq(rng, f"In a house, {yes} members vote for a bill and {no} vote against it. A simple majority of those voting is needed. What happens?",
+                    right, ["The bill is passed", "The bill is defeated", "The Speaker must vote", "The bill goes to the courts"],
+                    solution="Compare votes for and against.", difficulty="easy")
+
+
+@chapter("SST08-07")
+def profit(rng: random.Random):
+    units = rng.choice([100, 200, 250, 500])
+    price = rng.choice([20, 30, 40, 50])
+    rent, wages, raw = rng.choice([500, 1000, 1500]), rng.choice([1000, 2000, 3000]), rng.choice([1000, 2000, 2500])
+    p = units * price - (rent + wages + raw)
+    return numerical(f"A workshop sells {units} items at ₹{price} each. It pays ₹{rent} rent, ₹{wages} wages and ₹{raw} for raw materials. What is its profit (in ₹)?",
+                     p, solution="Profit = total revenue − total cost.", difficulty="medium", tolerance=0.01, unit="₹")
+
+
+@chapter("SST08-07")
+def productivity(rng: random.Random):
+    workers = rng.choice([2, 4, 5, 8, 10, 20])
+    per = rng.choice([5, 8, 10, 12, 15, 25])
+    return numerical(f"{workers} workers together make {workers * per} chairs a week. What is the output per worker per week?", per,
+                     solution="Output per worker = total output ÷ number of workers.", difficulty="easy", tolerance=0.01)
+
+
+@chapter("SST08-07")
+def interest_capital(rng: random.Random):
+    loan = rng.choice([10000, 20000, 50000, 100000])
+    r = rng.choice([8, 10, 12])
+    return numerical(f"An entrepreneur borrows ₹{loan} as capital at {r}% interest a year. How much interest is paid in one year (in ₹)?",
+                     loan * r / 100, solution="Interest is the reward paid for capital.", difficulty="easy", tolerance=0.01, unit="₹")
+
+
+@chapter("SST08-13")
+def density(rng: random.Random):
+    area = rng.choice([500, 1000, 2000, 2500, 4000, 5000])
+    d = rng.choice([50, 120, 200, 382, 450, 1100])
+    return numerical(f"A district has an area of {area} km² and a population of {area * d}. What is its population density (persons per km²)?",
+                     d, solution="Density = population ÷ area.", difficulty="easy", tolerance=0.01)
+
+
+@chapter("SST08-13")
+def growth_rate(rng: random.Random):
+    old = rng.choice([10000, 20000, 50000, 80000, 100000])
+    pct = rng.choice([2, 5, 8, 10, 12, 15, 17.7, 20])
+    new = old * (1 + pct / 100)
+    return numerical(f"A town's population grew from {old} to {new:g} in ten years. What was the decadal growth rate (in %)?", pct,
+                     solution="Growth rate = (new − old) ÷ old × 100.", difficulty="medium", tolerance=0.01, unit="%")
+
+
+@chapter("SST08-13")
+def sex_ratio(rng: random.Random):
+    males = rng.choice([1000, 2000, 5000, 10000])
+    r = rng.choice([850, 900, 918, 940, 943, 970, 1020, 1084])
+    females = males * r // 1000
+    return numerical(f"A village has {males} males and {females} females. What is its sex ratio (females per 1000 males)?", r,
+                     solution="Sex ratio = females ÷ males × 1000.", difficulty="medium", tolerance=0.01)
+
+
+@chapter("SST08-13")
+def natural_growth(rng: random.Random):
+    b = rng.choice([16, 18, 20, 22, 25, 30])
+    d = rng.choice([5, 6, 7, 8, 10])
+    return numerical(f"A country has a birth rate of {b} and a death rate of {d} per 1000 people a year. What is its natural growth rate (per 1000)?",
+                     b - d, solution="Natural growth = birth rate − death rate.", difficulty="easy", tolerance=0.01)
+
+
+@chapter("SST08-14")
+def urban_share(rng: random.Random):
+    total = rng.choice([100000, 200000, 500000, 1000000])
+    pct = rng.choice([20, 25, 31, 35, 40, 48, 60])
+    urban = total * pct // 100
+    return numerical(f"A state has a population of {total}, of whom {urban} live in towns and cities. What is its level of urbanisation (in %)?",
+                     pct, solution="Urban share = urban population ÷ total × 100.", difficulty="easy", tolerance=0.01, unit="%")
+
+
+@chapter("SST08-14")
+def migrants(rng: random.Random):
+    pop = rng.choice([100000, 200000, 400000])
+    inm = rng.choice([5000, 8000, 10000, 20000])
+    outm = rng.choice([1000, 2000, 3000, 4000])
+    return numerical(f"A city of {pop} people receives {inm} migrants and loses {outm} people who move away in a year, with no other change. What is its new population?",
+                     pop + inm - outm, solution="New population = old + in-migrants − out-migrants.", difficulty="easy", tolerance=0.01)

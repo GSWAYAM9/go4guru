@@ -1,0 +1,323 @@
+# Class 8 Social Science (part B) — fact tables (Claude). See gen_facts.py for the format.
+
+# ---------------- SST08-08 World Geography: Some Glimpses
+@ SST08-08 || continents
+Asia || the largest continent
+Australia || the smallest continent
+Africa || the continent crossed by the equator, the Tropic of Cancer and the Tropic of Capricorn
+Antarctica || the coldest continent, covered with ice
+Europe || the continent separated from Asia by the Ural Mountains
+South America || the continent with the Amazon rainforest
+
+@ SST08-08 || oceans
+Pacific Ocean || the largest and deepest ocean
+Atlantic Ocean || the second largest ocean, shaped like the letter S
+Indian Ocean || the only ocean named after a country
+Arctic Ocean || the smallest ocean, around the North Pole
+Southern Ocean || the ocean around Antarctica
+
+@ SST08-08 || world features || Which feature is {clue}? || {term} is
+Mount Everest || the highest peak in the world
+Nile || the longest river in the world
+Sahara || the largest hot desert in the world
+Mariana Trench || the deepest point in the oceans
+Amazon || the river with the largest volume of water
+Caspian Sea || the largest lake in the world by area
+
+@ SST08-08 || natural regions
+Equatorial region || a region that is hot and wet all year
+Tundra || a cold treeless region near the Arctic
+Savanna || tropical grasslands with scattered trees in Africa
+Prairies || temperate grasslands of North America
+Steppes || temperate grasslands of Eurasia
+Taiga || the coniferous forest belt of the northern hemisphere
+
+@ SST08-08 || grasslands names || Which grassland is found in {clue}? || {term} is found in
+Pampas || Argentina
+Veld || South Africa
+Downs || Australia
+Prairies || North America
+
+@ SST08-08 || world people
+Maasai || herders of the East African grasslands
+Inuit || people of the Arctic who build igloos
+Bedouins || nomadic herders of the Arabian deserts
+Pygmies || forest people of the Congo basin
+Tuaregs || nomads of the Sahara
+
+@ SST08-08 || lines of the globe
+Equator || the 0° latitude that divides the Earth into hemispheres
+Tropic of Cancer || 23½° N latitude
+Tropic of Capricorn || 23½° S latitude
+Arctic Circle || 66½° N latitude
+International Date Line || the line near 180° where the date changes
+
+# ---------------- SST08-09 India's Long Road to Independence
+@ SST08-09 || events || Which event took place in {clue}? || {term} took place in
+Foundation of the Indian National Congress || 1885
+Partition of Bengal || 1905
+Muslim League founded || 1906
+Jallianwala Bagh massacre || 1919
+Dandi March || 1930
+Quit India Movement || 1942
+Independence of India || 1947
+
+@ SST08-09 || leaders
+Dadabhai Naoroji || the 'Grand Old Man of India' who wrote on the drain of wealth
+Bal Gangadhar Tilak || the leader who said 'Swaraj is my birthright'
+Gopal Krishna Gokhale || a moderate leader and Gandhiji's political guru
+Lala Lajpat Rai || the 'Punjab Kesari' injured in a protest against the Simon Commission
+Subhas Chandra Bose || the leader who led the Indian National Army
+Bhagat Singh || the revolutionary hanged in 1931 with Rajguru and Sukhdev
+Sardar Vallabhbhai Patel || the leader who integrated princely states after independence
+
+@ SST08-09 || slogans
+Do or die || Gandhiji's call during the Quit India Movement
+Jai Hind || the greeting popularised by the INA
+Inquilab Zindabad || the slogan meaning 'long live the revolution'
+Delhi Chalo || Subhas Chandra Bose's call to the INA
+Swaraj is my birthright || Tilak's famous declaration
+
+@ SST08-09 || movements
+Swadeshi movement || the movement that began against the partition of Bengal
+Non-Cooperation Movement || the 1920–22 movement withdrawn after Chauri Chaura
+Civil Disobedience Movement || the movement that began with breaking the salt law
+Quit India Movement || the movement that demanded the British leave India immediately
+Home Rule League || the movement of 1916 led by Tilak and Annie Besant
+
+@ SST08-09 || moderates and extremists
+Moderates || early leaders who believed in petitions and dialogue
+Extremists || leaders who demanded swaraj through mass action
+Lal-Bal-Pal || Lala Lajpat Rai, Bal Gangadhar Tilak and Bipin Chandra Pal
+Surat split || the 1907 split between moderates and extremists
+
+@ SST08-09 || women in the struggle
+Sarojini Naidu || the poet called the Nightingale of India who led the Dharasana raid
+Aruna Asaf Ali || the leader who hoisted the flag at Gowalia Tank in 1942
+Captain Lakshmi Sahgal || the commander of the Rani of Jhansi Regiment of the INA
+Kasturba Gandhi || Gandhiji's wife who took part in satyagrahas
+Usha Mehta || the organiser of a secret Congress radio in 1942
+
+@ SST08-09 || independence facts
+Mountbatten Plan || the plan for transfer of power and partition announced in June 1947
+Lord Mountbatten || the last Viceroy of British India
+15 August 1947 || India's Independence Day
+Jawaharlal Nehru || India's first Prime Minister
+Partition || the division of British India into India and Pakistan
+
+# ---------------- SST08-10 A Journey Through Indian Architecture
+@ SST08-10 || monuments by ruler || Who built {clue}? || {term} built
+Qutbuddin Aibak || the Quwwat-ul-Islam mosque and began the Qutb Minar
+Shah Jahan || the Taj Mahal
+Akbar || Fatehpur Sikri
+Rajaraja Chola || the Brihadeshwara temple at Thanjavur
+Narasimhadeva I || the Sun Temple at Konark
+
+@ SST08-10 || styles
+Nagara style || the north Indian temple style with a curved shikhara
+Dravida style || the south Indian temple style with a pyramidal vimana
+Vesara style || a style combining nagara and dravida features in the Deccan
+Indo-Islamic architecture || a style with arches, domes and minarets
+Indo-Saracenic style || a colonial style mixing Indian, Islamic and Gothic features
+
+@ SST08-10 || terms
+Shikhara || the tower over the sanctum of a north Indian temple
+Garbhagriha || the sanctum of a temple where the deity is placed
+Mandapa || the pillared hall of a temple
+Gopuram || the tall gateway tower of a south Indian temple
+Trabeate || construction with beams placed across columns
+Arcuate || construction based on arches
+
+@ SST08-10 || monuments || Which monument is located in {clue}? || {term} is located in
+Sun Temple || Konark, Odisha
+Brihadeshwara Temple || Thanjavur, Tamil Nadu
+Khajuraho temples || Madhya Pradesh
+Hampi ruins || Karnataka
+Charminar || Hyderabad
+Golden Temple || Amritsar
+
+@ SST08-10 || colonial buildings
+Victoria Memorial || a marble memorial in Kolkata
+Rashtrapati Bhavan || the President's house in New Delhi designed by Edwin Lutyens
+Gateway of India || an arch in Mumbai built to mark the visit of King George V
+Chhatrapati Shivaji Terminus || a Gothic railway station in Mumbai
+India Gate || a war memorial in New Delhi
+
+@ SST08-10 || rock-cut and caves
+Ajanta || caves famous for Buddhist paintings
+Ellora || caves with the Kailasa temple carved from one rock
+Elephanta || caves near Mumbai with a large Shiva sculpture
+Mahabalipuram || the site of rathas and shore temples of the Pallavas
+Sanchi || a site with a famous Buddhist stupa
+
+# ---------------- SST08-11 The Role of the Judiciary in Our Society
+@ SST08-11 || courts
+Supreme Court || the highest court of India, in New Delhi
+High Court || the highest court in a state
+District Court || the court at the district level
+Lok Adalat || a people's court that settles disputes by compromise
+Family court || a court for disputes about marriage and children
+
+@ SST08-11 || terms
+Judicial review || the power of courts to strike down laws that violate the Constitution
+Public Interest Litigation || a case filed in court for the public good
+Appeal || a request to a higher court to review a decision
+Independence of judiciary || freedom of judges from control by the executive
+Civil law || law dealing with disputes like property and contracts
+Criminal law || law dealing with offences like theft and murder
+
+@ SST08-11 || criminal justice
+FIR || the First Information Report filed with the police
+Public prosecutor || the lawyer who represents the State in criminal cases
+Bail || temporary release of an accused before trial
+Fair trial || a trial with the right to a lawyer and an open hearing
+Article 22 || the constitutional right to be told the reason for arrest
+Legal aid || free legal help for those who cannot afford a lawyer
+
+@ SST08-11 || judiciary facts
+Chief Justice of India || the head of the Supreme Court
+President || the authority who appoints Supreme Court judges
+Impeachment || the process to remove a judge by Parliament
+Writ || a formal order issued by a court
+Habeas corpus || a writ to produce a detained person before the court
+
+# ---------------- SST08-12 Citizenship: Rights and Duties
+@ SST08-12 || rights
+Right to equality || equal protection of law for all
+Right to freedom || freedom of speech, movement and profession
+Right against exploitation || protection from forced and child labour
+Right to freedom of religion || the right to profess and practise any religion
+Cultural and educational rights || rights of minorities to conserve their culture
+Right to constitutional remedies || the right Dr Ambedkar called the heart and soul of the Constitution
+
+@ SST08-12 || duties
+Fundamental duties || duties added to the Constitution by the 42nd Amendment in 1976
+Respect the national flag || a fundamental duty of every citizen
+Protect the environment || a duty to safeguard forests, lakes and wildlife
+Develop scientific temper || a duty to promote reason and inquiry
+Safeguard public property || a duty to protect public property and avoid violence
+
+@ SST08-12 || citizenship terms
+Citizen || a member of a nation with rights and duties
+Single citizenship || the Indian system of one citizenship for the whole country
+Naturalisation || acquiring citizenship after living in a country
+Directive Principles || guidelines for the state to promote welfare
+Right to Education || the right of children aged 6–14 to free and compulsory education
+
+@ SST08-12 || symbols
+National flag || the tricolour of saffron, white and green with the Ashoka Chakra
+National anthem || Jana Gana Mana
+National song || Vande Mataram
+National emblem || the lion capital of Ashoka at Sarnath
+National calendar || the Saka calendar
+
+# ---------------- SST08-13 Dynamics of Population
+@ SST08-13 || terms
+Population density || the number of people per square kilometre
+Birth rate || the number of live births per 1000 people a year
+Death rate || the number of deaths per 1000 people a year
+Migration || movement of people from one place to another
+Sex ratio || the number of females per 1000 males
+Life expectancy || the average number of years a person is expected to live
+
+@ SST08-13 || migration types
+Rural to urban migration || people moving from villages to cities
+Emigration || people moving out of a country
+Immigration || people moving into a country
+Seasonal migration || people moving for part of the year for work
+
+@ SST08-13 || population facts
+India || the most populous country in the world as per UN estimates in 2023
+Census || the official count of population held every ten years
+Uttar Pradesh || the most populous state of India
+Kerala || the state with the highest sex ratio in 2011
+Bihar || the state with the highest population density in 2011
+
+@ SST08-13 || population composition
+Age structure || the number of people in different age groups
+Population pyramid || a graph showing age and sex composition
+Dependents || children and the elderly who depend on working people
+Working age || people aged 15 to 59 or 64
+Literacy rate || the share of people aged seven and above who can read and write
+
+# ---------------- SST08-14 India's Urban Landscape
+@ SST08-14 || urban terms
+Urbanisation || the increase in the share of people living in towns and cities
+Metropolitan city || a city with a population of over one million
+Megacity || a city with a population of over 10 million
+Census town || a place with urban features but no municipality
+Slum || a crowded area with poor housing and services
+Satellite town || a town developed near a big city to reduce its pressure
+
+@ SST08-14 || city functions || Which kind of town is {clue}? || {term} is
+Administrative town || a capital city like Chandigarh
+Industrial town || a town like Jamshedpur
+Port town || a town like Kandla
+Pilgrimage town || a town like Varanasi
+Hill station || a town like Shimla
+Educational town || a town like Roorkee
+
+@ SST08-14 || urban problems
+Traffic congestion || too many vehicles on the roads
+Air pollution || smoke and dust from vehicles and industries
+Water shortage || insufficient water for city people
+Waste management || the problem of collecting and disposing of garbage
+Housing shortage || lack of affordable homes
+
+@ SST08-14 || urban solutions
+Smart Cities Mission || a government mission to develop cities with technology
+Metro rail || a fast urban railway system
+Swachh Bharat Mission || a mission for cleanliness launched in 2014
+AMRUT || a mission to improve basic urban services like water supply
+Public transport || buses and trains that reduce traffic
+
+@ SST08-14 || planned cities
+Chandigarh || a planned city designed by Le Corbusier
+Navi Mumbai || a planned city developed to ease pressure on Mumbai
+Gandhinagar || the planned capital of Gujarat
+Bhubaneswar || the planned capital of Odisha
+
+# ---------------- SST08-15 Cultural Currents: 13th to 17th Centuries
+@ SST08-15 || bhakti saints
+Kabir || the saint-poet who criticised rituals and caste and wrote dohas
+Guru Nanak || the founder of Sikhism
+Mirabai || the Rajput princess who sang devotional songs to Krishna
+Tulsidas || the poet who wrote the Ramcharitmanas
+Surdas || the blind poet devoted to Krishna
+Chaitanya Mahaprabhu || the saint of Bengal who popularised kirtans
+Namdev || a Marathi bhakti saint of Pandharpur
+
+@ SST08-15 || sufi saints
+Khwaja Muinuddin Chishti || the sufi saint whose dargah is at Ajmer
+Nizamuddin Auliya || the sufi saint whose dargah is in Delhi
+Amir Khusrau || the poet and musician who was a disciple of Nizamuddin Auliya
+Baba Farid || the sufi saint whose verses are in the Guru Granth Sahib
+
+@ SST08-15 || terms
+Bhakti || devotion to a personal god
+Sufism || the mystical tradition of Islam
+Khanqah || a sufi hospice where the shaikh lived
+Dargah || the tomb of a sufi saint
+Langar || a community kitchen in Sikh gurdwaras
+Sama || sufi devotional music
+
+@ SST08-15 || literature
+Guru Granth Sahib || the holy book of the Sikhs compiled by Guru Arjan
+Akbarnama || the history of Akbar's reign written by Abul Fazl
+Baburnama || Babur's memoirs
+Padmavat || the epic poem by Malik Muhammad Jayasi
+Ramcharitmanas || the Awadhi Ramayana by Tulsidas
+
+@ SST08-15 || art and music
+Miniature painting || small detailed paintings in manuscripts and albums
+Tansen || the famous musician at Akbar's court
+Pahari painting || a painting style of the hill states like Kangra
+Rajput painting || a painting style of the courts of Rajasthan
+Mughal painting || a painting style that blended Persian and Indian styles
+
+@ SST08-15 || regional cultures
+Jagannatha cult || the worship centred on the temple at Puri
+Kathak || a dance form that developed in north Indian courts
+Manipuri || a dance form of the north-east linked to Vaishnavism
+Ahom buranjis || historical chronicles of the Ahoms
+Vitthala || the deity worshipped at Pandharpur

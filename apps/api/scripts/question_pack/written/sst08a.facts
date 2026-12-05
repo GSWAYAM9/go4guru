@@ -1,0 +1,294 @@
+# Class 8 Social Science (part A) — fact tables (Claude). See gen_facts.py for the format.
+
+# ---------------- SST08-01 Natural Resources and Their Use
+@ SST08-01 || resource types
+Natural resources || resources obtained from nature, like air, water and minerals
+Human-made resources || resources created by people, like buildings and machines
+Human resources || people with skills and knowledge
+Renewable resources || resources that are replenished naturally, like solar energy
+Non-renewable resources || resources with limited stock, like coal and petroleum
+Ubiquitous resources || resources found everywhere, like air
+
+@ SST08-01 || resource terms
+Localised resources || resources found only in certain places, like copper
+Actual resources || resources whose quantity is known and that are being used
+Potential resources || resources whose entire quantity is not known or not used now
+Resource conservation || using resources carefully and giving them time to renew
+Sustainable development || balancing the need to use resources and conserve them for the future
+Technology || the application of knowledge to make things
+
+@ SST08-01 || land and soil
+Land use || the use of land for different purposes like farming and housing
+Soil erosion || removal of topsoil by wind and water
+Mulching || covering bare ground with organic matter to retain moisture
+Contour barriers || stones, grass and soil used to build barriers along contours
+Terrace farming || cultivation on broad flat steps cut on hill slopes
+Shelter belts || rows of trees that check wind speed
+
+@ SST08-01 || water
+Fresh water || about 2.7 per cent of the world's water
+Drip irrigation || an irrigation method that saves water by dripping it at roots
+Sprinklers || devices that spray water like rain on crops
+Water scarcity || a shortage of clean water for human needs
+Watershed management || managing land and water of a drainage area together
+
+@ SST08-01 || minerals
+Metallic minerals || minerals like iron, copper and gold
+Non-metallic minerals || minerals like limestone and mica
+Fossil fuels || coal, petroleum and natural gas
+Mining || extracting minerals from the earth
+Quarrying || extracting minerals near the surface
+
+@ SST08-01 || forests and wildlife
+Biosphere reserve || a protected area that conserves biodiversity and supports local people
+National park || a protected area for wildlife where human activities are restricted
+Wildlife sanctuary || an area where hunting of animals is prohibited
+Van Mahotsav || an annual tree-planting festival in India
+CITES || an international agreement that controls trade in endangered species
+
+@ SST08-01 || energy
+Solar energy || energy from the Sun
+Wind energy || energy from moving air
+Hydel power || electricity from falling water
+Geothermal energy || heat from inside the Earth
+Biogas || gas from decomposition of organic waste
+
+# ---------------- SST08-02 Reshaping India's Political Map
+@ SST08-02 || rulers of delhi sultanate
+Qutbuddin Aibak || the founder of the Delhi Sultanate in 1206
+Iltutmish || the Sultan who made Delhi the capital and introduced the iqta system
+Razia Sultan || the only woman ruler of the Delhi Sultanate
+Alauddin Khalji || the Sultan known for market reforms and defeating Mongol invasions
+Muhammad bin Tughluq || the Sultan who shifted the capital to Daulatabad and issued token currency
+Firoz Shah Tughluq || the Sultan who built canals and many towns
+
+@ SST08-02 || dynasties of the sultanate
+Mamluk dynasty || the 'slave dynasty' founded by Qutbuddin Aibak
+Khalji dynasty || the dynasty founded in 1290
+Tughluq dynasty || the dynasty founded by Ghiyasuddin Tughluq
+Sayyid dynasty || the dynasty that ruled after Timur's invasion
+Lodi dynasty || the last dynasty of the Delhi Sultanate
+
+@ SST08-02 || battles || Which battle was fought in {clue}? || {term} was fought in
+First Battle of Panipat || 1526
+Battle of Khanwa || 1527
+Second Battle of Panipat || 1556
+Battle of Haldighati || 1576
+Battle of Talikota || 1565
+
+@ SST08-02 || mughal rulers
+Babur || the founder of the Mughal empire who defeated Ibrahim Lodi
+Humayun || the Mughal emperor defeated by Sher Shah Suri
+Akbar || the Mughal emperor known for sulh-i kul and the mansabdari system
+Jahangir || the emperor whose court was visited by Sir Thomas Roe
+Shah Jahan || the emperor who built the Taj Mahal
+Aurangzeb || the emperor under whom the empire reached its largest extent
+
+@ SST08-02 || administration terms
+Iqta || land revenue assignment given to officers in the Sultanate
+Mansabdar || a holder of a rank in the Mughal service
+Jagir || land assigned to mansabdars for revenue
+Zabt || Akbar's revenue system based on measurement of land
+Zamindar || a local landholder who collected revenue
+Sarkar || a district-level unit of Mughal administration
+
+@ SST08-02 || regional kingdoms
+Vijayanagara || the southern empire founded by Harihara and Bukka in 1336
+Bahmani kingdom || the Deccan sultanate founded in 1347
+Ahom kingdom || the kingdom in the Brahmaputra valley
+Rajput states || kingdoms of Rajasthan like Mewar and Marwar
+Krishnadeva Raya || the greatest ruler of Vijayanagara
+
+@ SST08-02 || other rulers
+Sher Shah Suri || the Afghan ruler who built the Grand Trunk road and introduced the rupiya
+Rana Sanga || the Mewar ruler who fought Babur at Khanwa
+Maharana Pratap || the Mewar ruler who fought Akbar's army at Haldighati
+Rani Durgavati || the Gond queen who resisted the Mughals
+Hemu || the commander defeated at the Second Battle of Panipat
+
+# ---------------- SST08-03 The Rise of the Marathas
+@ SST08-03 || people
+Shivaji || the founder of the Maratha kingdom, crowned in 1674
+Jijabai || Shivaji's mother
+Sambhaji || Shivaji's son and successor
+Tarabai || the queen who led Maratha resistance against Aurangzeb
+Balaji Vishwanath || the first Peshwa of the Maratha state
+Baji Rao I || the Peshwa who expanded Maratha power into north India
+
+@ SST08-03 || places
+Raigad || the fort where Shivaji was crowned
+Pune || the seat of the Peshwas
+Pratapgarh || the fort near which Shivaji defeated Afzal Khan
+Torna || one of the first forts captured by Shivaji
+Panipat || the site of the Maratha defeat in 1761
+
+@ SST08-03 || events || Which event happened in {clue}? || {term} happened in
+Shivaji's coronation || 1674
+Third Battle of Panipat || 1761
+Shivaji's escape from Agra || 1666
+Death of Aurangzeb || 1707
+
+@ SST08-03 || terms
+Peshwa || the chief minister of the Maratha state
+Ashtapradhan || Shivaji's council of eight ministers
+Chauth || a tax of one-fourth of the land revenue collected by the Marathas
+Sardeshmukhi || an additional tax of one-tenth of the land revenue
+Guerrilla warfare || surprise attacks by small mobile groups
+Swarajya || self-rule, the ideal of Shivaji
+
+@ SST08-03 || maratha chiefs
+Holkars || the Maratha chiefs of Indore
+Sindhias || the Maratha chiefs of Gwalior
+Gaekwads || the Maratha chiefs of Baroda
+Bhonsles || the Maratha chiefs of Nagpur
+
+@ SST08-03 || administration
+Navy || the sea force Shivaji built along the Konkan coast
+Forts || hill strongholds that were the backbone of Maratha defence
+Revenue system || a system based on measurement of land under Shivaji
+Mavalas || soldiers from the hilly Maval region
+Ahmad Shah Abdali || the Afghan ruler who defeated the Marathas at Panipat
+
+# ---------------- SST08-04 The Colonial Era in India
+@ SST08-04 || events || Which event took place in {clue}? || {term} took place in
+Battle of Plassey || 1757
+Battle of Buxar || 1764
+Grant of diwani of Bengal to the Company || 1765
+Permanent Settlement || 1793
+Revolt against Company rule || 1857
+Transfer of power to the British Crown || 1858
+
+@ SST08-04 || people
+Robert Clive || the Company commander who won at Plassey
+Siraj-ud-daulah || the Nawab of Bengal defeated at Plassey
+Tipu Sultan || the ruler of Mysore known as the Tiger of Mysore
+Lord Dalhousie || the governor-general who introduced the Doctrine of Lapse
+Lord Cornwallis || the governor-general who introduced the Permanent Settlement
+Rani Lakshmibai || the queen of Jhansi who fought in 1857
+
+@ SST08-04 || policies
+Doctrine of Lapse || annexing states whose rulers died without a male heir
+Subsidiary Alliance || an arrangement forcing rulers to keep Company troops
+Permanent Settlement || a revenue settlement fixing zamindars' payments permanently
+Ryotwari system || a revenue system with direct settlement with cultivators
+Mahalwari system || a revenue system with settlement made village by village
+Drain of wealth || the transfer of India's wealth to Britain
+
+@ SST08-04 || leaders of 1857
+Bahadur Shah Zafar || the Mughal emperor proclaimed leader of the revolt
+Nana Saheb || the adopted son of Peshwa Baji Rao II who led the revolt in Kanpur
+Kunwar Singh || the zamindar who led the revolt in Arrah, Bihar
+Begum Hazrat Mahal || the leader of the revolt in Lucknow
+Mangal Pandey || the sepoy hanged for attacking officers at Barrackpore
+Tantia Tope || the general who fought alongside Rani Lakshmibai
+
+@ SST08-04 || reforms and education
+Raja Rammohun Roy || the reformer who campaigned against sati
+Ishwar Chandra Vidyasagar || the reformer who championed widow remarriage
+Macaulay's Minute || the 1835 document that promoted English education
+Wood's Despatch || the 1854 document on education in India
+Savitribai Phule || the pioneer of girls' education in Maharashtra
+
+@ SST08-04 || economic changes
+Indigo || a crop farmers were forced to grow, leading to the 1859 revolt in Bengal
+Railways || introduced in 1853 to move raw materials and troops
+Deindustrialisation || the decline of Indian handicrafts under colonial rule
+Famines || food shortages that killed millions under colonial rule
+East India Company || the trading company that came to rule India
+
+# ---------------- SST08-05 Universal Franchise and India's Electoral System
+@ SST08-05 || terms
+Universal adult franchise || the right of all adult citizens to vote
+Electorate || all the people who are eligible to vote
+Ballot || the paper or machine used to record a vote
+Exit poll || a survey of voters as they leave polling booths
+By-election || an election held to fill a vacant seat
+General election || an election held for all seats of the Lok Sabha
+
+@ SST08-05 || election officials
+Returning officer || the official who conducts the election in a constituency
+Presiding officer || the official in charge of a polling booth
+Polling agent || a person who represents a candidate at the booth
+Election observer || an official who checks that the election is fair
+
+@ SST08-05 || history of voting
+1951–52 || the first general elections in independent India
+21 years || the voting age before 1989
+61st Amendment || the amendment that lowered the voting age to 18
+Sukumar Sen || the first Chief Election Commissioner of India
+
+@ SST08-05 || voting systems
+First-past-the-post || the system where the candidate with most votes wins
+Proportional representation || a system where seats match the share of votes
+Single transferable vote || the method used to elect the President and Rajya Sabha members
+Electoral college || the body of elected members that elects the President
+
+# ---------------- SST08-06 The Parliamentary System: Legislature and Executive
+@ SST08-06 || organs
+Legislature || the organ that makes laws
+Executive || the organ that implements laws
+Judiciary || the organ that interprets laws
+Council of Ministers || the body of ministers headed by the Prime Minister
+Cabinet || the inner group of senior ministers
+
+@ SST08-06 || parliament
+Lok Sabha || the House of the People
+Rajya Sabha || the Council of States
+Speaker || the presiding officer of the Lok Sabha
+Vice-President || the ex-officio chairman of the Rajya Sabha
+Question Hour || the first hour of a sitting when members ask questions
+Zero Hour || the time after Question Hour when members raise urgent issues
+
+@ SST08-06 || law making
+Bill || a draft of a proposed law
+Money bill || a bill that can be introduced only in the Lok Sabha
+Ordinary bill || a bill that can be introduced in either house
+Joint sitting || a sitting of both houses to resolve a deadlock
+President's assent || the final step before a bill becomes a law
+
+@ SST08-06 || executive offices
+President || the head of state and supreme commander of the armed forces
+Prime Minister || the head of government
+Governor || the head of a state
+Chief Minister || the head of a state government
+Civil servants || permanent officials who run the administration
+
+@ SST08-06 || parliament facts
+250 || the maximum strength of the Rajya Sabha
+12 || the number of Rajya Sabha members nominated by the President
+Six years || the term of a Rajya Sabha member
+One-third || the share of Rajya Sabha members who retire every two years
+No-confidence motion || a motion to remove the government
+
+# ---------------- SST08-07 Factors of Production
+@ SST08-07 || factors and rewards || What is the reward for {clue}? || {term} is the reward for
+Rent || land
+Wages || labour
+Interest || capital
+Profit || entrepreneurship
+
+@ SST08-07 || capital types
+Fixed capital || tools and machines used over many years
+Working capital || raw materials and money used up in production
+Human capital || the skills and knowledge of people
+Physical capital || buildings, machines and tools
+
+@ SST08-07 || production terms
+Production || making goods and services to satisfy wants
+Raw materials || basic materials used to make goods
+Division of labour || splitting work into small tasks done by different workers
+Specialisation || workers becoming skilled in one task
+Mass production || making large quantities of standard goods
+
+@ SST08-07 || enterprise
+Entrepreneur || a person who organises land, labour and capital and bears risk
+Start-up || a newly founded business
+Self-employment || working for oneself
+Cooperative || a business owned and run by its members
+Small-scale industry || a business with small investment
+
+@ SST08-07 || labour types
+Skilled labour || workers trained for specific jobs, like electricians
+Unskilled labour || workers doing jobs that need no special training
+Physical labour || work done mainly with the body
+Mental labour || work done mainly with the mind, like teaching
