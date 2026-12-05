@@ -8,7 +8,7 @@ from uuid import uuid4
 
 import jwt
 from argon2 import PasswordHasher
-from argon2.exceptions import VerifyMismatchError
+from argon2.exceptions import InvalidHashError, VerificationError, VerifyMismatchError
 
 from src.core.config import Settings, get_settings
 
@@ -42,6 +42,9 @@ def verify_password(
     try:
         return build_password_hasher(settings).verify(password_hash, plain_password)
     except VerifyMismatchError:
+        return False
+    except (InvalidHashError, VerificationError):
+        # e.g. the "!" placeholder of non-login system accounts: never a match.
         return False
 
 

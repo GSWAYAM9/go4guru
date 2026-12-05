@@ -65,6 +65,9 @@ ignore = ["S101"]
 [tool.ruff.lint.per-file-ignores]
 "tests/**/*.py" = ["S105", "S106"]
 "alembic/versions/*.py" = ["E501"]
+# Offline content-generation scripts (ADR-023): template data lines are long and maths text
+# intentionally uses Unicode symbols (−, ×, ², π); random is for question variety, not security.
+"scripts/question_pack/*.py" = ["E501", "RUF001", "RUF002", "RUF003", "E741", "S311", "RUF005", "S608", "B905"]
 
 [tool.mypy]
 python_version = "3.12"

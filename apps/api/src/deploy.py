@@ -3,6 +3,7 @@
 Run as: python -m src.deploy
   1. Apply Alembic migrations (src.core.deploy_migrate, advisory-locked).
   2. Seed the published NCERT curriculum skeleton and exam-track syllabus mappings (idempotent).
+  3. Seed the chapter question pack (idempotent, ADR-023).
 Lives outside src.core because seeding uses domain modules' public contracts.
 """
 
@@ -15,6 +16,7 @@ from src.core.database import DatabaseManager
 from src.core.deploy_migrate import main as migrate_main
 from src.modules.assessment.public import seed_exam_syllabi
 from src.modules.curriculum.public import seed_ncert_curriculum
+from src.modules.question_bank.public import seed_question_pack
 
 
 async def seed() -> None:
@@ -29,6 +31,14 @@ async def seed() -> None:
         print(
             f"deploy: curriculum seeded ({result.created_rows} new rows, "
             f"{len(result.chapters)} chapters), exam syllabus rows added: {syllabus_rows}"
+        )
+        async with db_mgr.session_factory() as db:
+            pack = await seed_question_pack(db)
+        unknown = sorted(pack.unknown_chapters)
+        print(
+            f"deploy: question pack read {pack.read}, added {pack.inserted}, "
+            f"already present {pack.skipped_existing}, invalid {pack.skipped_invalid}"
+            + (f", unknown chapters {unknown}" if unknown else "")
         )
     finally:
         await db_mgr.dispose()

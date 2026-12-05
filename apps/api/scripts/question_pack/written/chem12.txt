@@ -1,0 +1,181 @@
+# Class 12 Chemistry — hand-written practice questions (Claude). Format:
+# CODE || stem || correct || wrong || wrong || wrong || explanation || difficulty
+CHE12-06 || The IUPAC name of CH₃CH(Cl)CH₃ is || 2-chloropropane || 1-chloropropane || isopropyl chloride (IUPAC) || 2-chloropropene || The Cl is on carbon 2 of a three-carbon chain. || easy
+CHE12-06 || Which alkyl halide undergoes SN2 reaction fastest? || CH₃Br || (CH₃)₃CBr || (CH₃)₂CHBr || CH₃CH₂Br || SN2 is fastest for the least hindered (methyl) substrate. || medium
+CHE12-06 || Which alkyl halide undergoes SN1 reaction fastest? || (CH₃)₃CBr || CH₃Br || CH₃CH₂Br || (CH₃)₂CHBr || SN1 goes through a carbocation; the tertiary carbocation is the most stable. || medium
+CHE12-06 || In an SN2 reaction, the configuration at the carbon attacked is || inverted || retained || racemised || unaffected because the carbon is not chiral || Backside attack gives Walden inversion. || easy
+CHE12-06 || An SN1 reaction of an optically active alkyl halide usually gives || a racemic mixture || pure inversion || pure retention || no product || The planar carbocation can be attacked from either face. || medium
+CHE12-06 || The order of reactivity of haloalkanes R–X (same R) towards nucleophilic substitution is || R–I > R–Br > R–Cl > R–F || R–F > R–Cl > R–Br > R–I || R–Cl > R–Br > R–I > R–F || R–Br > R–I > R–Cl > R–F || The C–I bond is the weakest, so iodide leaves most easily. || medium
+CHE12-06 || The rate of an SN2 reaction depends on || both the substrate and the nucleophile concentrations || only the substrate concentration || only the nucleophile concentration || neither concentration || SN2 is bimolecular: rate = k[RX][Nu⁻]. || easy
+CHE12-06 || The rate of an SN1 reaction depends on || only the substrate concentration || both substrate and nucleophile || only the nucleophile || the solvent only || The slow step is ionisation of R–X. || easy
+CHE12-06 || Chlorobenzene is less reactive than chloromethane towards nucleophilic substitution because || the C–Cl bond in chlorobenzene has partial double-bond character || chlorobenzene is a gas || benzene ring is electron deficient || chlorine is more electronegative in chlorobenzene || Resonance and sp² carbon strengthen the C–Cl bond. || medium
+CHE12-06 || Haloalkanes react with alcoholic KOH mainly to give || alkenes || alcohols || ethers || alkanes || Alcoholic KOH causes dehydrohalogenation (elimination). || easy
+CHE12-06 || Haloalkanes react with aqueous KOH mainly to give || alcohols || alkenes || alkynes || aldehydes || Aqueous OH⁻ substitutes the halogen. || easy
+CHE12-06 || The major product of dehydrobromination of 2-bromobutane is || but-2-ene || but-1-ene || butane || butan-2-ol || Zaitsev's rule: the more substituted alkene forms preferentially. || medium
+CHE12-06 || Saytzeff (Zaitsev) rule states that in elimination the preferred alkene is the one with || more alkyl groups on the double-bond carbons || fewer alkyl groups on the double-bond carbons || the terminal double bond || no alkyl groups || The more substituted alkene is more stable. || medium
+CHE12-06 || Grignard reagents are prepared by reacting an alkyl halide with || magnesium in dry ether || sodium in dry ether || zinc in water || aqueous NaOH || R–X + Mg (dry ether) → RMgX. || easy
+CHE12-06 || Grignard reagents must be prepared in dry conditions because they || react with water to form alkanes || explode in air || turn into alcohols with water || polymerise with water || RMgX + H₂O → RH + Mg(OH)X. || medium
+CHE12-06 || The Wurtz reaction converts alkyl halides into || higher alkanes || alcohols || alkenes || ethers || 2R–X + 2Na → R–R + 2NaX (dry ether). || easy
+CHE12-06 || The Wurtz–Fittig reaction joins || an aryl halide and an alkyl halide using sodium || two aryl halides using copper || an alcohol and a halide || an alkene and HBr || Ar–X + R–X + 2Na → Ar–R. || medium
+CHE12-06 || The Fittig reaction gives || biphenyl from two molecules of an aryl halide || toluene from benzene || phenol from chlorobenzene || benzene from phenol || 2Ar–X + 2Na → Ar–Ar. || medium
+CHE12-06 || Chloroform on exposure to air and light forms a poisonous gas called || phosgene (COCl₂) || chlorine || carbon monoxide || hydrogen chloride only || CHCl₃ is oxidised to carbonyl chloride, so it is stored in dark bottles. || medium
+CHE12-06 || Iodoform is used as || an antiseptic || an anaesthetic in surgery today || a refrigerant || a fire extinguisher || CHI₃ releases iodine, which is antiseptic. || easy
+CHE12-06 || Freons (CFCs) are harmful mainly because they || deplete the ozone layer || are highly toxic to breathe || are explosive || cause acid rain directly || CFCs release Cl atoms in the stratosphere that destroy ozone. || easy
+CHE12-06 || DDT is a || non-biodegradable insecticide || biodegradable fertiliser || food preservative || refrigerant || DDT persists in the environment and biomagnifies. || easy
+CHE12-06 || Carbon tetrachloride was once used in fire extinguishers under the name || pyrene || freon || iodoform || chloretone || CCl₄ was sold as 'pyrene'. || hard
+CHE12-06 || A molecule that is non-superimposable on its mirror image is called || chiral || achiral || meso || planar || Chirality means lacking an internal mirror-image symmetry. || easy
+CHE12-06 || A mixture of equal amounts of two enantiomers is || racemic and optically inactive || dextrorotatory || laevorotatory || a meso compound || The rotations cancel out. || easy
+CHE12-06 || Which compound has a chiral carbon? || butan-2-ol || propan-2-ol || ethanol || 2-methylpropan-2-ol || C-2 of butan-2-ol has four different groups (H, OH, CH₃, C₂H₅). || medium
+CHE12-06 || Enantiomers differ from each other in || the direction in which they rotate plane-polarised light || boiling point || melting point || density || All physical properties except optical rotation are the same. || medium
+CHE12-06 || The halogen in chlorobenzene is ortho/para-directing because || its +R (resonance) effect directs the electrophile || it activates the ring strongly || it has no lone pairs || it withdraws electrons by resonance || Halogens deactivate by −I but direct o/p by +R. || hard
+CHE12-06 || Chlorination of chlorobenzene in the presence of FeCl₃ gives mainly || 1,2- and 1,4-dichlorobenzene || 1,3-dichlorobenzene || hexachlorobenzene || phenol || The Cl group is ortho/para-directing. || medium
+CHE12-06 || Nucleophilic substitution in chlorobenzene becomes easier when there is || a nitro group at the ortho or para position || a methyl group at the para position || an –OH group at the meta position || no other substituent || Electron-withdrawing groups at o/p stabilise the intermediate. || hard
+CHE12-06 || Chlorobenzene is converted to phenol industrially by heating with || NaOH at about 623 K and high pressure, then acidifying || dilute HCl at room temperature || Zn dust || KMnO₄ || This is Dow's process. || medium
+CHE12-06 || The boiling points of isomeric haloalkanes decrease with || increased branching || increased chain length || increased molar mass || more halogen atoms || Branching reduces surface area and van der Waals forces. || medium
+CHE12-06 || Among CH₃Cl, CH₃Br and CH₃I, the boiling point is highest for || CH₃I || CH₃Cl || CH₃Br || all are equal || Larger, more polarisable halogen → stronger dispersion forces. || easy
+CHE12-06 || Haloalkanes are only slightly soluble in water because || they cannot form strong hydrogen bonds with water || they are ionic || they react with water || they are very light || Energy to break water's H-bonds is not repaid. || medium
+CHE12-06 || The reaction of an alcohol with SOCl₂ is preferred for making alkyl chlorides because || the by-products SO₂ and HCl are gases and escape || it gives alkenes || it needs no heating ever || SOCl₂ is a solid || Pure product is left behind. || medium
+CHE12-06 || Alkyl chlorides react with AgCN mainly to give || isocyanides || cyanides (nitriles) || amines || amides || AgCN is covalent; attack is through nitrogen. || hard
+CHE12-06 || Alkyl halides react with KCN mainly to give || nitriles (alkyl cyanides) || isocyanides || amines || alcohols || KCN is ionic; carbon of CN⁻ attacks. || medium
+CHE12-06 || Alkyl halides react with AgNO₂ mainly to give || nitroalkanes || alkyl nitrites || amines || alcohols || Attack through the nitrogen of covalent AgNO₂. || hard
+CHE12-06 || In allylic and benzylic halides, SN1 reactivity is high because || the carbocation formed is stabilised by resonance || the C–X bond is very strong || they cannot form carbocations || they are always tertiary || Delocalisation stabilises the carbocation. || medium
+CHE12-06 || The Swarts reaction is used to prepare || alkyl fluorides || alkyl iodides || alkanes || aryl chlorides || R–Cl/Br + AgF, Hg₂F₂, CoF₂ or SbF₃ → R–F. || easy
+CHE12-06 || The Finkelstein reaction is driven forward because || NaCl or NaBr is insoluble in dry acetone and precipitates || NaI is insoluble in acetone || iodine is a gas || acetone reacts with chloride || Removal of the precipitate shifts equilibrium. || hard
+CHE12-06 || Gem-dihalides have the two halogen atoms on || the same carbon atom || adjacent carbon atoms || carbons 1 and 3 || different molecules || 'Geminal' means on the same carbon. || easy
+CHE12-06 || Vic-dihalides have the two halogen atoms on || adjacent carbon atoms || the same carbon atom || the ends of the chain || a benzene ring only || 'Vicinal' means neighbouring carbons. || easy
+CHE12-06 || Benzyl chloride is || C₆H₅CH₂Cl || C₆H₅Cl || ClC₆H₄CH₃ || C₆H₅CHCl₂ || The Cl is on the CH₂ attached to the ring. || easy
+CHE12-06 || The Sandmeyer reaction converts a diazonium salt into an aryl halide using || CuCl/HCl or CuBr/HBr || Zn/HCl || KI only || H₃PO₂ || Copper(I) salts catalyse the replacement. || medium
+CHE12-06 || Aryl iodides are commonly prepared from diazonium salts by treatment with || KI || CuCl || HBF₄ || H₂O at 0 °C || Iodide displaces N₂ directly. || medium
+CHE12-06 || Chloroform is prepared in the laboratory from ethanol or acetone with || bleaching powder || chlorine gas only || HCl || NaCl || The haloform reaction with bleaching powder. || hard
+CHE12-06 || Methylene chloride (CH₂Cl₂) is widely used as || a solvent, e.g. paint remover || a food additive || an antiseptic || a refrigerant only || It is a common industrial solvent. || medium
+CHE12-06 || The number of chiral carbons in 2,3-dibromobutane is || 2 || 0 || 1 || 4 || C-2 and C-3 each carry H, Br, CH₃ and the rest of the chain. || hard
+CHE12-06 || Optical isomers rotate plane-polarised light; this property is measured using a || polarimeter || spectrometer || calorimeter || manometer || A polarimeter measures optical rotation. || easy
+CHE12-06 || The reaction CH₃CH₂Br + OH⁻ → CH₃CH₂OH + Br⁻ is a || nucleophilic substitution || electrophilic substitution || free-radical addition || elimination || OH⁻ is a nucleophile replacing Br⁻. || easy
+CHE12-06 || Toluene reacts with Cl₂ in sunlight (or heat) to give mainly || benzyl chloride || o-chlorotoluene || p-chlorotoluene || chlorobenzene || Free-radical substitution happens on the side chain. || medium
+CHE12-06 || Toluene reacts with Cl₂ in the presence of FeCl₃ in the dark to give || o- and p-chlorotoluene || benzyl chloride || benzal chloride || chlorobenzene || Electrophilic substitution on the ring. || medium
+CHE12-06 || The C–X bond in haloalkanes is polar, with the carbon carrying || a partial positive charge || a partial negative charge || no charge || a full positive charge || Halogens are more electronegative than carbon. || easy
+CHE12-06 || The hybridisation of the carbon bonded to halogen in an aryl halide is || sp² || sp³ || sp || sp³d || The ring carbons are sp². || easy
+CHE12-06 || The hybridisation of the carbon bonded to halogen in a haloalkane is || sp³ || sp² || sp || dsp² || It is a saturated carbon. || easy
+CHE12-06 || Which test distinguishes a haloalkane from an aryl halide? || warming with aqueous NaOH, then acidifying and adding AgNO₃ || the iodoform test || Tollens' test || the Lucas test || Haloalkanes release halide ions; aryl halides do not. || hard
+CHE12-06 || Elimination competes most strongly with substitution when || the base is strong and bulky and the halide is tertiary || the nucleophile is weak and the halide is methyl || water is the solvent at low temperature || there is no base || Tertiary substrates and strong bases favour E2. || hard
+CHE12-09 || The IUPAC name of CH₃CH₂NH₂ is || ethanamine || ethylamine (IUPAC) || aminoethane || methanamine || Alkane name with -e replaced by -amine. || easy
+CHE12-09 || (CH₃)₂NH is a || secondary amine || primary amine || tertiary amine || quaternary salt || Nitrogen carries two alkyl groups. || easy
+CHE12-09 || Which is the strongest base in aqueous solution? || (CH₃)₂NH || NH₃ || C₆H₅NH₂ || (C₆H₅)₂NH || For methyl amines in water: 2° > 1° > 3° > NH₃; aryl amines are weaker. || hard
+CHE12-09 || Aniline is a weaker base than ammonia because || the nitrogen lone pair is delocalised into the benzene ring || aniline is a gas || aniline has no lone pair || ammonia is less polar || Resonance makes the lone pair less available. || medium
+CHE12-09 || The carbylamine test is shown by || primary amines || secondary amines || tertiary amines || amides || RNH₂ + CHCl₃ + 3KOH → foul-smelling isocyanide. || easy
+CHE12-09 || The carbylamine reaction produces a compound with an offensive smell called || an isocyanide || a nitrile || an amide || an alcohol || R–NC (isocyanide) has a very foul smell. || easy
+CHE12-09 || Hinsberg's reagent is || benzenesulphonyl chloride || benzoyl chloride || acetic anhydride || chloroform || C₆H₅SO₂Cl distinguishes 1°, 2° and 3° amines. || medium
+CHE12-09 || In the Hinsberg test, the product from a primary amine is || soluble in alkali || insoluble in alkali || not formed || an isocyanide || The sulphonamide N–H is acidic. || hard
+CHE12-09 || Tertiary amines do not react with Hinsberg's reagent because || they have no hydrogen on nitrogen || they have no lone pair || they are acids || they are gases || A replaceable N–H is needed. || medium
+CHE12-09 || The Hoffmann bromamide degradation converts an amide into || a primary amine with one carbon fewer || a primary amine with the same carbons || a nitrile || a carboxylic acid || RCONH₂ + Br₂ + 4NaOH → RNH₂ + Na₂CO₃ + ... || medium
+CHE12-09 || The Gabriel phthalimide synthesis is used to prepare || pure primary aliphatic amines || aromatic primary amines || secondary amines || tertiary amines || Aryl halides do not react with the phthalimide anion. || medium
+CHE12-09 || Reduction of nitrobenzene with Sn/HCl or Fe/HCl gives || aniline || benzene || nitrosobenzene || phenol || –NO₂ is reduced to –NH₂. || easy
+CHE12-09 || Industrially, nitrobenzene is preferably reduced to aniline using || iron scrap and hydrochloric acid || Sn/HCl || LiAlH₄ || NaBH₄ || FeCl₂ formed is hydrolysed, so little acid is needed. || hard
+CHE12-09 || Aniline reacts with NaNO₂/HCl at 273–278 K to give || benzenediazonium chloride || phenol || nitrobenzene || chlorobenzene || Diazotisation of a primary aromatic amine. || easy
+CHE12-09 || Benzenediazonium chloride warmed with water gives || phenol || aniline || benzene || chlorobenzene || N₂ is replaced by –OH. || medium
+CHE12-09 || Benzenediazonium chloride with H₃PO₂ (hypophosphorous acid) gives || benzene || phenol || aniline || chlorobenzene || N₂ is replaced by H. || medium
+CHE12-09 || Benzenediazonium chloride couples with phenol in alkaline medium to give || an orange azo dye (p-hydroxyazobenzene) || aniline || benzene || nitrobenzene || Electrophilic substitution para to –OH. || medium
+CHE12-09 || Aniline with bromine water at room temperature gives || 2,4,6-tribromoaniline (white precipitate) || p-bromoaniline only || m-bromoaniline || bromobenzene || –NH₂ strongly activates the ring. || medium
+CHE12-09 || To get mainly p-bromoaniline from aniline, the –NH₂ group is first || acetylated to reduce its activating effect || removed || oxidised to –NO₂ || converted to –N₂⁺ || The acetanilide group is less activating. || hard
+CHE12-09 || Nitration of aniline with a nitrating mixture gives a significant amount of the meta product because || aniline is protonated to the anilinium ion, which is meta-directing || –NH₂ is meta-directing || nitric acid is a nucleophile || the ring is deactivated by water || –NH₃⁺ is meta-directing. || hard
+CHE12-09 || Aniline does not undergo Friedel–Crafts reaction because || it forms a salt with AlCl₃, which deactivates the ring || it has no lone pair || it is too volatile || AlCl₃ reduces it || The N lone pair binds the Lewis acid. || hard
+CHE12-09 || Amines are basic because of || the lone pair of electrons on nitrogen || the hydrogen atoms on nitrogen || the alkyl groups only || the carbon–nitrogen double bond || The lone pair accepts a proton. || easy
+CHE12-09 || Primary amines have higher boiling points than tertiary amines of similar mass because || they form intermolecular hydrogen bonds || they are heavier || they are ionic || tertiary amines are polar || 3° amines have no N–H to hydrogen bond. || medium
+CHE12-09 || Ethylamine is soluble in water because || it forms hydrogen bonds with water || it is ionic || it reacts to form ethanol || it is non-polar || The N–H and lone pair hydrogen bond with water. || easy
+CHE12-09 || The pKb of aniline is higher than that of methylamine. This means aniline is || a weaker base || a stronger base || an acid || equally basic || Larger pKb → weaker base. || medium
+CHE12-09 || Which reagent converts a nitrile into a primary amine? || LiAlH₄ (or H₂/Ni) || KMnO₄ || dilute H₂SO₄ || Br₂/NaOH || R–CN + 4[H] → R–CH₂NH₂. || medium
+CHE12-09 || Ammonolysis of an alkyl halide gives || a mixture of primary, secondary and tertiary amines and a quaternary salt || only a primary amine || only an alcohol || only an alkene || The amine formed is itself a nucleophile. || medium
+CHE12-09 || Acetylation of aniline with acetic anhydride gives || acetanilide || benzamide || phenyl acetate || aniline hydrochloride || The –NH₂ hydrogen is replaced by an acetyl group. || easy
+CHE12-09 || Aryl diazonium salts are more stable than alkyl diazonium salts because of || resonance with the benzene ring || hydrogen bonding || their high molar mass || their ionic lattice only || Delocalisation stabilises Ar–N₂⁺. || medium
+CHE12-09 || Diazonium salts are usually used immediately and kept cold because they || decompose easily at higher temperatures || are explosive gases at 0 °C || react with ice || are insoluble || They lose N₂ when warmed. || easy
+CHE12-09 || Benzenediazonium chloride with CuCN/KCN gives || benzonitrile || benzylamine || aniline || benzoic acid || Sandmeyer cyanation. || medium
+CHE12-09 || Benzenediazonium fluoroborate on heating gives || fluorobenzene || benzene || phenol || aniline || This is the Balz–Schiemann reaction. || hard
+CHE12-09 || The coupling of benzenediazonium chloride with aniline gives || p-aminoazobenzene (a yellow dye) || phenol || benzene || nitrobenzene || Electrophilic substitution para to –NH₂. || medium
+CHE12-09 || The functional group of an amide is || –CONH₂ || –NH₂ || –CN || –NO₂ || Carbonyl joined to nitrogen. || easy
+CHE12-09 || Sulphanilic acid exists mainly as || a zwitterion || a covalent molecule with free –NH₂ and –SO₃H || a cation only || an anion only || The acidic –SO₃H protonates the –NH₂. || hard
+CHE12-09 || Which amine gives nitrogen gas with nitrous acid at room temperature? || a primary aliphatic amine || a tertiary aliphatic amine || a secondary amine || aniline at 0 °C || RNH₂ + HNO₂ → ROH + N₂ + H₂O. || hard
+CHE12-09 || Secondary amines react with nitrous acid to give || yellow oily N-nitrosamines || nitrogen gas || alcohols || diazonium salts || R₂NH + HNO₂ → R₂N–N=O. || hard
+CHE12-09 || The number of hydrogen atoms attached to nitrogen in a primary amine is || 2 || 1 || 0 || 3 || R–NH₂. || easy
+CHE12-09 || The order of basicity of ethylamines in water is || (C₂H₅)₂NH > (C₂H₅)₃N > C₂H₅NH₂ > NH₃ || NH₃ > C₂H₅NH₂ > (C₂H₅)₂NH > (C₂H₅)₃N || (C₂H₅)₃N > (C₂H₅)₂NH > C₂H₅NH₂ > NH₃ || C₂H₅NH₂ > NH₃ > (C₂H₅)₂NH > (C₂H₅)₃N || Inductive, solvation and steric effects together. || hard
+CHE12-09 || Electron-donating groups (like –CH₃) on the ring of aniline make it || more basic || less basic || neutral || acidic || They increase electron density on nitrogen. || medium
+CHE12-09 || Electron-withdrawing groups (like –NO₂) on the ring of aniline make it || less basic || more basic || strongly alkaline || unaffected || They pull electron density from nitrogen. || medium
+CHE12-09 || Amines react with acids to form || salts || alcohols || esters || ethers || R–NH₂ + HCl → R–NH₃⁺Cl⁻. || easy
+CHE12-09 || The Hoffmann bromamide reaction of benzamide gives || aniline || benzylamine || benzoic acid || benzonitrile || One carbon (the C=O) is lost. || medium
+CHE12-09 || Reduction of an amide with LiAlH₄ gives || an amine with the same number of carbons || an amine with one carbon fewer || an acid || an alcohol || C=O becomes CH₂. || medium
+CHE12-07 || The IUPAC name of CH₃CH(OH)CH₃ is || propan-2-ol || propan-1-ol || isopropanol (IUPAC) || 2-propanone || –OH on the second carbon. || easy
+CHE12-07 || The Lucas test is used to distinguish between || primary, secondary and tertiary alcohols || aldehydes and ketones || phenols and alcohols || amines || Tertiary alcohols turn cloudy at once with ZnCl₂/HCl. || easy
+CHE12-07 || With Lucas reagent, turbidity appears immediately with || tertiary alcohols || primary alcohols || secondary alcohols || methanol || 3° carbocations form fastest. || medium
+CHE12-07 || Phenol is more acidic than ethanol because || the phenoxide ion is stabilised by resonance || phenol has more hydrogens || ethanol is aromatic || phenol is a gas || The negative charge delocalises into the ring. || medium
+CHE12-07 || Which is the most acidic? || p-nitrophenol || phenol || p-cresol || ethanol || –NO₂ stabilises the phenoxide by −R and −I effects. || medium
+CHE12-07 || Phenol reacts with NaOH to form || sodium phenoxide || benzene || salicylic acid || anisole || Phenol is acidic enough to react with NaOH. || easy
+CHE12-07 || Unlike carboxylic acids, phenol does not react with || NaHCO₃ || NaOH || Na metal || bromine water || Phenol is too weak an acid to release CO₂ from bicarbonate. || medium
+CHE12-07 || Phenol with bromine water gives || 2,4,6-tribromophenol (white precipitate) || p-bromophenol only || bromobenzene || no reaction || –OH strongly activates the ring. || easy
+CHE12-07 || The Reimer–Tiemann reaction of phenol with CHCl₃ and NaOH gives || salicylaldehyde || salicylic acid || benzaldehyde || chlorobenzene || An –CHO group enters ortho to –OH. || medium
+CHE12-07 || Kolbe's reaction of sodium phenoxide with CO₂ (then acid) gives || salicylic acid || benzoic acid || phenol || aspirin directly || –COOH enters ortho to –OH. || medium
+CHE12-07 || The Williamson synthesis prepares || ethers || alcohols || esters || aldehydes || R–O⁻Na⁺ + R′–X → R–O–R′. || easy
+CHE12-07 || In Williamson synthesis, the alkyl halide should preferably be || primary || tertiary || secondary || vinylic || Tertiary halides mostly eliminate. || hard
+CHE12-07 || Dehydration of ethanol with conc. H₂SO₄ at 443 K gives mainly || ethene || diethyl ether || ethanal || ethanoic acid || High temperature favours elimination. || medium
+CHE12-07 || Heating excess ethanol with conc. H₂SO₄ at 413 K gives mainly || diethyl ether || ethene || ethyne || ethane || Lower temperature favours ether formation. || medium
+CHE12-07 || Oxidation of a primary alcohol with PCC gives || an aldehyde || a ketone || a carboxylic acid || an ether || PCC stops at the aldehyde. || medium
+CHE12-07 || Oxidation of a secondary alcohol gives || a ketone || an aldehyde || a carboxylic acid with same carbons || an alkene || R₂CHOH → R₂C=O. || easy
+CHE12-07 || Tertiary alcohols resist oxidation under mild conditions because || the carbon bearing –OH has no hydrogen || they are not polar || they are acids || they are gases || No C–H to remove. || medium
+CHE12-07 || Alcohols have higher boiling points than ethers of similar molar mass because of || hydrogen bonding || higher molar mass || ionic bonding || lower polarity || Alcohols have O–H for hydrogen bonding. || easy
+CHE12-07 || Ethanol is converted to ethyl chloride by || SOCl₂ || NaCl || Cl₂ in the dark || HOCl || SOCl₂ gives clean conversion. || easy
+CHE12-07 || Methanol is poisonous; small amounts can cause || blindness || deafness only || hair loss || no harm || Methanol is metabolised to toxic methanal and methanoic acid. || easy
+CHE12-07 || Denatured alcohol is ethanol made unfit for drinking by adding || copper sulphate and pyridine (or methanol) || water || sugar || salt || This prevents its use as a beverage. || medium
+CHE12-07 || Ethanol is produced commercially by || fermentation of molasses using yeast || reduction of methane || oxidation of ethane || distillation of petrol || Yeast enzymes convert sugars to ethanol. || easy
+CHE12-07 || Phenol is also known as || carbolic acid || picric acid || salicylic acid || benzoic acid || Phenol was once called carbolic acid. || easy
+CHE12-07 || Picric acid is || 2,4,6-trinitrophenol || 2,4,6-tribromophenol || p-nitrophenol || salicylic acid || Three –NO₂ groups make it strongly acidic. || easy
+CHE12-07 || Anisole is || methoxybenzene (C₆H₅OCH₃) || phenol || benzyl alcohol || ethoxyethane || An aryl alkyl ether. || easy
+CHE12-07 || Anisole reacts with HI to give || phenol and methyl iodide || iodobenzene and methanol || benzene and methanol || phenol and iodobenzene || The aryl–O bond is strong; the methyl group goes to iodide. || hard
+CHE12-07 || Ethers are fairly unreactive towards bases because || they have no acidic hydrogen and the C–O bond is strong || they are ionic || they are acids || they decompose easily || Ethers are often used as solvents for this reason. || medium
+CHE12-07 || Glycerol is a || trihydric alcohol || monohydric alcohol || dihydric alcohol || phenol || Propane-1,2,3-triol has three –OH groups. || easy
+CHE12-07 || Ethylene glycol is used as || an antifreeze || a fuel for rockets || a sweetener in food || a disinfectant || It lowers the freezing point of water in radiators. || easy
+CHE12-07 || Hydroboration–oxidation of propene gives || propan-1-ol || propan-2-ol || propanal || propanoic acid || Anti-Markovnikov addition of water. || hard
+CHE12-07 || Acid-catalysed hydration of propene gives mainly || propan-2-ol || propan-1-ol || propanal || propane || Markovnikov addition of water. || medium
+CHE12-07 || Grignard reagent + methanal, then hydrolysis, gives || a primary alcohol || a secondary alcohol || a tertiary alcohol || a ketone || HCHO gives 1° alcohols. || medium
+CHE12-07 || Grignard reagent + a ketone, then hydrolysis, gives || a tertiary alcohol || a primary alcohol || a secondary alcohol || an aldehyde || Two R groups on the carbinol carbon plus the new one. || medium
+CHE12-07 || Grignard reagent + an aldehyde (other than methanal), then hydrolysis, gives || a secondary alcohol || a primary alcohol || a tertiary alcohol || an ether || RCHO + R′MgX → RCH(OH)R′. || medium
+CHE12-07 || Nitration of phenol with dilute HNO₃ at low temperature gives || o- and p-nitrophenol || picric acid || m-nitrophenol || nitrobenzene || –OH is ortho/para-directing and activating. || medium
+CHE12-07 || o-Nitrophenol is steam volatile but p-nitrophenol is not because || o-nitrophenol has intramolecular hydrogen bonding || p-nitrophenol is lighter || o-nitrophenol is ionic || p-nitrophenol has no –OH || p-Nitrophenol forms intermolecular H-bonds. || hard
+CHE12-07 || Phenol is converted to benzene by heating with || zinc dust || sodium || NaOH || HCl || Zn removes the –OH oxygen. || medium
+CHE12-07 || The acidity of alcohols follows the order || primary > secondary > tertiary || tertiary > secondary > primary || secondary > primary > tertiary || all are equal || +I effect of alkyl groups destabilises the alkoxide. || hard
+CHE12-04 || The general outer electronic configuration of d-block elements is || (n−1)d¹⁻¹⁰ ns¹⁻² || ns² np⁶ || (n−2)f¹⁻¹⁴ || ns¹ only || d orbitals of the penultimate shell are filling. || easy
+CHE12-04 || Zinc, cadmium and mercury are not regarded as typical transition elements because || they have completely filled d orbitals in their atoms and common ions || they are non-metals || they have no d electrons at all || they are radioactive || Zn²⁺ is d¹⁰. || medium
+CHE12-04 || Transition metals form coloured ions mainly because of || d–d electron transitions || f–f transitions || ionic bonding || high melting points || Partly filled d orbitals absorb visible light. || easy
+CHE12-04 || Transition metals and their compounds are good catalysts because they || show variable oxidation states and form complexes || are very light || are non-metals || have no unpaired electrons || Variable valency allows easy electron transfer. || easy
+CHE12-04 || The lanthanoid contraction is the || steady decrease in atomic and ionic radii across the lanthanoids || increase in size across the lanthanoids || decrease in density || increase in reactivity || Poor shielding by 4f electrons. || medium
+CHE12-04 || A consequence of the lanthanoid contraction is that || Zr and Hf have almost identical radii || Sc is larger than Y || lanthanoids are gases || La is the smallest lanthanoid || 4d and 5d elements of a group become similar in size. || hard
+CHE12-04 || The most common oxidation state of the lanthanoids is || +3 || +2 || +4 || +1 || Ln³⁺ is typical. || easy
+CHE12-04 || The highest oxidation state shown by manganese is || +7 || +4 || +6 || +2 || In KMnO₄, Mn is +7. || easy
+CHE12-04 || In acidic medium, MnO₄⁻ is reduced to || Mn²⁺ || MnO₂ || MnO₄²⁻ || Mn || It gains 5 electrons. || medium
+CHE12-04 || In neutral or weakly alkaline medium, MnO₄⁻ is reduced to || MnO₂ || Mn²⁺ || Mn || Mn³⁺ || It gains 3 electrons. || hard
+CHE12-04 || The colour of K₂Cr₂O₇ is || orange || purple || green || colourless || Dichromate is orange. || easy
+CHE12-04 || The colour of KMnO₄ solution is || purple || orange || green || blue || Permanganate is deep purple. || easy
+CHE12-04 || Dichromate changes to chromate when || the pH is raised (alkali is added) || acid is added || it is cooled || it is diluted with water only || Cr₂O₇²⁻ + 2OH⁻ ⇌ 2CrO₄²⁻ + H₂O. || medium
+CHE12-04 || The oxidation state of Cr in K₂Cr₂O₇ is || +6 || +7 || +3 || +2 || 2(+1) + 2x + 7(−2) = 0. || easy
+CHE12-04 || Transition metals form interstitial compounds when || small atoms like H, C or N are trapped in their lattices || they react with water || they are melted || they form ionic salts || These compounds are hard and have high melting points. || medium
+CHE12-04 || The magnetic moment of a transition-metal ion depends mainly on || the number of unpaired electrons || its atomic mass || its colour || its density || μ = √(n(n + 2)) BM. || easy
+CHE12-04 || Cu²⁺ in aqueous solution is coloured because it is || d⁹ || d¹⁰ || d⁰ || d⁵ only || One unpaired d electron allows d–d transitions. || medium
+CHE12-04 || Actinoids show a greater range of oxidation states than lanthanoids because || 5f, 6d and 7s energies are comparable || they are lighter || they have no f electrons || they are non-metals || More electrons can take part in bonding. || hard
+CHE12-04 || Most actinoids are || radioactive || non-metals || noble gases || unreactive || They have unstable nuclei. || easy
+CHE12-04 || Misch metal (used in lighter flints) is an alloy of || lanthanoid metals with iron || copper and zinc || tin and lead || gold and silver || About 95% lanthanoids, 5% iron. || medium
+CHE12-04 || Which ion is expected to be paramagnetic? || Fe³⁺ || Zn²⁺ || Sc³⁺ || Cu⁺ || Fe³⁺ is 3d⁵ with five unpaired electrons. || medium
+CHE12-04 || The 3d element that shows only one common oxidation state (+2) is || zinc || manganese || iron || chromium || Zn is 3d¹⁰ 4s²; it loses the two 4s electrons. || medium
+CHE12-04 || Mn²⁺ compounds are more stable than Fe²⁺ compounds towards oxidation because || Mn²⁺ has a stable half-filled 3d⁵ configuration || Mn is lighter || Fe²⁺ is d⁵ || Mn²⁺ is d¹⁰ || Fe²⁺ (d⁶) easily becomes Fe³⁺ (d⁵). || hard
+CHE12-04 || KMnO₄ is prepared from pyrolusite, whose formula is || MnO₂ || Mn₃O₄ || MnO || KMnO₄ || Fusion of MnO₂ with KOH and an oxidant gives manganate first. || medium
+CHE12-04 || Acidified K₂Cr₂O₇ oxidises Fe²⁺ to || Fe³⁺ || Fe || FeO || Fe²⁺ stays unchanged || Cr is reduced from +6 to +3. || easy
+CHE12-04 || The f-block elements are also called || inner transition elements || representative elements || noble gases || alkali metals || Their f orbitals of the anti-penultimate shell fill. || easy
+CHE12-04 || The transition elements generally have high enthalpies of atomisation because of || strong metallic bonding involving unpaired d electrons || ionic bonding || hydrogen bonding || weak van der Waals forces || More unpaired electrons → stronger bonding. || medium
+CHE12-04 || The number of unpaired electrons in Cr (Z = 24) atom is || 6 || 4 || 5 || 3 || 3d⁵ 4s¹ gives six unpaired electrons. || hard
+CHE12-04 || The electronic configuration of Cu (Z = 29) is || [Ar] 3d¹⁰ 4s¹ || [Ar] 3d⁹ 4s² || [Ar] 3d¹⁰ 4s² || [Ar] 3d⁸ 4s² 4p¹ || A full d subshell is extra stable. || medium
+CHE12-08 || The IUPAC name of CH₃COCH₃ is || propanone || propanal || acetone (IUPAC) || 2-propanol || The C=O is on carbon 2 of a three-carbon chain. || easy
+CHE12-08 || Aldehydes are generally more reactive than ketones towards nucleophilic addition because || they are less hindered and their carbonyl carbon is more positive || they are heavier || ketones have no C=O || aldehydes are ionic || Fewer alkyl groups mean less +I effect and less crowding. || medium
+CHE12-08 || Formic acid is the strongest among || methanoic, ethanoic and propanoic acids || all carboxylic acids || all mineral acids || phenols only || It has no electron-donating alkyl group. || medium
+CHE12-08 || Rosenmund reduction converts an acyl chloride into || an aldehyde || a ketone || an alcohol || an alkane || H₂ over Pd/BaSO₄ stops at the aldehyde. || medium
+CHE12-08 || The Etard reaction oxidises toluene to || benzaldehyde || benzoic acid || benzyl alcohol || benzene || CrO₂Cl₂ gives a complex that hydrolyses to the aldehyde. || hard
+CHE12-08 || Carboxylic acids have higher boiling points than alcohols of similar mass because they || form dimers through hydrogen bonding || are ionic || are lighter || have no –OH || Two hydrogen bonds hold each dimer together. || medium
+CHE12-08 || Electron-withdrawing groups like –Cl near the –COOH group || increase acidity || decrease acidity || have no effect || make it basic || They stabilise the carboxylate ion. || medium
+CHE12-08 || The HVZ reaction introduces a halogen at the || α-carbon of a carboxylic acid || carbonyl carbon || β-carbon only || benzene ring || Uses Cl₂/Br₂ with red phosphorus. || hard
+CHE12-09 || Aniline was formerly obtained from the dye || indigo (the name comes from the plant 'anil') || alizarin || congo red || malachite green || 'Anil' is the indigo plant. || hard
+CHE12-04 || Which compound is used as a primary standard and oxidant in volumetric analysis? || K₂Cr₂O₇ || KMnO₄ (primary standard) || CuSO₄ || FeSO₄ || K₂Cr₂O₇ is pure and stable, unlike KMnO₄. || hard

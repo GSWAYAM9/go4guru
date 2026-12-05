@@ -1,0 +1,69 @@
+# Class 11 Chemistry (+ a few Class 12 amines) — hand-written practice questions (Claude).
+CHE11-07 || Oxidation is defined in terms of electrons as || loss of electrons || gain of electrons || gain of protons || loss of neutrons || OIL RIG: Oxidation Is Loss. || easy
+CHE11-07 || Reduction is defined in terms of electrons as || gain of electrons || loss of electrons || loss of protons || gain of neutrons || Reduction Is Gain. || easy
+CHE11-07 || In a redox reaction, the reducing agent || is itself oxidised || is itself reduced || is unchanged || gains electrons || It gives electrons to the other species. || easy
+CHE11-07 || The oxidation number of an element in its free (uncombined) state is || 0 || +1 || −1 || equal to its valency || e.g. O₂, Na, Cl₂ all have 0. || easy
+CHE11-07 || The oxidation number of oxygen in most compounds is || −2 || +2 || −1 || 0 || Exceptions are peroxides (−1) and OF₂ (+2). || easy
+CHE11-07 || The oxidation number of hydrogen in metal hydrides such as NaH is || −1 || +1 || 0 || +2 || H is bonded to a less electronegative metal. || medium
+CHE11-07 || A reaction in which the same species is both oxidised and reduced is called || disproportionation || comproportionation || neutralisation || combination || e.g. 2H₂O₂ → 2H₂O + O₂. || medium
+CHE11-07 || In 2H₂O₂ → 2H₂O + O₂, oxygen changes from −1 to || −2 and 0 || −2 only || 0 only || +1 || Part is reduced to −2, part oxidised to 0. || medium
+CHE11-07 || Which is the strongest oxidising agent among the halogens? || F₂ || Cl₂ || Br₂ || I₂ || Fluorine has the highest reduction potential. || easy
+CHE11-07 || In the reaction Zn + CuSO₄ → ZnSO₄ + Cu, the species reduced is || Cu²⁺ || Zn || SO₄²⁻ || Zn²⁺ || Cu²⁺ gains two electrons. || easy
+CHE11-07 || The oxidation number of S in Na₂S₂O₃ is (average) || +2 || +4 || +6 || −2 || 2(+1) + 2x + 3(−2) = 0. || medium
+CHE11-07 || The oxidation number of Fe in Fe₃O₄ is (average) || +8/3 || +2 || +3 || +4 || 3x + 4(−2) = 0. || hard
+CHE11-07 || The oxidation number of carbon in CH₄ is || −4 || +4 || 0 || −2 || x + 4(+1) = 0. || easy
+CHE11-07 || The oxidation number of carbon in CO₂ is || +4 || −4 || +2 || 0 || x + 2(−2) = 0. || easy
+CHE11-07 || The oxidation number of N in NH₄⁺ is || −3 || +3 || +5 || −5 || x + 4(+1) = +1. || medium
+CHE11-07 || The oxidation number of N in NO₂ is || +4 || +2 || +5 || −3 || x + 2(−2) = 0. || easy
+CHE11-07 || The oxidation number of Cl in HClO₄ is || +7 || +5 || +1 || −1 || 1 + x + 4(−2) = 0. || easy
+CHE11-07 || The oxidation number of Cl in NaOCl is || +1 || −1 || +3 || +5 || 1 + x − 2 = 0. || medium
+CHE11-07 || The oxidation number of P in H₃PO₄ is || +5 || +3 || +4 || −3 || 3 + x − 8 = 0. || easy
+CHE11-07 || The oxidation number of Mn in K₂MnO₄ is || +6 || +7 || +4 || +2 || 2 + x − 8 = 0. || medium
+CHE11-07 || In a galvanic cell, oxidation takes place at the || anode || cathode || salt bridge || external wire || 'An Ox, Red Cat'. || easy
+CHE11-07 || The salt bridge in a galvanic cell || maintains electrical neutrality of the two solutions || carries electrons || is a source of electrons || stops all current || Ions move through it to balance charge. || medium
+CHE11-07 || The standard hydrogen electrode is assigned an electrode potential of || 0.00 V || 1.00 V || −1.00 V || 0.76 V || It is the reference electrode. || easy
+CHE11-07 || A metal with a more negative standard reduction potential is a || stronger reducing agent || stronger oxidising agent || noble metal || non-metal || It loses electrons more readily. || medium
+CHE11-07 || The equivalent weight of KMnO₄ in acidic medium (M = 158) is about || 31.6 || 158 || 52.7 || 79 || n-factor is 5: 158/5. || hard
+CHE11-07 || A redox reaction is balanced by the ion–electron method by || balancing the electrons lost and gained in half-reactions || adding water only || balancing oxygen atoms only || equating molar masses || Electrons must cancel when half-reactions are added. || medium
+CHE11-07 || The reaction 2Na + Cl₂ → 2NaCl is a redox reaction because || sodium loses electrons and chlorine gains them || it releases heat || it forms a salt || it is a combination reaction only || Transfer of electrons makes it redox. || easy
+CHE11-07 || In acidic medium, Cr₂O₇²⁻ is reduced to || Cr³⁺ || CrO₄²⁻ || Cr || Cr²⁺ || Cr changes from +6 to +3. || medium
+CHE11-07 || The oxidation number of oxygen in H₂O₂ is || −1 || −2 || 0 || +1 || Peroxide oxygen is −1. || easy
+CHE11-07 || The oxidation number of oxygen in OF₂ is || +2 || −2 || −1 || 0 || Fluorine is more electronegative than oxygen. || medium
+CHE11-07 || Which change is a reduction? || Fe³⁺ → Fe²⁺ || Fe²⁺ → Fe³⁺ || Cu → Cu²⁺ || Cl⁻ → Cl₂ || Oxidation number decreases from +3 to +2. || easy
+CHE11-07 || Which change is an oxidation? || 2I⁻ → I₂ || MnO₄⁻ → Mn²⁺ || Cu²⁺ → Cu || O₂ → O²⁻ || Iodine goes from −1 to 0. || easy
+CHE11-07 || In the reaction 3Cl₂ + 6OH⁻ → 5Cl⁻ + ClO₃⁻ + 3H₂O, chlorine undergoes || disproportionation || only oxidation || only reduction || no change || It goes from 0 to −1 and to +5. || hard
+CHE11-07 || The stoichiometric coefficient of electrons in the half-reaction MnO₄⁻ → Mn²⁺ (acidic) is || 5 || 3 || 1 || 7 || Mn: +7 → +2. || medium
+CHE11-07 || Corrosion of iron (rusting) is an example of || an electrochemical redox process || a neutralisation reaction || a decomposition reaction || a precipitation reaction only || Iron is oxidised while oxygen is reduced. || easy
+CHE11-07 || Which species can act as both an oxidising and a reducing agent? || H₂O₂ || F₂ || Na || F⁻ || Oxygen in H₂O₂ (−1) can go up to 0 or down to −2. || medium
+CHE11-07 || The oxidation number of Cr in CrO₅ is || +6 || +10 || +5 || +8 || CrO₅ has one oxide and two peroxide oxygens: x − 2 − 4(1) = 0. || hard
+CHE11-07 || The number of electrons involved in reducing one Cr₂O₇²⁻ ion to Cr³⁺ is || 6 || 3 || 2 || 12 || Each Cr gains 3; two Cr atoms. || medium
+CHE11-08 || The IUPAC name of CH₃CH₂CH₂OH is || propan-1-ol || propan-2-ol || propanol-1 (IUPAC) || 1-propanone || Chain of three carbons, –OH at C-1. || easy
+CHE11-08 || Isomers having the same molecular formula but different functional groups are called || functional isomers || chain isomers || position isomers || geometrical isomers || e.g. ethanol and dimethyl ether. || easy
+CHE11-08 || But-1-ene and but-2-ene are || position isomers || functional isomers || chain isomers || identical || The double bond is in different positions. || easy
+CHE11-08 || The +I (electron-releasing) inductive effect is shown by || alkyl groups || –NO₂ || –Cl || –COOH || Alkyl groups push electron density. || medium
+CHE11-08 || Hyperconjugation involves delocalisation of || σ electrons of a C–H bond with an adjacent π system or empty p orbital || lone pairs only || π electrons only || ionic charges || Also called no-bond resonance. || hard
+CHE11-08 || Homolytic fission of a covalent bond produces || free radicals || carbocations and carbanions || ions only || no species || Each atom takes one electron. || easy
+CHE11-08 || Heterolytic fission of a covalent bond produces || ions || free radicals only || neutral atoms || molecules only || One atom takes both electrons. || easy
+CHE11-08 || An electrophile is a || electron-seeking species || nucleus-seeking species || species with extra lone pairs only || neutral atom only || e.g. H⁺, NO₂⁺, carbocations. || easy
+CHE11-08 || A nucleophile is a || species that donates an electron pair || species that accepts electrons || positive ion always || free radical only || e.g. OH⁻, NH₃, CN⁻. || easy
+CHE11-08 || Lassaigne's test detects || N, S and halogens in an organic compound || carbon only || oxygen || metals || The compound is fused with sodium. || medium
+CHE11-08 || In Lassaigne's test, nitrogen is detected as || Prussian blue colour || a white precipitate || a violet colour || a black precipitate || NaCN forms ferric ferrocyanide. || medium
+CHE11-08 || The Kjeldahl method estimates || nitrogen || sulphur || halogens || carbon || Nitrogen is converted to ammonia. || easy
+CHE11-08 || Chromatography separates substances based on || their different adsorption or distribution between two phases || their colour only || their density only || their boiling points only || Different components move at different rates. || easy
+CHE11-08 || Steam distillation is used to purify substances that are || steam volatile and immiscible with water || ionic solids || miscible with water || gases || e.g. aniline. || medium
+CHE11-08 || Sublimation can purify || naphthalene || common salt || sugar || water || Naphthalene changes directly from solid to vapour. || easy
+CHE11-08 || The resonance (mesomeric) effect of –NO₂ on a benzene ring is || electron-withdrawing (−R) || electron-releasing (+R) || zero || always +I || The nitro group pulls π electrons. || medium
+CHE11-08 || The order of stability of free radicals is || tertiary > secondary > primary > methyl || methyl > primary > secondary > tertiary || primary > tertiary > secondary || all equal || Hyperconjugation stabilises more substituted radicals. || medium
+CHE11-08 || The hybridisation of carbon in a carbocation is || sp² || sp³ || sp || dsp² || The carbocation is planar. || medium
+CHE11-09 || Benzene is aromatic because it is cyclic, planar and has || (4n + 2) π electrons || 4n π electrons || no π electrons || only σ bonds || Hückel's rule with n = 1 gives 6 π electrons. || medium
+CHE11-09 || Propene reacts with HBr in the presence of peroxide to give mainly || 1-bromopropane || 2-bromopropane || propane || propan-1-ol || Kharasch (anti-Markovnikov) addition. || medium
+CHE11-09 || The staggered conformation of ethane is more stable than the eclipsed because || it has the least torsional strain || it has more bonds || it is planar || it has a double bond || C–H bonds are as far apart as possible. || medium
+CHE11-09 || Alkenes decolourise bromine water because they undergo || addition reactions || substitution reactions || elimination reactions || combustion || Br₂ adds across the C=C. || easy
+CHE11-09 || Ethyne reacts with water (HgSO₄/H₂SO₄) to give || ethanal || ethanol || ethanoic acid || ethene || The enol formed tautomerises to an aldehyde. || medium
+CHE12-09 || Aniline gives a violet colour with || bleaching powder solution || bromine water || Fehling's solution || Tollens' reagent || This is a simple test for aniline. || hard
+CHE12-09 || The product of aniline + benzoyl chloride is || benzanilide || benzamide || acetanilide || phenyl benzoate || –NH₂ is benzoylated. || medium
+CHE12-09 || Which amine cannot be prepared by Gabriel phthalimide synthesis? || aniline || ethylamine || propylamine || butylamine || Aryl halides do not undergo SN with the phthalimide anion. || medium
+CHE12-09 || Methylamine in water turns red litmus || blue || colourless || red stays red || green || It is basic. || easy
+CHE12-09 || Quaternary ammonium salts have the general formula || R₄N⁺X⁻ || R₃NH⁺ || RNH₂ || R₂NH || Four groups on nitrogen. || medium
+CHE12-09 || The intermediate in the Hoffmann bromamide reaction that rearranges is || an isocyanate || a nitrile || a diazonium ion || a carbocation || R–N=C=O hydrolyses to the amine. || hard
+CHE12-09 || The compound formed when ethanamine reacts with excess CH₃I is || a quaternary ammonium salt || ethanol || ethene || ethanenitrile || Exhaustive alkylation. || medium

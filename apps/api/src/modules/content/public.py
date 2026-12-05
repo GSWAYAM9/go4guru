@@ -87,12 +87,44 @@ async def get_source_by_name(db: AsyncSession, name: str) -> tuple[UUID, UUID] |
 AI_GENERATED_SOURCE_NAME = "Go4Guru AI-generated practice questions"
 
 
+async def ensure_source_with_license(
+    db: AsyncSession,
+    *,
+    name: str,
+    source_category: str,
+    license_name: str,
+    owner_name: str = "Go4Guru",
+) -> tuple[UUID, UUID]:
+    """Get or create a platform-owned source with an approved hosting license (deploy seeds)."""
+    src = await db.scalar(select(ContentSource).where(ContentSource.name == name))
+    if src is None:
+        src = ContentSource(name=name, owner_name=owner_name, source_category=source_category)
+        db.add(src)
+        await db.flush()
+    lic = await db.scalar(select(ContentLicense).where(ContentLicense.source_id == src.id))
+    if lic is None:
+        lic = ContentLicense(
+            source_id=src.id,
+            license_name=license_name,
+            commercial_use_allowed=True,
+            distribution_allowed=True,
+            hosting_allowed=True,
+            embedding_allowed=False,
+            attribution_required=False,
+            legal_review_status="approved",
+        )
+        db.add(lic)
+        await db.flush()
+    return src.id, lic.id
+
+
 __all__ = [
     "AI_GENERATED_SOURCE_NAME",
     "MODULE_NAME",
     "MODULE_PHASE",
     "MODULE_STATUS",
     "assert_license_usable",
+    "ensure_source_with_license",
     "get_source_by_name",
     "rights_router",
 ]

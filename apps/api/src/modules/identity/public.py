@@ -245,6 +245,21 @@ async def update_user_language_preferences(
     )
 
 
+async def ensure_system_user(db: AsyncSession, email: str) -> UUID:
+    """Get or create a non-login system account used as the author of deploy-seeded content.
+
+    The account is suspended and its password hash ("!") matches no password, so it can never
+    sign in.
+    """
+    uid = await db.scalar(select(User.id).where(User.email == email))
+    if uid is not None:
+        return uid
+    user = User(email=email, password_hash="!", status="suspended")  # noqa: S106 - not a password
+    db.add(user)
+    await db.flush()
+    return user.id
+
+
 __all__ = [
     "MODULE_NAME",
     "MODULE_PHASE",
@@ -255,6 +270,7 @@ __all__ = [
     "UserLanguagePreferencesContract",
     "admin_identity_router",
     "auth_router",
+    "ensure_system_user",
     "ensure_user_tenant_role",
     "get_anonymized_student_context",
     "get_student_onboarding_summary",

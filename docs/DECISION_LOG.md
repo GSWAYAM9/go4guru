@@ -271,3 +271,19 @@ Records significant architectural, security, legal, cost, and data decisions wit
 - **Context:** The tutor showed the grounded fallback for "what is integration?". A live retry of the same question took 22.4 s on `gemini-flash-latest`, against a 25 s per-call timeout; a timeout raised straight out of the retry chain, so the lighter model was never tried.
 - **Decision:** The default AI call timeout is 45 s, and a timeout on one Gemini model moves on to the next model in the chain (ending with `gemini-flash-lite-latest`) instead of failing the turn.
 
+---
+
+## ADR-023: Chapter question pack — at least 100 auto-marked questions per NCERT chapter
+
+- **Date:** 2026-12-05
+- **Status:** Accepted (in progress: 164 of 315 chapters complete in the first batch)
+- **Context:** The owner asked for at least 100 quiz questions in every chapter of Classes 6–12. The bank had questions in only some chapters (e.g. Class 12 "Relations and Functions" had 0). The owner chose "re-sort the licensed bank + AI top-up" and asked that Claude (not the Gemini API) do the sorting and writing. No review option was chosen, so AI-written questions are published after automatic checks and flagged for human review (same approach as ADR-014).
+- **Decision:**
+  - **Sources, in order of preference per chapter:**
+    1. *Licensed* — the owner's licensed exam bank (JEE Main/Advanced, NEET, CBSE board), re-filed under NCERT chapter codes by `scripts/question_pack/classify_licensed.py` (trusted labels + keyword evidence; ambiguous items dropped). Broken items are dropped: lost superscripts/fractions, missing formulas, figure- or table-dependent questions, passage questions. Garbled maths italic letters from the source export are repaired. Never marked as verified PYQs (`is_pyq=false`, `verification_status='unverified'`).
+    2. *Written* — questions written by Claude (`scripts/question_pack/written/*.txt`), plus template questions whose facts come from fixed lists Claude wrote. `ai_generated=true`, `ai_metadata_jsonb.needs_human_review=true`, source type `ai_generated`.
+    3. *Generated* — template questions whose answers are computed in code (`gen_*.py`; maths for all classes, physics/chemistry/science numericals). Source type `original`.
+  - `build_pack.py` validates every record with the seeder's own rules, de-duplicates with the bank's canonical hash, and writes `src/modules/question_bank/seed_data/pack/{licensed,written,generated}.jsonl.gz`.
+  - `python -m src.deploy` seeds the pack after the curriculum (`seed_question_pack`): idempotent by canonical hash, batched inserts, authored by a suspended non-login system account (`question-pack@system.go4guru.invalid`). Uses public contracts of the content, curriculum and identity modules. `verify_password` now treats malformed hashes as a non-match instead of raising.
+- **Consequences:** First batch: 18,868 questions; every Maths chapter (Classes 6–12) and every Physics and Chemistry chapter (Classes 11–12) has 100+. Remaining: Biology (Classes 11–12), Science (Classes 6–10) and Social Science (Classes 6–10), to be written in later batches. A local seed of the full pack takes about 6 s; re-running adds nothing.
+

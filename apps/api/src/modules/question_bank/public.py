@@ -18,6 +18,7 @@ from src.modules.question_bank.models import (
     QuestionSolution,
     QuestionVersion,
 )
+from src.modules.question_bank.pack_seed import PackSeedResult, seed_question_pack
 from src.modules.question_bank.router import imports_router, questions_router
 
 MODULE_NAME = "question_bank"
@@ -169,6 +170,8 @@ def evaluate_practice_response(
 
 
 __all__ = [
+    "PackSeedResult",
+    "seed_question_pack",
     "MODULE_NAME",
     "MODULE_PHASE",
     "MODULE_STATUS",

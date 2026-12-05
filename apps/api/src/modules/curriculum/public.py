@@ -424,3 +424,24 @@ async def list_chapter_topics(db: AsyncSession, chapter_id: UUID) -> list[Chapte
     )
     return [ChapterTopic(topic_id=t.id, title=t.title, sequence_no=t.sequence_no) for t in rows]
 
+
+@dataclass(frozen=True)
+class PublishedChapterRef:
+    chapter_id: UUID
+    grade_id: UUID
+    subject_id: UUID
+    curriculum_version_id: UUID
+
+
+async def published_chapter_refs(db: AsyncSession) -> dict[str, PublishedChapterRef]:
+    """Chapter code (e.g. "PHY12-01") -> ids needed to file a question under that chapter."""
+    rows = await db.execute(
+        select(Chapter.code, Chapter.id, Book.grade_id, Book.subject_id, Book.curriculum_version_id)
+        .join(Book, Book.id == Chapter.book_id)
+        .join(CurriculumVersion, CurriculumVersion.id == Book.curriculum_version_id)
+        .where(CurriculumVersion.status == "published")
+    )
+    return {
+        code: PublishedChapterRef(cid, gid, sid, vid) for code, cid, gid, sid, vid in rows.all()
+    }
+
