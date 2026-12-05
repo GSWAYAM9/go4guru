@@ -155,7 +155,7 @@ describe("NCERT Solutions and CBSE Board PYQ sections", () => {
       expect(res.total).toBeGreaterThan(0);
       expect(res.questions.every((q) => q.category === "NCERT Solutions")).toBe(true);
     }
-    expect(queryPyqQuestions({ track: "class_10", limit: 1 }).total).toBe(1471);
+    expect(queryPyqQuestions({ track: "class_10", limit: 1 }).total).toBe(1437);
     expect(queryPyqQuestions({ track: "class_12", limit: 1 }).total).toBe(3837);
     for (const [track, total] of [
       ["cbse_10", 5028],
@@ -239,6 +239,23 @@ describe("diagram placeholders", () => {
   it("removes publisher marketing rows that were not real questions", () => {
     expect(queryPyqQuestions({ search: "Prepared by ALLEN", limit: 1 }).total).toBe(0);
     expect(queryPyqQuestions({ search: "Chapter-wise Class 12 Physics NCERT Solutions", limit: 1 }).total).toBe(0);
+  });
+
+  it("keeps solution-website page content (adverts, FAQs, menus) out of answers", () => {
+    for (const phrase of [
+      "Free PDF Download",
+      "FAQs on NCERT Solutions",
+      "Privacy policy Terms and conditions",
+      "Other Chapters:-",
+      "Key Features of NCERT Solutions",
+    ]) {
+      expect(queryPyqQuestions({ search: phrase, limit: 1 }).total, phrase).toBe(0);
+    }
+    // Rows whose only "answer" was a site menu are gone; answers hidden in the question are kept.
+    expect(getPyqQuestionById("cbse-ncert-g7-034678")).toBeNull();
+    const rescued = getPyqQuestionById("cbse-ncert-g7-034725");
+    expect(rescued?.question_text).not.toMatch(/\bAns\./);
+    expect(rescued?.correct_answer).toMatch(/greenhouses/);
   });
 
   it("serves figures from go4guru's own figure route", async () => {

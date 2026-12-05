@@ -160,3 +160,9 @@ Records significant architectural, security, legal, cost, and data decisions wit
   - PYQ figures on the examgoal CDN (examside's image host) are rewritten to go4guru's own `/api/pyq/figure/<key>/<path>` route (`src/lib/pyq-figures.ts`). That route fetches only allow-listed hosts and plain file paths, returns only images up to 5 MB, and is cached at the CDN for a year. Exported practice sheets use absolute links.
   - Bookmarks saved under old ids are mapped to the new ids (`src/lib/pyq-ids.ts`), and the question endpoint accepts old ids.
 - **Counts after the scrub.** 46,224 questions in total. NCERT Solutions: Class 12 3,837, Class 11 3,055, Class 9 1,142, Class 6 1,126. Other sections are unchanged.
+- **Amendment (2026-12-05, scraped page content):** Many NCERT-solution answers imported from solution websites carried the rest of the web page after the answer (benefits, FAQs, "Free PDF Download", related-link tables, chapter menus, "Privacy policy" footers). The scrub script now:
+  - cuts each answer at the first of these page headings (266 answers trimmed);
+  - deletes 178 rows whose only "answer" was a site menu or heading. Almost all of their "questions" were sales bullets ("Boosts confidence: …");
+  - rescues 13 rows whose real answer sat in the question text after "Ans." or "Solution".
+
+  Only NCERT Solutions sections changed. Counts: Class 10 1,437, Class 9 1,134, Class 8 1,000, Class 7 784, Class 6 1,067; total 46,046. Some promotional sentences inside otherwise real answers may remain; the script reports none of the known headings.

@@ -11,7 +11,8 @@
 > - No ALLEN, Vedantu or examside name reaches students: source labels, solution intros, print-module page footers, ids and figure URLs were cleaned. Figures are now served through `/api/pyq/figure`.
 > - 64 publisher marketing rows that were not questions were removed, leaving 46,224 questions. NCERT Solutions: Class 12 3,837, Class 11 3,055, Class 9 1,142, Class 6 1,126.
 > - Provenance is kept in the internal `source_provider` column.
-> - Web tests: 100 passed.
+> - Scraped web-page content after NCERT answers was cut (266 answers). 178 menu-only rows were removed and 13 answers hidden in question text were rescued, leaving 46,046 questions.
+> - Web tests: 101 passed.
 
 > **2026-12-05 — PYQ sections (ADR-018):** 12 sections: JEE Main 10,003, JEE Advanced 3,670, NEET UG 10,002; CBSE Board PYQ Class 12 5,029 / Class 10 5,028; NCERT Solutions Class 12 3,881, 11 3,070, 10 1,471, 9 1,143, 8 1,054, 7 807, 6 1,130 (46,288 total; 1,256 ALLEN NCERT solutions added under the owner's licence). Bank stored as `data/pyq_master.db.br` (12.2 MB). Web tests: 93 passed.
 
