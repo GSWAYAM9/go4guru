@@ -8,6 +8,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { HomeworkQuestionResults, summarizeQuestionResults } from "@/components/homework/homework-question-results";
 import {
+  countNotMarked,
   type HomeworkCheckApi,
   hasUnreadPages,
   isRetryableError,
@@ -128,6 +129,34 @@ describe("homework check runner", () => {
     expect(res.unreadPages).toEqual([3]);
     expect(stuck.calls.evaluate).toBe(0);
     expect(hasUnreadPages(res.submission)).toBe(true);
+  });
+
+  it("re-checks once when the AI marker could not mark some questions", async () => {
+    const { api } = fakeApi({ pages: 1 });
+    const withUnmarked = (n: number) =>
+      ({
+        ...submission([page(1, "done")]),
+        latest_evaluation: {
+          question_results: Array.from({ length: 3 }, (_, i) => ({
+            status: i < n ? "not_marked" : "correct",
+          })),
+        },
+      }) as unknown as HomeworkSubmissionDetailOut;
+    const evaluate = vi
+      .fn()
+      .mockResolvedValueOnce(withUnmarked(2))
+      .mockResolvedValueOnce(withUnmarked(0));
+    api.evaluate = evaluate;
+    const waits: number[] = [];
+    const res = await readAndMark(api, submission([page(1)]), {
+      sleep: async (ms) => {
+        waits.push(ms);
+      },
+      autoRecheckDelayMs: 20000,
+    });
+    expect(evaluate).toHaveBeenCalledTimes(2);
+    expect(waits).toContain(20000);
+    expect(countNotMarked(res.submission)).toBe(0);
   });
 
   it("only retries temporary failures", () => {

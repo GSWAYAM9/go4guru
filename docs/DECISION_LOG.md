@@ -218,3 +218,15 @@ Records significant architectural, security, legal, cost, and data decisions wit
 **Consequences.**
 - AI use grows with homework size: about one Gemini call per page plus one per 5 questions. On the free tier, large homework can hit the per-minute or daily quota; pages then wait and retry, and questions may show "not marked yet" until Re-check.
 - Hosting stays on Vercel Hobby. No request is long-running except marking, which is batched in parallel.
+- **Amendment (2026-12-05, live check fixes):** The first live run, with a 3-page PDF and a Word file in one homework, showed four problems. All are fixed:
+  1. Questions from different files that share numbers (1, 2, 3) were merged. Merging is now file-aware:
+     - a continuation never crosses files;
+     - a repeated label joins an earlier question only if that question is still unanswered and the new item has no question text or repeats the same question;
+     - otherwise it is a new question, and repeated labels get a suffix.
+  2. A per-question subject guess with weak keyword evidence now falls back to the homework's main subject.
+  3. On the Gemini free tier, marking got HTTP 429 right after the pages were read. Now:
+     - a batch waits 8 s and retries once;
+     - batches are 6 questions with concurrency 2;
+     - Re-check reuses already-marked results and only marks `not_marked` questions;
+     - the browser re-checks once automatically after 20 s.
+  4. Adobe Scan PDFs attach a JSON file to every page (`/AF`). Page `/AF` entries are now removed with page actions and annotations. The user's real 9-page Adobe Scan PDF now validates and splits in 0.1 s.

@@ -361,7 +361,9 @@ def test_every_question_is_marked_in_batches_with_hidden_answers_in_hints() -> N
 
 
 def test_unmarked_questions_are_reported_honestly_when_ai_is_busy() -> None:
-    settings = Settings(homework_eval_batch_size=5, homework_eval_concurrency=2)
+    settings = Settings(
+        homework_eval_batch_size=5, homework_eval_concurrency=2, homework_eval_retry_wait_seconds=0
+    )
     table = {
         i: {
             "status": "correct",
@@ -406,3 +408,151 @@ def test_ocr_pipeline_reads_typed_text_pages_without_vision() -> None:
     )
     assert out.ocr_provider == "document_text" and out.segmentation == "rules"
     assert [i["student_answer"] for i in out.items] == ["6", "8"]
+
+
+def test_two_files_numbered_1_2_3_are_not_mixed_up() -> None:
+    """Regression from the live check: a maths PDF and an English .docx both used 1, 2, 3."""
+    pdf_page = [
+        {"label": "Q1", "question": "Solve 3x+5=20", "student_answer": "x = 5"},
+        {"label": "Q2", "question": "Find 2^5", "student_answer": "10"},
+    ]
+    docx_page = [
+        {
+            "label": "",
+            "question": "English Homework",
+            "student_answer": "",
+            "continues_previous": True,
+        },
+        {
+            "label": "1",
+            "question": "Change into passive voice",
+            "student_answer": "A letter is written",
+        },
+        {"label": "2", "question": "Antonym of ancient", "student_answer": "old"},
+    ]
+    items, _ = merge_page_items([(1, pdf_page, "pdf"), (2, docx_page, "docx")], max_questions=60)
+    assert [i.question for i in items] == [
+        "Solve 3x+5=20",
+        "Find 2^5",
+        "English Homework",
+        "Change into passive voice",
+        "Antonym of ancient",
+    ]
+    assert items[0].student_answer == "x = 5"
+    assert len({i.label for i in items}) == len(items)  # labels made unique
+
+
+def test_recheck_reuses_marked_questions_and_only_marks_the_rest() -> None:
+    settings = Settings(homework_eval_batch_size=10, homework_eval_retry_wait_seconds=0)
+    table = {i: {"status": "correct", "score": 1, "feedback": "ok"} for i in range(1, 5)}
+    gw = _MarkingGateway(table)
+    items = _items(4)
+    previous = [
+        {
+            "number": 1,
+            "label": "1",
+            "subject": "mathematics",
+            "question": items[0].question,
+            "student_answer": items[0].student_answer,
+            "status": "incorrect",
+            "score": 0.0,
+            "feedback": "kept",
+            "mistakes": [],
+        },
+        {
+            "number": 2,
+            "label": "2",
+            "subject": "mathematics",
+            "question": items[1].question,
+            "student_answer": items[1].student_answer,
+            "status": "not_marked",
+            "score": None,
+            "feedback": "busy",
+            "mistakes": [],
+        },
+    ]
+    multi = asyncio.run(
+        evaluate_questions(
+            items,
+            combined_text="",
+            selected_subject="mathematics",
+            ocr_avg_confidence=0.9,
+            settings=settings,
+            ai_gateway=gw,  # type: ignore[arg-type]
+            previous_results=previous,
+        )
+    )
+    assert gw.calls == [[2, 3, 4]]
+    assert multi.results[0]["feedback"] == "kept"
+    assert multi.results[1]["status"] == "correct"
+
+
+def test_busy_marker_batch_is_retried_once_after_a_wait() -> None:
+    settings = Settings(homework_eval_batch_size=10, homework_eval_retry_wait_seconds=0.01)
+    table = {i: {"status": "correct", "score": 1, "feedback": "ok"} for i in range(1, 3)}
+
+    class _BusyOnce(_MarkingGateway):
+        def __init__(self) -> None:
+            super().__init__(table)
+            self.failed = False
+
+        async def invoke_or_fallback(self, req, preferred_provider="auto"):  # type: ignore[no-untyped-def]
+            if not self.failed:
+                self.failed = True
+                return None, ["gemini: HTTP 429 quota"]
+            return await super().invoke_or_fallback(req, preferred_provider)
+
+    multi = asyncio.run(
+        evaluate_questions(
+            _items(2),
+            combined_text="",
+            selected_subject="mathematics",
+            ocr_avg_confidence=0.9,
+            settings=settings,
+            ai_gateway=_BusyOnce(),  # type: ignore[arg-type]
+        )
+    )
+    assert [r["status"] for r in multi.results] == ["correct", "correct"]
+
+
+def test_adobe_scan_style_page_attachments_are_removed() -> None:
+    """Adobe Scan adds an auto-print script and a JSON file attached to every page (/AF)."""
+    from pypdf import PdfWriter
+    from pypdf.generic import (
+        ArrayObject,
+        DecodedStreamObject,
+        DictionaryObject,
+        NameObject,
+        TextStringObject,
+    )
+
+    w = PdfWriter()
+    for _ in range(2):
+        w.add_blank_page(width=100, height=100)
+    for page in w.pages:
+        blob = DecodedStreamObject()
+        blob.set_data(b'{"type": "Document"}')
+        blob[NameObject("/Type")] = NameObject("/EmbeddedFile")
+        spec = DictionaryObject(
+            {
+                NameObject("/Type"): NameObject("/Filespec"),
+                NameObject("/F"): TextStringObject("pageEntities.json"),
+                NameObject("/EF"): DictionaryObject({NameObject("/F"): w._add_object(blob)}),
+            }
+        )
+        page[NameObject("/AF")] = ArrayObject([w._add_object(spec)])
+    w._root_object[NameObject("/OpenAction")] = DictionaryObject(
+        {
+            NameObject("/S"): NameObject("/JavaScript"),
+            NameObject("/JS"): TextStringObject("this.print();"),
+        }
+    )
+    out = io.BytesIO()
+    w.write(out)
+    raw = out.getvalue()
+    assert b"/EmbeddedFile" in raw and b"/OpenAction" in raw
+
+    cleaned, count, warnings = sanitize_pdf(raw, max_pages=40)
+    assert count == 2 and warnings
+    for token in (b"/EmbeddedFile", b"/OpenAction", b"/JavaScript"):
+        assert token not in cleaned

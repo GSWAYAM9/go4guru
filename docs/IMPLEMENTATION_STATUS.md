@@ -12,8 +12,9 @@
 > - Each page is read separately (scripts are stripped from PDFs instead of rejecting them), and every question is marked with status, score, feedback, mistakes and a hint. Answers stay hidden until revealed.
 > - Rule-based maths/science marking is used when the AI is unavailable; busy pages and unmarked questions can be resumed or re-checked.
 > - Migration `0013` (expand-only).
+> - Live check fixes: file-aware question merging, subject fallback, 429 retry plus a cheaper Re-check with automatic re-check, and removal of page `/AF` attachments (real Adobe Scan PDF now accepted).
 > - Tests:
->   - API unit: 119 passed (11 new).
+>   - API unit: 123 passed (15 new).
 >   - PG integration: homework one-request flow and new staged flow passed. The full API suite has 1 failure that also fails without these changes: `test_phase1_e2e_pg` re-creates the CBSE board that an earlier test already created on a shared database.
 >   - Web: 109 passed.
 

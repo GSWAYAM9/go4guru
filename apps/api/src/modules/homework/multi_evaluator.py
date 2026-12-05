@@ -20,6 +20,7 @@ import asyncio
 import json
 import re
 from collections import Counter
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -76,23 +77,56 @@ def _label_key(label: str) -> str:
     return re.sub(r"[^0-9a-z]", "", key)
 
 
+def _norm_text(text: str) -> str:
+    return re.sub(r"[^0-9a-z]+", " ", text.lower()).strip()
+
+
+def _same_question(a: str, b: str) -> bool:
+    """Same question written twice (e.g. copied again above its answer)."""
+    na, nb = _norm_text(a), _norm_text(b)
+    if not na or not nb:
+        return False
+    if na == nb:
+        return True
+    shorter, longer = sorted((na, nb), key=len)
+    return len(shorter) >= 8 and shorter in longer
+
+
 def merge_page_items(
-    pages: list[tuple[int, list[dict[str, Any]]]], *, max_questions: int
+    pages: Sequence[tuple[Any, ...]],
+    *,
+    max_questions: int,
 ) -> tuple[list[QuestionItem], int]:
-    """Merge per-page items into questions. Returns (questions, number dropped over the cap)."""
+    """Merge per-page items into questions. Returns (questions, number dropped over the cap).
+
+    Each page may carry a group key (its file). Rules:
+    - ``continues_previous`` joins the previous question only within the same file;
+    - a repeated label joins an earlier, still unanswered question only when the new item has
+      no question text or repeats the same question (a question paper plus a separate answer
+      sheet); otherwise it is a new question, so two files that both number their questions
+      1, 2, 3 are never mixed up.
+    """
     merged: list[QuestionItem] = []
+    groups: list[str] = []
     by_label: dict[str, QuestionItem] = {}
-    for page_no, items in sorted(pages, key=lambda p: p[0]):
+    for entry in sorted(pages, key=lambda p: p[0]):
+        page_no: int = int(entry[0])
+        items: list[dict[str, Any]] = list(entry[1])
+        group = str(entry[2]) if len(entry) > 2 else ""
         for raw in items:
             label = str(raw.get("label") or "").strip()
             question = str(raw.get("question") or "").strip()
             answer = str(raw.get("student_answer") or "").strip()
             key = _label_key(label)
             target: QuestionItem | None = None
-            if raw.get("continues_previous") and merged:
+            if raw.get("continues_previous") and merged and groups[-1] == group:
                 target = merged[-1]
             elif key and key in by_label:
-                target = by_label[key]
+                earlier = by_label[key]
+                if not earlier.student_answer and (
+                    not question or _same_question(question, earlier.question)
+                ):
+                    target = earlier
             if target is not None:
                 if question and not target.question:
                     target.question = question
@@ -117,8 +151,16 @@ def merge_page_items(
                 pages=[page_no],
             )
             merged.append(item)
+            groups.append(group)
             if key:
                 by_label[key] = item
+    # Labels must be unique for display and re-checks: repeats get a suffix ("1", "1 (2)").
+    seen: dict[str, int] = {}
+    for item in merged:
+        k = item.label.lower()
+        seen[k] = seen.get(k, 0) + 1
+        if seen[k] > 1:
+            item.label = f"{item.label} ({seen[k]})"
     dropped = max(0, len(merged) - max_questions)
     return merged[:max_questions], dropped
 
@@ -241,19 +283,24 @@ async def _mark_batch(
     batch: list[dict[str, Any]],
     previous_errors: list[str] | None,
     sem: asyncio.Semaphore,
+    retry_wait: float = 0.0,
 ) -> tuple[dict[int, dict[str, Any]], str | None, str | None, list[str]]:
     system, user = _marking_prompts(batch, previous_errors)
+    req = ProviderInvocationRequest(
+        system_instruction=system,
+        user_prompt=user,
+        complexity="light",
+        response_json_schema={"type": "object"},
+        max_tokens=min(16000, 2000 + 1600 * len(batch)),
+        temperature=0.2,
+    )
     async with sem:
-        res, errors = await gateway.invoke_or_fallback(
-            ProviderInvocationRequest(
-                system_instruction=system,
-                user_prompt=user,
-                complexity="light",
-                response_json_schema={"type": "object"},
-                max_tokens=min(16000, 2000 + 1600 * len(batch)),
-                temperature=0.2,
-            )
-        )
+        res, errors = await gateway.invoke_or_fallback(req)
+        if res is None and retry_wait > 0 and any("429" in e for e in errors):
+            # Per-minute quota: wait once, then try this batch again.
+            await asyncio.sleep(retry_wait)
+            res, more = await gateway.invoke_or_fallback(req)
+            errors = errors + more
     out: dict[int, dict[str, Any]] = {}
     if res is not None and res.parsed_json:
         for r in res.parsed_json.get("results") or []:
@@ -400,6 +447,19 @@ def _finalise_result(
 # ---------------------------------------------------------------------------
 
 
+_RESULT_DEFAULTS: dict[str, Any] = {
+    "feedback": "",
+    "mistakes": [],
+    "hint": "",
+    "correct_answer": "",
+    "solution_markdown": "",
+    "confidence": 0.0,
+    "verified_by_rules": False,
+    "verifier_note": None,
+    "marked_by": "ai",
+}
+
+
 @dataclass(slots=True)
 class MultiEvaluation:
     draft: EvaluationDraft
@@ -424,8 +484,13 @@ async def evaluate_questions(
     ai_gateway: AIRouterGateway | None = None,
     previous_errors: list[str] | None = None,
     dropped_questions: int = 0,
+    previous_results: list[dict[str, Any]] | None = None,
 ) -> MultiEvaluation:
-    """Mark every question; fall back to the single-question evaluator when none were found."""
+    """Mark every question; fall back to the single-question evaluator when none were found.
+
+    ``previous_results`` (the last attempt) are reused for questions whose text and answer are
+    unchanged and already marked, so a Re-check spends AI calls only on unmarked questions.
+    """
     gateway = ai_gateway or AIRouterGateway(settings)
     all_text = scrub_pii_text(
         combined_text or "\n".join(f"{i.label}. {i.question}\n{i.student_answer}" for i in items)
@@ -445,17 +510,41 @@ async def evaluate_questions(
         )
         return MultiEvaluation(draft, report, subj, conf, [])
 
-    subjects: list[HomeworkSubjectArea] = []
-    for it in items:
-        subj, _ = detect_subject_area(f"{it.question}\n{it.student_answer}", selected_subject)
-        subjects.append(subj)
+    guesses = [
+        detect_subject_area(f"{it.question}\n{it.student_answer}", selected_subject) for it in items
+    ]
     main_subject, subject_conf = detect_subject_area(all_text, selected_subject)
-    if selected_subject == "auto" and subjects:
-        main_subject = Counter(subjects).most_common(1)[0][0]
+    confident = [subj for subj, conf in guesses if conf >= 0.6]
+    if selected_subject == "auto" and confident:
+        main_subject = Counter(confident).most_common(1)[0][0]
+    # A short question gives a weak keyword signal; fall back to the homework's main subject.
+    subjects: list[HomeworkSubjectArea] = [
+        subj if conf >= 0.6 else main_subject for subj, conf in guesses
+    ]
 
     verifiers = await _verify_all(items, subjects)
 
-    to_mark = [i for i, it in enumerate(items) if it.student_answer or it.question]
+    reusable: dict[tuple[str, str], dict[str, Any]] = {}
+    for prev in previous_results or []:
+        if prev.get("status") not in (None, "not_marked"):
+            reusable[(str(prev.get("question", "")), str(prev.get("student_answer", "")))] = prev
+    reused: dict[int, dict[str, Any]] = {}
+    for it in items:
+        old = reusable.get((it.question, it.student_answer))
+        if old is not None:
+            reused[it.number] = {
+                **_RESULT_DEFAULTS,
+                **old,
+                "number": it.number,
+                "label": it.label,
+                "pages": it.pages,
+            }
+
+    to_mark = [
+        i
+        for i, it in enumerate(items)
+        if (it.student_answer or it.question) and it.number not in reused
+    ]
     payloads = [
         {
             "id": items[i].number,
@@ -472,7 +561,10 @@ async def evaluate_questions(
     batches = [payloads[k : k + size] for k in range(0, len(payloads), size)]
     sem = asyncio.Semaphore(settings.homework_eval_concurrency)
     outcomes = await asyncio.gather(
-        *(_mark_batch(gateway, b, previous_errors, sem) for b in batches)
+        *(
+            _mark_batch(gateway, b, previous_errors, sem, settings.homework_eval_retry_wait_seconds)
+            for b in batches
+        )
     )
 
     raw_by_id: dict[int, dict[str, Any]] = {}
@@ -486,6 +578,9 @@ async def evaluate_questions(
     results: list[dict[str, Any]] = []
     issues: list[str] = []
     for i, it in enumerate(items):
+        if it.number in reused:
+            results.append(reused[it.number])
+            continue
         res, res_issues = _finalise_result(it, subjects[i], verifiers[i], raw_by_id.get(it.number))
         results.append(res)
         issues.extend(res_issues)
@@ -541,7 +636,8 @@ def aggregate_results(
     good = [r for r in results if r["status"] == "correct"]
 
     parts = [
-        f"You scored {awarded:g} out of {len(marked)} marked question{'s' if len(marked) != 1 else ''}."
+        f"You scored {awarded:g} out of {len(marked)} marked "
+        f"question{'s' if len(marked) != 1 else ''}."
     ]
     if good:
         parts.append("Well done on " + ", ".join(_q(r["label"]) for r in good[:12]) + ".")
@@ -660,8 +756,13 @@ def aggregate_results(
         ),
         confidence=round(sum(confs) / len(confs), 3) if confs else 0.2,
         provider_used=provider
-        or ("deterministic_rules" if any(r.get("marked_by") == "rules" for r in results) else "not_available"),
-        model_id=model_id or ("rules-v1" if any(r.get("marked_by") == "rules" for r in results) else "none"),
+        or (
+            "deterministic_rules"
+            if any(r.get("marked_by") == "rules" for r in results)
+            else "not_available"
+        ),
+        model_id=model_id
+        or ("rules-v1" if any(r.get("marked_by") == "rules" for r in results) else "none"),
         is_fallback=provider is None,
     )
     validated, report = validate_evaluation_output(

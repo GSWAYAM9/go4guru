@@ -116,8 +116,10 @@ class Settings(BaseSettings):
     )
     homework_upload_session_ttl_minutes: int = Field(default=120, ge=5, le=24 * 60)
     homework_ocr_concurrency: int = Field(default=3, ge=1, le=8)
-    homework_eval_batch_size: int = Field(default=5, ge=1, le=10)
-    homework_eval_concurrency: int = Field(default=3, ge=1, le=8)
+    homework_eval_batch_size: int = Field(default=6, ge=1, le=10)
+    homework_eval_concurrency: int = Field(default=2, ge=1, le=8)
+    # On a per-minute quota error (429) a marking batch waits this long and retries once.
+    homework_eval_retry_wait_seconds: float = Field(default=8.0, ge=0.0, le=30.0)
     homework_ocr_provider: Literal[
         "auto", "gemini_vision", "openai_vision", "tesseract", "builtin"
     ] = Field(default="auto")

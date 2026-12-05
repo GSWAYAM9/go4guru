@@ -7,7 +7,8 @@ sanitised file whenever they are needed, so no extra copies are stored.
 
 Security:
 - PDFs are rewritten page by page with pypdf. Document-level actions (OpenAction, JavaScript,
-  embedded files, forms) are not copied, and page actions (/AA) and annotations are dropped.
+  embedded files, forms) are not copied, and page actions (/AA), annotations and associated
+  files (/AF) are dropped.
   The rewritten file is checked again for active content before it is accepted.
 - Word files are read as a ZIP with entry-count and total-size caps (zip-bomb guard), and XML
   with a DTD/entity declaration is refused (XML-bomb guard). Macros are never executed; .docm
@@ -179,7 +180,9 @@ def sanitize_pdf(data: bytes, *, max_pages: int) -> tuple[bytes, int, tuple[str,
     writer = PdfWriter()
     try:
         for page in reader.pages:
-            for key in ("/AA", "/Annots"):
+            # Page actions, annotations (links, forms, file attachments) and associated files
+            # (e.g. Adobe Scan attaches a small JSON file to every page).
+            for key in ("/AA", "/Annots", "/AF"):
                 if NameObject(key) in page:
                     del page[NameObject(key)]
             writer.add_page(page)

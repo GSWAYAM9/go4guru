@@ -669,6 +669,7 @@ async def _evaluate_and_persist(
     ocr_rows: list[HomeworkOcrResult],
     previous_errors: list[str] | None = None,
     attempt_no: int | None = None,
+    reuse_previous: bool = False,
 ) -> HomeworkEvaluation:
     """Mark every question in the read pages and store a new evaluation attempt."""
     texts = [
@@ -681,9 +682,18 @@ async def _evaluate_and_persist(
     avg_conf = round(sum(confidences) / len(confidences), 3) if confidences else 0.0
 
     items, dropped = merge_page_items(
-        [(r.page_no, _page_items(r)) for r in ocr_rows],
+        [(r.page_no, _page_items(r), str(r.file_id or "")) for r in ocr_rows],
         max_questions=settings.homework_max_questions,
     )
+    previous_results: list[dict[str, Any]] | None = None
+    if reuse_previous:
+        prev_eval = await db.scalar(
+            select(HomeworkEvaluation)
+            .where(HomeworkEvaluation.submission_id == submission.id)
+            .order_by(desc(HomeworkEvaluation.attempt_no))
+            .limit(1)
+        )
+        previous_results = prev_eval.question_results_jsonb if prev_eval else None
     multi = await evaluate_questions(
         items,
         combined_text=combined_text,
@@ -694,6 +704,7 @@ async def _evaluate_and_persist(
         ai_gateway=gateway,
         previous_errors=previous_errors,
         dropped_questions=dropped,
+        previous_results=previous_results,
     )
     draft = multi.draft
 
@@ -1126,6 +1137,7 @@ async def evaluate_submission(
         caller=caller,
         gateway=ai_gateway or AIRouterGateway(settings),
         ocr_rows=ocr_rows,
+        reuse_previous=subject_override is None,
     )
     await db.commit()
     await db.refresh(submission)
@@ -1513,7 +1525,8 @@ async def _retry_multi_question(
     new_items, _how, _errors = await pipeline.segment_text(revised_text)
     previous = latest_eval.question_results_jsonb or []
     by_label = {_label_norm(q.get("label", "")): q for q in previous}
-    if len(previous) == 1 and new_items and not any(_label_norm(i.get("label", "")) in by_label for i in new_items):
+    labels_match = any(_label_norm(i.get("label", "")) in by_label for i in new_items)
+    if len(previous) == 1 and new_items and not labels_match:
         # One-question homework: the whole revised text is the new answer to that question.
         only = previous[0]
         new_items = [

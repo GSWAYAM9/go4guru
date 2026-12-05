@@ -45,6 +45,8 @@ export interface HomeworkCheckApi {
 
 export interface HomeworkCheckOptions {
   concurrency?: number;
+  /** Wait before one automatic re-check of questions the AI could not mark (0 = off). */
+  autoRecheckDelayMs?: number;
   /** Waits before retrying a busy page (ms). */
   retryDelaysMs?: number[];
   sleep?: (ms: number) => Promise<void>;
@@ -207,7 +209,26 @@ export async function readAndMark(
     fraction: base + W_READ,
     message: "Marking every question… this can take up to a minute for long homework.",
   });
-  const marked = await withRetries(() => api.evaluate(submission.id), delays.slice(0, 2), sleep);
+  let marked = await withRetries(() => api.evaluate(submission.id), delays.slice(0, 2), sleep);
+
+  // If the AI marker was busy for some questions, wait once and re-check. The server re-marks
+  // only the questions that were not marked, keeping the others.
+  const recheckDelay = opts.autoRecheckDelayMs ?? 20000;
+  if (recheckDelay > 0 && countNotMarked(marked) > 0) {
+    report({
+      stage: "marking",
+      fraction: base + W_READ + 0.1,
+      message: `The AI marker is busy. Trying the remaining questions again in ${Math.round(
+        recheckDelay / 1000
+      )} seconds…`,
+    });
+    await sleep(recheckDelay);
+    try {
+      marked = await api.evaluate(submission.id);
+    } catch (err) {
+      if (!isRetryableError(err)) throw err;
+    }
+  }
   report({ stage: "done", fraction: 1, message: "Done" });
   return { submission: marked, unreadPages: [] };
 }
@@ -224,6 +245,12 @@ export async function runHomeworkCheck(
 ): Promise<HomeworkCheckResult> {
   const created = await uploadAndCreate(api, input, opts);
   return readAndMark(api, created, opts);
+}
+
+export function countNotMarked(submission: HomeworkSubmissionDetailOut): number {
+  return (submission.latest_evaluation?.question_results ?? []).filter(
+    (q) => q.status === "not_marked"
+  ).length;
 }
 
 /** True when a stored submission still has pages to read (an interrupted check). */
