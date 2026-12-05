@@ -1,0 +1,793 @@
+# Class 7 Science — fact tables (Claude). See gen_facts.py for the format.
+
+# ---------------- SCI07-01 The Ever-Evolving World of Science
+@ SCI07-01 || inventions || Which invention is credited to {clue}? || {term} is credited to
+Telephone || Alexander Graham Bell
+Electric bulb (practical) || Thomas Edison
+Radio || Guglielmo Marconi
+Aeroplane || the Wright brothers
+Printing press || Johannes Gutenberg
+Steam engine (improved) || James Watt
+World Wide Web || Tim Berners-Lee
+
+@ SCI07-01 || discoveries
+Gravity || the force Isaac Newton explained after observing falling objects
+Penicillin || the antibiotic discovered by Alexander Fleming
+Radioactivity || the phenomenon studied by Marie Curie
+Zero as a number || the mathematical idea developed and used by ancient Indian mathematicians
+Heliocentric model || the idea that the Earth and planets go around the Sun
+Theory of evolution || the idea of natural selection proposed by Charles Darwin
+
+@ SCI07-01 || ancient indian science
+Aryabhata || the ancient Indian astronomer who said the Earth rotates on its axis
+Sushruta || the ancient Indian surgeon who described many surgical instruments
+Charaka || the ancient Indian physician linked to Ayurveda texts on medicine
+Brahmagupta || the ancient Indian mathematician who gave rules for working with zero
+Kanad || the ancient Indian thinker who suggested matter is made of tiny particles (parmanu)
+
+@ SCI07-01 || science processes
+Observation || using the senses to gather information
+Classification || grouping things by their common features
+Measurement || comparing a quantity with a standard unit
+Prediction || saying what will happen based on evidence
+Communication || sharing results with others through reports and talks
+
+@ SCI07-01 || science and society
+Technology || the use of scientific knowledge to make useful tools
+Innovation || a new idea or method that improves something
+Ethics in science || the moral rules scientists follow in research
+Citizen science || ordinary people collecting data for scientific projects
+
+@ SCI07-01 || changing ideas
+Geocentric model || the old idea that the Sun goes around the Earth
+Spontaneous generation || the old idea that living things arise from non-living matter
+Germ theory || the idea that microbes cause many diseases
+Atomic theory || the idea that all matter is made of atoms
+
+# ---------------- SCI07-02 Exploring Substances: Acidic, Basic, and Neutral
+@ SCI07-02 || natural indicators
+Litmus || an indicator obtained from lichens
+Turmeric || a yellow spice that turns red in a basic solution
+China rose || a flower whose extract turns acids dark pink and bases green
+Red cabbage || a vegetable whose juice changes colour with acids and bases
+Beetroot || a vegetable whose juice can also be used as an indicator
+
+@ SCI07-02 || litmus results || What does {clue} show? || {term} shows
+Acidic solution || blue litmus turning red
+Basic solution || red litmus turning blue
+Neutral solution || no change in either litmus
+Phenolphthalein in base || pink colour
+
+@ SCI07-02 || acidic substances
+Lemon juice || an acidic food containing citric acid
+Vinegar || a sour liquid containing acetic acid
+Curd || a dairy food containing lactic acid
+Tamarind || a sour fruit containing tartaric acid
+Ant sting || what injects formic acid into the skin
+
+@ SCI07-02 || basic substances
+Soap solution || a basic substance that feels slippery
+Baking soda || a basic substance used to treat ant stings
+Lime water || a basic solution of calcium hydroxide
+Milk of magnesia || a mild base used as an antacid
+Washing soda || a basic substance used for cleaning clothes
+
+@ SCI07-02 || neutral and other
+Sugar solution || a neutral solution that does not change litmus
+Salt solution || a neutral solution of common salt in water
+Distilled water || pure water that is neutral
+Neutralisation || the reaction between an acid and a base giving salt and water
+
+@ SCI07-02 || neutralisation in life
+Indigestion || a problem from too much stomach acid, treated with antacids
+Acidic soil || soil treated with quicklime or slaked lime
+Basic soil || soil treated with organic matter like compost
+Factory waste || effluents neutralised before being released into water
+
+@ SCI07-02 || acid base properties
+Sour taste || the taste of acids
+Bitter taste || the taste of bases
+Soapy feel || how bases feel when touched
+Corrosive || a property of strong acids that destroys skin and metals
+
+# ---------------- SCI07-03 Electricity: Circuits and their Components
+@ SCI07-03 || components
+Electric cell || a source of electrical energy in a torch
+Battery || a combination of two or more cells
+Switch || a device that opens or closes a circuit
+Bulb || a device that glows when current passes through its filament
+Connecting wire || a conductor that joins circuit components
+Fuse || a safety device that breaks the circuit when current is too high
+
+@ SCI07-03 || circuit terms
+Closed circuit || a complete path through which current flows
+Open circuit || a broken path through which no current flows
+Filament || the thin coiled wire in a bulb that glows
+Positive terminal || the cell terminal marked with a plus sign
+Negative terminal || the cell terminal marked with a minus sign
+Circuit diagram || a drawing of a circuit using symbols
+
+@ SCI07-03 || conductors and insulators
+Copper || a metal widely used for electric wires
+Rubber || an insulator used to cover electric wires
+Plastic || an insulator used for switch covers
+Graphite || a non-metal that conducts electricity, used in pencil lead
+Dry wood || a material that does not conduct electricity
+Human body || a conductor that makes electric shocks dangerous
+
+@ SCI07-03 || circuit arrangements
+Series circuit || an arrangement where all components are in a single path
+Parallel circuit || an arrangement where components are on separate branches
+Bulbs in series || bulbs that all go off when one fuses
+Bulbs in parallel || bulbs that keep glowing when one fuses
+
+@ SCI07-03 || effects of current
+Heating effect || the effect used in electric heaters and irons
+Magnetic effect || the effect used in electromagnets and electric bells
+Chemical effect || the effect used in electroplating
+Lighting effect || the glow of a bulb filament
+
+@ SCI07-03 || safety
+Never touch switches with wet hands || a rule because water conducts electricity
+Miniature circuit breaker || a switch that trips on overload
+Earthing || connecting appliances to the ground for safety
+ISI mark || a mark showing an electrical appliance meets Indian standards
+
+# ---------------- SCI07-04 The World of Metals and Non-metals
+@ SCI07-04 || metal properties
+Malleability || the property of metals to be beaten into sheets
+Ductility || the property of metals to be drawn into wires
+Lustre || the shine of metals
+Sonorous || producing a ringing sound when struck
+Good conductor || a material that lets heat and electricity pass easily
+
+@ SCI07-04 || metal uses
+Aluminium || a metal used for foil to wrap food
+Copper || a metal used for electric wires
+Iron || a metal used for making machines and bridges
+Gold || a metal used for jewellery that does not tarnish
+Mercury || a liquid metal used in old thermometers
+Silver || a metal that is the best conductor of electricity
+
+@ SCI07-04 || non-metal uses
+Oxygen || a non-metal needed for breathing and burning
+Nitrogen || a non-metal used in fertilisers
+Chlorine || a non-metal used to purify water
+Iodine || a non-metal whose solution is applied on wounds
+Sulphur || a non-metal used in crackers and to vulcanise rubber
+Carbon || a non-metal found in all living things
+
+@ SCI07-04 || oxides
+Metal oxides || oxides that are generally basic
+Non-metal oxides || oxides that are generally acidic
+Sulphurous acid || what sulphur dioxide forms with water
+Magnesium hydroxide || the basic solution formed when magnesium oxide dissolves in water
+
+@ SCI07-04 || corrosion
+Rusting || the formation of a brown layer on iron in moist air
+Galvanisation || coating iron with zinc to prevent rusting
+Painting || a simple way to stop air and moisture reaching iron
+Tarnishing of silver || the black layer formed on silver articles
+
+@ SCI07-04 || reactions with metals
+Hydrogen gas || the gas produced when metals react with dilute acids
+Pop sound || what a burning matchstick makes near hydrogen gas
+Sodium || a metal stored in kerosene because it reacts vigorously with air and water
+Phosphorus || a non-metal stored in water because it catches fire in air
+
+@ SCI07-04 || displacement
+Iron nail in copper sulphate || a case where the solution turns from blue to green
+Zinc in copper sulphate || a case where zinc displaces copper
+Copper in iron sulphate || a case where no reaction occurs
+More reactive metal || what displaces a less reactive metal from its salt solution
+
+# ---------------- SCI07-05 Changes Around Us: Physical and Chemical
+@ SCI07-05 || change types
+Physical change || a change in which no new substance is formed
+Chemical change || a change in which one or more new substances are formed
+Reversible change || a change that can be undone
+Irreversible change || a change that cannot be undone
+Periodic change || a change that repeats after a fixed interval
+
+@ SCI07-05 || examples || Which kind of change is {clue}? || {term} is the kind of change shown by
+Physical change || melting of ice
+Chemical change || burning of paper
+Periodic change || the phases of the Moon
+Slow change || growth of a tree
+Fast change || bursting of a cracker
+
+@ SCI07-05 || signs of chemical change
+Gas evolution || the release of bubbles in a chemical reaction
+Colour change || a new colour showing a new substance
+Heat or light given out || a sign seen when magnesium burns
+Precipitate formation || the appearance of an insoluble solid
+Change of smell || a sign seen when food spoils
+
+@ SCI07-05 || everyday reactions
+Baking soda with vinegar || a reaction that gives off carbon dioxide
+Lime water turning milky || the test for carbon dioxide
+Magnesium oxide || the white ash formed when magnesium ribbon burns
+Ripening of fruit || a slow chemical change in fruit
+Cooking of food || a chemical change that makes food soft and tasty
+
+@ SCI07-05 || physical processes
+Crystallisation || getting large pure crystals of a substance from its solution
+Dissolving salt in water || a physical change that can be reversed by evaporation
+Cutting paper || a physical change in size and shape
+Stretching a rubber band || a physical change that is reversed on release
+
+@ SCI07-05 || rust facts
+Iron oxide || the chemical name of rust
+Oxygen and water || the two things needed for rusting
+Galvanised iron || iron coated with zinc that resists rusting
+Stainless steel || an alloy of iron with chromium and nickel that does not rust
+
+# ---------------- SCI07-06 Adolescence: A Stage of Growth and Change
+@ SCI07-06 || adolescence terms
+Adolescence || the period of life between childhood and adulthood
+Puberty || the time when the body becomes capable of reproduction
+Hormones || chemical messengers released by glands into the blood
+Secondary sexual characters || features like beard in boys and breast development in girls
+Voice box || the larynx, which grows larger in boys at puberty
+
+@ SCI07-06 || glands and hormones || Which gland {clue}? || {term}:
+Pituitary gland || controls many other glands
+Thyroid gland || makes thyroxine
+Testes || make testosterone in boys
+Ovaries || make oestrogen in girls
+Adrenal glands || make adrenaline
+
+@ SCI07-06 || adolescent health
+Balanced diet || meals with all nutrients needed for rapid growth
+Personal hygiene || bathing daily and keeping clean
+Physical exercise || activity that keeps the body fit
+Iron-rich foods || foods that prevent anaemia in adolescent girls
+Saying no to drugs || a healthy choice to protect the body and mind
+
+@ SCI07-06 || body changes
+Growth spurt || the sudden increase in height during puberty
+Adam's apple || the protruding voice box in boys
+Pimples || skin problems caused by active sweat and oil glands
+Menstruation || the monthly cycle that begins in girls at puberty
+Menarche || the first menstrual period
+
+@ SCI07-06 || emotional changes
+Mood swings || rapid changes in feelings during adolescence
+Peer pressure || influence of friends on decisions
+Self-awareness || understanding one's own feelings and changes
+Trusted adult || a parent, teacher or counsellor to talk to about worries
+
+# ---------------- SCI07-07 Heat Transfer in Nature
+@ SCI07-07 || modes of heat transfer
+Conduction || heat transfer through a solid from hotter to colder parts
+Convection || heat transfer by movement of a fluid
+Radiation || heat transfer that needs no medium
+Sea breeze || cool air moving from sea to land during the day
+Land breeze || cool air moving from land to sea at night
+
+@ SCI07-07 || examples || Which idea best explains {clue}? || {term} best explains
+Conduction || a metal spoon getting hot in tea
+Convection || warm water rising in a heated pot
+Radiation || feeling the Sun's warmth on Earth
+Insulation || a woollen sweater keeping us warm
+
+@ SCI07-07 || materials
+Conductors of heat || materials like copper and aluminium
+Insulators of heat || materials like wood, plastic and wool
+Air || a poor conductor trapped in woollen fibres
+Dark clothes || clothes that absorb more heat
+Light-coloured clothes || clothes that reflect more heat and are worn in summer
+
+@ SCI07-07 || temperature
+Thermometer || an instrument to measure temperature
+Clinical thermometer || a thermometer to measure body temperature
+Laboratory thermometer || a thermometer with range −10 °C to 110 °C
+37 °C || normal human body temperature
+Celsius scale || the temperature scale with 0 for ice and 100 for boiling water
+
+@ SCI07-07 || nature and heat
+Monsoon winds || seasonal winds caused by unequal heating of land and sea
+Ocean currents || large movements of sea water that carry heat
+Water cycle || the circulation of water driven by the Sun's heat
+Greenhouse effect || trapping of heat by gases in the atmosphere
+
+@ SCI07-07 || heat in daily life
+Ventilators || openings near the ceiling that let hot air escape
+Thermos flask || a container that keeps liquids hot or cold
+Cooking pan handle || a part made of plastic or wood so it stays cool
+Solar water heater || a device that uses the Sun's radiation to heat water
+
+# ---------------- SCI07-09 Life Processes in Animals
+@ SCI07-09 || digestion parts
+Mouth || where digestion of starch begins
+Oesophagus || the food pipe
+Stomach || the organ that makes acid and protein-digesting juices
+Small intestine || the longest part of the alimentary canal where absorption occurs
+Large intestine || the part that absorbs water from undigested food
+Liver || the largest gland that makes bile
+
+@ SCI07-09 || feeding in animals
+Amoeba || an organism that takes in food using pseudopodia
+Ruminants || grass-eating animals like cows that chew the cud
+Rumen || the first chamber of a cow's stomach where cellulose is partly digested
+Cud || partially digested food brought back to the mouth to be chewed
+Tongue || the muscular organ with taste buds
+
+@ SCI07-09 || teeth || Which teeth are used for {clue}? || {term} are used for
+Incisors || cutting and biting
+Canines || piercing and tearing
+Premolars || chewing and grinding
+Molars || grinding food
+
+@ SCI07-09 || respiration in animals
+Gills || the breathing organs of fish
+Spiracles || small openings on the body of insects for air
+Lungs || the breathing organs of humans
+Skin || the breathing surface of earthworms
+Diaphragm || the muscular sheet that helps in breathing
+
+@ SCI07-09 || circulation
+Heart || the organ that pumps blood
+Arteries || blood vessels that carry blood away from the heart
+Veins || blood vessels that bring blood back to the heart
+Haemoglobin || the red pigment that carries oxygen
+Pulse || the throbbing of arteries felt at the wrist
+Stethoscope || an instrument used to hear heartbeats
+
+@ SCI07-09 || excretion
+Kidneys || the organs that filter blood to make urine
+Urea || the main waste in urine
+Sweat || water with salts given out through the skin
+Dialysis || artificial filtering of blood when kidneys fail
+Excretion || the removal of wastes from the body
+
+# ---------------- SCI07-10 Life Processes in Plants
+@ SCI07-10 || photosynthesis
+Photosynthesis || the process by which green plants make food using sunlight
+Chlorophyll || the green pigment in leaves
+Stomata || tiny pores on leaves for gas exchange
+Carbon dioxide || the gas taken in by plants for photosynthesis
+Oxygen || the gas released during photosynthesis
+Starch || the form in which plants store food, tested with iodine
+
+@ SCI07-10 || transport in plants
+Xylem || the vessels that carry water and minerals from roots
+Phloem || the vessels that carry food from leaves
+Root hairs || the tiny outgrowths of roots that absorb water
+Transpiration || the loss of water vapour from leaves
+Transpiration pull || the suction force that helps lift water up a plant
+
+@ SCI07-10 || plant nutrition types
+Cuscuta || a parasitic plant that grows on other plants
+Pitcher plant || an insectivorous plant that traps insects
+Mushroom || a saprotroph that feeds on decaying matter
+Lichen || a partnership of a fungus and an alga
+Venus flytrap || a plant whose leaves snap shut on insects
+
+@ SCI07-10 || plant reproduction
+Seed || the structure that grows into a new plant
+Pollination || the transfer of pollen to the stigma
+Germination || the sprouting of a seed
+Vegetative propagation || growing new plants from stems, roots or leaves
+Spores || tiny reproductive cells of ferns and mosses
+
+@ SCI07-10 || plant respiration
+Respiration in plants || breakdown of food to release energy, day and night
+Lenticels || small pores in stems for gas exchange
+Waterlogging || a condition that stops roots from getting air
+Anaerobic respiration in yeast || a process that produces alcohol
+
+# ---------------- SCI07-11 Light: Shadows and Reflections
+@ SCI07-11 || light terms
+Luminous object || an object that gives out its own light
+Non-luminous object || an object that does not give out light of its own
+Transparent || a material that lets almost all light pass through
+Translucent || a material that lets some light pass through
+Opaque || a material that does not let light pass through
+Rectilinear propagation || the travel of light in straight lines
+
+@ SCI07-11 || examples || Which kind of material is {clue}? || {term} material includes
+Transparent || clear glass
+Translucent || butter paper
+Opaque || a wooden board
+Luminous || a burning candle
+
+@ SCI07-11 || shadows
+Shadow || a dark area formed when an opaque object blocks light
+Umbra || the darkest part of a shadow
+Penumbra || the lighter outer part of a shadow
+Pinhole camera || a box with a tiny hole that forms an inverted image
+Solar eclipse || the Moon's shadow falling on the Earth
+Lunar eclipse || the Earth's shadow falling on the Moon
+
+@ SCI07-11 || reflection
+Plane mirror || a flat mirror giving an erect image of the same size
+Lateral inversion || the left-right swap of an image in a mirror
+Periscope || a device with two mirrors used in submarines
+Kaleidoscope || a tube with mirrors that makes beautiful patterns
+AMBULANCE written in reverse || so that it reads correctly in a rear-view mirror
+
+@ SCI07-11 || light sources
+Sun || the main natural source of light
+Glow-worm || an insect that gives out its own light
+Moon || a body that shines by reflecting sunlight
+LED || an energy-efficient artificial light source
+
+# ---------------- SCI07-12 Earth, Moon, and the Sun
+@ SCI07-12 || motions
+Rotation of the Earth || what causes day and night
+Revolution of the Earth || the movement that takes about 365¼ days
+Tilt of the Earth's axis || what causes seasons
+Revolution of the Moon || the Moon's movement around the Earth, about 27.3 days
+
+@ SCI07-12 || moon phases
+New moon || the phase when the Moon is not seen
+Full moon || the phase when the whole bright face is seen
+Crescent moon || the thin curved Moon seen after new moon
+Half moon || the phase when half of the bright face is seen
+Gibbous moon || the phase between half moon and full moon
+
+@ SCI07-12 || eclipses
+Solar eclipse || when the Moon comes between the Sun and the Earth
+Lunar eclipse || when the Earth comes between the Sun and the Moon
+Total solar eclipse || when the Sun is completely hidden by the Moon
+Partial eclipse || when only part of the Sun or Moon is hidden
+
+@ SCI07-12 || sun facts
+Sun || the nearest star to the Earth
+Sunspots || dark cooler patches on the Sun's surface
+Day length || what changes through the year because of the tilt
+Equinox || a day with equal day and night
+
+@ SCI07-12 || moon features
+Craters || bowl-shaped pits on the Moon
+Maria || dark plains on the Moon
+No atmosphere || why the Moon's sky looks black
+Tides || the rise and fall of sea water caused mainly by the Moon's pull
+
+@ SCI07-12 || space missions
+Chandrayaan-1 || the Indian mission that found evidence of water on the Moon
+Apollo 11 || the mission that first landed humans on the Moon in 1969
+Aditya-L1 || India's mission to study the Sun
+Mangalyaan || India's Mars Orbiter Mission
+
+# ---------------- top-ups
+@ SCI07-01 || scientists and fields
+Botanist || a scientist who studies plants
+Zoologist || a scientist who studies animals
+Astronomer || a scientist who studies stars and planets
+Geologist || a scientist who studies rocks and the Earth
+Meteorologist || a scientist who studies weather
+Microbiologist || a scientist who studies microorganisms
+
+@ SCI07-01 || instruments
+Microscope || an instrument that makes tiny objects look larger
+Telescope || an instrument for viewing distant objects in the sky
+Thermometer || an instrument that measures how hot or cold something is
+Barometer || an instrument that measures air pressure
+Compass || an instrument that shows directions using a magnet
+Rain gauge || an instrument that measures rainfall
+
+@ SCI07-01 || science milestones
+Wheel || an ancient invention that made transport easier
+Vaccination || a method that protects against diseases like smallpox
+Satellite || an object launched into orbit for communication and weather study
+Internet || a global network connecting computers
+
+@ SCI07-02 || indicator colours || In which kind of solution does {clue}? || Which observation is made in a solution that is {term}?
+acidic || china rose extract turn dark pink
+basic || china rose extract turn green
+neutral || turmeric stay yellow
+strongly basic || phenolphthalein turn deep pink
+
+@ SCI07-02 || acid names
+Hydrochloric acid || a mineral acid found in our stomach
+Sulphuric acid || a strong acid used in car batteries
+Nitric acid || a strong acid used to make fertilisers and explosives
+Formic acid || the acid in an ant's sting
+Ascorbic acid || another name for vitamin C
+
+@ SCI07-02 || base names
+Sodium hydroxide || caustic soda used in making soap
+Calcium hydroxide || slaked lime used in whitewash
+Ammonium hydroxide || a base used in window cleaners
+Magnesium hydroxide || a base in antacid tablets
+
+@ SCI07-02 || everyday remedies
+Calamine lotion || a mild base applied on ant bites
+Toothpaste || a basic product that protects teeth from acids
+Antacid || a medicine that neutralises excess stomach acid
+Baking soda paste || a home remedy for bee stings
+
+@ SCI07-03 || symbols || Which component is drawn in a circuit diagram as {clue}? || In a circuit diagram, {term} is drawn as
+Cell || a long thin line and a short thick line
+Switch (open) || a break in the line with a raised lever
+Bulb || a circle with a cross or a loop inside
+Wire || a straight line
+Battery || several cell symbols joined together
+
+@ SCI07-03 || torch parts
+Reflector || the shiny curved surface behind a torch bulb
+Torch switch || the slider that completes the circuit in a torch
+Dry cell || the cell that powers a torch
+Bulb holder || the part that keeps the bulb in place and connected
+
+@ SCI07-04 || metal facts
+Gallium || a metal that melts in your hand
+Sodium and potassium || soft metals that can be cut with a knife
+Tungsten || the metal used in bulb filaments because of its high melting point
+Diamond || a form of carbon that is the hardest natural substance
+Graphite || a form of carbon that is soft and conducts electricity
+Bromine || a non-metal that is liquid at room temperature
+
+@ SCI07-04 || alloys
+Brass || an alloy of copper and zinc used in utensils
+Bronze || an alloy of copper and tin used in statues
+Steel || an alloy of iron and carbon used in buildings
+Solder || an alloy of lead and tin used to join wires
+
+@ SCI07-04 || metal reactions in air
+Magnesium || a metal that burns with a dazzling white light
+Copper || a metal that forms a green coating in moist air
+Iron || a metal that forms a brown flaky layer in moist air
+Aluminium || a metal protected by a thin layer of its oxide
+
+@ SCI07-05 || more changes
+Souring of milk || a chemical change caused by bacteria
+Formation of curd || an irreversible change of milk
+Freezing of water || a reversible physical change
+Burning of candle wax || a change with both physical and chemical parts
+Digestion of food || a chemical change in our body
+Photosynthesis || a chemical change in green leaves
+
+@ SCI07-05 || change features
+Melting of wax || a change where only the state changes
+Breaking of glass || an irreversible physical change
+Rotation of the Earth || a periodic change causing day and night
+Earthquake || a sudden natural change
+Weathering of rocks || a slow natural change
+
+@ SCI07-05 || everyday chemistry
+Carbon dioxide || the gas that turns lime water milky
+Copper sulphate solution || a blue solution that turns green with an iron nail
+Calcium carbonate || the white solid formed when carbon dioxide passes through lime water
+Combustion || burning of a substance in oxygen with heat and light
+
+@ SCI07-06 || facts about growth
+Ages 11 to 19 || the usual span of adolescence
+Teenagers || another name for adolescents
+Puberty in girls || what usually begins earlier than in boys
+Voice change || the deepening of a boy's voice at puberty
+
+@ SCI07-06 || nutrition for teens
+Milk || a food rich in calcium for growing bones
+Pulses || foods rich in protein for growth
+Green leafy vegetables || foods rich in iron
+Fruits || foods rich in vitamins
+Junk food || food high in fat and sugar but low in nutrients
+
+@ SCI07-06 || myths and facts
+Height depends on many factors || a fact: genes, nutrition and exercise all matter
+Mood changes are normal || a fact about adolescence
+Talking about changes is healthy || a fact that helps reduce stress
+Hygiene is important || a fact because sweat glands become active
+
+@ SCI07-06 || hormone effects
+Testosterone || the hormone behind beard growth in boys
+Oestrogen || the hormone behind breast development in girls
+Thyroxine || the hormone whose deficiency causes goitre
+Growth hormone || the hormone that controls body growth
+
+@ SCI07-06 || healthy habits for teens
+Regular sleep || 8 to 10 hours of rest each night
+Outdoor games || activities that build strength and teamwork
+Drinking water || what keeps the body hydrated
+Avoiding tobacco || a choice that protects lungs and heart
+
+@ SCI07-07 || conductors in kitchen
+Steel pan || a utensil that conducts heat to food
+Wooden spoon || a utensil that does not get hot quickly
+Copper bottom || a pan base used because copper conducts heat well
+Oven gloves || insulating gloves to hold hot dishes
+
+@ SCI07-07 || convection examples
+Smoke rising from a chimney || an example of convection in air
+Hot air balloon || an object that rises because heated air is lighter
+Air conditioner near ceiling || placed high because cool air sinks
+Heater near floor || placed low because warm air rises
+
+@ SCI07-07 || radiation examples
+Black surfaces || surfaces that absorb most radiated heat
+Shiny surfaces || surfaces that reflect most radiated heat
+Solar cooker || a device with a black box and mirror to cook using sunlight
+Igloo || a snow house in which snow acts as an insulator
+
+@ SCI07-07 || weather and heat
+Wind || air moving from high pressure to low pressure
+Coastal climate || mild weather because of sea and land breezes
+Desert days || hot because sand heats quickly
+Desert nights || cold because sand loses heat quickly
+
+@ SCI07-09 || digestive juices
+Saliva || the juice in the mouth that breaks down starch
+Gastric juice || the stomach juice with acid and enzymes
+Bile juice || the liver juice that helps digest fats
+Pancreatic juice || the juice that acts on carbohydrates, fats and proteins
+Intestinal juice || the juice that completes digestion in the small intestine
+
+@ SCI07-09 || digestion terms
+Ingestion || taking food into the body
+Digestion || breaking food into simple substances
+Absorption || passing of digested food into the blood
+Assimilation || use of absorbed food to make body parts
+Egestion || removal of undigested food from the body
+
+@ SCI07-09 || breathing facts
+Inhalation || breathing in air
+Exhalation || breathing out air
+Breathing rate || the number of breaths per minute
+Trachea || the windpipe
+Cellular respiration || breaking down food in cells to release energy
+
+@ SCI07-09 || blood parts
+Red blood cells || cells that carry oxygen
+White blood cells || cells that fight germs
+Platelets || cells that help in clotting
+Plasma || the liquid part of blood
+
+@ SCI07-10 || leaf parts
+Lamina || the flat green part of a leaf
+Petiole || the stalk that joins a leaf to the stem
+Midrib || the main vein in the middle of a leaf
+Veins || the lines in a leaf that carry water and food
+Guard cells || the two cells that open and close a stoma
+
+@ SCI07-10 || root and stem roles
+Roots || the parts that anchor a plant and absorb water
+Stem || the part that holds leaves and carries water upward
+Leaves || the main food factories of a plant
+Flowers || the reproductive parts of a plant
+Fruits || the parts that protect seeds
+
+@ SCI07-10 || experiments
+Iodine test || a test that shows starch turns blue-black
+Destarching || keeping a plant in the dark to remove starch from its leaves
+Polythene bag on a leafy twig || an experiment showing transpiration
+Lime water near germinating seeds || an experiment showing carbon dioxide release
+
+@ SCI07-10 || plant nutrients
+Nitrogen || a nutrient for leafy growth, fixed by Rhizobium
+Phosphorus || a nutrient that helps roots grow
+Potassium || a nutrient that helps flowering and fruiting
+Fertilisers || chemicals added to soil to supply nutrients
+Manure || organic matter from decayed plant and animal waste
+
+@ SCI07-10 || food in plants
+Glucose || the simple sugar made in photosynthesis
+Potato || a stem that stores starch
+Carrot || a root that stores food
+Sugarcane || a stem that stores sugar
+Groundnut || a seed that stores oil
+
+@ SCI07-11 || reflection facts
+Angle of incidence equals angle of reflection || the first law of reflection
+Normal || a line at right angles to the mirror at the point of incidence
+Incident ray || the ray that falls on the mirror
+Reflected ray || the ray that bounces back from the mirror
+
+@ SCI07-11 || shadow facts
+Shadow length at noon || shortest because the Sun is high
+Shadow length in the evening || long because the Sun is low
+Black colour of shadows || seen whatever the object's colour
+Shadow on the opposite side || where a shadow forms relative to the light source
+
+@ SCI07-11 || light uses
+Rear-view mirror || a mirror that helps drivers see behind
+Solar cooker mirror || a mirror that focuses sunlight to cook food
+Dentist's mirror || a mirror that shows enlarged images of teeth
+Shaving mirror || a mirror that gives an enlarged image of the face
+
+@ SCI07-11 || image features
+Erect image || an image that is upright
+Inverted image || an image that is upside down
+Same size image || the image size in a plane mirror
+Pinhole camera image || an inverted image formed through a tiny hole
+
+@ SCI07-12 || seasons
+Summer in the northern hemisphere || when it is tilted towards the Sun
+Winter in the northern hemisphere || when it is tilted away from the Sun
+21 June || the longest day in the northern hemisphere
+22 December || the shortest day in the northern hemisphere
+
+@ SCI07-12 || calendar facts
+Leap year || a year with 29 days in February
+Lunar month || about 29.5 days from one new moon to the next
+Amavasya || the Hindi name for new moon night
+Purnima || the Hindi name for full moon night
+
+@ SCI07-12 || sky observation
+Pole Star || a star that does not seem to move in the night sky
+Saptarishi || the group of seven bright stars also called the Big Dipper
+Venus || the planet often called the morning or evening star
+Shooting star || a meteor burning in the atmosphere
+
+@ SCI07-12 || moon facts
+27 days || about the time the Moon takes to rotate once
+Moonlight || sunlight reflected from the Moon
+One-sixth || the Moon's gravity compared with the Earth's
+Neil Armstrong || the first person to walk on the Moon
+
+# ---------------- top-ups 2
+@ SCI07-01 || scientific temper
+Asking why || the habit that starts scientific inquiry
+Testing ideas || checking an idea through experiments
+Superstition || a belief not based on evidence
+Evidence-based thinking || making decisions using facts and data
+
+@ SCI07-02 || salts
+Common salt || sodium chloride, used in cooking
+Epsom salt || magnesium sulphate, used in bath salts
+Potassium nitrate || a salt used in fertilisers
+Calcium carbonate || a salt found in chalk and marble
+
+@ SCI07-04 || metal or non-metal
+Hard and shiny || how most metals look and feel
+Dull and brittle || how most solid non-metals look and feel
+Heavy and dense || a feature of most metals
+Low melting point || a feature of most non-metals
+
+@ SCI07-05 || reversible or not
+Cooking rice || an irreversible change that softens grains
+Melting ice cream || a reversible change if cooled again
+Making a paper boat || a reversible physical change
+Burning wood || an irreversible change that gives smoke and ash
+Inflating a balloon || a reversible change in shape and size
+Baking a cake || an irreversible change caused by heating batter
+
+@ SCI07-05 || new substances
+Ash || the new substance left after burning paper
+Rust || the new substance formed on wet iron
+Curd || the new substance formed from milk
+Caramel || the new substance formed when sugar is heated strongly
+
+@ SCI07-06 || body systems in teens
+Sweat glands || glands that become more active at puberty
+Sebaceous glands || oil glands that can cause pimples
+Endocrine system || the system of glands that release hormones
+Reproductive organs || organs that mature during puberty
+
+@ SCI07-06 || support
+School counsellor || a person in school trained to help with worries
+Parents || family members who can guide through changes
+Helpline || a phone service for guidance and support
+Diary writing || a healthy way to express feelings
+
+@ SCI07-10 || plant gases
+Day time || when plants give out more oxygen than they take in
+Night time || when plants only respire and give out carbon dioxide
+Aquatic plants || plants that take dissolved carbon dioxide from water
+Bubbles from Hydrilla || evidence of oxygen released in light
+
+@ SCI07-12 || earth facts
+Axis || the imaginary line around which the Earth spins
+Equator || the line dividing the Earth into northern and southern halves
+Orbit || the path of the Earth around the Sun
+23.5° || the tilt of the Earth's axis
+
+@ SCI07-12 || day and night
+West to east || the direction in which the Earth rotates
+East || the direction from which the Sun seems to rise
+West || the direction in which the Sun seems to set
+Time zones || regions that keep the same standard time
+
+@ SCI07-12 || eclipse safety
+Solar filters || special glasses for watching a solar eclipse safely
+Pinhole projection || a safe way to view the Sun's image on paper
+Naked eye viewing of the Sun || something that can damage the eyes
+Lunar eclipse viewing || safe to watch with the naked eye
+
+@ SCI07-12 || moon cycle
+Waxing || the days when the Moon's bright part grows
+Waning || the days when the Moon's bright part shrinks
+About 15 days || the time from new moon to full moon
+About 29.5 days || the time from one full moon to the next

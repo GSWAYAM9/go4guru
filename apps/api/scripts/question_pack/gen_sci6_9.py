@@ -206,3 +206,77 @@ def data_median(rng: random.Random):
     med = sorted(vals)[len(vals) // 2]
     return numerical(f"The times (in s) taken by students to finish a task were {', '.join(map(str, vals))}. What is the median time (in s)?",
                      med, solution="Arrange in order and take the middle value.", difficulty="medium", tolerance=0.01, unit="s")
+
+
+@chapter("SCI07-03")
+def battery_voltage(rng: random.Random):
+    v = rng.choice([1.5, 1.5, 2, 1.2])
+    n = rng.randint(2, 8)
+    return numerical(f"{n} cells of {v:g} V each are joined in series, positive to negative. What is the total voltage (in V)?",
+                     n * v, solution=f"Voltages add in series: {n} × {v:g} = {n * v:g} V.", difficulty="easy", tolerance=0.01, unit="V")
+
+
+@chapter("SCI07-03")
+def cells_needed(rng: random.Random):
+    v = rng.choice([1.5, 2])
+    n = rng.randint(2, 8)
+    return numerical(f"A toy needs {n * v:g} V. How many {v:g} V cells must be joined in series?", n,
+                     solution=f"{n * v:g} ÷ {v:g} = {n}.", difficulty="easy", tolerance=0.01)
+
+
+@chapter("SCI07-07")
+def c_to_k(rng: random.Random):
+    c = rng.choice([-40, -20, -10, 0, 15, 25, 37, 50, 80, 100, 120])
+    if rng.random() < 0.5:
+        return numerical(f"A temperature of {c} °C is how many kelvin?", c + 273,
+                         solution="K = °C + 273.", difficulty="easy", tolerance=0.01, unit="K")
+    return numerical(f"A temperature of {c + 273} K is how many degrees Celsius?", c,
+                     solution="°C = K − 273.", difficulty="easy", tolerance=0.01, unit="°C")
+
+
+@chapter("SCI07-07")
+def c_to_f(rng: random.Random):
+    c = rng.choice([-40, -10, 0, 10, 20, 25, 30, 35, 37, 40, 50, 100])
+    f = c * 9 / 5 + 32
+    if rng.random() < 0.5:
+        return numerical(f"Convert {c} °C to degrees Fahrenheit.", f, solution="°F = °C × 9/5 + 32.", difficulty="medium",
+                         tolerance=0.01, unit="°F")
+    return numerical(f"Convert {f:g} °F to degrees Celsius.", c, solution="°C = (°F − 32) × 5/9.", difficulty="medium",
+                     tolerance=0.01, unit="°C")
+
+
+@chapter("SCI07-07")
+def temp_change(rng: random.Random):
+    a = rng.randint(10, 40)
+    b = rng.randint(a + 5, 95)
+    return numerical(f"Water at {a} °C is heated to {b} °C. By how many kelvin does its temperature rise?", b - a,
+                     solution="A change of 1 °C equals a change of 1 K.", difficulty="medium", tolerance=0.01, unit="K")
+
+
+@chapter("SCI07-11")
+def mirror_distance(rng: random.Random):
+    d = rng.choice([0.5, 1, 1.5, 2, 2.5, 3, 4, 5])
+    if rng.random() < 0.5:
+        return numerical(f"A girl stands {d:g} m in front of a plane mirror. How far is her image from her (in m)?", 2 * d,
+                         solution="The image is as far behind the mirror as she is in front.", difficulty="easy", tolerance=0.01, unit="m")
+    return numerical(f"A boy stands {d:g} m in front of a plane mirror. How far behind the mirror is his image (in m)?", d,
+                     solution="Image distance = object distance for a plane mirror.", difficulty="easy", tolerance=0.01, unit="m")
+
+
+@chapter("SCI07-11")
+def mirror_walk(rng: random.Random):
+    d = rng.choice([2, 3, 4, 5, 6])
+    m = rng.choice([0.5, 1, 1.5])
+    new = 2 * (d - m)
+    return numerical(f"A person {d} m from a plane mirror walks {m:g} m towards it. What is the new distance between the person and the image (in m)?",
+                     new, solution=f"New object distance {d - m:g} m; image is the same distance behind: 2 × {d - m:g} = {new:g} m.",
+                     difficulty="medium", tolerance=0.01, unit="m")
+
+
+@chapter("SCI07-11")
+def inclined_mirrors(rng: random.Random):
+    a = rng.choice([30, 36, 40, 45, 60, 72, 90, 120])
+    n = 360 // a - 1
+    return mcq(rng, f"Two plane mirrors are placed at {a}° to each other. How many images of an object between them are formed?",
+               n, [n + 1, n - 1 if n > 1 else n + 2, 360 // a, n + 2], solution=f"Number of images = 360/{a} − 1 = {n}.",
+               difficulty="medium")

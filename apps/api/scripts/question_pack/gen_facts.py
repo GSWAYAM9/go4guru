@@ -12,7 +12,8 @@ followed by one fact per line:
 other terms (or clues) of the group are safe wrong options. Each fact gives two questions:
 
 * forward — default stem "Which term matches this description: {clue}?"; answer the term;
-* reverse — default stem "{term} is"; answer the clue.
+* reverse — default stem "In the context of {group}, {term} is"; answer the clue.
+  (Naming the group keeps the stem unique when the same term appears in another chapter.)
 
 Groups need at least four facts. Options are picked and shuffled deterministically.
 """
@@ -24,7 +25,7 @@ import zlib
 from pathlib import Path
 
 FORWARD = "Which term matches this description: {clue}?"
-REVERSE = "{term} is"
+REVERSE = "In the context of {group}, {term} is"
 
 
 def _cap(s: str) -> str:
@@ -69,6 +70,6 @@ def load_facts(path: Path) -> list[dict]:
             raise SystemExit(f"{path.name}: group '{name}' repeats a term or clue")
         for term, clue, diff in facts:
             why = f"{_cap(term)}: {clue}."
-            out.append(_q(code, _cap(fwd.format(clue=clue, term=term)), term, terms, why, diff, path.name))
-            out.append(_q(code, _cap(rev.format(clue=clue, term=term)), clue, clues, why, diff, path.name))
+            out.append(_q(code, _cap(fwd.format(clue=clue, term=term, group=name)), term, terms, why, diff, path.name))
+            out.append(_q(code, _cap(rev.format(clue=clue, term=term, group=name)), clue, clues, why, diff, path.name))
     return out
