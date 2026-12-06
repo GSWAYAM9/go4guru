@@ -18,7 +18,10 @@ describe("Go4Guru LandingPage & Core Components", () => {
     );
 
     expect(
-      screen.getByRole("heading", { level: 1, name: /Learn deeply\.\s*Master it for real\./i })
+      screen.getByRole("heading", {
+        level: 1,
+        name: /Every NCERT chapter from Class 6 to 12, with practice that checks your working\./i,
+      })
     ).toBeInTheDocument();
     expect(screen.getAllByAltText(/Go4Guru logo/i).length).toBeGreaterThan(0);
     expect(
@@ -29,29 +32,28 @@ describe("Go4Guru LandingPage & Core Components", () => {
     ).toBeGreaterThan(0);
   });
 
-  it("switches workspace showcase tabs, adaptive check-in answers, currency pricing, and FAQ items", () => {
+  it("marks the sample question, shows real coverage, switches currency pricing, and expands FAQ items", () => {
     render(
       <AuthProvider>
         <HomePage />
       </AuthProvider>
     );
 
-    // Switch Inside Go4Guru tab
-    fireEvent.click(screen.getByRole("tab", { name: "Revision & Mistakes" }));
-    expect(
-      screen.getByText(/Every slip turns into a scheduled review card\./i)
-    ).toBeInTheDocument();
+    // Coverage figures come from the seeded curriculum (315 chapters).
+    expect(screen.getByRole("heading", { name: /315 chapters\./i })).toBeInTheDocument();
 
-    // Toggle adaptive check-in to misconception option
-    fireEvent.click(screen.getByRole("radio", { name: /Carbon dioxide/i }));
-    expect(
-      screen.getByText(/Saved to your Mistake Book\./i)
-    ).toBeInTheDocument();
+    // Hint before answering, then a wrong and a right answer on the sample question.
+    fireEvent.click(screen.getByRole("button", { name: /Show a hint first/i }));
+    expect(screen.getByText(/a = 11 and d = 3/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("radio", { name: /A 30/i }));
+    expect(screen.getByText(/Not this one\./i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("radio", { name: /D 31/i }));
+    expect(screen.getByText(/n − 1 = 30 and n = 31/i)).toBeInTheDocument();
 
     // Switch currency from USD to INR and billing cycle to Yearly
     fireEvent.click(screen.getByRole("button", { name: /India · INR/i }));
     expect(screen.getByText("₹1,899")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /Yearly/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Pay yearly/i }));
     expect(screen.getByText("₹1,599")).toBeInTheDocument();
 
     // Expand an FAQ item

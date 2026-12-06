@@ -5,10 +5,10 @@ import { useState } from "react";
 import { useAuth } from "@/lib/auth-context";
 
 const NAV_LINKS = [
-  { href: "#learning-paths", label: "Tutoring" },
-  { href: "#exam-prep", label: "Exam Prep" },
-  { href: "#parents", label: "For Parents" },
-  { href: "#pricing", label: "Pricing" },
+  { href: "#tools", label: "Study tools" },
+  { href: "#exams", label: "Exams" },
+  { href: "#families", label: "Parents & schools" },
+  { href: "#plans", label: "Plans" },
   { href: "#faq", label: "FAQ" },
 ] as const;
 
@@ -81,7 +81,7 @@ export function LandingHeader() {
                 href="/register"
                 className="inline-flex whitespace-nowrap shrink-0 items-center gap-1.5 rounded-lg bg-[#0B104A] px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#17217A] sm:px-4"
               >
-                <span>Start free</span>
+                <span>Create account</span>
                 <span aria-hidden="true">→</span>
               </Link>
             </>

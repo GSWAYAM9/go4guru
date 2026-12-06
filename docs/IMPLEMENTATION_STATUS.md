@@ -7,6 +7,15 @@
 
 > **2026-12-02 — Content and end-to-end verification (ADR-014):** Published NCERT curriculum skeleton (Class 11–12 PCMB, 106 chapters) and 277 exam-syllabus mappings are seeded on deploy; verified AI question generation (Content Studio + on-demand per chapter) and a Practice chapter picker were added. Exam mocks now respect the track syllabus and section subjects. Full stack verified locally (Next.js + FastAPI + PostgreSQL + Better Auth email sign-up): every learner page loaded with zero failing API calls, and practice grading, notes, flashcards, study plans, mastery recompute, quiz creation, JEE/NEET timed mocks, tutor (deterministic fallback without keys), classroom lesson, homework evaluation and teacher class creation all worked. Tests after final edit: API unit/API 109 passed, 14 skipped; PostgreSQL integration 13/13 files; web 79 passed. Open: homework object storage, exam-syllabus audit, a Class 10 CBSE board track.
 
+> **2026-12-06 — Home page rewritten to remove similarity to mentori.me (ADR-026):**
+> - The new home page has its own structure and copy, real coverage figures and a working sample question.
+> - Templates now bracket negative numbers (e.g. 22 × (−5)); 16 questions were affected.
+> - Tests after the final edit:
+>   - Web: 127 passed. `tsc` clean. ESLint clean for the changed files (2 existing `<img>` warnings).
+>   - API unit: 140 passed. Ruff clean for `scripts/`.
+>   - Production build succeeds with Google Fonts stubbed locally.
+> - Debt: the 16 corrected questions are already seeded in production. The seeder skips existing stems, so their old text stays there until they are updated.
+
 > **2026-12-05 — My Progress pages made functional (ADR-025):**
 > - Each chapter now has a chapter-level concept. Pack questions link to it, and existing databases are backfilled on deploy.
 > - Adaptive mastery is recomputed whenever the page opens. Recommendations link straight to practice for that chapter.

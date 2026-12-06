@@ -1,11 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  CHECKIN_OPTIONS,
+  AUDIENCES,
+  COVERAGE,
   EXAM_TRACKS,
   FAQ_ITEMS,
   PRICING_TIERS,
-  SHOWCASE_TABS,
+  TOOL_CARDS,
+  TOTAL_CHAPTERS,
   computeYearlySavingsPercent,
   formatAlternatePriceNote,
   formatPlanPrice,
@@ -33,22 +35,20 @@ test("builds accurate alternate billing cadence notes", () => {
   const starter = PRICING_TIERS[0];
   assert.equal(
     formatAlternatePriceNote(starter, "USD", "monthly"),
-    "or $15/month when billed annually"
+    "$15/month if paid for a year"
   );
   assert.equal(
     formatAlternatePriceNote(starter, "USD", "yearly"),
-    "Billed annually ($180/year)"
+    "$180 charged once a year"
   );
 });
 
-test("showcase tabs, exam tracks, check-in options, and FAQs have valid routes and structure", () => {
-  assert.equal(SHOWCASE_TABS.length, 5);
-  for (const tab of SHOWCASE_TABS) {
-    assert.ok(tab.href.startsWith("/"), `Invalid route: ${tab.href}`);
-    assert.ok(tab.headline.length > 10);
+test("home page sections have valid routes and coverage adds up", () => {
+  assert.equal(TOTAL_CHAPTERS, 315);
+  assert.equal(COVERAGE.length, 6);
+  for (const item of [...TOOL_CARDS, ...EXAM_TRACKS, ...AUDIENCES]) {
+    assert.ok(item.href.startsWith("/"), `Invalid route: ${item.href}`);
   }
-  assert.equal(EXAM_TRACKS.length, 4);
-  assert.equal(CHECKIN_OPTIONS.filter((o) => o.isCorrect).length, 1);
-  assert.equal(CHECKIN_OPTIONS.filter((o) => !o.isCorrect).length, 1);
+  assert.equal(EXAM_TRACKS.length, 5);
   assert.ok(FAQ_ITEMS.length >= 5);
 });

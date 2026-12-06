@@ -134,6 +134,10 @@ def near(value: int, rng: random.Random, spread: int = 5, k: int = 6) -> list[in
 def tidy(text: str) -> str:
     """Write algebra the way a textbook would: no 1x, no + 0, no 0y + …, no "− -4"."""
     t = text
+    # A negative number after ×, ÷ or / is bracketed: "22×-5" → "22 × (−5)", "x/-2" → "x/(−2)".
+    t = re.sub(r"\s*×\s*-(\d+(?:\.\d+)?)", r" × (−\1)", t)
+    t = re.sub(r"\s*÷\s*-(\d+(?:\.\d+)?)", r" ÷ (−\1)", t)
+    t = re.sub(r"(?<=[\w)])/-(\d+(?:\.\d+)?)", r"/(−\1)", t)
     # Scientific notation from Python ("1e-06", "2.5e+08") → "10⁻⁶", "2.5 × 10⁸".
     sup = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
 

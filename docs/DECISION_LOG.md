@@ -327,3 +327,42 @@ Records significant architectural, security, legal, cost, and data decisions wit
   - Mastery is tracked per chapter until finer concepts are authored.
   - Cards created before this change keep their old text.
   - The API response shapes only gain optional fields, so existing clients are unaffected.
+
+## ADR-026: Original home page, removing similarity to mentori.me
+
+- **Date:** 2026-12-06
+- **Status:** Accepted
+- **Context:** The owner asked for every page to be compared with mentori.me (Qubiverse Learning Solutions) to avoid copyright problems. All 14 public mentori.me pages were extracted and searched for in the whole go4guru frontend, API and docs.
+  - **What was clean:**
+    - None of mentori's images, screenshots, logos, legal text, FAQ or pricing tables were found.
+    - The app pages had no matches.
+    - go4guru has no features, pricing, FAQ, "Why EQ" or legal pages of its own.
+  - **The problem:** the home page followed mentori's home page section by section, in the same order, mostly as close paraphrase. Examples:
+    - the hero headline pattern ("Learn anything. *Understand* it for real." → "Learn deeply. *Master* it for real.");
+    - the menu order;
+    - the two learning-path cards with matching bullets;
+    - the scrolling topic list;
+    - the four adaptive cards;
+    - the same photosynthesis oxygen/CO₂ check-in demo, including its mistake-book line;
+    - "A whole classroom, not a chat box" → "A complete classroom, not just a chat box", with five matching tabs;
+    - "Ask it, see it, try it, keep it" → "Ask it, see it, practice it, retain it";
+    - the parent, exam-prep, pricing and closing sections;
+    - plan tiers priced ₹100 below mentori's at each level.
+- **Decision:**
+  - **New home page.** The structure, wording and demo are new and based on go4guru's own facts:
+    - real coverage numbers (315 chapters, 32,691 questions, chapters by subject);
+    - a working sample question from the go4guru pack;
+    - six study tools;
+    - the five-step mastery flow as actually implemented;
+    - five exam tracks;
+    - separate parent, teacher and school portals;
+    - GO4GURU Inc. educational tours.
+  - **Style.** The serif italic headline style is no longer used on this page.
+  - **Removed:** the check-in widget and the product showcase (`product-showcase.tsx`, `AdaptiveCheckinWidget`).
+  - **Free-plan claim.** "includes a 30-minute live whiteboard lesson" was dropped. It mirrored mentori's wording and is no longer true, because Live Classroom was removed.
+  - **Prices.** Plan prices are unchanged: they are a business decision for the owner.
+  - **Rule.** Future marketing copy must not copy or closely paraphrase a competitor's copy, section order or demos (comment in `landing-data.ts`).
+- **Consequences:**
+  - The home page no longer tracks mentori's.
+  - This is a technical comparison, not legal advice. Ideas and features (whiteboard tutoring, spaced revision, parent reports) are common to the category and are not themselves protected.
+  - Before launch, the owner should consider changing the prices, which sit ₹100 under mentori's at every tier, and should get a lawyer's review.

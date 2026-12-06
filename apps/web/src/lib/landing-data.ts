@@ -1,3 +1,11 @@
+/**
+ * Content for the public home page.
+ *
+ * All wording here is written for Go4Guru. Do not copy or closely paraphrase another
+ * company's website copy, section order or demo examples (ADR-026). Coverage figures must
+ * match the seeded curriculum and question pack; update them when those change.
+ */
+
 export type PricingCurrency = "USD" | "INR";
 export type BillingCycle = "monthly" | "yearly";
 
@@ -15,31 +23,40 @@ export interface PricingTier {
   ctaHref: string;
 }
 
-export interface ShowcaseTab {
-  id: "whiteboard" | "curriculum" | "practice" | "revision" | "dashboard";
-  label: string;
-  headline: string;
-  description: string;
-  caption: string;
-  href: string;
-  ctaLabel: string;
+export interface CoverageRow {
+  subject: string;
+  classes: string;
+  chapters: number;
 }
 
-export interface CheckinOption {
-  id: "oxygen" | "co2";
-  answerLabel: string;
-  isCorrect: boolean;
-  tutorResponse: string;
-  nextStep: string;
-  progressPercent: number;
-  revisionNote: string;
+export interface ToolCard {
+  id: string;
+  title: string;
+  body: string;
+  href: string;
+  linkLabel: string;
+}
+
+export interface ProgressStage {
+  id: string;
+  title: string;
+  body: string;
 }
 
 export interface ExamTrack {
   id: string;
   title: string;
-  subtitle: string;
+  papers: string;
+  focus: string;
   href: string;
+}
+
+export interface AudienceColumn {
+  id: string;
+  title: string;
+  points: readonly string[];
+  href: string;
+  linkLabel: string;
 }
 
 export interface FaqItem {
@@ -48,162 +65,206 @@ export interface FaqItem {
   answer: string;
 }
 
+/** Chapters per subject in the seeded NCERT-aligned curriculum (315 in total). */
+export const COVERAGE: readonly CoverageRow[] = [
+  { subject: "Mathematics", classes: "6–12", chapters: 94 },
+  { subject: "Science", classes: "6–10", chapters: 63 },
+  { subject: "Social Science", classes: "6–10", chapters: 79 },
+  { subject: "Physics", classes: "11–12", chapters: 28 },
+  { subject: "Chemistry", classes: "11–12", chapters: 19 },
+  { subject: "Biology", classes: "11–12", chapters: 32 },
+] as const;
+
+export const TOTAL_CHAPTERS = COVERAGE.reduce((sum, row) => sum + row.chapters, 0);
+
+/** Auto-marked practice questions seeded at deploy (question pack, ADR-023/024). */
+export const PRACTICE_QUESTION_COUNT = 32691;
+
+export const TOOL_CARDS: readonly ToolCard[] = [
+  {
+    id: "practice",
+    title: "Chapter practice",
+    body: "Pick a class, subject and chapter and answer questions that are marked the moment you submit, with a worked solution after each one.",
+    href: "/practice",
+    linkLabel: "Start practising",
+  },
+  {
+    id: "bank",
+    title: "Question bank",
+    body: "Search NCERT-aligned questions by chapter and difficulty. Previous-year questions are shown only when the paper and year have been verified.",
+    href: "/pyq",
+    linkLabel: "Search the bank",
+  },
+  {
+    id: "homework",
+    title: "Homework help",
+    body: "Upload a photo of your working. Go4Guru points to the step that went wrong and offers hints one at a time instead of the final answer.",
+    href: "/homework",
+    linkLabel: "Get homework help",
+  },
+  {
+    id: "tutor",
+    title: "AI tutor",
+    body: "Ask about any topic in your syllabus and get an explanation grounded in the chapter, with maths and units checked by a calculator, not guessed.",
+    href: "/tutor",
+    linkLabel: "Ask the tutor",
+  },
+  {
+    id: "tests",
+    title: "Timed tests",
+    body: "Sit chapter tests and full mock papers with a server-side timer, negative marking where the exam uses it, and a score breakdown by topic.",
+    href: "/exams",
+    linkLabel: "See exam tracks",
+  },
+  {
+    id: "revision",
+    title: "Revision cards",
+    body: "Questions you get wrong become flashcards automatically and are scheduled for review, so weak chapters get attention first.",
+    href: "/revision",
+    linkLabel: "Open revision",
+  },
+] as const;
+
+export const PROGRESS_STAGES: readonly ProgressStage[] = [
+  {
+    id: "answer",
+    title: "You answer",
+    body: "Every practice and test answer is recorded against its chapter.",
+  },
+  {
+    id: "score",
+    title: "Chapter score updates",
+    body: "Accuracy, difficulty, hints used and recent trend combine into a mastery score.",
+  },
+  {
+    id: "flag",
+    title: "Weak chapters are flagged",
+    body: "Chapters below the target level move to the top of your list.",
+  },
+  {
+    id: "plan",
+    title: "Your plan adjusts",
+    body: "Revision cards and a daily study plan focus on those chapters first.",
+  },
+  {
+    id: "share",
+    title: "Adults see a summary",
+    body: "Linked parents, teachers and mentors see progress, never private tutor chats.",
+  },
+] as const;
+
+export const EXAM_TRACKS: readonly ExamTrack[] = [
+  {
+    id: "cbse-10",
+    title: "CBSE Class 10",
+    papers: "Mathematics, Science, Social Science",
+    focus: "Chapter-wise practice and board-style papers with step marking.",
+    href: "/exams",
+  },
+  {
+    id: "cbse-12",
+    title: "CBSE Class 12",
+    papers: "Mathematics, Physics, Chemistry, Biology",
+    focus: "Full syllabus revision and sample papers in the board format.",
+    href: "/exams",
+  },
+  {
+    id: "jee-main",
+    title: "JEE Main",
+    papers: "Physics, Chemistry, Mathematics",
+    focus: "Numerical-answer and single-correct practice with timed mocks.",
+    href: "/exams",
+  },
+  {
+    id: "jee-adv",
+    title: "JEE Advanced",
+    papers: "Physics, Chemistry, Mathematics",
+    focus: "Multi-correct and partial-marking questions for paper 1 and 2.",
+    href: "/exams",
+  },
+  {
+    id: "neet",
+    title: "NEET UG",
+    papers: "Physics, Chemistry, Biology",
+    focus: "Speed and accuracy drills with NEET negative marking.",
+    href: "/exams",
+  },
+] as const;
+
+export const AUDIENCES: readonly AudienceColumn[] = [
+  {
+    id: "parents",
+    title: "Parents and guardians",
+    points: [
+      "Link to your child's account after giving consent",
+      "See chapters practised, test scores and weak areas",
+      "Tutor chat stays private to the student",
+    ],
+    href: "/parent",
+    linkLabel: "Parent portal",
+  },
+  {
+    id: "teachers",
+    title: "Teachers and mentors",
+    points: [
+      "Class reports by chapter and by student",
+      "AI-suggested marks you can review and override",
+      "Goals, follow-ups and intervention notes for mentees",
+    ],
+    href: "/teacher",
+    linkLabel: "Teacher hub",
+  },
+  {
+    id: "schools",
+    title: "Schools",
+    points: [
+      "Branches, classes and sections in one account",
+      "Each school's data kept separate from others",
+      "Cohort results across classes and subjects",
+    ],
+    href: "/institution",
+    linkLabel: "Institution portal",
+  },
+] as const;
+
 export const PRICING_TIERS: readonly PricingTier[] = [
   {
     id: "starter",
     name: "Starter",
-    tagline: "Steady guided help a few times each week.",
+    tagline: "For a few study sessions a week.",
     monthlyUsd: 19,
     yearlyMonthlyUsd: 15,
     monthlyInr: 1199,
     yearlyMonthlyInr: 949,
-    tutoringSummary: "8–12 hours of guided tutoring monthly",
-    cadenceNote: "Ideal for 3–4 focused sessions per week",
+    tutoringSummary: "8–12 hours of tutoring a month",
+    cadenceNote: "Chapter practice, revision cards and homework hints",
     ctaHref: "/register",
   },
   {
     id: "scholar",
     name: "Scholar",
-    tagline: "Consistent daily learning across core school subjects.",
+    tagline: "For daily study across all school subjects.",
     monthlyUsd: 35,
     yearlyMonthlyUsd: 29,
     monthlyInr: 1899,
     yearlyMonthlyInr: 1599,
-    tutoringSummary: "20–28 hours of live & AI board tutoring",
-    cadenceNote: "Includes homework hints & weekly parent digest",
+    tutoringSummary: "20–28 hours of tutoring a month",
+    cadenceNote: "Everything in Starter, plus a weekly parent summary",
     highlighted: true,
     ctaHref: "/register",
   },
   {
     id: "exam-pro",
     name: "Exam Pro",
-    tagline: "Intensive preparation for CBSE, JEE, NEET, and SAT.",
+    tagline: "For CBSE board, JEE and NEET preparation.",
     monthlyUsd: 55,
     yearlyMonthlyUsd: 45,
     monthlyInr: 2899,
     yearlyMonthlyInr: 2399,
-    tutoringSummary: "Up to 50 hours of tutoring & timed mocks",
-    cadenceNote: "Full verified PYQ sets, analytics & revision plans",
+    tutoringSummary: "Up to 50 hours of tutoring a month",
+    cadenceNote: "Everything in Scholar, plus full mock papers and exam analytics",
     ctaHref: "/register",
   },
-] as const;
-
-export const SHOWCASE_TABS: readonly ShowcaseTab[] = [
-  {
-    id: "whiteboard",
-    label: "Live Whiteboard",
-    headline: "A patient tutor at the board, ready when you are.",
-    description:
-      "Go4Guru walks through formulas, diagrams, and worked examples step by step on an interactive board—pausing to check your understanding before moving ahead.",
-    caption: "Go4Guru Live Whiteboard · Interactive SVG & KaTeX Board",
-    href: "/whiteboard",
-    ctaLabel: "Explore Live Whiteboard",
-  },
-  {
-    id: "curriculum",
-    label: "Curriculum & Notes",
-    headline: "Your syllabus organized down to every concept.",
-    description:
-      "Navigate Grades 6–12 boards, chapters, topics, and learning objectives in one structured tree. Keep your personal notes and saved questions linked to each chapter.",
-    caption: "Go4Guru Curriculum Explorer · Grades 6–12 Structured Syllabus",
-    href: "/curriculum",
-    ctaLabel: "Browse Curriculum",
-  },
-  {
-    id: "practice",
-    label: "Guided Practice",
-    headline: "Practice that checks your reasoning, not just the answer.",
-    description:
-      "Work through targeted questions at your pace. Ask for graduated hints when you get stuck without spoiling the final solution, then verify math steps deterministically.",
-    caption: "Go4Guru Practice & Homework AI · Graduated Hint Mode",
-    href: "/practice",
-    ctaLabel: "Try Guided Practice",
-  },
-  {
-    id: "revision",
-    label: "Revision & Mistakes",
-    headline: "Every slip turns into a scheduled review card.",
-    description:
-      "Missed questions and weak concepts flow straight into spaced-repetition flashcards and daily study tasks so fragile topics come back right before you forget them.",
-    caption: "Go4Guru Spaced Revision · SM-2 Flashcards & Study Planner",
-    href: "/revision",
-    ctaLabel: "Open Revision Planner",
-  },
-  {
-    id: "dashboard",
-    label: "Student Hub",
-    headline: "One clear next step every time you sit down to study.",
-    description:
-      "Pick up exactly where you left off with recent assessments, subject accuracy, due flashcards, and quick entry into AI tutoring or timed exam simulations.",
-    caption: "Go4Guru Student Dashboard · Unified Study Workspace",
-    href: "/dashboard",
-    ctaLabel: "Open Student Hub",
-  },
-] as const;
-
-export const CHECKIN_OPTIONS: readonly CheckinOption[] = [
-  {
-    id: "oxygen",
-    answerLabel: "Oxygen (O₂)",
-    isCorrect: true,
-    tutorResponse:
-      "Spot on. Plants split water using sunlight and release oxygen as a byproduct while building glucose.",
-    nextStep: "Advancing to light-dependent vs. Calvin cycle reactions.",
-    progressPercent: 82,
-    revisionNote:
-      "Concept confirmed. Scheduled for a quick 7-day mastery check.",
-  },
-  {
-    id: "co2",
-    answerLabel: "Carbon dioxide (CO₂)",
-    isCorrect: false,
-    tutorResponse:
-      "Close—plants absorb carbon dioxide through stomata as an input, then release oxygen after converting light energy.",
-    nextStep: "Sketching the chloroplast input/output diagram on the board.",
-    progressPercent: 46,
-    revisionNote:
-      "Saved to your Mistake Book. Returns in spaced revision before it fades.",
-  },
-] as const;
-
-export const EXAM_TRACKS: readonly ExamTrack[] = [
-  {
-    id: "cbse",
-    title: "CBSE Boards",
-    subtitle: "Class 10 & 12 blueprints, step-marking rubrics",
-    href: "/exams",
-  },
-  {
-    id: "jee",
-    title: "JEE Main & Advanced",
-    subtitle: "Physics, Chemistry & Maths with partial marking",
-    href: "/exams",
-  },
-  {
-    id: "neet",
-    title: "NEET UG",
-    subtitle: "Biology, Chemistry & Physics speed diagnostics",
-    href: "/exams",
-  },
-  {
-    id: "sat",
-    title: "SAT & Olympiads",
-    subtitle: "Quantitative reasoning, STEM & global prep",
-    href: "/exams",
-  },
-] as const;
-
-export const EXPLORABLE_TOPICS: readonly { label: string; href: string }[] = [
-  { label: "Quadratic Equations", href: "/tutor" },
-  { label: "Photosynthesis", href: "/tutor" },
-  { label: "Newton's Laws of Motion", href: "/curriculum" },
-  { label: "Organic Nomenclature", href: "/curriculum" },
-  { label: "Coordinate Geometry", href: "/practice" },
-  { label: "Electrochemistry", href: "/practice" },
-  { label: "Cell Division & Mitosis", href: "/tutor" },
-  { label: "Trigonometric Identities", href: "/exams" },
-  { label: "Probability & Combinatorics", href: "/exams" },
-  { label: "Thermodynamics", href: "/curriculum" },
 ] as const;
 
 export const FAQ_ITEMS: readonly FaqItem[] = [
@@ -214,22 +275,22 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
       "GO4GURU Inc. is an online tutoring company and international educational tour operator based in the USA and India (www.go4guru.com). This web platform brings our structured tutoring methodology online with interactive whiteboards, curriculum-aligned practice, competitive exam prep, and multilingual support.",
   },
   {
-    id: "live-and-ai",
-    question: "How does the live whiteboard classroom differ from a standard chatbot?",
+    id: "answers-checked",
+    question: "How are practice answers and solutions checked?",
     answer:
-      "Instead of dumping a wall of text or giving away homework answers immediately, Go4Guru teaches in structured lesson stages on an interactive math and science whiteboard, checks understanding with graduated hints, and verifies algebra, physics units, and chemical equations deterministically.",
+      "Answers are marked by the server, not by the AI. Calculated questions are generated with their answers computed in code, and the AI tutor's maths, units and chemical equations are checked with calculation tools before they are shown. Questions written with AI help are labelled for review and are never presented as previous-year questions.",
   },
   {
     id: "parent-visibility",
     question: "What can parents see in the Parent Portal?",
     answer:
-      "Verified parents and guardians receive clear learning summaries—topics covered, accuracy trends, weak concepts, revision streaks, and upcoming tests—while keeping raw student AI tutor chat transcripts private so learners feel safe asking every question.",
+      "Verified parents and guardians see chapters practised, test scores, weak chapters and revision activity. The student's conversations with the AI tutor are not shared, so learners can ask questions freely.",
   },
   {
     id: "exam-coverage",
-    question: "Which school boards and competitive exams are supported?",
+    question: "Which classes and exams are covered?",
     answer:
-      "Go4Guru supports Grades 6–12 STEM and core subjects alongside dedicated configurable exam workspaces for CBSE Board exams, JEE Main, JEE Advanced, NEET UG, and SAT/Olympiad quantitative prep—with verified PYQ provenance tags and timed server-scored mocks.",
+      "Classes 6 to 12 on the NCERT syllabus: Mathematics, Science and Social Science up to Class 10, and Mathematics, Physics, Chemistry and Biology in Classes 11 and 12. Exam tracks cover CBSE Class 10 and 12 boards, JEE Main, JEE Advanced and NEET UG.",
   },
   {
     id: "educational-tours",
@@ -266,13 +327,13 @@ export function formatAlternatePriceNote(
 ): string {
   if (cycle === "monthly") {
     const yearlyRate = formatPlanPrice(tier, currency, "yearly");
-    return `or ${yearlyRate}/month when billed annually`;
+    return `${yearlyRate}/month if paid for a year`;
   }
   const annualTotal =
     currency === "USD"
       ? `$${(tier.yearlyMonthlyUsd * 12).toLocaleString("en-US")}`
       : `₹${(tier.yearlyMonthlyInr * 12).toLocaleString("en-IN")}`;
-  return `Billed annually (${annualTotal}/year)`;
+  return `${annualTotal} charged once a year`;
 }
 
 export function computeYearlySavingsPercent(

@@ -3,92 +3,14 @@
 import Link from "next/link";
 import { useState } from "react";
 import {
-  CHECKIN_OPTIONS,
   FAQ_ITEMS,
   PRICING_TIERS,
   computeYearlySavingsPercent,
   formatAlternatePriceNote,
   formatPlanPrice,
   type BillingCycle,
-  type CheckinOption,
   type PricingCurrency,
 } from "@/lib/landing-data";
-
-export function AdaptiveCheckinWidget() {
-  const [selectedId, setSelectedId] = useState<CheckinOption["id"]>("oxygen");
-  const selected =
-    CHECKIN_OPTIONS.find((opt) => opt.id === selectedId) ?? CHECKIN_OPTIONS[0];
-
-  return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_20px_50px_-30px_rgba(11,16,74,0.18)] sm:p-8">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-        <span className="font-semibold text-[#1D4ED8]">
-          Interactive Check-In · Photosynthesis
-        </span>
-        <span>Adapts to your answer</span>
-      </div>
-
-      <h3 className="mt-4 font-display text-xl font-semibold tracking-tight text-[#0B104A] text-balance sm:text-2xl">
-        Which gas do green plants release while making food?
-      </h3>
-
-      <div
-        className="mt-5 grid gap-3 sm:grid-cols-2"
-        role="radiogroup"
-        aria-label="Try an adaptive check-in answer"
-      >
-        {CHECKIN_OPTIONS.map((option) => {
-          const active = option.id === selected.id;
-          return (
-            <button
-              key={option.id}
-              type="button"
-              role="radio"
-              aria-checked={active}
-              onClick={() => setSelectedId(option.id)}
-              className={`rounded-xl border p-4 text-left transition-colors ${
-                active
-                  ? option.isCorrect
-                    ? "border-emerald-600 bg-emerald-50/70"
-                    : "border-[#1D4ED8] bg-[#EEF2FF]/70"
-                  : "border-slate-200 bg-[#FAFBFD] hover:border-slate-300"
-              }`}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-sm font-semibold text-[#0B104A]">
-                  “{option.answerLabel}”
-                </span>
-                <span
-                  className={`text-xs font-medium ${
-                    option.isCorrect ? "text-emerald-700" : "text-[#1D4ED8]"
-                  }`}
-                >
-                  {option.isCorrect ? "Verified" : "Misconception"}
-                </span>
-              </div>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                {option.tutorResponse}
-              </p>
-              <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
-                <div
-                  className={`h-full rounded-full transition-all duration-200 ${
-                    option.isCorrect ? "bg-emerald-600" : "bg-[#1D4ED8]"
-                  }`}
-                  style={{ width: `${option.progressPercent}%` }}
-                />
-              </div>
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="mt-4 rounded-xl border border-slate-200/80 bg-[#F8FAFC] p-4 text-xs leading-relaxed text-slate-700">
-        <p className="font-semibold text-[#0B104A]">{selected.nextStep}</p>
-        <p className="mt-1 text-slate-600">{selected.revisionNote}</p>
-      </div>
-    </div>
-  );
-}
 
 export function PricingSection() {
   const [currency, setCurrency] = useState<PricingCurrency>("USD");
@@ -151,28 +73,25 @@ export function PricingSection() {
                 : "text-slate-600 hover:text-[#0B104A]"
             }`}
           >
-            Yearly (Save up to {maxSavings}%)
+            Pay yearly (up to {maxSavings}% less)
           </button>
         </div>
       </div>
 
-      {/* Free Starter Banner */}
-      <div className="flex flex-col justify-between gap-5 rounded-2xl border border-[#0B104A]/15 bg-[#F2F5FC] p-6 sm:flex-row sm:items-center sm:p-7">
-        <div className="space-y-2">
-          <h3 className="font-display text-xl font-semibold text-[#0B104A]">
-            Start free before choosing a plan
-          </h3>
+      {/* Free account */}
+      <div className="flex flex-col justify-between gap-5 rounded-xl border border-dashed border-slate-300 p-6 sm:flex-row sm:items-center">
+        <div className="space-y-1">
+          <h3 className="text-lg font-bold text-[#0B104A]">Free account</h3>
           <p className="text-sm text-slate-600">
-            Free starter credits every month · Includes a 30-minute live
-            whiteboard lesson · No credit card required
+            Monthly credits to practise, search the question bank and ask the tutor
+            before you decide on a plan. No payment details asked at sign-up.
           </p>
         </div>
         <Link
           href="/register"
-          className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#0B104A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#17217A]"
+          className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-md bg-[#0B104A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#17217A]"
         >
-          <span>Start learning free</span>
-          <span aria-hidden="true">→</span>
+          Create a free account
         </Link>
       </div>
 
@@ -192,7 +111,7 @@ export function PricingSection() {
             >
               <div>
                 <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="font-display text-2xl font-semibold text-[#0B104A]">
+                  <h3 className="text-2xl font-extrabold text-[#0B104A]">
                     {tier.name}
                   </h3>
                   {tier.highlighted ? (
@@ -204,7 +123,7 @@ export function PricingSection() {
                 <p className="mt-1.5 text-sm text-slate-600">{tier.tagline}</p>
 
                 <div className="mt-6 flex items-baseline gap-1.5">
-                  <span className="font-display text-4xl font-bold tracking-tight text-[#0B104A] tabular-nums">
+                  <span className="text-4xl font-extrabold tracking-tight text-[#0B104A] tabular-nums">
                     {priceLabel}
                   </span>
                   <span className="text-sm text-slate-500">/ month</span>
@@ -232,8 +151,7 @@ export function PricingSection() {
                       : "border border-slate-300 bg-white text-[#0B104A] hover:bg-slate-50"
                   }`}
                 >
-                  <span>Choose {tier.name}</span>
-                  <span aria-hidden="true">→</span>
+                  <span>Get {tier.name}</span>
                 </Link>
               </div>
             </div>
@@ -254,12 +172,6 @@ export function PricingSection() {
           </Link>
           .
         </p>
-        <Link
-          href="/register"
-          className="font-semibold text-[#0B104A] hover:text-[#1D4ED8]"
-        >
-          Get started free →
-        </Link>
       </div>
     </div>
   );
