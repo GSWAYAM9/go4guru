@@ -7,6 +7,12 @@
 
 > **2026-12-02 — Content and end-to-end verification (ADR-014):** Published NCERT curriculum skeleton (Class 11–12 PCMB, 106 chapters) and 277 exam-syllabus mappings are seeded on deploy; verified AI question generation (Content Studio + on-demand per chapter) and a Practice chapter picker were added. Exam mocks now respect the track syllabus and section subjects. Full stack verified locally (Next.js + FastAPI + PostgreSQL + Better Auth email sign-up): every learner page loaded with zero failing API calls, and practice grading, notes, flashcards, study plans, mastery recompute, quiz creation, JEE/NEET timed mocks, tutor (deterministic fallback without keys), classroom lesson, homework evaluation and teacher class creation all worked. Tests after final edit: API unit/API 109 passed, 14 skipped; PostgreSQL integration 13/13 files; web 79 passed. Open: homework object storage, exam-syllabus audit, a Class 10 CBSE board track.
 
+> **2026-12-06 — Home page hero redesign:**
+> - New headline "Master [subject] one chapter at a time, with every step checked." The subject cycles through the six subjects, has a fixed height (no layout shift) and stays still for reduced motion.
+> - Added a fading grid backdrop with colour glows, a coverage badge and an animated tick.
+> - The screen-reader heading text is static.
+> - Tests: web 127 passed. `tsc` clean. The production build succeeds with Google Fonts stubbed.
+
 > **2026-12-06 — Home page rewritten to remove similarity to mentori.me (ADR-026):**
 > - The new home page has its own structure and copy, real coverage figures and a working sample question.
 > - Templates now bracket negative numbers (e.g. 22 × (−5)); 16 questions were affected.

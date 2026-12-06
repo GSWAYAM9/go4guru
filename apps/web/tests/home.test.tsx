@@ -20,12 +20,12 @@ describe("Go4Guru LandingPage & Core Components", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: /Every NCERT chapter from Class 6 to 12, with practice that checks your working\./i,
+        name: /Master every subject one chapter at a time, with every step checked\./i,
       })
     ).toBeInTheDocument();
     expect(screen.getAllByAltText(/Go4Guru logo/i).length).toBeGreaterThan(0);
     expect(
-      screen.getByText(/Go4Guru by GO4GURU Inc\./i)
+      screen.getByText(/Go4Guru by GO4GURU Inc\. · India and the USA/i)
     ).toBeInTheDocument();
     expect(
       screen.getAllByRole("link", { name: /go4guru\.com/i }).length

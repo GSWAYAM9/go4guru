@@ -24,3 +24,57 @@ body {
   background-color: #fafbfd;
   color: #0f172a;
 }
+
+/* ---- Home page hero (ADR-026) ---- */
+.g4g-gradient-text {
+  background-image: linear-gradient(100deg, #1d4ed8 0%, #4f46e5 45%, #16a34a 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: g4g-gradient-pan 6s ease-in-out infinite alternate;
+}
+
+.g4g-subject-swap {
+  display: inline-block;
+  animation: g4g-subject-in 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.g4g-hero-grid {
+  background-image:
+    linear-gradient(to right, rgb(11 16 74 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(11 16 74 / 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 75% 65% at 30% 35%, #000 40%, transparent 100%);
+}
+
+.g4g-tick-draw {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: g4g-tick 700ms 400ms ease-out forwards;
+}
+
+@keyframes g4g-gradient-pan {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+@keyframes g4g-subject-in {
+  from { opacity: 0; transform: translateY(0.45em); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes g4g-tick {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g4g-gradient-text,
+  .g4g-subject-swap {
+    animation: none;
+  }
+  .g4g-tick-draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

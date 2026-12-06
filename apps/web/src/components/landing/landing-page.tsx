@@ -11,6 +11,7 @@ import {
 import { FaqAccordion, PricingSection } from "@/components/landing/interactive-sections";
 import { LandingHeader } from "@/components/landing/landing-header";
 import { PracticePreview } from "@/components/landing/practice-preview";
+import { RotatingSubject } from "@/components/landing/rotating-subject";
 
 const SECTION_LABEL = "text-xs font-semibold uppercase tracking-[0.14em] text-[#1D4ED8]";
 const SECTION_TITLE = "text-3xl font-extrabold tracking-tight text-[#0B104A] text-balance";
@@ -22,26 +23,63 @@ export function LandingPage() {
 
       <main id="main-content">
         {/* Hero: what Go4Guru covers, with a real practice question */}
-        <section className="border-b border-slate-200 bg-[#F5F7FC]">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:py-20">
+        <section className="relative isolate overflow-hidden border-b border-slate-200 bg-[#F5F7FC]">
+          {/* Decorative backdrop: fading grid and two soft colour glows */}
+          <div aria-hidden="true" className="g4g-hero-grid pointer-events-none absolute inset-0 -z-10" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-32 -top-40 -z-10 h-[28rem] w-[28rem] rounded-full bg-[#1D4ED8]/15 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-40 right-0 -z-10 h-[24rem] w-[24rem] rounded-full bg-[#84CC16]/20 blur-3xl"
+          />
+
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:py-20">
             <div className="space-y-6">
-              <p className="text-sm font-medium text-slate-600">
-                Go4Guru by GO4GURU Inc. · Tutoring for Classes 6–12 in India and the USA
+              <p className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#0B104A]/10 bg-white/80 px-3 py-1.5 text-xs font-semibold text-[#0B104A] shadow-sm backdrop-blur">
+                <span className="flex h-2 w-2 rounded-full bg-[#16A34A]" aria-hidden="true" />
+                NCERT Class 6–12
+                <span className="text-slate-300" aria-hidden="true">|</span>
+                <span className="font-medium text-slate-600">CBSE · JEE · NEET</span>
               </p>
-              <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-[#0B104A] text-balance sm:text-5xl">
-                Every NCERT chapter from Class 6 to 12, with practice that checks your working.
+
+              <h1 className="text-[2.5rem] font-extrabold leading-[1.06] tracking-tight text-[#0B104A] sm:text-5xl lg:text-[3.35rem]">
+                <span className="sr-only">
+                  Master every subject one chapter at a time, with every step checked.
+                </span>
+                <span aria-hidden="true" className="block">Master</span>
+                <RotatingSubject />
+                <span aria-hidden="true" className="block">one chapter at&nbsp;a&nbsp;time,</span>
+                <span aria-hidden="true" className="mt-1 flex items-center gap-3 text-[0.62em] font-bold text-slate-700">
+                  <svg viewBox="0 0 24 24" className="h-[1.1em] w-[1.1em] shrink-0" fill="none">
+                    <circle cx="12" cy="12" r="11" fill="#DCFCE7" />
+                    <path
+                      d="M7 12.5l3.2 3.2L17 9"
+                      stroke="#16A34A"
+                      strokeWidth="2.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="g4g-tick-draw"
+                    />
+                  </svg>
+                  with every step checked.
+                </span>
               </h1>
+
               <p className="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-                Practise chapter by chapter, get hints instead of spoilers on homework, and
-                prepare for CBSE boards, JEE and NEET with timed tests. Parents and teachers
-                can follow progress without reading a student&rsquo;s private questions.
+                {TOTAL_CHAPTERS} NCERT chapters and{" "}
+                {PRACTICE_QUESTION_COUNT.toLocaleString("en-IN")} auto-marked questions. Get hints
+                instead of spoilers on homework, sit timed tests for CBSE boards, JEE and NEET, and
+                let parents and teachers follow progress without reading private questions.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link
                   href="/register"
-                  className="rounded-md bg-[#0B104A] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#17217A]"
+                  className="group inline-flex items-center gap-2 rounded-md bg-[#0B104A] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(11,16,74,0.7)] transition-all hover:-translate-y-0.5 hover:bg-[#17217A]"
                 >
                   Create a free account
+                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
                 </Link>
                 <Link
                   href="/curriculum"
@@ -51,7 +89,8 @@ export function LandingPage() {
                 </Link>
               </div>
               <p className="text-xs text-slate-500">
-                Free monthly credits to try it · No payment details asked at sign-up
+                Go4Guru by GO4GURU Inc. · India and the USA · Free monthly credits, no payment
+                details asked at sign-up
               </p>
             </div>
 
