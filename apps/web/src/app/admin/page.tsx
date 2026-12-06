@@ -275,7 +275,16 @@ export default function AdminStudioPage() {
     }
   }
 
-  if (!initializing && user && !canAccessRoute("/admin", user.roles)) {
+  // Show nothing of the admin studio until the account's roles are known.
+  if (initializing || !user) {
+    return (
+      <main id="main-content" className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+        <LoadingCard message="Checking access..." />
+      </main>
+    );
+  }
+
+  if (!canAccessRoute("/admin", user.roles)) {
     return (
       <main id="main-content" className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
         <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-900">
