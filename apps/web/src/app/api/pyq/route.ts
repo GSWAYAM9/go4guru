@@ -1,7 +1,14 @@
+import { requireSession } from "@/lib/require-session";
 import { NextRequest, NextResponse } from "next/server";
 import { getPyqFacets, getPyqOverview, queryPyqQuestions } from "@/lib/pyq-db";
 
+// Signed-in data: never statically cached or shared between visitors (ADR-027).
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
 export async function GET(request: NextRequest) {
+  const gate = await requireSession(request);
+  if (gate.denied) return gate.denied;
   try {
     const { searchParams } = new URL(request.url);
 
@@ -39,10 +46,10 @@ export async function GET(request: NextRequest) {
     });
 
     return NextResponse.json(result);
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[api/pyq] Error processing request:", error);
     return NextResponse.json(
-      { error: "Internal server error querying PYQ questions", message: error?.message },
+      { error: "Internal server error querying PYQ questions" },
       { status: 500 }
     );
   }

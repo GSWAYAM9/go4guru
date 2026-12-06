@@ -7,6 +7,14 @@
 
 > **2026-12-02 — Content and end-to-end verification (ADR-014):** Published NCERT curriculum skeleton (Class 11–12 PCMB, 106 chapters) and 277 exam-syllabus mappings are seeded on deploy; verified AI question generation (Content Studio + on-demand per chapter) and a Practice chapter picker were added. Exam mocks now respect the track syllabus and section subjects. Full stack verified locally (Next.js + FastAPI + PostgreSQL + Better Auth email sign-up): every learner page loaded with zero failing API calls, and practice grading, notes, flashcards, study plans, mastery recompute, quiz creation, JEE/NEET timed mocks, tutor (deterministic fallback without keys), classroom lesson, homework evaluation and teacher class creation all worked. Tests after final edit: API unit/API 109 passed, 14 skipped; PostgreSQL integration 13/13 files; web 79 passed. Open: homework object storage, exam-syllabus audit, a Class 10 CBSE board track.
 
+> **2026-12-06 — Login required by default (ADR-027, security fix):**
+> - Production served PYQ data and paid AI whiteboard routes without a login, and `save-avatar` could overwrite shared portrait files.
+> - Every page except the home and sign-in pages now redirects signed-out visitors to login.
+> - Data and AI routes check the session on the server and fail closed. `save-avatar` is disabled in production, and PYQ figures are no longer cached publicly.
+> - Tests:
+>   - Web: 141 passed (27 files), including 14 new route-protection tests. `tsc` clean. ESLint clean for the changed files.
+>   - Local production build: the signed-out checks give 307 to `/login?next=` for the protected pages, 401 on all 8 guarded API routes, and 404 for `save-avatar`.
+
 > **2026-12-06 — Home page hero redesign:**
 > - New headline "Master [subject] one chapter at a time, with every step checked." The subject cycles through the six subjects, has a fixed height (no layout shift) and stays still for reduced motion.
 > - Added a fading grid backdrop with colour glows, a coverage badge and an animated tick.

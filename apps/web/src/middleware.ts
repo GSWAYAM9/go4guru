@@ -32,25 +32,9 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
+  // Run on every page. API routes check the session themselves (require-session.ts), and
+  // static files and images are skipped.
   matcher: [
-    "/dashboard/:path*",
-    "/account/:path*",
-    "/onboarding/:path*",
-    "/practice/:path*",
-    "/quizzes/:path*",
-    "/assessments/:path*",
-    "/exams/:path*",
-    "/tutor/:path*",
-    "/classroom/:path*",
-    "/homework/:path*",
-    "/adaptive/:path*",
-    "/revision/:path*",
-    "/analytics/:path*",
-    "/notes/:path*",
-    "/teacher/:path*",
-    "/mentor/:path*",
-    "/parent/:path*",
-    "/institution/:path*",
-    "/admin/:path*",
+    "/((?!api/|_next/static|_next/image|favicon.ico|assets/|avatars/|.*\\.(?:png|jpg|jpeg|gif|svg|webp|ico|txt|xml|webmanifest|woff2?)$).*)",
   ],
 };

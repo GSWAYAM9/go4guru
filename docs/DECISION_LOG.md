@@ -366,3 +366,25 @@ Records significant architectural, security, legal, cost, and data decisions wit
   - The home page no longer tracks mentori's.
   - This is a technical comparison, not legal advice. Ideas and features (whiteboard tutoring, spaced revision, parent reports) are common to the category and are not themselves protected.
   - Before launch, the owner should consider changing the prices, which sit ₹100 under mentori's at every tier, and should get a lawyer's review.
+
+## ADR-027: Login required by default for pages and web API routes
+
+- **Date:** 2026-12-06
+- **Status:** Accepted
+- **Context:** The owner reported that "Search the bank" opened the PYQ section without signing in. A live check against production with no cookies found:
+  - **Question bank:** `GET /api/pyq` returned PYQ question data to anyone. `/api/pyq/[id]` and the figure proxy had no session check either, and figures were cached publicly at the CDN.
+  - **Paid AI routes:** `/api/whiteboard/{generate-lesson, resolve-doubt, simli-token, synthesize-speech, transcribe-audio}` had no session check. These call paid providers (LLM, ElevenLabs, Simli), so anyone could spend the platform's AI budget.
+  - **Avatar upload:** `/api/whiteboard/save-avatar` let anyone overwrite the tutor portrait files shown to every user.
+  - **Pages:** `/pyq`, `/curriculum`, `/whiteboard` and `/languages` were not on the middleware's protected list.
+  - **FastAPI was mostly fine.** Every endpoint requires login except auth, health, meta, curriculum reference data (boards, grades, subjects, tree), language capability, glossary and UI-bundle reads, and the bilingual formatting preview, which makes no AI calls. The classroom websocket checks its token itself.
+- **Decision:**
+  - **Pages.** The middleware now runs on every page and blocks by default. Only `/`, `/login`, `/register`, `/signin`, `/signup`, `/forgot-password`, `/reset-password`, `/verify-email` and `/auth/*` are public. Signed-out visitors are redirected to `/login?next=…` and return to that page after signing in. New pages are protected automatically.
+  - **Web API routes.** Data and paid-AI routes call `requireSession` (`src/lib/require-session.ts`). It checks the Better Auth session on the server, returns `401` with `Cache-Control: no-store`, and fails closed if the session store errors.
+  - **Caching.** PYQ routes are `force-dynamic`, and figures are cached only privately in the browser.
+  - **Avatar upload.** `save-avatar` returns `404` in production. Elsewhere it requires a session, and the browser no longer calls it in production builds.
+  - **Error details.** PYQ error responses no longer include internal error messages.
+- **Consequences:**
+  - The home page's links (question bank, practice, curriculum) now go to login first.
+  - The middleware only checks that a session cookie exists. A forged cookie gets an empty page shell but no data, because every data route verifies the session on the server.
+  - The FastAPI curriculum reference endpoints remain public: they expose only syllabus names, and the dashboard calls them without a token.
+  - Tests: `tests/route-protection.test.ts` covers the public/protected page list, the redirect, a 401 from every guarded route, and fail-closed behaviour.

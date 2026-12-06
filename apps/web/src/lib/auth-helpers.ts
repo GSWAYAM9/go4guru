@@ -45,9 +45,27 @@ const ROLE_ROUTE_RULES: Array<{ prefix: string; allowed: ReadonlyArray<Go4GuruRo
   },
 ];
 
+/**
+ * Pages anyone can open without signing in. Every other page requires a session
+ * (deny by default, ADR-027), so new pages are protected without extra work.
+ */
+export const PUBLIC_ROUTE_PATHS = [
+  "/",
+  "/login",
+  "/register",
+  "/signin",
+  "/signup",
+  "/forgot-password",
+  "/reset-password",
+  "/verify-email",
+  "/auth",
+] as const;
+
 export function isProtectedPath(pathname: string): boolean {
-  return PROTECTED_ROUTE_PREFIXES.some(
-    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  if (path === "/") return false;
+  return !PUBLIC_ROUTE_PATHS.some(
+    (prefix) => prefix !== "/" && (path === prefix || path.startsWith(`${prefix}/`))
   );
 }
 

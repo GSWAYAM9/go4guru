@@ -1,3 +1,4 @@
+import { requireSession } from "@/lib/require-session";
 import { NextResponse, type NextRequest } from "next/server";
 import fs from "fs/promises";
 import path from "path";
@@ -5,7 +6,16 @@ import path from "path";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+/**
+ * Development-only helper that saves a captured video frame as the tutor portrait.
+ * Disabled in production: it overwrites files every user sees (ADR-027).
+ */
 export async function POST(req: NextRequest) {
+  if (process.env.NODE_ENV === "production") {
+    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  }
+  const gate = await requireSession(req);
+  if (gate.denied) return gate.denied;
   try {
     const { imageBase64 } = await req.json();
     if (!imageBase64 || typeof imageBase64 !== "string") {

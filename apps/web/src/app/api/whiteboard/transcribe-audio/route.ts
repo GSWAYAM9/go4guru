@@ -1,9 +1,12 @@
+import { requireSession } from "@/lib/require-session";
 import { NextResponse, type NextRequest } from "next/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(request: NextRequest) {
+  const gate = await requireSession(request);
+  if (gate.denied) return gate.denied;
   try {
     const body = (await request.json()) as {
       audioBase64?: string;

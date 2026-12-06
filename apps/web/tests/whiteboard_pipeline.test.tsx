@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import {
   detectDoubtLanguage,
@@ -10,6 +10,11 @@ import {
   normalizeMathForSpeech,
   synthesizeLessonChunkSpeech,
 } from "@/lib/elevenlabs-tts-service";
+// These tests cover route behaviour for a signed-in user; tests/route-protection.test.ts
+// covers the signed-out case.
+vi.mock("@/lib/require-session", () => ({
+  requireSession: async () => ({ session: { user: { id: "u1" } }, denied: null }),
+}));
 import { POST as transcribeAudioRoute } from "@/app/api/whiteboard/transcribe-audio/route";
 
 describe("GO4GURU Whiteboard AI Teacher Pipeline", () => {

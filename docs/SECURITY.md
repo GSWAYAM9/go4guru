@@ -12,6 +12,7 @@
 | **Authentication** | Argon2id password hashing, short-lived JWT access (10–15 min) + HTTP-only `Secure`/`SameSite=Lax` rotating refresh cookies | Refresh token hash stored in `sessions`; reuse detection revokes token family |
 | **Privileged MFA** | TOTP MFA mandatory for `platform_admin`, `school_admin`, `content_admin`, `academic_reviewer` | Enforced in auth policy; recovery codes hashed |
 | **RBAC & Tenant Isolation** | Deny-by-default endpoint permissions + mandatory `tenant_id` / ownership predicate in repository layer | PostgreSQL RLS + SQLAlchemy mandatory tenant filters; never trust client `user_id`/`tenant_id` |
+| **Web pages & Next.js API routes** | Deny-by-default page middleware (public allowlist only) + server-side `requireSession` on every data or paid-AI route, failing closed (ADR-027) | `src/middleware.ts`, `src/lib/require-session.ts`; `tests/route-protection.test.ts` |
 | **Exam Integrity** | Server-authoritative timer (`started_at`, `expires_at`), server-side scoring, idempotent submission | Correct answers stripped from active attempt DTOs; client clock ignored |
 | **Input & File Uploads** | Pydantic v2 strict schemas, HTML/Markdown XSS sanitization, private S3 pre-signed URLs, MIME/magic-byte validation, size caps, malware scan hook, EXIF strip | Uploaded Excel/Homework files never served from app domain or executed |
 | **Encryption & Secrets** | Encryption at rest (RDS/volume + KMS for MFA secrets/tokens), TLS in transit; secrets in Vault/cloud secret manager | Zero secrets in git, client bundles, or logs; `.env*` gitignored |

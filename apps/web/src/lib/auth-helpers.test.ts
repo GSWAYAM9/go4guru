@@ -20,6 +20,13 @@ test("isProtectedPath distinguishes public marketing/auth routes from private wo
   assert.equal(isProtectedPath("/account"), true);
   assert.equal(isProtectedPath("/assessments/attempt-123"), true);
   assert.equal(isProtectedPath("/admin"), true);
+  // Deny by default: pages not on the public list need a session (ADR-027).
+  for (const path of ["/pyq", "/pyq/abc", "/curriculum", "/whiteboard", "/languages", "/new-page"]) {
+    assert.equal(isProtectedPath(path), true, path);
+  }
+  for (const path of ["/reset-password", "/verify-email", "/auth/oauth-complete", "/signup", "/login/"]) {
+    assert.equal(isProtectedPath(path), false, path);
+  }
 });
 
 test("isSelfRegistrationRoleAllowed strictly limits self-signup to student and parent", () => {

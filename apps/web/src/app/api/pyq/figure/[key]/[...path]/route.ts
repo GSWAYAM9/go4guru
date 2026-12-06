@@ -1,5 +1,10 @@
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
+import { requireSession } from "@/lib/require-session";
 import { figureUpstreamUrl } from "@/lib/pyq-figures";
+
+// Signed-in data: never statically cached or shared between visitors (ADR-027).
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const TIMEOUT_MS = 10_000;
@@ -7,12 +12,15 @@ const TIMEOUT_MS = 10_000;
 /**
  * Serves PYQ figures from go4guru's own domain (see src/lib/pyq-figures.ts). Only allow-listed
  * hosts and plain file paths are fetched, only images are returned, and responses are cached
- * at the CDN so each figure is fetched upstream rarely.
+ * privately in the signed-in browser (not at the CDN, so a cached copy is never served to
+ * someone who is not signed in).
  */
 export async function GET(
-  _request: Request,
+  request: NextRequest,
   { params }: { params: Promise<{ key: string; path: string[] }> }
 ) {
+  const gate = await requireSession(request);
+  if (gate.denied) return gate.denied;
   const { key, path } = await params;
   const upstream = figureUpstreamUrl(key, path ?? []);
   if (!upstream) {
@@ -48,7 +56,7 @@ export async function GET(
     status: 200,
     headers: {
       "Content-Type": type,
-      "Cache-Control": "public, max-age=31536000, s-maxage=31536000, immutable",
+      "Cache-Control": "private, max-age=86400",
       "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; sandbox",
       "X-Content-Type-Options": "nosniff",
     },

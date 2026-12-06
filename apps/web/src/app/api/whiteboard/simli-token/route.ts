@@ -1,3 +1,4 @@
+import { requireSession } from "@/lib/require-session";
 import { NextResponse, type NextRequest } from "next/server";
 
 export const runtime = "nodejs";
@@ -6,6 +7,8 @@ export const dynamic = "force-dynamic";
 const NILAA_DEFAULT_FACE_ID = "14c60d62-6ebf-424d-b626-1f4f91c33b04";
 
 export async function POST(request: NextRequest) {
+  const gate = await requireSession(request);
+  if (gate.denied) return gate.denied;
   try {
     const apiKey = process.env.SIMLI_API_KEY;
     if (!apiKey) {

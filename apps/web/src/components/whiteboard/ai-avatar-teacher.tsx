@@ -147,7 +147,8 @@ export function AIAvatarTeacher({
       canvas.width = video.videoWidth;
       canvas.height = video.videoHeight;
       const ctx = canvas.getContext("2d");
-      if (ctx) {
+      // Development-only: saving a frame overwrites the shared portrait images.
+      if (ctx && process.env.NODE_ENV !== "production") {
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
         const dataUrl = canvas.toDataURL("image/jpeg", 0.95);
         fetch("/api/whiteboard/save-avatar", {
