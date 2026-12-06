@@ -388,3 +388,7 @@ Records significant architectural, security, legal, cost, and data decisions wit
   - The middleware only checks that a session cookie exists. A forged cookie gets an empty page shell but no data, because every data route verifies the session on the server.
   - The FastAPI curriculum reference endpoints remain public: they expose only syllabus names, and the dashboard calls them without a token.
   - Tests: `tests/route-protection.test.ts` covers the public/protected page list, the redirect, a 401 from every guarded route, and fail-closed behaviour.
+  - **Follow-up sweep:**
+    - The admin page now has the same role gate as the teacher, mentor, parent and school pages, and loads nothing for other roles. The API already returned 403: the student role holds 20 own-learning permissions and no admin ones.
+    - The live browser bundles contain no secret keys and no source maps.
+    - The production API documentation (`/docs`, `/openapi.json`) is already disabled.

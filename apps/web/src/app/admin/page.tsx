@@ -31,6 +31,7 @@ import {
   validateImportBatch,
 } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-context";
+import { canAccessRoute } from "@/lib/auth-helpers";
 
 export default function AdminStudioPage() {
   const router = useRouter();
@@ -115,8 +116,13 @@ export default function AdminStudioPage() {
       router.push("/login");
       return;
     }
+    // Only admin roles load admin data; the API also refuses other roles (403).
+    if (!canAccessRoute("/admin", user?.roles ?? [])) {
+      setLoading(false);
+      return;
+    }
     void refreshData(token);
-  }, [initializing, token, mfaRequired, router, refreshData]);
+  }, [initializing, token, mfaRequired, router, refreshData, user]);
 
   async function handleBootstrapCurriculum(e: FormEvent) {
     e.preventDefault();
@@ -267,6 +273,22 @@ export default function AdminStudioPage() {
     } catch (err) {
       setError(err instanceof ApiClientError ? err.message : "Question creation failed.");
     }
+  }
+
+  if (!initializing && user && !canAccessRoute("/admin", user.roles)) {
+    return (
+      <main id="main-content" className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+        <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-900">
+          <p className="font-semibold">Admin access required</p>
+          <p className="mt-1">
+            Your account does not hold the platform_admin, content_admin or academic_reviewer role.
+          </p>
+        </div>
+        <a href="/dashboard" className="mt-4 inline-block text-sm font-medium text-indigo-700 underline">
+          Return to Dashboard
+        </a>
+      </main>
+    );
   }
 
   return (
