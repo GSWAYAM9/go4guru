@@ -11,6 +11,8 @@ export type BillingCycle = "monthly" | "yearly";
 
 export interface PricingTier {
   id: string;
+  /** Backend plan code (billing/student_plans.json). */
+  planCode: string;
   name: string;
   tagline: string;
   monthlyUsd: number;
@@ -264,6 +266,7 @@ export const CREDIT_PRICES: readonly CreditPrice[] = [
   { action: "photo_doubt", label: "Photo or homework doubt", credits: 4 },
   { action: "chat_message", label: "Chat message to the tutor", credits: 1 },
   { action: "practice_set", label: "Practice set (10 questions)", credits: 3 },
+  { action: "read_aloud", label: "Read-aloud audio (up to 1,000 characters)", credits: 26 },
 ] as const;
 
 export const CREDITS_PER_LESSON = 150;
@@ -289,6 +292,7 @@ export const TOP_UP_VALIDITY_DAYS = 90;
 export const PRICING_TIERS: readonly PricingTier[] = [
   {
     id: "starter",
+    planCode: "student_starter",
     name: "Starter",
     tagline: "For a few study sessions a week.",
     monthlyUsd: 19,
@@ -307,6 +311,7 @@ export const PRICING_TIERS: readonly PricingTier[] = [
   },
   {
     id: "scholar",
+    planCode: "student_scholar",
     name: "Scholar",
     tagline: "For daily study across all school subjects.",
     monthlyUsd: 35,
@@ -326,6 +331,7 @@ export const PRICING_TIERS: readonly PricingTier[] = [
   },
   {
     id: "exam-pro",
+    planCode: "student_exam_pro",
     name: "Exam Pro",
     tagline: "For CBSE board, JEE and NEET preparation.",
     monthlyUsd: 55,

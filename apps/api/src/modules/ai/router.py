@@ -29,6 +29,7 @@ from src.modules.ai.schemas import (
     KnowledgeDocIngestRequest,
     KnowledgeDocOut,
 )
+from src.modules.billing.public import charge_student_credits, require_student_credits
 
 ai_router = APIRouter(prefix="/api/v1/ai", tags=["ai-tutor"])
 ai_admin_router = APIRouter(prefix="/api/v1/admin", tags=["ai-admin"])
@@ -102,13 +103,27 @@ async def list_ai_session_messages(
 
 @ai_router.post("/sessions/{session_id}/turns", response_model=AiTurnResponse)
 async def execute_ai_tutor_turn(
+    request: Request,
     session_id: UUID,
     payload: AiTurnRequest,
     caller: AuthenticatedUser = Depends(require_permissions("ai:chat")),  # noqa: B008
     db: AsyncSession = Depends(get_db_session),  # noqa: B008
     settings: Settings = Depends(get_runtime_settings),  # noqa: B008
 ) -> AiTurnResponse:
-    return await AIOrchestratorService(db, settings).execute_turn(session_id, payload, caller)
+    await require_student_credits(db, caller, request, action="chat_message")
+    response = await AIOrchestratorService(db, settings).execute_turn(session_id, payload, caller)
+    # Replies from the reasoning model are priced as step-by-step doubts (ADR-030).
+    model = response.assistant_message.model_used
+    reasoning_models = {
+        settings.ai_gemini_reasoning_model,
+        settings.ai_openai_reasoning_model,
+        settings.ai_anthropic_reasoning_model,
+    }
+    action = "hard_doubt" if model in reasoning_models else "chat_message"
+    await charge_student_credits(
+        db, caller, request, action=action, ref=f"tutor:{response.assistant_message.id}"
+    )
+    return response
 
 
 @ai_router.post(

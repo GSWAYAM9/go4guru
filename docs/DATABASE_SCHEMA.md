@@ -122,6 +122,11 @@
 - `assignments`, `assignment_submissions`, `teacher_notes`, `teacher_reports`.
 - `mentor_assignments`, `mentoring_sessions`, `follow_up_tasks`.
 - `plans`, `plan_entitlements`, `subscriptions`, `usage_ledgers`, `transactions`, `invoices`, `refunds`, `provider_rate_cards`, `ai_cost_events`.
+- Student credits (ADR-030, migration `0014_student_credits`):
+  - `credit_accounts`: `user_id (PK, FK users)`, `plan_code`, `plan_paid_until`, `period_start`, `period_end` (30-day periods; row-locked for every grant/charge).
+  - `credit_lots`: `id`, `user_id`, `source` (`free_signup|free_monthly|plan|topup|grant`), `credits_granted`, `credits_remaining` (0..granted), `expires_at`, `payment_order_id (FK nullable)`.
+  - `credit_transactions`: append-only `grant`/`charge` rows: `action`, `ref`, `credits` (signed), `shortfall`, `uses`, `lots_jsonb`; unique `(user_id, kind, action, ref)`.
+  - `payment_orders`: Razorpay orders: `product_code`, `billing_cycle`, `amount_paise`, `currency`, unique `provider_order_id`, unique `provider_payment_id`, `status` (`created|paid`), `paid_at`.
 - `analytics_snapshots`, `notifications`, `notification_preferences`, `safety_incidents`, `feature_flags`.
 
 ---

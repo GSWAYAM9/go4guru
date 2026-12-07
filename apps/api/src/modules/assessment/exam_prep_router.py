@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Query, status
+from fastapi import APIRouter, Depends, Query, Request, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.core.auth_context import AuthenticatedUser, get_current_user, get_db_session
@@ -26,6 +26,7 @@ from src.modules.assessment.exam_prep_schemas import (
     LaunchedExamAttemptOut,
 )
 from src.modules.assessment.exam_prep_service import ExamPrepService
+from src.modules.billing.public import charge_student_credits, require_student_credits
 
 exam_prep_router = APIRouter(prefix="/api/v1/exam-prep", tags=["exam-prep"])
 
@@ -110,17 +111,23 @@ async def explore_exam_questions(
     status_code=status.HTTP_201_CREATED,
 )
 async def launch_exam_practice(
+    request: Request,
     exam_code: str,
     payload: ExamPracticeLaunchRequest,
     caller: Annotated[AuthenticatedUser, Depends(get_current_user)],
     db: Annotated[AsyncSession, Depends(get_db_session)],
 ) -> LaunchedExamAttemptOut:
     """Launch a chapter-wise, topic-wise, or verified-PYQ exam practice attempt."""
-    return await ExamPrepService(db).launch_exam_practice(
+    await require_student_credits(db, caller, request, action="practice_set")
+    launched = await ExamPrepService(db).launch_exam_practice(
         exam_code=exam_code,
         payload=payload,
         caller=caller,
     )
+    await charge_student_credits(
+        db, caller, request, action="practice_set", ref=f"exam-practice:{launched.attempt_id}"
+    )
+    return launched
 
 
 @exam_prep_router.post(
@@ -129,17 +136,23 @@ async def launch_exam_practice(
     status_code=status.HTTP_201_CREATED,
 )
 async def generate_and_start_mock(
+    request: Request,
     exam_code: str,
     payload: ExamMockGenerateRequest,
     caller: Annotated[AuthenticatedUser, Depends(get_current_user)],
     db: Annotated[AsyncSession, Depends(get_db_session)],
 ) -> LaunchedExamAttemptOut:
     """Generate and start a server-authoritative timed full/section mock from a versioned ExamPattern."""
-    return await ExamPrepService(db).generate_and_start_mock_test(
+    await require_student_credits(db, caller, request, action="mock_test")
+    launched = await ExamPrepService(db).generate_and_start_mock_test(
         exam_code=exam_code,
         payload=payload,
         caller=caller,
     )
+    await charge_student_credits(
+        db, caller, request, action="mock_test", ref=f"mock:{launched.attempt_id}"
+    )
+    return launched
 
 
 @exam_prep_router.get("/{exam_code}/analytics", response_model=ExamAnalyticsResponse)

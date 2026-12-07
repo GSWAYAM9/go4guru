@@ -1,4 +1,6 @@
+import { randomUUID } from "node:crypto";
 import { requireSession } from "@/lib/require-session";
+import { chargeCredits, checkCredits } from "@/lib/credits";
 import { NextResponse, type NextRequest } from "next/server";
 import {
   resolveDoubtWithGemini,
@@ -21,6 +23,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // A doubt answered aloud during a lesson is a spoken doubt (ADR-030).
+    const credits = await checkCredits(gate.session, "voice_doubt");
+    if (credits.denied) return credits.denied;
+
     const resolution = await resolveDoubtWithGemini(body);
 
     // Also synthesize speech for the teacher's doubt response with timestamp cues in the detected language
@@ -40,6 +46,8 @@ export async function POST(request: NextRequest) {
     } catch {
       // Audio synthesis fallback
     }
+
+    await chargeCredits(gate.session, "voice_doubt", `doubt:${randomUUID()}`);
 
     return NextResponse.json({
       ok: true,

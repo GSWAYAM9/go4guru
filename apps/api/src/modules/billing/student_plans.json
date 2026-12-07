@@ -66,6 +66,7 @@
     { "action": "mock_test", "label": "Full mock test with analysis", "credits": 12, "estimated_cost_inr": 3.29 },
     { "action": "photo_doubt", "label": "Photo or homework doubt", "credits": 4, "estimated_cost_inr": 1.00 },
     { "action": "chat_message", "label": "Chat message to the tutor", "credits": 1, "estimated_cost_inr": 0.11 },
-    { "action": "practice_set", "label": "Practice set (10 questions)", "credits": 3, "estimated_cost_inr": 0.19 }
+    { "action": "practice_set", "label": "Practice set (10 questions)", "credits": 3, "estimated_cost_inr": 0.19 },
+    { "action": "read_aloud", "label": "Read-aloud audio (up to 1,000 characters)", "credits": 26, "estimated_cost_inr": 7.62 }
   ]
 }

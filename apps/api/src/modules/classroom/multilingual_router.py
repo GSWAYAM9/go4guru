@@ -14,6 +14,7 @@ from src.core.auth_context import (
     require_permissions,
 )
 from src.core.config import Settings, get_settings
+from src.modules.billing.public import require_student_credits
 from src.modules.classroom.multilingual_schemas import (
     BilingualPreviewRequest,
     BilingualPreviewResponse,
@@ -238,4 +239,8 @@ async def transcribe_voice_stt(
     settings: Settings = Depends(_get_runtime_settings),  # noqa: B008
 ) -> STTResponseOut:
     """Capability-gated Speech-to-Text endpoint with transparent fallback diagnostics."""
+    if payload.audio_base64:
+        # Transcribing audio is part of a spoken doubt; it needs credits but is charged when
+        # the doubt is answered (ADR-030). The browser-transcript path costs nothing.
+        await require_student_credits(db, caller, action="voice_doubt", settings=settings)
     return await MultilingualService(db, settings).transcribe_stt(payload, caller)

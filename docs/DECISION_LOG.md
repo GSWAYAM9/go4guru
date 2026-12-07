@@ -483,3 +483,64 @@ Records significant architectural, security, legal, cost, and data decisions wit
     - Student, parent and admin views.
     - Until these exist, no credits are deducted and nothing is sold.
   - **Tests.** `tests/unit/test_student_plans.py`, `tests/api/test_student_plans_endpoint.py`, `apps/web/tests/landing-pricing.test.ts` and `apps/web/tests/landing-pricing-ui.test.tsx`.
+
+## ADR-030: Student credit ledger, metering and Razorpay checkout
+
+- **Date:** 2026-12-07
+- **Status:** Accepted (owner asked for credits to be deducted, refilled monthly and sold through Razorpay).
+- **Context:**
+  - ADR-029 published credit prices, but nothing deducted credits.
+  - Students could use every AI feature without limit.
+- **Decision — ledger (API billing module, migration `0014_student_credits`):**
+  - **Tables.** `credit_accounts` (one per student), `credit_lots` (granted blocks, each with its own expiry), `credit_transactions` (append-only grants and charges) and `payment_orders`.
+  - **Locking.** Every grant or charge locks the student's account row with `SELECT … FOR UPDATE`, so concurrent requests cannot spend the same credits. A real-PostgreSQL test fires two charges for the last credits at once and checks that exactly one wins.
+  - **Periods.** Periods are 30 days and roll over lazily on the next request, so no scheduler is needed. A paid period grants its plan's credits; otherwise the free 50. Plan and free-monthly credits expire with their period. Top-ups last 90 days. The 200 sign-up credits do not expire. Missed periods are not back-paid.
+  - **Spend order.** Plan and free credits are spent first (soonest expiry first), top-ups last.
+  - **Idempotency.** A charge is unique per (student, action, ref). Repeating a ref is free, up to 8 uses (replaying a lesson step).
+  - **Daily cap.** 600 credits, counted from midnight IST.
+  - **Who is metered.** Only students with no institution (`tenant_id` null) and no staff or parent role. Institutions pay per seat (existing tenant plans), and staff are never charged.
+- **Decision — charging:**
+  - **Pattern.** Check before the AI work (402 if unaffordable, 429 for the daily cap or repeat limit). Charge after it succeeds, so failed AI calls cost nothing.
+  - **Post-success shortfall.** If the balance drops between check and charge, the post-success charge takes it to zero and records the shortfall rather than undoing delivered work.
+  - **API features** (in-process, via `billing.public`):
+    - tutor turn = chat message (1), or step-by-step doubt (3) when the reasoning model answered;
+    - practice set and exam practice = 3;
+    - mock = 12;
+    - homework evaluation and each Re-check = photo doubt (4).
+  - **Whiteboard (Next.js routes).** These call `POST /api/v1/billing/credits/check|charge` on `API_ORIGIN` with the student's own Better Auth session token (ADR-013 bridge), so they can only spend that student's credits. No shared secret is needed.
+    - The client creates the lesson id before generation. `generate-lesson` pays step 0. `synthesize-speech` pays each step once under `lesson:<id>:<step>` and only accepts lesson narration (≤ 2,000 chars).
+    - `resolve-doubt` charges a spoken doubt (8). `transcribe-audio` and `simli-token` check the balance only.
+  - **Fail closed.** If the credit service is unreachable or `API_ORIGIN` is missing, these routes return 503. `CREDITS_METERING=off` (local development only) switches metering off explicitly.
+  - **No free fallback.** A refused step stops the lesson with a "Get more credits" message instead of falling back to a free template lesson or browser voice.
+- **Decision — payments (Razorpay Orders + Checkout):**
+  - **Prepaid, not recurring.** Plans are prepaid for 1 month or 1 year, with no auto-renew. Recurring Subscriptions need dashboard plan setup and UPI AutoPay mandates and can come later.
+  - **Server-priced orders.** `POST /checkout/orders` prices from the catalogue, never from the client, and creates the Razorpay order with the key secret on the server.
+  - **Hosted Checkout.** The browser opens Razorpay's hosted Checkout, so card and UPI details never touch our servers.
+  - **Verification.** `POST /checkout/verify` checks the HMAC of `order_id|payment_id` and that the order belongs to the caller. `POST /webhooks/razorpay` checks the HMAC of the raw body with the webhook secret, plus the paid amount.
+  - **Fulfilment.** It is idempotent: the order row is locked and fulfilled once, whichever arrives first.
+  - **Plan changes.** Buying the same running plan extends it. Buying a different plan starts it now and grants its credits.
+  - **Currency.** Checkout is INR only (USD prices are display-only).
+  - **Keys.** `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET` come from the API project's environment only. Without them, checkout returns `503 PAYMENTS_NOT_CONFIGURED` and the Credits page says payment is not available (no fake buttons).
+- **Decision — UI:**
+  - **Credits page** (`/credits`, in the My Progress menu): balance (plan vs top-up), plan and paid-until date, next refill, today's usage against the cap, plan and top-up purchase, recent activity, credit prices.
+  - **Whiteboard picker:** shows the lesson cost, or the refusal with a link to the Credits page.
+  - **Other features:** API refusals reach the existing error banners through the standard error envelope.
+- **Consequences / limits:**
+  - **Muted lessons.** A student who mutes the voice pays only step 1: later steps are charged when their narration is requested. Board content costs us nothing extra after generation.
+  - **Monthly expiry.** Monthly plans end after 30 days unless bought again. A renewal reminder is not built.
+  - **Refunds.** These are handled in the Razorpay dashboard. Credits are not clawed back automatically.
+  - **Tests.**
+    - API: `tests/integration/test_student_credits_pg.py` (14, real PostgreSQL), including concurrency, period roll, plans, top-ups, webhook replay, bad signatures, other users' orders, catalogue pricing, unmetered parents, missing keys, and API features refusing at zero.
+    - Web: `credits-routes.test.ts` (12), `whiteboard-credits-ui.test.tsx` (3), `credits-page-ui.test.tsx` (5).
+  - **Migration head.** The test pinning the latest migration moves to `0014_student_credits`.
+- **Amendment (2026-12-07, full AI audit):**
+  - **Audit.** Owner asked that every feature calling an AI be included in pricing and credits. Every call site of an LLM, OCR, TTS or STT provider was traced: the web whiteboard routes, `ai/orchestrator`, `homework` (`ocr`, `evaluator`, `multi_evaluator`, `service`) and `classroom` (`service`, voice provider, multilingual STT). The lesson planner, bilingual preview, quizzes, revision, study plans, analytics, teacher and mentor tools are deterministic and call no provider.
+  - **Newly metered.**
+    - **Homework page reading (OCR).** The first page read pays one photo doubt (4) for the submission. Later pages and the first marking are free under the same ref.
+    - **Re-marking runs.** Each later marking run (Re-check, marking after an OCR correction, checking revised working) is another photo doubt, numbered by the evaluation count so double-submits are not double-charged.
+    - **Classroom narration.** Each live-classroom segment's narration is a lesson step (30, once per segment).
+    - **Classroom doubt.** A step-by-step doubt (3).
+    - **`POST /voice/tts`.** A new priced action `read_aloud`, "Read-aloud audio (up to 1,000 characters)", at 26 credits (about ₹7.62 with Multilingual v2, ≤ ₹0.30 per credit). It is capped at 1,000 characters for students, and the same text again is free because it comes from the audio cache.
+    - **`POST /voice/stt` with audio.** Requires credits (included in the spoken-doubt price). The browser-transcript path costs nothing.
+  - **Free repeats.** `count_repeat=False` lets refs whose repeats cost nothing (cached audio, more pages of the same homework) repeat without reaching the replay limit.
+  - **Tests.** A real-PostgreSQL test drains a student and checks that all 11 AI endpoints refuse with 402 `INSUFFICIENT_CREDITS`, plus tests for the read-aloud cap, free repeats and homework marking refs.

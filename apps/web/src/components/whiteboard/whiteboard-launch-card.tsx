@@ -43,6 +43,8 @@ interface WhiteboardLaunchCardProps {
     }
   ) => void;
   onResumeSaved: () => void;
+  /** Shown when a lesson could not start because of credits (ADR-030). */
+  creditNotice?: string | null;
 }
 
 export interface TrackOption {
@@ -93,6 +95,7 @@ export function WhiteboardLaunchCard({
   onSelectLanguage,
   onStartTopic,
   onResumeSaved,
+  creditNotice = null,
 }: WhiteboardLaunchCardProps) {
   const [topicInput, setTopicInput] = useState(initialTopic);
   const [selectedTrack, setSelectedTrack] = useState("Class 10");
@@ -179,6 +182,26 @@ export function WhiteboardLaunchCard({
           <p className="mt-2 text-sm text-slate-600">
             Your realistic AI Avatar teacher writes notes, sketches diagrams, derives formulas on the whiteboard, and explains in natural voice.
           </p>
+
+          {creditNotice ? (
+            <div
+              role="alert"
+              className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900"
+            >
+              <p>{creditNotice}</p>
+              <a
+                href="/credits"
+                className="mt-1 inline-block font-semibold text-rose-700 underline underline-offset-2"
+              >
+                Get more credits
+              </a>
+            </div>
+          ) : (
+            <p className="mt-3 text-xs text-slate-500">
+              A full 30-minute lesson uses up to 150 credits (30 per step). Replaying a step is
+              free. <a href="/credits" className="font-semibold text-indigo-700 underline-offset-2 hover:underline">See your credits</a>
+            </p>
+          )}
 
           <form onSubmit={handleSubmit} className="mt-5 space-y-4">
             {/* Exam / Curriculum Track Selector */}

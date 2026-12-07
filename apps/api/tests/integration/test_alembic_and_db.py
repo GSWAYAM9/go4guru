@@ -27,7 +27,7 @@ def test_alembic_single_head_and_offline_postgresql_ddl() -> None:
 
     script = ScriptDirectory.from_config(cfg)
     heads = script.get_heads()
-    assert heads == ["0013_homework_multi_question"]
+    assert heads == ["0014_student_credits"]
 
     with contextlib.redirect_stdout(buf):
         # 0008+ seed permissions with data-dependent SELECTs, which offline (--sql) mode cannot

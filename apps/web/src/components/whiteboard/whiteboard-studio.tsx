@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { WhiteboardAction } from "@go4guru/whiteboard-schema";
 import { useAuth } from "@/lib/auth-context";
+import { readCreditRefusal } from "@/lib/credit-refusal";
 import {
   createDefaultWhiteboardState,
   DEFAULT_WHITEBOARD_PREFERENCES,
@@ -84,6 +85,8 @@ export function WhiteboardStudio() {
   // Student-controlled pause (ADR-028): freezes narration, board, avatar and timer in place.
   const [isPaused, setIsPaused] = useState(false);
   const [playbackSyncError, setPlaybackSyncError] = useState<string | null>(null);
+  // Set when the credit service refuses an AI step (out of credits, daily limit) (ADR-030).
+  const [creditBlock, setCreditBlock] = useState<string | null>(null);
   const [remainingSeconds, setRemainingSeconds] = useState(SESSION_DURATION_SECONDS);
   const [notes, setNotes] = useState<LessonNoteEntry[]>([]);
   const [customActions, setCustomActions] = useState<WhiteboardAction[]>([]);
@@ -448,11 +451,22 @@ export function WhiteboardStudio() {
             voicePersona: teacherPersona,
             voiceSpeed: preferences.voiceSpeed,
             chunkIndex: seg.stepNumber,
+            lessonSessionId: playbackSessionIdRef.current,
+            stepIndex: Math.max(0, (seg.stepNumber || 1) - 1),
           }),
         });
 
         // Abort if interrupted, paused, or new audio initiated while fetching
         if (thisPlaybackId !== playbackIdRef.current) {
+          return;
+        }
+
+        const refusal = await readCreditRefusal(resp);
+        if (refusal) {
+          // No free browser-voice fallback: the step has not been paid for.
+          setCreditBlock(refusal);
+          setIsPlaying(false);
+          setTeacherState("idle");
           return;
         }
 
@@ -583,10 +597,13 @@ export function WhiteboardStudio() {
           options?.subject || subjects[0] || "Mathematics"
         );
 
+        // The lesson id is created first: it is the reference each step is charged under.
+        const lessonSessionId = `wb-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
         const resp = await fetch("/api/whiteboard/generate-lesson", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
+            lessonSessionId,
             topic,
             targetClass: options?.targetClass || gradeLabel,
             subject: resolvedSubject,
@@ -597,6 +614,14 @@ export function WhiteboardStudio() {
             durationMinutes: 30,
           }),
         });
+
+        const refusal = await readCreditRefusal(resp);
+        if (refusal) {
+          setCreditBlock(refusal);
+          setTeacherState("idle");
+          setPhase("picker");
+          return;
+        }
 
         let generatedLesson: WhiteboardLesson | null = null;
         if (resp.ok) {
@@ -617,6 +642,7 @@ export function WhiteboardStudio() {
           });
         }
 
+        setCreditBlock(null);
         recordedSegmentsRef.current = new Set();
         setLesson(generatedLesson);
         setSegmentIndex(0);
@@ -632,7 +658,7 @@ export function WhiteboardStudio() {
         setIsPlaying(true);
 
         // Register the lesson on the server so pause/resume and reloads can find it.
-        playbackSessionIdRef.current = `wb-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+        playbackSessionIdRef.current = lessonSessionId;
         playbackRegisteredRef.current = false;
         void syncPlayback("start", {
           lesson: generatedLesson,
@@ -844,6 +870,18 @@ export function WhiteboardStudio() {
             currentFormulaLatex: currentSegment.formulaLatex,
           }),
         });
+
+        const doubtRefusal = await readCreditRefusal(resp);
+        if (doubtRefusal) {
+          setCreditBlock(doubtRefusal);
+          setActiveDialogue({
+            studentQuery: clean,
+            tutorReply: doubtRefusal,
+            socraticHint: "Your question is saved in your notes.",
+          });
+          setTeacherState("idle");
+          return;
+        }
 
         if (resp.ok) {
           if (currentDoubtId !== playbackIdRef.current) {
@@ -1195,6 +1233,11 @@ export function WhiteboardStudio() {
                 currentSegmentTitle: currentSegment?.title,
               }),
             });
+            const transcribeRefusal = await readCreditRefusal(resp);
+            if (transcribeRefusal) {
+              setCreditBlock(transcribeRefusal);
+              return "";
+            }
             if (!resp.ok) return "";
             const data = await resp.json().catch(() => ({}));
             if (data?.unclear) unclearAudio = true;
@@ -1843,6 +1886,7 @@ export function WhiteboardStudio() {
         selectedLanguage={preferences.teachingLanguage}
         onSelectLanguage={(lang) => setPreferences((p) => ({ ...p, teachingLanguage: lang }))}
         onStartTopic={startTopicLesson}
+        creditNotice={creditBlock}
         onResumeSaved={() => {
           const saved = persistedState.activeSession;
           if (!saved) return;
@@ -2504,6 +2548,21 @@ export function WhiteboardStudio() {
               Skip ⏭
             </button>
           </div>
+
+          {creditBlock && (
+            <div
+              role="alert"
+              className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-2 text-[11px] text-rose-900"
+            >
+              <p>{creditBlock}</p>
+              <a
+                href="/credits"
+                className="mt-1 inline-block font-semibold text-rose-700 underline underline-offset-2"
+              >
+                Get more credits
+              </a>
+            </div>
+          )}
 
           {playbackSyncError && (
             <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 px-2 py-1.5 text-[11px] text-amber-900">

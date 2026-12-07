@@ -1,4 +1,5 @@
 import { requireSession } from "@/lib/require-session";
+import { checkCredits } from "@/lib/credits";
 import { NextResponse, type NextRequest } from "next/server";
 
 export const runtime = "nodejs";
@@ -64,6 +65,12 @@ export async function POST(request: NextRequest) {
         error: "Audio recording was too brief or silent. Please speak into your microphone and ask your question.",
       });
     }
+
+    // Transcription is part of a spoken doubt, which is charged when it is answered
+    // (resolve-doubt). Refuse here too, so a student without credits cannot run up
+    // transcription costs (ADR-030).
+    const credits = await checkCredits(gate.session, "voice_doubt");
+    if (credits.denied) return credits.denied;
 
     // 1st choice: ElevenLabs Scribe — a dedicated speech-recognition model with automatic
     // language detection (English / Hindi / Tamil and 90+ more). Fast and far more reliable

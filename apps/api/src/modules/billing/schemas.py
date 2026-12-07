@@ -89,3 +89,89 @@ class StudentPlanCatalogueResponse(BaseModel):
     plans: list[PublicStudentPlan]
     top_ups: list[PublicTopUp]
     credit_prices: list[PublicCreditPrice]
+
+
+# --- Student credits & payments (ADR-030) ---------------------------------------------------
+
+CreditAction = Literal[
+    "whiteboard_lesson_step",
+    "voice_doubt",
+    "hard_doubt",
+    "mock_test",
+    "photo_doubt",
+    "chat_message",
+    "practice_set",
+    "read_aloud",
+]
+
+
+class CreditSummaryResponse(BaseModel):
+    metered: bool
+    balance: int
+    plan_credits: int
+    top_up_credits: int
+    plan_code: str | None
+    plan_name: str | None
+    plan_paid_until: datetime | None
+    next_refill_at: datetime | None
+    next_refill_credits: int
+    spent_today: int
+    daily_cap: int
+    payments_enabled: bool
+
+
+class CreditTransactionOut(BaseModel):
+    id: UUID
+    kind: str
+    action: str
+    credits: int
+    shortfall: int
+    uses: int
+    created_at: datetime
+
+
+class CreditCheckRequest(BaseModel):
+    action: CreditAction
+    ref: str | None = Field(default=None, min_length=1, max_length=160)
+
+
+class CreditCheckResponse(BaseModel):
+    metered: bool
+    allowed: bool
+    cost: int
+    balance: int
+    reason: str | None
+
+
+class CreditChargeRequest(BaseModel):
+    action: CreditAction
+    ref: str = Field(min_length=1, max_length=160, pattern=r"^[A-Za-z0-9:_\-.]+$")
+
+
+class CreditChargeResponse(BaseModel):
+    metered: bool
+    charged: int
+    shortfall: int
+    balance: int
+    repeat: bool
+
+
+class CheckoutOrderRequest(BaseModel):
+    product_code: str = Field(min_length=2, max_length=48)
+    billing_cycle: Literal["monthly", "yearly"] | None = None
+
+
+class CheckoutOrderResponse(BaseModel):
+    order_id: str
+    key_id: str
+    amount_paise: int
+    currency: str
+    product_code: str
+    billing_cycle: str | None
+    description: str
+
+
+class CheckoutVerifyRequest(BaseModel):
+    razorpay_order_id: str = Field(min_length=1, max_length=64)
+    razorpay_payment_id: str = Field(min_length=1, max_length=64)
+    razorpay_signature: str = Field(min_length=1, max_length=256)

@@ -11,7 +11,7 @@ from typing import Any
 from uuid import UUID, uuid4
 
 from fastapi import status
-from sqlalchemy import desc, select
+from sqlalchemy import desc, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.core.auth_context import AuthenticatedUser, write_audit_log
@@ -1731,3 +1731,13 @@ async def reveal_complete_solution(
         await db.refresh(latest_eval)
 
     return _serialize_evaluation(latest_eval)
+
+
+async def count_evaluations(db: AsyncSession, submission_id: UUID) -> int:
+    """How many marking runs a submission has had (used to price re-checks, ADR-030)."""
+    total = await db.scalar(
+        select(func.count())
+        .select_from(HomeworkEvaluation)
+        .where(HomeworkEvaluation.submission_id == submission_id)
+    )
+    return int(total or 0)

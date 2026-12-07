@@ -7,6 +7,25 @@
 
 > **2026-12-02 — Content and end-to-end verification (ADR-014):** Published NCERT curriculum skeleton (Class 11–12 PCMB, 106 chapters) and 277 exam-syllabus mappings are seeded on deploy; verified AI question generation (Content Studio + on-demand per chapter) and a Practice chapter picker were added. Exam mocks now respect the track syllabus and section subjects. Full stack verified locally (Next.js + FastAPI + PostgreSQL + Better Auth email sign-up): every learner page loaded with zero failing API calls, and practice grading, notes, flashcards, study plans, mastery recompute, quiz creation, JEE/NEET timed mocks, tutor (deterministic fallback without keys), classroom lesson, homework evaluation and teacher class creation all worked. Tests after final edit: API unit/API 109 passed, 14 skipped; PostgreSQL integration 13/13 files; web 79 passed. Open: homework object storage, exam-syllabus audit, a Class 10 CBSE board track.
 
+> **2026-12-07 — Credits deducted, refilled and sold (ADR-030):**
+> - **Ledger.** A per-student credit ledger (4 new tables, migration `0014`) deducts credits on whiteboard lesson steps, spoken doubts, tutor messages, practice sets, mock tests and homework checks.
+>   - Credits are checked before the AI call and charged only after success.
+>   - Out of credits returns 402. The daily limit (600) and repeat limit return 429.
+> - **Refills.** Every 30 days, automatically on the next visit.
+> - **Full audit.** Every endpoint that calls an AI, OCR or voice provider is now priced and charged: homework page reading, re-checks, OCR-correction re-marking and retries; live-classroom narration and doubts; read-aloud TTS (new 26-credit action, ≤ 1,000 characters); STT with audio. After the audit: API unit 163 passed; PostgreSQL integration 37 passed / 1 skipped / 1 failed (the same known shared-database failure); web 185 passed.
+> - **Payments.** Razorpay Checkout sells prepaid plans (1 month or 1 year) and top-ups, verified by signature and webhook.
+> - **Credits page.** New page at `/credits`.
+> - **To go live**, set `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET` on the API project and register the webhook. Until then, buying shows "not available yet".
+> - **Tests after the final edit:**
+>   - Web: 185 passed (36 files, 20 new tests).
+>   - API unit + API: 159 passed.
+>   - PostgreSQL integration: 34 passed, 1 skipped, 1 failed. The failure is `test_phase1_e2e_pg`, which fails the same way on the code before this change when the whole suite shares one database; it passes alone on a fresh database. 14 of the passing tests are new credit tests.
+>   - `tsc` clean; import contracts kept.
+> - **End-to-end check** in Chrome with the local API and PostgreSQL (Razorpay order API replaced by a local stand-in):
+>   - sign-up gave 200 credits, and starting a lesson took 30 (170 left);
+>   - a ₹299 top-up order was created, and its signed webhook sent twice added 500 once (670);
+>   - after the credits were spent, starting a lesson showed the refusal with "Get more credits"
+
 > **2026-12-07 — Student plans priced in credits (ADR-029):**
 > - The pricing page shows credits and lesson counts instead of tutoring hours:
 >   - Free: 200 credits at sign-up, then 50 a month.

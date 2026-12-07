@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from uuid import UUID
+import hashlib
+from uuid import UUID, uuid4
 
 import jwt
 from fastapi import (
@@ -18,7 +19,13 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.core.auth_context import AuthenticatedUser, get_db_session, require_permissions
 from src.core.config import Settings, get_settings
+from src.core.errors import AppError
 from src.core.security import decode_access_token
+from src.modules.billing.public import (
+    charge_student_credits,
+    is_metered_student,
+    require_student_credits,
+)
 from src.modules.classroom.schemas import (
     CheckpointSubmitRequest,
     CheckpointSubmitResponse,
@@ -37,6 +44,8 @@ from src.modules.classroom.schemas import (
     WhiteboardSnapshotOut,
 )
 from src.modules.classroom.service import WS_MANAGER, ClassroomService
+
+READ_ALOUD_MAX_CHARS = 1000
 
 classroom_router = APIRouter(prefix="/api/v1/classroom", tags=["classroom"])
 whiteboard_router = APIRouter(prefix="/api/v1/whiteboard", tags=["whiteboard"])
@@ -132,7 +141,17 @@ async def ask_classroom_doubt(
     db: AsyncSession = Depends(get_db_session),  # noqa: B008
     settings: Settings = Depends(get_runtime_settings),  # noqa: B008
 ) -> DoubtInterruptResponse:
-    return await ClassroomService(db, settings).ask_doubt(session_id, payload, caller)
+    # A classroom doubt is answered by the AI with curriculum context: a step-by-step doubt.
+    await require_student_credits(db, caller, action="hard_doubt", settings=settings)
+    answer = await ClassroomService(db, settings).ask_doubt(session_id, payload, caller)
+    await charge_student_credits(
+        db,
+        caller,
+        action="hard_doubt",
+        ref=f"classroom-doubt:{session_id}:{uuid4().hex}",
+        settings=settings,
+    )
+    return answer
 
 
 # ------------------------------------------------------------------
@@ -217,7 +236,26 @@ async def synthesize_voice_tts(
     db: AsyncSession = Depends(get_db_session),  # noqa: B008
     settings: Settings = Depends(get_runtime_settings),  # noqa: B008
 ) -> TTSResponseOut:
-    return await ClassroomService(db, settings).synthesize_tts(payload, caller)
+    # Read-aloud audio is priced per request of up to 1,000 characters (ADR-030). The same
+    # text again comes from the audio cache, so repeating it is free.
+    if is_metered_student(caller, settings) and len(payload.text) > READ_ALOUD_MAX_CHARS:
+        raise AppError(
+            status_code=status.HTTP_413_CONTENT_TOO_LARGE,
+            code="READ_ALOUD_TOO_LONG",
+            message=f"Read-aloud is limited to {READ_ALOUD_MAX_CHARS:,} characters at a time.",
+        )
+    digest = hashlib.sha256(
+        f"{payload.text}|{payload.language_code}|{payload.voice_id}|{payload.speed}".encode()
+    ).hexdigest()[:40]
+    ref = f"tts:{digest}"
+    await require_student_credits(
+        db, caller, action="read_aloud", ref=ref, count_repeat=False, settings=settings
+    )
+    result = await ClassroomService(db, settings).synthesize_tts(payload, caller)
+    await charge_student_credits(
+        db, caller, action="read_aloud", ref=ref, count_repeat=False, settings=settings
+    )
+    return result
 
 
 @voice_router.get("/audio/{filename}")

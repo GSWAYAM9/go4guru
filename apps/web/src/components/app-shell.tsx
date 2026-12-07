@@ -160,6 +160,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       { href: "/revision", label: t("nav.revision", "Revision & Plan"), description: t("nav.desc.revision", "Spaced revision and study plan") },
       { href: "/analytics", label: t("nav.analytics", "Analytics"), description: t("nav.desc.analytics", "Scores, streaks and weak areas") },
       { href: "/notes", label: t("nav.notes", "Notes & Saved"), description: t("nav.desc.notes", "Your notes and bookmarks") },
+      { href: "/credits", label: t("nav.credits", "Credits & Plan"), description: t("nav.desc.credits", "Your balance, plan and top-ups") },
     ],
   };
 

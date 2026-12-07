@@ -102,6 +102,13 @@ class Settings(BaseSettings):
     elevenlabs_model_id: str = Field(default="eleven_multilingual_v2")
     voice_request_timeout_seconds: float = Field(default=20.0, ge=2.0, le=60.0)
 
+    # Student credits & payments (ADR-030). Keys are read from the environment only.
+    credits_enforced: bool = Field(default=True)
+    razorpay_key_id: str = Field(default="")
+    razorpay_key_secret: SecretStr = Field(default=SecretStr(""))
+    razorpay_webhook_secret: SecretStr = Field(default=SecretStr(""))
+    razorpay_api_base: str = Field(default="https://api.razorpay.com/v1")
+
     # Phase 6 Homework AI (Upload Security, OCR & Graduated Coaching)
     homework_max_file_bytes: int = Field(default=10 * 1024 * 1024, ge=1024)
     # One submission (all files together) may be up to 10 MB.

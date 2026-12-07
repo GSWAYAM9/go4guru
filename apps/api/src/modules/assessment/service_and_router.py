@@ -6,7 +6,7 @@ from datetime import UTC, datetime
 from decimal import Decimal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Request, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -34,6 +34,7 @@ from src.modules.assessment.schemas import (
     StudentNoteOut,
     StudentNoteUpdate,
 )
+from src.modules.billing.public import charge_student_credits, require_student_credits
 from src.modules.question_bank.public import (
     QuestionPreviewContract,
     evaluate_practice_response,
@@ -320,11 +321,17 @@ class PracticeService:
     "/sessions", response_model=PracticeSessionOut, status_code=status.HTTP_201_CREATED
 )
 async def start_practice_session(
+    request: Request,
     payload: PracticeSessionCreateRequest,
     caller: AuthenticatedUser = Depends(require_permissions("practice:use")),  # noqa: B008
     db: AsyncSession = Depends(get_db_session),  # noqa: B008
 ) -> PracticeSessionOut:
-    return await PracticeService(db).start_session(payload, caller)
+    await require_student_credits(db, caller, request, action="practice_set")
+    session = await PracticeService(db).start_session(payload, caller)
+    await charge_student_credits(
+        db, caller, request, action="practice_set", ref=f"practice:{session.id}"
+    )
+    return session
 
 
 @practice_router.get("/sessions/{session_id}", response_model=PracticeSessionOut)

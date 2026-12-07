@@ -1,4 +1,5 @@
 import { requireSession } from "@/lib/require-session";
+import { checkCredits } from "@/lib/credits";
 import { NextResponse, type NextRequest } from "next/server";
 
 export const runtime = "nodejs";
@@ -10,6 +11,11 @@ export async function POST(request: NextRequest) {
   const gate = await requireSession(request);
   if (gate.denied) return gate.denied;
   try {
+    // Avatar minutes are paid for by lesson steps; a student with no credits left gets
+    // the voice-only teacher instead of opening paid avatar sessions (ADR-030).
+    const credits = await checkCredits(gate.session, "chat_message");
+    if (credits.denied) return credits.denied;
+
     const apiKey = process.env.SIMLI_API_KEY;
     if (!apiKey) {
       return NextResponse.json(

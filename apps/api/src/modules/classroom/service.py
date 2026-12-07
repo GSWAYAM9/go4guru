@@ -15,6 +15,7 @@ from src.core.config import Settings
 from src.core.errors import AppError
 from src.core.outbox import OutboxEvent
 from src.modules.ai.public import resolve_classroom_doubt_answer
+from src.modules.billing.public import charge_student_credits, require_student_credits
 from src.modules.classroom.lesson_planner import generate_structured_lesson
 from src.modules.classroom.models import (
     ClassroomEvent,
@@ -331,10 +332,28 @@ class ClassroomService:
                 or f"Voice TTS disabled for '{sess.voice_language}'; using timed subtitles.",
             )
 
+        # Each classroom segment's narration is a lesson step, charged once (ADR-030).
+        step_ref = f"classroom:{sess.id}:{seg.sequence}"
+        await require_student_credits(
+            self.db,
+            caller,
+            action="whiteboard_lesson_step",
+            ref=step_ref,
+            count_repeat=False,
+            settings=self.settings,
+        )
         res = await self.voice_adapter.synthesize_speech(
             text=seg.narration,
             language_code=sess.voice_language,
             speed=sess.playback_speed,
+        )
+        await charge_student_credits(
+            self.db,
+            caller,
+            action="whiteboard_lesson_step",
+            ref=step_ref,
+            count_repeat=False,
+            settings=self.settings,
         )
         await log_voice_usage(
             self.db,

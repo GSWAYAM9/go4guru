@@ -44,6 +44,7 @@ describe("pricing page matches the backend student plan catalogue (ADR-029)", ()
   it("paid plans have the same prices, credits and lesson counts", () => {
     expect(
       PRICING_TIERS.map((t) => ({
+        code: t.planCode,
         name: t.name,
         monthly_price_inr: t.monthlyInr,
         yearly_monthly_price_inr: t.yearlyMonthlyInr,
@@ -53,11 +54,7 @@ describe("pricing page matches the backend student plan catalogue (ADR-029)", ()
         max_lessons: t.maxLessons,
         highlighted: Boolean(t.highlighted),
       }))
-    ).toEqual(catalogue.plans.map((plan) => {
-        const rest: Partial<Catalogue["plans"][number]> = { ...plan };
-        delete rest.code;
-        return rest;
-      }));
+    ).toEqual(catalogue.plans);
   });
 
   it("free plan, top-ups and credit prices match", () => {

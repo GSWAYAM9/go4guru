@@ -2616,3 +2616,80 @@ export async function transcribeVoiceStt(
     body: JSON.stringify(payload),
   });
 }
+
+// --- Student credits & payments (ADR-030) -------------------------------------------------
+
+export interface CreditSummary {
+  metered: boolean;
+  balance: number;
+  plan_credits: number;
+  top_up_credits: number;
+  plan_code: string | null;
+  plan_name: string | null;
+  plan_paid_until: string | null;
+  next_refill_at: string | null;
+  next_refill_credits: number;
+  spent_today: number;
+  daily_cap: number;
+  payments_enabled: boolean;
+}
+
+export interface CreditTransaction {
+  id: string;
+  kind: "grant" | "charge";
+  action: string;
+  credits: number;
+  shortfall: number;
+  uses: number;
+  created_at: string;
+}
+
+export interface CheckoutOrder {
+  order_id: string;
+  key_id: string;
+  amount_paise: number;
+  currency: string;
+  product_code: string;
+  billing_cycle: "monthly" | "yearly" | null;
+  description: string;
+}
+
+export function getMyCredits(token: string | null): Promise<CreditSummary> {
+  return apiFetch<CreditSummary>("/api/v1/billing/credits/me", { token });
+}
+
+export function getMyCreditHistory(
+  token: string | null,
+  limit = 50
+): Promise<CreditTransaction[]> {
+  return apiFetch<CreditTransaction[]>(`/api/v1/billing/credits/history?limit=${limit}`, {
+    token,
+  });
+}
+
+export function createCheckoutOrder(
+  token: string | null,
+  productCode: string,
+  billingCycle: "monthly" | "yearly" | null
+): Promise<CheckoutOrder> {
+  return apiFetch<CheckoutOrder>("/api/v1/billing/checkout/orders", {
+    method: "POST",
+    token,
+    body: JSON.stringify({ product_code: productCode, billing_cycle: billingCycle }),
+  });
+}
+
+export function verifyCheckoutPayment(
+  token: string | null,
+  payment: {
+    razorpay_order_id: string;
+    razorpay_payment_id: string;
+    razorpay_signature: string;
+  }
+): Promise<CreditSummary> {
+  return apiFetch<CreditSummary>("/api/v1/billing/checkout/verify", {
+    method: "POST",
+    token,
+    body: JSON.stringify(payment),
+  });
+}

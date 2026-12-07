@@ -16,15 +16,16 @@ from src.core.auth_context import (
 )
 from src.core.config import Settings, get_settings
 from src.core.errors import AppError
+from src.modules.billing.public import charge_student_credits, require_student_credits
 from src.modules.homework import service
 from src.modules.homework.schemas import (
     EvaluateRequest,
     HomeworkEvaluationOut,
     HomeworkOcrPageOut,
     HomeworkRetryRequest,
+    HomeworkSubjectSelection,
     HomeworkSubmissionDetailOut,
     HomeworkSubmissionSummaryOut,
-    HomeworkSubjectSelection,
     OcrCorrectionRequest,
     RevealSolutionRequest,
     StagedSubmissionRequest,
@@ -34,6 +35,18 @@ from src.modules.homework.schemas import (
 )
 
 homework_router = APIRouter(prefix="/api/v1/homework", tags=["homework"])
+
+
+def _homework_ref(submission_id: UUID) -> str:
+    return f"homework:{submission_id}"
+
+
+async def _marking_ref(db: AsyncSession, submission_id: UUID, kind: str) -> str:
+    """First marking shares the reading charge; later runs are numbered so each pays once."""
+    previous = await service.count_evaluations(db, submission_id)
+    if previous == 0:
+        return _homework_ref(submission_id)
+    return f"homework:{submission_id}:{kind}:{previous}"
 
 
 def _resolve_settings(request: Request) -> Settings:
@@ -71,7 +84,8 @@ async def upload_homework_submission(
         uploaded_payloads.append((upload.filename, upload.content_type, raw))
         await upload.close()
 
-    return await service.create_submission_and_evaluate(
+    await require_student_credits(db, caller, request, action="photo_doubt")
+    result = await service.create_submission_and_evaluate(
         db,
         settings=settings,
         caller=caller,
@@ -84,6 +98,10 @@ async def upload_homework_submission(
         chapter_id=chapter_id,
         concept_id=concept_id,
     )
+    await charge_student_credits(
+        db, caller, request, action="photo_doubt", ref=_homework_ref(result.id), count_repeat=False
+    )
+    return result
 
 
 # --- Staged flow for large / many-page homework ------------------------------------------
@@ -173,7 +191,13 @@ async def read_homework_page(
     db: AsyncSession = Depends(get_db_session),  # noqa: B008
 ) -> HomeworkOcrPageOut:
     """Read one page (OCR + split into questions). 503 AI_READER_BUSY means retry shortly."""
-    return await service.read_submission_page(
+    # Reading the pages and the first marking together are one photo doubt (ADR-030): the
+    # first page read pays for it, later pages and the first marking are free.
+    ref = _homework_ref(submission_id)
+    await require_student_credits(
+        db, caller, request, action="photo_doubt", ref=ref, count_repeat=False
+    )
+    page = await service.read_submission_page(
         db,
         settings=_resolve_settings(request),
         submission_id=submission_id,
@@ -181,6 +205,10 @@ async def read_homework_page(
         caller=caller,
         force=force,
     )
+    await charge_student_credits(
+        db, caller, request, action="photo_doubt", ref=ref, count_repeat=False
+    )
+    return page
 
 
 @homework_router.post(
@@ -195,13 +223,22 @@ async def evaluate_homework_submission(
     db: AsyncSession = Depends(get_db_session),  # noqa: B008
 ) -> HomeworkSubmissionDetailOut:
     """Mark every question once all pages are read. Each call is a new attempt (Re-check)."""
-    return await service.evaluate_submission(
+    # The first marking is covered by the page reading; every Re-check is a new photo doubt.
+    ref = await _marking_ref(db, submission_id, "recheck")
+    await require_student_credits(
+        db, caller, request, action="photo_doubt", ref=ref, count_repeat=False
+    )
+    result = await service.evaluate_submission(
         db,
         settings=_resolve_settings(request),
         submission_id=submission_id,
         caller=caller,
         subject_override=payload.subject_override if payload else None,
     )
+    await charge_student_credits(
+        db, caller, request, action="photo_doubt", ref=ref, count_repeat=False
+    )
+    return result
 
 
 @homework_router.get(
@@ -276,13 +313,25 @@ async def correct_homework_ocr(
 ) -> HomeworkSubmissionDetailOut:
     """Correct low-confidence or misread OCR text and optionally re-run evaluation."""
     settings = _resolve_settings(request)
-    return await service.correct_ocr_and_reevaluate(
+    ref: str | None = None
+    if payload.re_evaluate:
+        # Marking again with corrected text is a new photo doubt (ADR-030).
+        ref = await _marking_ref(db, submission_id, "corrected")
+        await require_student_credits(
+            db, caller, request, action="photo_doubt", ref=ref, count_repeat=False
+        )
+    result = await service.correct_ocr_and_reevaluate(
         db,
         settings=settings,
         submission_id=submission_id,
         payload=payload,
         caller=caller,
     )
+    if ref is not None:
+        await charge_student_credits(
+            db, caller, request, action="photo_doubt", ref=ref, count_repeat=False
+        )
+    return result
 
 
 @homework_router.post(
@@ -298,13 +347,22 @@ async def submit_homework_retry(
 ) -> HomeworkSubmissionDetailOut:
     """Submit revised student working steps and compare progress against prior attempt."""
     settings = _resolve_settings(request)
-    return await service.submit_student_retry(
+    # Checking revised working is a new AI marking run: one photo doubt (ADR-030).
+    ref = await _marking_ref(db, submission_id, "retry")
+    await require_student_credits(
+        db, caller, request, action="photo_doubt", ref=ref, count_repeat=False
+    )
+    result = await service.submit_student_retry(
         db,
         settings=settings,
         submission_id=submission_id,
         payload=payload,
         caller=caller,
     )
+    await charge_student_credits(
+        db, caller, request, action="photo_doubt", ref=ref, count_repeat=False
+    )
+    return result
 
 
 @homework_router.post(
