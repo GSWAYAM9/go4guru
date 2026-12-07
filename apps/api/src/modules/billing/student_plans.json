@@ -1,0 +1,71 @@
+{
+  "version": "2026-12-07",
+  "credit_cost_ceiling_inr": 0.30,
+  "rules": {
+    "plan_credits_roll_over": false,
+    "top_up_validity_days": 90,
+    "spend_order": ["plan", "topup"],
+    "daily_credit_cap": 600,
+    "charge_only_on_success": true
+  },
+  "free_plan": {
+    "code": "student_free",
+    "name": "Free",
+    "signup_credits": 200,
+    "monthly_credits": 50,
+    "includes": [
+      "1 full whiteboard lesson to try",
+      "AI chat doubts",
+      "3 practice sets a month"
+    ],
+    "excludes": ["mock_test"]
+  },
+  "plans": [
+    {
+      "code": "student_starter",
+      "name": "Starter",
+      "monthly_price_inr": 1199,
+      "yearly_monthly_price_inr": 949,
+      "monthly_price_usd": 19,
+      "yearly_monthly_price_usd": 15,
+      "monthly_credits": 1500,
+      "max_lessons": 10,
+      "highlighted": false
+    },
+    {
+      "code": "student_scholar",
+      "name": "Scholar",
+      "monthly_price_inr": 1899,
+      "yearly_monthly_price_inr": 1599,
+      "monthly_price_usd": 35,
+      "yearly_monthly_price_usd": 29,
+      "monthly_credits": 2400,
+      "max_lessons": 16,
+      "highlighted": true
+    },
+    {
+      "code": "student_exam_pro",
+      "name": "Exam Pro",
+      "monthly_price_inr": 2899,
+      "yearly_monthly_price_inr": 2399,
+      "monthly_price_usd": 55,
+      "yearly_monthly_price_usd": 45,
+      "monthly_credits": 3600,
+      "max_lessons": 24,
+      "highlighted": false
+    }
+  ],
+  "top_ups": [
+    { "code": "topup_500", "credits": 500, "price_inr": 299, "price_usd": 4 },
+    { "code": "topup_1500", "credits": 1500, "price_inr": 799, "price_usd": 10 }
+  ],
+  "credit_prices": [
+    { "action": "whiteboard_lesson_step", "label": "Whiteboard lesson step (5 per lesson)", "credits": 30, "estimated_cost_inr": 8.76 },
+    { "action": "voice_doubt", "label": "Spoken doubt with a spoken answer", "credits": 8, "estimated_cost_inr": 2.30 },
+    { "action": "hard_doubt", "label": "Step-by-step doubt", "credits": 3, "estimated_cost_inr": 0.90 },
+    { "action": "mock_test", "label": "Full mock test with analysis", "credits": 12, "estimated_cost_inr": 3.29 },
+    { "action": "photo_doubt", "label": "Photo or homework doubt", "credits": 4, "estimated_cost_inr": 1.00 },
+    { "action": "chat_message", "label": "Chat message to the tutor", "credits": 1, "estimated_cost_inr": 0.11 },
+    { "action": "practice_set", "label": "Practice set (10 questions)", "credits": 3, "estimated_cost_inr": 0.19 }
+  ]
+}

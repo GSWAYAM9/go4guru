@@ -440,3 +440,46 @@ Records significant architectural, security, legal, cost, and data decisions wit
     - resume → the timer continued;
     - pause → reload → the picker shows "⏸ Paused at Step 1" → Resume → "Lesson paused, Board 1 of 5" → Resume lesson;
     - the server recorded `pauseCount` 2, and a signed-out request returned 401.
+
+
+## ADR-029: Student plans priced in credits
+
+- **Date:** 2026-12-07
+- **Status:** Accepted (catalogue and pricing page); credit ledger and metering not yet built
+- **Context:**
+  - The pricing page promised "8–12", "20–28" and "up to 50 hours of tutoring a month".
+  - An uncached 30-minute avatar lesson costs about ₹44 in vendor fees: Gemini about ₹4, ElevenLabs narration about ₹23, Simli avatar about ₹17.
+  - At that cost, 50 hours would be about ₹4,400 against ₹2,399 of net revenue on Exam Pro.
+  - The owner approved a credit-based plan (cost model: "go4guru Student Credit System — Plan & Cost Model").
+- **Decision:**
+  - **Credit value.** One credit carries at most ₹0.30 of estimated vendor cost.
+  - **Credit prices.**
+    - Lesson step: 30 credits (150 per 5-step lesson).
+    - Spoken doubt: 8. Step-by-step doubt: 3. Photo doubt: 4.
+    - Chat message: 1. Practice set: 3. Mock test: 12.
+  - **Plans.** Prices are unchanged.
+    - Free: 200 credits at sign-up, then 50 a month.
+    - Starter ₹1,199: 1,500 credits (10 lessons).
+    - Scholar ₹1,899: 2,400 credits (16 lessons). Marked "Most popular".
+    - Exam Pro ₹2,899: 3,600 credits (24 lessons).
+  - **Top-ups.** 500 credits for ₹299 / $4, and 1,500 credits for ₹799 / $10.
+  - **Rules.**
+    - Plan credits do not roll over.
+    - Top-ups last 90 days and are spent after plan credits.
+    - Daily cap is 600 credits.
+    - Credits are charged only when an action succeeds.
+  - **Single source of truth.** The catalogue is `apps/api/src/modules/billing/student_plans.json`.
+    - It is validated on load: no action may exceed the ceiling, lesson counts must follow from credits, and Free must cover one trial lesson.
+    - It is served by the deliberately public `GET /api/v1/billing/student-plans`. That endpoint returns pricing only and never vendor cost estimates.
+    - The web pricing data in `landing-data.ts` is tested against the JSON, so the two cannot drift.
+- **Consequences:**
+  - **Margins.** Paid plans keep about 55% of net revenue (after 18% GST and the 2.36% Razorpay fee) even if every credit is spent at the ceiling. On yearly billing they keep about 43–46%.
+  - **Pricing page.** It now shows credits, lesson counts, top-ups and a credit price table instead of tutoring hours.
+  - **Not built yet (next slice).**
+    - The credit ledger table and migration.
+    - Reserve/commit/release metering on the whiteboard and AI routes.
+    - Monthly refill and expiry.
+    - Razorpay checkout and webhooks.
+    - Student, parent and admin views.
+    - Until these exist, no credits are deducted and nothing is sold.
+  - **Tests.** `tests/unit/test_student_plans.py`, `tests/api/test_student_plans_endpoint.py`, `apps/web/tests/landing-pricing.test.ts` and `apps/web/tests/landing-pricing-ui.test.tsx`.

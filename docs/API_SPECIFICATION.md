@@ -55,7 +55,7 @@
 | **Institutions** | `/api/v1/institutions` | `POST/GET /schools`, `POST/GET /branches`, `POST/GET /academic-years`, `POST/GET /classes`, `POST/GET /sections`, `POST /enrollments/bulk`, `GET /analytics` | School Admin, Platform Admin |
 | **Analytics** | `/api/v1/analytics` | `GET /student/overview`, `GET /teacher/cohort`, `GET /institution/overview`, `GET /platform/learning-metrics` | Role-scoped |
 | **Notifications** | `/api/v1/notifications` | `GET /`, `PATCH /{id}/read`, `PUT /preferences` | All |
-| **Billing & Economics** | `/api/v1/billing`, `/api/v1/admin/economics` | `GET /plans`, `GET /subscription`, `POST /checkout`, `POST /webhooks/{provider}`, `GET /invoices`, `GET /admin/economics/unit-costs` | Student/Parent/School Admin, Platform Admin |
+| **Billing & Economics** | `/api/v1/billing`, `/api/v1/admin/economics` | `GET /plans`, `GET /student-plans` (public: student plan prices, credit allowances, top-ups and credit prices; never vendor costs — ADR-029), `GET /subscription`, `POST /checkout`, `POST /webhooks/{provider}`, `GET /invoices`, `GET /admin/economics/unit-costs` | Student/Parent/School Admin, Platform Admin |
 | **Safety & Admin** | `/api/v1/safety`, `/api/v1/admin` | `POST /safety/report`, `GET /admin/moderation`, `GET /admin/audit-logs`, `GET/PUT /admin/feature-flags`, `GET /admin/health` | Student/All (report), Platform Admin |
 
 ### Web app routes (Next.js, same origin)

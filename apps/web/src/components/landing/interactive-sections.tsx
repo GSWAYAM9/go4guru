@@ -3,11 +3,19 @@
 import Link from "next/link";
 import { useState } from "react";
 import {
+  CREDIT_PRICES,
+  CREDITS_PER_LESSON,
   FAQ_ITEMS,
+  FREE_PLAN,
   PRICING_TIERS,
+  TOP_UPS,
+  TOP_UP_VALIDITY_DAYS,
   computeYearlySavingsPercent,
   formatAlternatePriceNote,
+  formatCredits,
   formatPlanPrice,
+  formatTopUpPrice,
+  lessonAllowanceLabel,
   type BillingCycle,
   type PricingCurrency,
 } from "@/lib/landing-data";
@@ -82,9 +90,12 @@ export function PricingSection() {
       <div className="flex flex-col justify-between gap-5 rounded-xl border border-dashed border-slate-300 p-6 sm:flex-row sm:items-center">
         <div className="space-y-1">
           <h3 className="text-lg font-bold text-[#0B104A]">Free account</h3>
+          <p className="text-sm font-semibold text-slate-900">
+            {formatCredits(FREE_PLAN.signupCredits)} at sign-up, then{" "}
+            {formatCredits(FREE_PLAN.monthlyCredits)} a month
+          </p>
           <p className="text-sm text-slate-600">
-            Monthly credits to practise, search the question bank and ask the tutor
-            before you decide on a plan. No payment details asked at sign-up.
+            {FREE_PLAN.features.join(" · ")}. No payment details asked at sign-up.
           </p>
         </div>
         <Link
@@ -134,12 +145,25 @@ export function PricingSection() {
 
                 <div className="my-5 border-t border-slate-100" />
 
-                <p className="text-sm font-semibold text-slate-900">
-                  {tier.tutoringSummary}
+                <p className="text-sm font-semibold text-slate-900 tabular-nums">
+                  {formatCredits(tier.monthlyCredits)} a month
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                  {tier.cadenceNote}
+                <p className="mt-1 text-sm text-slate-700">
+                  {lessonAllowanceLabel(tier)}
                 </p>
+                <ul className="mt-3 space-y-1.5">
+                  {tier.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="flex gap-2 text-xs leading-relaxed text-slate-600"
+                    >
+                      <span aria-hidden="true" className="text-[#1D4ED8]">
+                        ✓
+                      </span>
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <div className="mt-6">
@@ -157,6 +181,55 @@ export function PricingSection() {
             </div>
           );
         })}
+      </div>
+
+      {/* Top-ups and what credits buy */}
+      <div className="grid gap-6 md:grid-cols-2">
+        <div className="rounded-xl border border-slate-200 bg-white p-6">
+          <h3 className="text-base font-bold text-[#0B104A]">Need more credits?</h3>
+          <p className="mt-1 text-xs text-slate-600">
+            Top-ups work with every plan, last {TOP_UP_VALIDITY_DAYS} days and are
+            used after your plan credits.
+          </p>
+          <ul className="mt-4 space-y-2">
+            {TOP_UPS.map((topUp) => (
+              <li
+                key={topUp.id}
+                className="flex items-center justify-between rounded-lg bg-slate-50 px-4 py-2.5 text-sm"
+              >
+                <span className="font-semibold text-slate-900 tabular-nums">
+                  {formatCredits(topUp.credits)}
+                </span>
+                <span className="font-bold text-[#0B104A] tabular-nums">
+                  {formatTopUpPrice(topUp, currency)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="rounded-xl border border-slate-200 bg-white p-6">
+          <h3 className="text-base font-bold text-[#0B104A]">What credits buy</h3>
+          <p className="mt-1 text-xs text-slate-600">
+            A full 30-minute whiteboard lesson uses {CREDITS_PER_LESSON} credits.
+            Plan credits refill each billing date and do not roll over.
+          </p>
+          <table className="mt-4 w-full text-sm">
+            <caption className="sr-only">Credits used per action</caption>
+            <tbody>
+              {CREDIT_PRICES.map((price) => (
+                <tr key={price.action} className="border-b border-slate-100 last:border-0">
+                  <th scope="row" className="py-1.5 text-left font-normal text-slate-700">
+                    {price.label}
+                  </th>
+                  <td className="py-1.5 text-right font-semibold text-slate-900 tabular-nums">
+                    {price.credits}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">

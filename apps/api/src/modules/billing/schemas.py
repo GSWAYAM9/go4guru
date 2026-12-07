@@ -43,3 +43,49 @@ class TenantSubscriptionUpdateRequest(BaseModel):
     status: Literal["trial", "active", "past_due", "cancelled"] = "active"
     seat_limit: int | None = Field(default=None, ge=1, le=100000)
     entitlement_overrides: dict[str, bool] | None = None
+
+
+class PublicCreditPrice(BaseModel):
+    action: str
+    label: str
+    credits: int
+
+
+class PublicTopUp(BaseModel):
+    code: str
+    credits: int
+    price_inr: int
+    price_usd: int
+
+
+class PublicStudentPlan(BaseModel):
+    code: str
+    name: str
+    monthly_price_inr: int
+    yearly_monthly_price_inr: int
+    monthly_price_usd: int
+    yearly_monthly_price_usd: int
+    monthly_credits: int
+    max_lessons: int
+    highlighted: bool
+
+
+class PublicFreePlan(BaseModel):
+    code: str
+    name: str
+    signup_credits: int
+    monthly_credits: int
+    includes: list[str]
+
+
+class StudentPlanCatalogueResponse(BaseModel):
+    """Public pricing data. Internal vendor cost estimates are never included."""
+
+    version: str
+    credits_per_lesson: int
+    plan_credits_roll_over: bool
+    top_up_validity_days: int
+    free_plan: PublicFreePlan
+    plans: list[PublicStudentPlan]
+    top_ups: list[PublicTopUp]
+    credit_prices: list[PublicCreditPrice]

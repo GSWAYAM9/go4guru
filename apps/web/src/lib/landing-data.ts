@@ -17,10 +17,33 @@ export interface PricingTier {
   yearlyMonthlyUsd: number;
   monthlyInr: number;
   yearlyMonthlyInr: number;
-  tutoringSummary: string;
-  cadenceNote: string;
+  /** Credits added on each billing date. Plan credits do not roll over. */
+  monthlyCredits: number;
+  /** Full 30-minute whiteboard lessons the monthly credits pay for. */
+  maxLessons: number;
+  features: readonly string[];
   highlighted?: boolean;
   ctaHref: string;
+}
+
+export interface FreePlan {
+  name: string;
+  signupCredits: number;
+  monthlyCredits: number;
+  features: readonly string[];
+}
+
+export interface CreditTopUp {
+  id: string;
+  credits: number;
+  priceInr: number;
+  priceUsd: number;
+}
+
+export interface CreditPrice {
+  action: string;
+  label: string;
+  credits: number;
 }
 
 export interface CoverageRow {
@@ -227,6 +250,42 @@ export const AUDIENCES: readonly AudienceColumn[] = [
   },
 ] as const;
 
+/*
+ * Student plans and credits (ADR-029). These numbers must match the backend catalogue in
+ * apps/api/src/modules/billing/student_plans.json; tests/landing-pricing.test.ts checks this.
+ */
+export const LESSON_MINUTES = 30;
+
+export const CREDIT_PRICES: readonly CreditPrice[] = [
+  { action: "whiteboard_lesson_step", label: "Whiteboard lesson step (5 per lesson)", credits: 30 },
+  { action: "voice_doubt", label: "Spoken doubt with a spoken answer", credits: 8 },
+  { action: "hard_doubt", label: "Step-by-step doubt", credits: 3 },
+  { action: "mock_test", label: "Full mock test with analysis", credits: 12 },
+  { action: "photo_doubt", label: "Photo or homework doubt", credits: 4 },
+  { action: "chat_message", label: "Chat message to the tutor", credits: 1 },
+  { action: "practice_set", label: "Practice set (10 questions)", credits: 3 },
+] as const;
+
+export const CREDITS_PER_LESSON = 150;
+
+export const FREE_PLAN: FreePlan = {
+  name: "Free",
+  signupCredits: 200,
+  monthlyCredits: 50,
+  features: [
+    "1 full whiteboard lesson to try",
+    "AI chat doubts",
+    "3 practice sets a month",
+  ],
+};
+
+export const TOP_UPS: readonly CreditTopUp[] = [
+  { id: "topup_500", credits: 500, priceInr: 299, priceUsd: 4 },
+  { id: "topup_1500", credits: 1500, priceInr: 799, priceUsd: 10 },
+] as const;
+
+export const TOP_UP_VALIDITY_DAYS = 90;
+
 export const PRICING_TIERS: readonly PricingTier[] = [
   {
     id: "starter",
@@ -236,8 +295,14 @@ export const PRICING_TIERS: readonly PricingTier[] = [
     yearlyMonthlyUsd: 15,
     monthlyInr: 1199,
     yearlyMonthlyInr: 949,
-    tutoringSummary: "8–12 hours of tutoring a month",
-    cadenceNote: "Chapter practice, revision cards and homework hints",
+    monthlyCredits: 1500,
+    maxLessons: 10,
+    features: [
+      "Or spend the credits on doubts and practice",
+      "Chapter practice and revision cards",
+      "Homework photo help",
+      "1 mock test",
+    ],
     ctaHref: "/register",
   },
   {
@@ -248,8 +313,14 @@ export const PRICING_TIERS: readonly PricingTier[] = [
     yearlyMonthlyUsd: 29,
     monthlyInr: 1899,
     yearlyMonthlyInr: 1599,
-    tutoringSummary: "20–28 hours of tutoring a month",
-    cadenceNote: "Everything in Starter, plus a weekly parent summary",
+    monthlyCredits: 2400,
+    maxLessons: 16,
+    features: [
+      "All school subjects",
+      "Spoken doubts with spoken answers",
+      "Weekly parent summary",
+      "Everything in Starter",
+    ],
     highlighted: true,
     ctaHref: "/register",
   },
@@ -261,13 +332,40 @@ export const PRICING_TIERS: readonly PricingTier[] = [
     yearlyMonthlyUsd: 45,
     monthlyInr: 2899,
     yearlyMonthlyInr: 2399,
-    tutoringSummary: "Up to 50 hours of tutoring a month",
-    cadenceNote: "Everything in Scholar, plus full mock papers and exam analytics",
+    monthlyCredits: 3600,
+    maxLessons: 24,
+    features: [
+      "Full JEE, NEET and board mock papers",
+      "Exam analytics",
+      "Everything in Scholar",
+    ],
     ctaHref: "/register",
   },
 ] as const;
 
+/** "Up to 10 whiteboard lessons a month (about 5 hours)". */
+export function lessonAllowanceLabel(tier: PricingTier): string {
+  const hours = (tier.maxLessons * LESSON_MINUTES) / 60;
+  return `Up to ${tier.maxLessons} whiteboard lessons a month (about ${hours} hours)`;
+}
+
+export function formatCredits(credits: number): string {
+  return `${credits.toLocaleString("en-IN")} credits`;
+}
+
+export function formatTopUpPrice(topUp: CreditTopUp, currency: PricingCurrency): string {
+  return currency === "USD"
+    ? `$${topUp.priceUsd.toLocaleString("en-US")}`
+    : `₹${topUp.priceInr.toLocaleString("en-IN")}`;
+}
+
 export const FAQ_ITEMS: readonly FaqItem[] = [
+  {
+    id: "how-credits-work",
+    question: "How do credits work?",
+    answer:
+      "Each plan adds credits on your billing date. A full 30-minute whiteboard lesson uses 150 credits (30 per step), a spoken doubt 8, a photo doubt 4, a chat message 1 and a practice set 3. Credits are only used when an answer or lesson is delivered. Plan credits do not roll over to the next month; top-up credits last 90 days and are used after your plan credits.",
+  },
   {
     id: "who-is-go4guru",
     question: "What is Go4Guru and how does GO4GURU Inc. operate across USA & India?",

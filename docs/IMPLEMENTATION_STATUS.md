@@ -7,6 +7,16 @@
 
 > **2026-12-02 — Content and end-to-end verification (ADR-014):** Published NCERT curriculum skeleton (Class 11–12 PCMB, 106 chapters) and 277 exam-syllabus mappings are seeded on deploy; verified AI question generation (Content Studio + on-demand per chapter) and a Practice chapter picker were added. Exam mocks now respect the track syllabus and section subjects. Full stack verified locally (Next.js + FastAPI + PostgreSQL + Better Auth email sign-up): every learner page loaded with zero failing API calls, and practice grading, notes, flashcards, study plans, mastery recompute, quiz creation, JEE/NEET timed mocks, tutor (deterministic fallback without keys), classroom lesson, homework evaluation and teacher class creation all worked. Tests after final edit: API unit/API 109 passed, 14 skipped; PostgreSQL integration 13/13 files; web 79 passed. Open: homework object storage, exam-syllabus audit, a Class 10 CBSE board track.
 
+> **2026-12-07 — Student plans priced in credits (ADR-029):**
+> - The pricing page shows credits and lesson counts instead of tutoring hours:
+>   - Free: 200 credits at sign-up, then 50 a month.
+>   - Starter: 1,500 credits, 10 lessons. Scholar: 2,400, 16 lessons. Exam Pro: 3,600, 24 lessons.
+>   - Top-ups: 500 credits for ₹299, 1,500 for ₹799.
+>   - It also shows what each action costs in credits, plus a new credits FAQ.
+> - The backend catalogue (`billing/student_plans.json`) is validated on load and served publicly at `GET /api/v1/billing/student-plans`.
+> - Not built yet: the credit ledger, metering on AI routes, refill/expiry, and Razorpay checkout. No credits are deducted yet.
+> - Tests after the final edit: web 165 passed (33 files, 7 new tests); API unit + API 159 passed (10 new). `tsc` clean; no new lint findings in changed files.
+
 > **2026-12-07 — Whiteboard pause and resume (ADR-028):**
 > - The Pause/Resume button (and Space/K) freezes narration, the board, the avatar lip-sync and the timer, and continues from the same word.
 > - The server records pause state via `POST /api/whiteboard/playback`, so a paused lesson reopens at the same board and time after a reload.
