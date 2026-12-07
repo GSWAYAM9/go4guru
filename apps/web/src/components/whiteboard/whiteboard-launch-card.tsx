@@ -402,7 +402,7 @@ export function WhiteboardLaunchCard({
                     Resume Previous Lesson: {activeSession.displayTitle}
                   </div>
                   <div className="text-[11px] text-amber-700">
-                    Step {activeSession.currentSegmentIndex + 1} · {activeSession.subject}
+                    {activeSession.isPaused ? "⏸ Paused at " : ""}Step {activeSession.currentSegmentIndex + 1} · {activeSession.subject}
                   </div>
                 </div>
                 <button

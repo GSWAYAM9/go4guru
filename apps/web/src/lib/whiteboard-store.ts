@@ -14,6 +14,11 @@ import {
   type StudentBoardAnnotation,
   type WhiteboardPreferences,
 } from "./whiteboard-engine";
+import {
+  applyPlaybackAction,
+  sanitizeLesson,
+  type PlaybackRequest,
+} from "./whiteboard-playback";
 
 declare global {
   var __go4guruWhiteboardSchemaReady: Promise<void> | undefined;
@@ -199,6 +204,15 @@ function sanitizeActiveSession(raw: unknown): SavedWhiteboardSession | null {
       typeof obj.updatedAt === "string"
         ? obj.updatedAt.slice(0, 40)
         : new Date().toISOString(),
+    segmentProgressMs: Math.max(0, Math.min(600000, Math.floor(Number(obj.segmentProgressMs) || 0))),
+    lesson: sanitizeLesson(obj.lesson),
+    isPaused: obj.isPaused === true,
+    pausedAt:
+      obj.isPaused === true && typeof obj.pausedAt === "string" && !Number.isNaN(Date.parse(obj.pausedAt))
+        ? obj.pausedAt.slice(0, 40)
+        : null,
+    pauseCount: Math.max(0, Math.min(10000, Math.floor(Number(obj.pauseCount) || 0))),
+    totalPausedSeconds: Math.max(0, Math.min(604800, Math.floor(Number(obj.totalPausedSeconds) || 0))),
   };
 }
 
@@ -307,4 +321,19 @@ export async function saveWhiteboardState(
   }
 
   return clean;
+}
+
+/**
+ * Applies a pause/resume/progress action to the user's saved lesson on the server and
+ * stores the result (ADR-028). Other saved state (preferences, recent sessions) is kept.
+ */
+export async function updateWhiteboardPlayback(
+  userId: string,
+  request: PlaybackRequest,
+  now: Date = new Date()
+): Promise<SavedWhiteboardSession | null> {
+  const state = await getWhiteboardState(userId);
+  const activeSession = applyPlaybackAction(state.activeSession, request, now);
+  const saved = await saveWhiteboardState(userId, { ...state, activeSession });
+  return saved.activeSession;
 }

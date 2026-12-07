@@ -103,3 +103,12 @@ export async function decodeAudioDataToSimliChunks(
   const pcm16 = resampleTo16kMonoPcm16(decodedAudio);
   return splitPcm16IntoChunks(pcm16, 3000);
 }
+
+/** Seconds of audio in one Simli chunk (3000 samples at 16 kHz). */
+export const SIMLI_CHUNK_SECONDS = 3000 / 16000;
+
+/** Index of the first chunk to send again when resuming at `seconds` into the audio. */
+export function simliResumeChunkIndex(seconds: number): number {
+  if (!Number.isFinite(seconds) || seconds <= 0) return 0;
+  return Math.floor(seconds / SIMLI_CHUNK_SECONDS);
+}

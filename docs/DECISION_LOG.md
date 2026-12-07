@@ -392,3 +392,51 @@ Records significant architectural, security, legal, cost, and data decisions wit
     - The admin page now has the same role gate as the teacher, mentor, parent and school pages, and loads nothing for other roles. The API already returned 403: the student role holds 20 own-learning permissions and no admin ones.
     - The live browser bundles contain no secret keys and no source maps.
     - The production API documentation (`/docs`, `/openapi.json`) is already disabled.
+
+## ADR-028: Student pause and resume for whiteboard lessons
+
+- **Date:** 2026-12-07
+- **Status:** Accepted
+- **Context:** The owner asked for a Pause button in the whiteboard classroom, so a student can stop a lecture and continue later, in the frontend and backend, with tests. Before this change:
+  - the only way to stop was Doubt, which pauses for a question and opens the microphone;
+  - lesson progress was never saved: `schedulePersist` existed but was never called;
+  - "Resume previous lesson" asked the AI to generate the topic again from board 1.
+- **Decision:**
+  - **Frontend.**
+    - **Pause / Resume button** in the controls (Space or K also works when not typing). Pausing:
+      - pauses the ElevenLabs audio at its current position (or pauses browser speech);
+      - freezes the board drawing where it is;
+      - stops the session timer;
+      - clears Simli's lip-sync buffer.
+    - **Resuming:**
+      - continues the same audio from the same word;
+      - re-sends only the unplayed audio to Simli (`simliResumeChunkIndex`, 0.1875 s chunks);
+      - if the browser dropped a paused speech utterance, restarts that board's narration.
+    - **If the voice was still being prepared when the student paused,** it is held and played on Resume.
+    - **Navigation while paused.** Doubt, Repeat, Skip or choosing another board leaves the paused state.
+    - **Paused display.** The avatar shows "PAUSED". A "Lesson paused" card above the captions keeps the board visible.
+  - **Backend.** New `POST /api/whiteboard/playback`:
+    - requires a session, rejects cross-origin requests, and validates input;
+    - follows rules in `src/lib/whiteboard-playback.ts`:
+      - the server stamps `pausedAt` and counts pauses and total paused time;
+      - the remaining time can never increase within a session;
+      - the lesson is sanitized (invalid board actions are dropped) and stored with the session;
+    - stores state in the existing `go4guru_whiteboard_state` table.
+  - **Reload.** A lesson paused before a reload reopens at the same board and time, still paused, without generating it again.
+  - **Late sign-in.** Lessons that start before sign-in is known (autostart links) are registered as soon as it is.
+- **Consequences:**
+  - **Behaviour.**
+    - Pause state survives reloads and devices.
+    - Notes are rebuilt from the boards reached when a saved lesson is reopened.
+    - Saves made before this change have no stored lesson, so they still regenerate the topic.
+  - **Tests.**
+    - `whiteboard-playback.test.ts`: the playback rules.
+    - `whiteboard-playback-route.test.ts`: the route.
+    - `whiteboard-playback-store.test.ts`: the real SQLite store.
+    - `whiteboard-pause-ui.test.tsx`: button, keyboard, frozen timer and board, navigation, and reopening a paused lesson.
+    - `route-protection.test.ts`: 401 when not signed in.
+  - **End-to-end check** in Chrome against a local production build:
+    - pause → the timer stayed at 29:58;
+    - resume → the timer continued;
+    - pause → reload → the picker shows "⏸ Paused at Step 1" → Resume → "Lesson paused, Board 1 of 5" → Resume lesson;
+    - the server recorded `pauseCount` 2, and a signed-out request returned 401.

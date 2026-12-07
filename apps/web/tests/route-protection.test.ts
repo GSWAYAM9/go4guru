@@ -125,6 +125,16 @@ describe("API routes refuse requests without a session", () => {
         ),
     ],
     [
+      "POST /api/whiteboard/playback",
+      async () =>
+        (await import("@/app/api/whiteboard/playback/route")).POST(
+          req("/api/whiteboard/playback", {
+            method: "POST",
+            body: JSON.stringify({ action: "pause", sessionId: "wb-x-1234" }),
+          })
+        ),
+    ],
+    [
       "POST /api/whiteboard/save-avatar",
       async () =>
         (await import("@/app/api/whiteboard/save-avatar/route")).POST(

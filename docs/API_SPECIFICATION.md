@@ -57,3 +57,9 @@
 | **Notifications** | `/api/v1/notifications` | `GET /`, `PATCH /{id}/read`, `PUT /preferences` | All |
 | **Billing & Economics** | `/api/v1/billing`, `/api/v1/admin/economics` | `GET /plans`, `GET /subscription`, `POST /checkout`, `POST /webhooks/{provider}`, `GET /invoices`, `GET /admin/economics/unit-costs` | Student/Parent/School Admin, Platform Admin |
 | **Safety & Admin** | `/api/v1/safety`, `/api/v1/admin` | `POST /safety/report`, `GET /admin/moderation`, `GET /admin/audit-logs`, `GET/PUT /admin/feature-flags`, `GET /admin/health` | Student/All (report), Platform Admin |
+
+### Web app routes (Next.js, same origin)
+
+| Route | Method | Purpose | Auth |
+|---|---|---|---|
+| `/api/whiteboard/playback` | `POST` | Record a whiteboard lesson `start`, `progress`, `pause`, `resume` or `end` (ADR-028). Body: `{ action, sessionId, segmentIndex, segmentProgressMs, remainingSeconds, lesson? }` (`lesson` is required for `start`). The server stamps pause times, never lets `remainingSeconds` increase within a session, and stores the lesson so a reload resumes the same boards. Returns `200 { activeSession }`, `400` for an invalid body, `401` when not signed in, `403` for a cross-origin request, and `409` when the action does not match the saved session. | Signed-in user; own session only |

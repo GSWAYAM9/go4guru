@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState, useMemo, useCallback } from "react";
 import type { CharacterCue } from "@/lib/elevenlabs-tts-service";
-import { decodeAudioDataToSimliChunks } from "@/lib/simli-audio-bridge";
+import { decodeAudioDataToSimliChunks, simliResumeChunkIndex } from "@/lib/simli-audio-bridge";
 
-export type AvatarTeacherState = "idle" | "speaking" | "listening" | "thinking";
+/** "paused": the student paused the lesson; narration and lip-sync are frozen mid-sentence. */
+export type AvatarTeacherState = "idle" | "speaking" | "listening" | "thinking" | "paused";
 
 export interface AIAvatarTeacherProps {
   teacherName?: string;
@@ -315,6 +316,44 @@ export function AIAvatarTeacher({
       isCancelled = true;
     };
   }, [audioUrl, audioElement?.src, isSimliLive]);
+
+  // 2b. Pause/resume lip-sync with the lesson (ADR-028). Simli receives a whole sentence up
+  // front, so on pause its buffer is cleared; on resume only the audio after the paused
+  // position is sent again (chunks are 3000 samples at 16 kHz = 0.1875 s each).
+  const prevStateRef = useRef<AvatarTeacherState>(state);
+  useEffect(() => {
+    const prev = prevStateRef.current;
+    prevStateRef.current = state;
+    const client = simliClientRef.current;
+    if (!client || !isSimliLive) return;
+
+    if (state === "paused" && prev !== "paused") {
+      try {
+        client.ClearBuffer?.();
+      } catch {
+        // ignore
+      }
+      return;
+    }
+
+    if (prev === "paused" && state === "speaking" && audioElement) {
+      const src = audioUrl || audioElement.src;
+      if (!src || !src.startsWith("data:audio")) return;
+      const resumeAt = audioElement.currentTime;
+      let cancelled = false;
+      decodeAudioDataToSimliChunks(src)
+        .then((chunks) => {
+          if (cancelled || !simliClientRef.current) return;
+          for (const chunk of chunks.slice(simliResumeChunkIndex(resumeAt))) {
+            simliClientRef.current.sendAudioData(chunk);
+          }
+        })
+        .catch((err) => console.warn("Simli resume notice:", err));
+      return () => {
+        cancelled = true;
+      };
+    }
+  }, [state, isSimliLive, audioElement, audioUrl]);
 
   // 3a. Keep Simli's own audio output PERMANENTLY silent. LiveKit's track.attach() sets
   // `element.muted = false` whenever the stream carries audio, which un-muted this element after
@@ -686,8 +725,17 @@ export function AIAvatarTeacher({
         <div className="absolute inset-x-2.5 top-2.5 flex items-center justify-between gap-1 z-20 pointer-events-none">
           <div className="flex items-center gap-1.5 pointer-events-auto">
             <span className="flex items-center gap-1.5 rounded-md bg-slate-900/85 px-2 py-0.5 text-[11px] font-semibold text-slate-100 shadow-sm backdrop-blur-md border border-slate-700/60">
-              <span className="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              LIVE · {teachingLanguage}
+              {state === "paused" ? (
+                <>
+                  <span className="inline-block h-2 w-2 rounded-full bg-amber-400" />
+                  PAUSED · {teachingLanguage}
+                </>
+              ) : (
+                <>
+                  <span className="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                  LIVE · {teachingLanguage}
+                </>
+              )}
             </span>
             <span className="rounded-md bg-indigo-900/80 px-1.5 py-0.5 text-[10px] font-medium text-indigo-200 backdrop-blur-md border border-indigo-700/60">
               {voiceSpeed}x
@@ -703,12 +751,15 @@ export function AIAvatarTeacher({
                     ? "bg-emerald-600/90 text-white border-emerald-400/80"
                     : state === "thinking"
                       ? "bg-indigo-600/90 text-white border-indigo-400/80"
-                      : "bg-slate-800/80 text-slate-200 border-slate-700/60"
+                      : state === "paused"
+                        ? "bg-amber-100/95 text-amber-900 border-amber-300"
+                        : "bg-slate-800/80 text-slate-200 border-slate-700/60"
               }`}
             >
               {state === "speaking" && "🗣️ Speaking..."}
               {state === "listening" && "👂 Listening to doubt..."}
               {state === "thinking" && "🧠 Thinking..."}
+              {state === "paused" && "⏸ Paused"}
               {state === "idle" && "Ready"}
             </span>
           </div>

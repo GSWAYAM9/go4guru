@@ -81,6 +81,9 @@ export function WhiteboardStudio() {
   const [segmentIndex, setSegmentIndex] = useState(0);
   const [segmentProgressMs, setSegmentProgressMs] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+  // Student-controlled pause (ADR-028): freezes narration, board, avatar and timer in place.
+  const [isPaused, setIsPaused] = useState(false);
+  const [playbackSyncError, setPlaybackSyncError] = useState<string | null>(null);
   const [remainingSeconds, setRemainingSeconds] = useState(SESSION_DURATION_SECONDS);
   const [notes, setNotes] = useState<LessonNoteEntry[]>([]);
   const [customActions, setCustomActions] = useState<WhiteboardAction[]>([]);
@@ -166,6 +169,18 @@ export function WhiteboardStudio() {
   const autostartConsumedRef = useRef(false);
   const recordedSegmentsRef = useRef<Set<string>>(new Set());
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isPausedRef = useRef(false);
+  /** True when narration was running (or about to start) at the moment of pausing. */
+  const resumeNarrationRef = useRef(false);
+  const playbackSessionIdRef = useRef<string | null>(null);
+  /** Whether the server has accepted "start" for the current session id. */
+  const playbackRegisteredRef = useRef(false);
+  const playbackSnapshotRef = useRef<{
+    lesson: WhiteboardLesson | null;
+    segmentIndex: number;
+    segmentProgressMs: number;
+    remainingSeconds: number;
+  }>({ lesson: null, segmentIndex: 0, segmentProgressMs: 0, remainingSeconds: SESSION_DURATION_SECONDS });
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -236,6 +251,78 @@ export function WhiteboardStudio() {
     [authenticated]
   );
 
+  // Save the student's place in the lesson on the server (ADR-028). The server stamps pause
+  // times and keeps the lesson so a reload can resume the same boards.
+  const syncPlayback = useCallback(
+    async (
+      action: "start" | "progress" | "pause" | "resume" | "end",
+      override?: Partial<{
+        lesson: WhiteboardLesson | null;
+        segmentIndex: number;
+        segmentProgressMs: number;
+        remainingSeconds: number;
+      }>
+    ): Promise<void> => {
+      const sessionId = playbackSessionIdRef.current;
+      if (!authenticated || !sessionId) return;
+      const snap = { ...playbackSnapshotRef.current, ...override };
+      if (!snap.lesson) return;
+      const send = (act: typeof action) =>
+        fetch("/api/whiteboard/playback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: act,
+            sessionId,
+            topic: snap.lesson?.topic,
+            displayTitle: snap.lesson?.displayTitle,
+            subject: snap.lesson?.subject,
+            mode: snap.lesson?.mode,
+            segmentIndex: snap.segmentIndex,
+            segmentProgressMs: Math.round(snap.segmentProgressMs),
+            remainingSeconds: snap.remainingSeconds,
+            lesson: act === "start" ? snap.lesson : undefined,
+          }),
+        });
+      try {
+        if (action !== "start" && action !== "end" && !playbackRegisteredRef.current) {
+          // The lesson began before sign-in was known (e.g. autostart link): register it first.
+          const started = await send("start");
+          if (started.ok) playbackRegisteredRef.current = true;
+        }
+        let res = await send(action);
+        if (res.ok && action === "start") playbackRegisteredRef.current = true;
+        if (res.status === 409 && action !== "start" && action !== "end") {
+          // The server no longer has this lesson (e.g. it was ended elsewhere): re-register it.
+          const started = await send("start");
+          if (started.ok) {
+            playbackRegisteredRef.current = true;
+            res = await send(action);
+          }
+        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = (await res.json()) as { activeSession: PersistedWhiteboardState["activeSession"] };
+        setPlaybackSyncError(null);
+        setPersistedState((prev) => ({ ...prev, activeSession: data.activeSession }));
+      } catch {
+        setPlaybackSyncError(
+          "Couldn't save your place in the lesson. Pause and resume still work on this device."
+        );
+      }
+    },
+    [authenticated]
+  );
+
+  /** Leaves the paused state without restarting old audio (used when the student navigates). */
+  const clearPause = useCallback(() => {
+    if (!isPausedRef.current) return;
+    isPausedRef.current = false;
+    resumeNarrationRef.current = false;
+    setIsPaused(false);
+    setIsPlaying(true);
+    void syncPlayback("resume");
+  }, [syncPlayback]);
+
   useEffect(() => {
     return () => {
       if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
@@ -256,6 +343,15 @@ export function WhiteboardStudio() {
     return lesson.segments[segmentIndex] ?? lesson.segments[0] ?? null;
   }, [lesson, segmentIndex]);
 
+  useEffect(() => {
+    playbackSnapshotRef.current = { lesson, segmentIndex, segmentProgressMs, remainingSeconds };
+  }, [lesson, segmentIndex, segmentProgressMs, remainingSeconds]);
+
+  const teacherStateRef = useRef<AvatarTeacherState>("idle");
+  useEffect(() => {
+    teacherStateRef.current = teacherState;
+  }, [teacherState]);
+
   // Active board actions: each pedagogical stage gets a pristine, dedicated chalkboard
   const currentStageActions = useMemo(() => {
     if (!currentSegment) return [];
@@ -264,7 +360,7 @@ export function WhiteboardStudio() {
 
   // Stage playhead ms: animates actions during speech; shows complete board when reviewing/idle
   const stagePlayheadMs = useMemo(() => {
-    if (teacherState === "speaking") {
+    if (teacherState === "speaking" || (teacherState === "paused" && resumeNarrationRef.current)) {
       return segmentProgressMs;
     }
     return currentSegment?.durationMs || 999999;
@@ -398,6 +494,12 @@ export function WhiteboardStudio() {
                 setSegmentProgressMs(Math.round(ratio * (seg.durationMs || 10000)));
               }
             };
+            if (isPausedRef.current) {
+              // Paused while the voice was being prepared: keep it loaded, play on resume.
+              resumeNarrationRef.current = true;
+              setTeacherState("paused");
+              return;
+            }
             try {
               await audioRef.current.play();
             } catch (playErr) {
@@ -408,6 +510,13 @@ export function WhiteboardStudio() {
         }
       } catch (err) {
         console.warn("ElevenLabs audio fetch failed:", err);
+      }
+
+      if (isPausedRef.current && thisPlaybackId === playbackIdRef.current) {
+        // Paused before the browser voice started: speak this board on resume.
+        resumeNarrationRef.current = true;
+        setTeacherState("paused");
+        return;
       }
 
       // Fallback ONLY if not interrupted and ElevenLabs audio could not be synthesized
@@ -455,6 +564,9 @@ export function WhiteboardStudio() {
       setPhase("planning");
       setTeacherState("thinking");
       setIsPlaying(false);
+      isPausedRef.current = false;
+      resumeNarrationRef.current = false;
+      setIsPaused(false);
       setSelectedCheckpointOption(null);
       setActiveDialogue(null);
       setIsDoubtMode(false);
@@ -519,6 +631,16 @@ export function WhiteboardStudio() {
         setPhase("active");
         setIsPlaying(true);
 
+        // Register the lesson on the server so pause/resume and reloads can find it.
+        playbackSessionIdRef.current = `wb-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+        playbackRegisteredRef.current = false;
+        void syncPlayback("start", {
+          lesson: generatedLesson,
+          segmentIndex: 0,
+          segmentProgressMs: 0,
+          remainingSeconds: SESSION_DURATION_SECONDS,
+        });
+
         const firstSeg = generatedLesson.segments[0];
         if (firstSeg) {
           recordedSegmentsRef.current.add(firstSeg.id);
@@ -542,8 +664,82 @@ export function WhiteboardStudio() {
         setPhase("picker");
       }
     },
-    [gradeLabel, playCurrentSegmentAudio, preferences.teachingLanguage, studentName, subjects]
+    [gradeLabel, playCurrentSegmentAudio, preferences.teachingLanguage, studentName, subjects, syncPlayback]
   );
+
+  /**
+   * Re-opens the saved lesson at the saved board and time. A lesson that was paused stays
+   * paused until the student presses Resume (ADR-028).
+   */
+  const restoreSavedSession = useCallback(
+    (saved: NonNullable<PersistedWhiteboardState["activeSession"]>) => {
+      const savedLesson = saved.lesson;
+      if (!savedLesson || savedLesson.segments.length === 0) return false;
+      const idx = Math.min(saved.currentSegmentIndex, savedLesson.segments.length - 1);
+      const seg = savedLesson.segments[idx];
+
+      playbackSessionIdRef.current = saved.id;
+      playbackRegisteredRef.current = true;
+      recordedSegmentsRef.current = new Set(savedLesson.segments.slice(0, idx + 1).map((s) => s.id));
+      setLesson(savedLesson);
+      setSegmentIndex(idx);
+      setSegmentProgressMs(saved.segmentProgressMs ?? 0);
+      setRemainingSeconds(saved.remainingSeconds);
+      setNotes(
+        savedLesson.segments.slice(0, idx + 1).map((s) => ({
+          id: `seg-note-${s.id}`,
+          role: "tutor" as const,
+          title: s.title,
+          text: s.noteSummary,
+          formulaLatex: s.formulaLatex,
+          stepNumber: s.stepNumber,
+          createdAt: new Date().toISOString(),
+        }))
+      );
+      setCustomActions([]);
+      setStudentAnnotations([]);
+      setRedoStack([]);
+      setActiveDialogue(null);
+      setIsDoubtMode(false);
+      setLessonSnapshot(null);
+      setPhase("active");
+
+      if (saved.isPaused) {
+        isPausedRef.current = true;
+        resumeNarrationRef.current = true;
+        setIsPaused(true);
+        setIsPlaying(false);
+        setTeacherState("paused");
+      } else {
+        isPausedRef.current = false;
+        setIsPaused(false);
+        setIsPlaying(true);
+        void playCurrentSegmentAudio(seg, preferences.teachingLanguage);
+      }
+      return true;
+    },
+    [playCurrentSegmentAudio, preferences.teachingLanguage]
+  );
+
+  const endLesson = useCallback(() => {
+    ++playbackIdRef.current;
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.ontimeupdate = null;
+    }
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    void syncPlayback("end");
+    playbackSessionIdRef.current = null;
+    playbackRegisteredRef.current = false;
+    isPausedRef.current = false;
+    resumeNarrationRef.current = false;
+    setIsPaused(false);
+    setIsPlaying(false);
+    setTeacherState("idle");
+    setPhase("picker");
+  }, [syncPlayback]);
 
   // Autostart URL handler
   useEffect(() => {
@@ -1397,6 +1593,7 @@ export function WhiteboardStudio() {
 
   // STEP 6: Student Interrupts — Pause playback, save lesson snapshot, & activate voice listening
   const handleStudentInterrupt = useCallback(() => {
+    clearPause();
     ++playbackIdRef.current;
     if (audioRef.current) {
       audioRef.current.pause();
@@ -1429,7 +1626,7 @@ export function WhiteboardStudio() {
 
     // Automatically trigger native mic permission / listening
     void startSpeechListening();
-  }, [customActions, notes, segmentIndex, segmentProgressMs, startSpeechListening, studentAnnotations]);
+  }, [clearPause, customActions, notes, segmentIndex, segmentProgressMs, startSpeechListening, studentAnnotations]);
 
   // Resume lesson from saved snapshot
   const handleResumeLesson = useCallback(() => {
@@ -1453,6 +1650,93 @@ export function WhiteboardStudio() {
       void playCurrentSegmentAudio(currentSegment, preferences.teachingLanguage);
     }
   }, [currentSegment, lesson, lessonSnapshot, playCurrentSegmentAudio, preferences.teachingLanguage]);
+
+  // Student pause / resume (ADR-028). Pausing keeps the audio loaded at its current position,
+  // freezes the board drawing and the session timer, and tells the server; resuming continues
+  // from the same word.
+  const pauseLesson = useCallback(() => {
+    if (phase !== "active" || !lesson || isPausedRef.current || isDoubtMode) return;
+    const audio = audioRef.current;
+    const audioRunning = Boolean(audio && audio.src.startsWith("data:") && !audio.paused && !audio.ended);
+    const synth = typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null;
+    const ttsRunning = Boolean(synth && synth.speaking && !synth.paused);
+    // "speaking" without audio running means the voice is still being prepared.
+    const preparing = teacherStateRef.current === "speaking" && !audioRunning && !ttsRunning;
+
+    isPausedRef.current = true;
+    resumeNarrationRef.current = audioRunning || ttsRunning || preparing;
+    if (audioRunning && audio) audio.pause();
+    if (ttsRunning && synth) synth.pause();
+    setIsPaused(true);
+    setIsPlaying(false);
+    setTeacherState("paused");
+    void syncPlayback("pause");
+  }, [isDoubtMode, lesson, phase, syncPlayback]);
+
+  const resumeLesson = useCallback(() => {
+    if (!isPausedRef.current) return;
+    isPausedRef.current = false;
+    setIsPaused(false);
+    setIsPlaying(true);
+    void syncPlayback("resume");
+
+    const shouldNarrate = resumeNarrationRef.current;
+    resumeNarrationRef.current = false;
+    if (!shouldNarrate) {
+      setTeacherState("idle");
+      return;
+    }
+    const lang = preferences.teachingLanguage;
+    const restartBoardNarration = () => {
+      if (currentSegment) void playCurrentSegmentAudio(currentSegment, lang);
+      else setTeacherState("idle");
+    };
+
+    const audio = audioRef.current;
+    if (audio && audio.src.startsWith("data:") && !audio.ended) {
+      setTeacherState("speaking");
+      audio.play().catch(restartBoardNarration);
+      return;
+    }
+    const synth = typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null;
+    if (synth?.paused) {
+      setTeacherState("speaking");
+      synth.resume();
+      // Some browsers drop a long-paused utterance; if nothing is speaking, start the board again.
+      window.setTimeout(() => {
+        if (!isPausedRef.current && !synth.speaking) restartBoardNarration();
+      }, 400);
+      return;
+    }
+    restartBoardNarration();
+  }, [currentSegment, playCurrentSegmentAudio, preferences.teachingLanguage, syncPlayback]);
+
+  const togglePause = useCallback(() => {
+    if (isPausedRef.current) resumeLesson();
+    else pauseLesson();
+  }, [pauseLesson, resumeLesson]);
+
+  // Keyboard: Space or K pauses/resumes, except while typing.
+  useEffect(() => {
+    if (phase !== "active") return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key !== " " && e.key.toLowerCase() !== "k") return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(t.tagName))) return;
+      e.preventDefault();
+      togglePause();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [phase, togglePause]);
+
+  // Save progress when the student moves to another board, and once sign-in is known.
+  useEffect(() => {
+    if (phase !== "active" || !lesson || !authenticated) return;
+    void syncPlayback("progress");
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only on board changes / sign-in
+  }, [segmentIndex, phase, authenticated]);
 
   // Checkpoint Answer Submission
   const handleSelectCheckpointOption = useCallback(
@@ -1482,6 +1766,7 @@ export function WhiteboardStudio() {
   const handleSelectStage = useCallback(
     (idx: number) => {
       if (!lesson || idx === segmentIndex) return;
+      clearPause();
       if (audioRef.current) {
         audioRef.current.pause();
       }
@@ -1498,7 +1783,7 @@ export function WhiteboardStudio() {
         void playCurrentSegmentAudio(targetSeg, preferences.teachingLanguage);
       }
     },
-    [lesson, playCurrentSegmentAudio, preferences.teachingLanguage, segmentIndex]
+    [clearPause, lesson, playCurrentSegmentAudio, preferences.teachingLanguage, segmentIndex]
   );
 
   // Speech Recognition & Audio stream toggle for doubt / answering
@@ -1559,8 +1844,11 @@ export function WhiteboardStudio() {
         onSelectLanguage={(lang) => setPreferences((p) => ({ ...p, teachingLanguage: lang }))}
         onStartTopic={startTopicLesson}
         onResumeSaved={() => {
-          if (persistedState.activeSession) {
-            void startTopicLesson(persistedState.activeSession.topic, "guided_ai");
+          const saved = persistedState.activeSession;
+          if (!saved) return;
+          // Older saves have no stored lesson: generate the topic again from the start.
+          if (!restoreSavedSession(saved)) {
+            void startTopicLesson(saved.topic, "guided_ai");
           }
         }}
       />
@@ -1642,7 +1930,7 @@ export function WhiteboardStudio() {
         {/* Classroom Controls */}
         <div className="border-t border-slate-200 pt-3 flex flex-col gap-2">
           <div className="flex items-center justify-between text-xs font-semibold text-slate-600">
-            <span>Timer:</span>
+            <span>Timer:{isPaused ? <span className="ml-1.5 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">Paused</span> : null}</span>
             <span className="font-mono text-[#0B104A] font-bold">
               {formatSessionTimer(remainingSeconds)}
             </span>
@@ -1657,7 +1945,7 @@ export function WhiteboardStudio() {
           </button>
           <button
             type="button"
-            onClick={() => setPhase("picker")}
+            onClick={endLesson}
             className="w-full rounded-xl border border-rose-200 bg-rose-50/50 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100/70"
           >
             End Lesson
@@ -1889,6 +2177,31 @@ export function WhiteboardStudio() {
               }}
               onDismissHomework={() => setPinnedHomework(null)}
             />
+          )}
+
+          {/* Paused card: the board stays visible and drawable underneath */}
+          {isPaused && (
+            <div className="pointer-events-none absolute inset-x-0 bottom-28 z-30 flex justify-center px-4">
+              <div
+                role="status"
+                aria-live="polite"
+                className="pointer-events-auto rounded-2xl border border-slate-200 bg-white px-6 py-5 text-center shadow-lg"
+              >
+                <p className="text-base font-bold text-[#0B104A]">Lesson paused</p>
+                <p className="mt-1 text-xs text-slate-600">
+                  Board {segmentIndex + 1} of {lesson?.segments.length ?? 1} ·{" "}
+                  {formatSessionTimer(remainingSeconds)} left · your place is saved
+                </p>
+                <button
+                  type="button"
+                  onClick={resumeLesson}
+                  className="mt-4 rounded-xl bg-emerald-600 px-5 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700"
+                >
+                  ▶ Resume lesson
+                </button>
+                <p className="mt-2 text-[11px] text-slate-500">or press Space</p>
+              </div>
+            </div>
           )}
 
           {/* Karaoke Subtitles Bar across bottom of Whiteboard */}
@@ -2139,18 +2452,34 @@ export function WhiteboardStudio() {
             </div>
           )}
 
-          {/* Action Row: Repeat, Doubt, Skip */}
+          {/* Action Row: Repeat, Pause/Resume, Doubt, Skip */}
           <div className="flex items-center gap-1.5 pt-1">
             <button
               type="button"
               onClick={() => {
                 if (currentSegment) {
+                  clearPause();
                   void playCurrentSegmentAudio(currentSegment, preferences.teachingLanguage);
                 }
               }}
               className="flex-1 rounded-lg border border-slate-200 bg-white py-1.5 text-center text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-2xs"
             >
               ↺ Repeat
+            </button>
+            <button
+              type="button"
+              onClick={togglePause}
+              disabled={isDoubtMode || !lesson}
+              aria-pressed={isPaused}
+              aria-keyshortcuts="Space K"
+              title={isPaused ? "Resume the lesson (Space)" : "Pause the lesson (Space)"}
+              className={`flex-1 rounded-lg py-1.5 text-center text-xs font-bold transition shadow-2xs disabled:cursor-not-allowed disabled:opacity-50 ${
+                isPaused
+                  ? "bg-emerald-600 text-white hover:bg-emerald-700"
+                  : "bg-[#0B104A] text-white hover:bg-[#17217A]"
+              }`}
+            >
+              {isPaused ? "▶ Resume" : "⏸ Pause"}
             </button>
             <button
               type="button"
@@ -2175,6 +2504,12 @@ export function WhiteboardStudio() {
               Skip ⏭
             </button>
           </div>
+
+          {playbackSyncError && (
+            <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 px-2 py-1.5 text-[11px] text-amber-900">
+              {playbackSyncError}
+            </p>
+          )}
 
           {/* Resume Lesson Button (if paused for doubt) */}
           {isDoubtMode && (

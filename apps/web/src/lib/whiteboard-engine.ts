@@ -102,6 +102,15 @@ export interface SavedWhiteboardSession {
   customActions: WhiteboardAction[];
   studentAnnotations: StudentBoardAnnotation[];
   updatedAt: string;
+  /** Progress within the current board, so playback can continue mid-board. */
+  segmentProgressMs?: number;
+  /** The lesson being taught, so a reload resumes the same boards (ADR-028). */
+  lesson?: WhiteboardLesson | null;
+  /** Pause state, stamped by the server. */
+  isPaused?: boolean;
+  pausedAt?: string | null;
+  pauseCount?: number;
+  totalPausedSeconds?: number;
 }
 
 export interface PersistedWhiteboardState {

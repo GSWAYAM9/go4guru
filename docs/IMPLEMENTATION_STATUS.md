@@ -7,6 +7,13 @@
 
 > **2026-12-02 — Content and end-to-end verification (ADR-014):** Published NCERT curriculum skeleton (Class 11–12 PCMB, 106 chapters) and 277 exam-syllabus mappings are seeded on deploy; verified AI question generation (Content Studio + on-demand per chapter) and a Practice chapter picker were added. Exam mocks now respect the track syllabus and section subjects. Full stack verified locally (Next.js + FastAPI + PostgreSQL + Better Auth email sign-up): every learner page loaded with zero failing API calls, and practice grading, notes, flashcards, study plans, mastery recompute, quiz creation, JEE/NEET timed mocks, tutor (deterministic fallback without keys), classroom lesson, homework evaluation and teacher class creation all worked. Tests after final edit: API unit/API 109 passed, 14 skipped; PostgreSQL integration 13/13 files; web 79 passed. Open: homework object storage, exam-syllabus audit, a Class 10 CBSE board track.
 
+> **2026-12-07 — Whiteboard pause and resume (ADR-028):**
+> - The Pause/Resume button (and Space/K) freezes narration, the board, the avatar lip-sync and the timer, and continues from the same word.
+> - The server records pause state via `POST /api/whiteboard/playback`, so a paused lesson reopens at the same board and time after a reload.
+> - Tests:
+>   - Web: 158 passed (31 files), 16 of them new across five test files. `tsc` clean. No new lint findings in the changed files.
+>   - End-to-end in Chrome on a local production build: pause, resume, reload, then resume a saved paused lesson; a signed-out call got 401.
+
 > **2026-12-06 — Login required by default (ADR-027, security fix):**
 > - Production served PYQ data and paid AI whiteboard routes without a login, and `save-avatar` could overwrite shared portrait files.
 > - Every page except the home and sign-in pages now redirects signed-out visitors to login.
