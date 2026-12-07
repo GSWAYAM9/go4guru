@@ -172,9 +172,8 @@ class Settings(BaseSettings):
             if h
         ]
         default("trusted_hosts", hosts or ["localhost"])
-        web = [
-            o.strip() for o in os.getenv("WEB_APP_ORIGINS", "https://go4guru.vercel.app").split(",")
-        ]
+        default_web_origins = "https://teacher.nilaaai.com,https://go4guru.vercel.app"
+        web = [o.strip() for o in os.getenv("WEB_APP_ORIGINS", default_web_origins).split(",")]
         default("cors_allowed_origins", [o for o in web if o])
         return data
 

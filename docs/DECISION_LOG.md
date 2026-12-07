@@ -554,3 +554,29 @@ Records significant architectural, security, legal, cost, and data decisions wit
   - **Chip behaviour.** It links to `/credits`, turns amber below 30 (one lesson step) and red at 0, and shows the change (for example "-30") for 4 seconds. It is hidden for accounts that do not use credits.
   - **When it refreshes.** After every successful change request through the API client (tutor, practice, homework, mocks…), after each whiteboard lesson step, doubt or refusal, when the student returns to the tab, and every 60 seconds while the tab is visible. The Credits page follows the same balance.
   - **Source of truth.** The server's balance is always used; the browser never subtracts credits itself.
+
+## ADR-031: Production domain teacher.nilaaai.com
+
+- **Date:** 2026-12-07
+- **Status:** Live (2026-12-07)
+- **Context:** The owner asked to host the whole site (frontend, backend, database) at Teacher.NilaaAI.com. The domain is registered at dynonames, a GoDaddy reseller whose DNS runs on GoDaddy (secureserver.net). `nillaai.com` is parked by someone else at Loopia; `nilaaai.com` is live, so the subdomain is `teacher.nilaaai.com`.
+- **Decision:**
+  - **Hosting stays the same.** The web app (Vercel project `go4guru`), the API (Vercel project `go4guru-api`, reached same-origin through the `/api/v1` rewrite) and the database are unchanged. The database is reached only by the servers and needs no public domain.
+  - **Domain on Vercel.** `teacher.nilaaai.com` is added to the `go4guru` project as a Production domain. DNS needs one record: `CNAME teacher → 28591c8ddfeee088.vercel-dns-017.com.` Vercel then issues the HTTPS certificate.
+  - **Code.** Better Auth trusts `teacher.nilaaai.com` (allowed host and trusted origin). The API's default web origins include it.
+  - **Switch-over order.** This order avoids breaking sign-in:
+    1. DNS valid.
+    2. Set `BETTER_AUTH_URL=https://teacher.nilaaai.com` on the web project.
+    3. Add the Google OAuth redirect `https://teacher.nilaaai.com/api/auth/callback/google`.
+    4. Redeploy.
+    5. Make `go4guru.vercel.app` redirect (308) to the new domain.
+- **Consequences:**
+  - **Sessions.** Sessions are per domain, so students sign in once on the new domain.
+  - **Razorpay webhook.** It should be registered against the API project's domain, which is unaffected.
+  - **Vercel plan.** The Vercel team is on Hobby, which Vercel restricts to non-commercial use; paid launch needs Pro.
+- **Done (2026-12-07):**
+  - CNAME `teacher` added at dynonames; Vercel shows Valid Configuration with HTTPS.
+  - `BETTER_AUTH_URL` (Production and Preview) set to `https://teacher.nilaaai.com` and redeployed.
+  - Google OAuth client "Go4Guru Better Auth": origin `https://teacher.nilaaai.com` and redirect `https://teacher.nilaaai.com/api/auth/callback/google` added. Google's account chooser now opens with that redirect and no mismatch error.
+  - `go4guru.vercel.app` now redirects (307, temporary so it can be undone) to `teacher.nilaaai.com`.
+  - The API answers through `https://teacher.nilaaai.com/api/v1/...`.

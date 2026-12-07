@@ -116,6 +116,8 @@ function createAuthInstance() {
         "*.vercel.app",
         "go4guru.com",
         "www.go4guru.com",
+        // Production custom domain (DNS at dynonames, hosted on Vercel).
+        "teacher.nilaaai.com",
         "localhost:*",
         "127.0.0.1:*",
       ],
@@ -133,6 +135,7 @@ function createAuthInstance() {
         "https://api.better-auth.com",
         "https://*.run.app",
         "https://*.vercel.app",
+        "https://teacher.nilaaai.com",
       ]);
       if (explicitBaseURL) {
         origins.add(explicitBaseURL);
@@ -148,6 +151,7 @@ function createAuthInstance() {
           originHeader.endsWith(".ai.studio") ||
           originHeader === "https://go4guru.com" ||
           originHeader === "https://www.go4guru.com" ||
+          originHeader === "https://teacher.nilaaai.com" ||
           originHeader.startsWith("http://localhost:"))
       ) {
         origins.add(originHeader);
