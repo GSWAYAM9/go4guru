@@ -124,9 +124,10 @@ async def launch_exam_practice(
         payload=payload,
         caller=caller,
     )
-    await charge_student_credits(
-        db, caller, request, action="practice_set", ref=f"exam-practice:{launched.attempt_id}"
-    )
+    if launched.question_count > 0:  # nothing delivered, nothing charged
+        await charge_student_credits(
+            db, caller, request, action="practice_set", ref=f"exam-practice:{launched.attempt_id}"
+        )
     return launched
 
 
@@ -149,9 +150,10 @@ async def generate_and_start_mock(
         payload=payload,
         caller=caller,
     )
-    await charge_student_credits(
-        db, caller, request, action="mock_test", ref=f"mock:{launched.attempt_id}"
-    )
+    if launched.question_count > 0:  # nothing delivered, nothing charged
+        await charge_student_credits(
+            db, caller, request, action="mock_test", ref=f"mock:{launched.attempt_id}"
+        )
     return launched
 
 

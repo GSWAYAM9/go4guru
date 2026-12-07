@@ -16,7 +16,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.core.auth_context import AuthenticatedUser
 from src.core.config import Settings
 from src.core.errors import AppError
-from src.modules.ai.json_repair import extract_string_field
+from src.modules.ai.json_repair import extract_string_field, parse_model_json
 from src.modules.ai.models import (
     AiCostEvent,
     AiMessage,
@@ -95,6 +95,25 @@ def _structured_from_llm(parsed: dict[str, Any] | None, raw_text: str) -> Struct
         if answer:
             return StructuredTutorOutput(answer_markdown=answer)
     return StructuredTutorOutput(answer_markdown=raw_text)
+
+
+def display_markdown(content: str) -> str:
+    """Show a stored tutor reply as text, even if it was saved as a raw JSON wrapper.
+
+    Replies saved before the JSON repair (ADR-015 amendment) can hold the model's whole JSON
+    reply; students must see only the answer text, with its LaTeX intact.
+    """
+    stripped = content.lstrip()
+    if not stripped.startswith(("{", "```")) or '"answer_markdown"' not in stripped:
+        return content
+    parsed: Any = None
+    try:
+        parsed = parse_model_json(stripped)
+    except Exception:  # malformed replies fall through to field extraction
+        parsed = None
+    if isinstance(parsed, dict) and isinstance(parsed.get("answer_markdown"), str):
+        return str(parsed["answer_markdown"])
+    return extract_string_field(stripped, "answer_markdown") or content
 
 
 class AIOrchestratorService:
@@ -740,7 +759,11 @@ class AIOrchestratorService:
         return AiMessageOut(
             id=m.id,
             role=m.role,
-            content_markdown=m.content_markdown,
+            content_markdown=(
+                display_markdown(m.content_markdown)
+                if m.role == "assistant"
+                else m.content_markdown
+            ),
             intent=m.intent,
             pedagogical_mode=m.pedagogical_mode,
             spoiler_guard=m.spoiler_guard,

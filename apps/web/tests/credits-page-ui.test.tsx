@@ -13,6 +13,7 @@ vi.mock("@/lib/auth-context", () => ({
 }));
 
 import { CreditsStudio } from "@/components/credits/credits-studio";
+import { resetCreditBalanceForTests } from "@/lib/credit-balance";
 
 const SUMMARY = {
   metered: true,
@@ -34,6 +35,7 @@ let calls: Call[] = [];
 let summary: Record<string, unknown>;
 
 beforeEach(() => {
+  resetCreditBalanceForTests();
   calls = [];
   summary = { ...SUMMARY };
   vi.stubGlobal(
@@ -66,7 +68,9 @@ beforeEach(() => {
         );
       }
       if (url.pathname === "/api/v1/billing/checkout/verify") {
-        return json({ ...summary, balance: 670, top_up_credits: 500 });
+        // Like the real server: the purchase is recorded, so later reads show it too.
+        summary = { ...summary, balance: 670, top_up_credits: 500 };
+        return json(summary);
       }
       return json({}, 404);
     })
@@ -88,6 +92,11 @@ describe("CreditsStudio", () => {
     expect(screen.getByText("Welcome credits")).toBeTruthy();
     expect(screen.getByText("Whiteboard lesson step (replayed 2×, free)")).toBeTruthy();
     expect(screen.getByText(/Used today: 30 of 600 credits/)).toBeTruthy();
+    // The summary (which records the welcome credits on a first visit) loads before history.
+    const order = calls.map((c) => c.path);
+    expect(order.indexOf("/api/v1/billing/credits/me")).toBeLessThan(
+      order.indexOf("/api/v1/billing/credits/history")
+    );
   });
 
   it("disables buying when payments are not configured", async () => {

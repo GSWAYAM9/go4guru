@@ -5,7 +5,9 @@ import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { WhiteboardAction } from "@go4guru/whiteboard-schema";
 import { useAuth } from "@/lib/auth-context";
+import { notifyCreditsChanged } from "@/lib/credit-balance";
 import { readCreditRefusal } from "@/lib/credit-refusal";
+import { CreditBalanceChip } from "@/components/credits/credit-balance-chip";
 import {
   createDefaultWhiteboardState,
   DEFAULT_WHITEBOARD_PREFERENCES,
@@ -462,6 +464,7 @@ export function WhiteboardStudio() {
         }
 
         const refusal = await readCreditRefusal(resp);
+        notifyCreditsChanged();
         if (refusal) {
           // No free browser-voice fallback: the step has not been paid for.
           setCreditBlock(refusal);
@@ -616,6 +619,7 @@ export function WhiteboardStudio() {
         });
 
         const refusal = await readCreditRefusal(resp);
+        notifyCreditsChanged();
         if (refusal) {
           setCreditBlock(refusal);
           setTeacherState("idle");
@@ -872,6 +876,7 @@ export function WhiteboardStudio() {
         });
 
         const doubtRefusal = await readCreditRefusal(resp);
+        notifyCreditsChanged();
         if (doubtRefusal) {
           setCreditBlock(doubtRefusal);
           setActiveDialogue({
@@ -2084,6 +2089,7 @@ export function WhiteboardStudio() {
             </div>
           </div>
           <div className="flex items-center gap-2">
+            <CreditBalanceChip className="h-8" />
             <button
               type="button"
               onClick={() => setWriteMode((w) => !w)}

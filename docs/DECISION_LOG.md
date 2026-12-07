@@ -544,3 +544,13 @@ Records significant architectural, security, legal, cost, and data decisions wit
     - **`POST /voice/stt` with audio.** Requires credits (included in the spoken-doubt price). The browser-transcript path costs nothing.
   - **Free repeats.** `count_repeat=False` lets refs whose repeats cost nothing (cached audio, more pages of the same homework) repeat without reaching the replay limit.
   - **Tests.** A real-PostgreSQL test drains a student and checks that all 11 AI endpoints refuse with 402 `INSUFFICIENT_CREDITS`, plus tests for the read-aloud cap, free repeats and homework marking refs.
+- **Amendment (2026-12-07, fixes found in the live check):**
+  - **Practice starts only on a click.** Opening `/practice` used to start a 3-credit set by itself. Now only picking a chapter or pressing a start button does. A link with `?chapterId=` shows "Start practice set" instead of starting one.
+  - **Empty sets are free.** Practice sets, exam practice and mocks with no questions are not charged.
+  - **Credits page load order.** The page loads the summary before the history, so a first visit lists the welcome credits.
+  - **Tutor replies saved as raw JSON** before the ADR-015 repair are now shown as their answer text with LaTeX intact (`display_markdown` when listing messages). The stored rows are not rewritten.
+- **Amendment (2026-12-07, live balance everywhere):**
+  - **Where the balance shows.** One shared live balance (`src/lib/credit-balance.ts`) feeds a credits chip in the top bar of every app page, in the whiteboard classroom toolbar, and in the dashboard header (desktop and mobile).
+  - **Chip behaviour.** It links to `/credits`, turns amber below 30 (one lesson step) and red at 0, and shows the change (for example "-30") for 4 seconds. It is hidden for accounts that do not use credits.
+  - **When it refreshes.** After every successful change request through the API client (tutor, practice, homework, mocks…), after each whiteboard lesson step, doubt or refusal, when the student returns to the tab, and every 60 seconds while the tab is visible. The Credits page follows the same balance.
+  - **Source of truth.** The server's balance is always used; the browser never subtracts credits itself.

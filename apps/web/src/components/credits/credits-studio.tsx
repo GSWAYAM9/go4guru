@@ -24,6 +24,7 @@ import {
   formatCredits,
   lessonAllowanceLabel,
 } from "@/lib/landing-data";
+import { setCreditSummary, useCreditBalance } from "@/lib/credit-balance";
 import { describeCreditEntry, loadRazorpayCheckout } from "@/lib/credits-ui";
 
 type Cycle = "monthly" | "yearly";
@@ -53,7 +54,10 @@ export function CreditsStudio() {
   const [cycle, setCycle] = useState<Cycle>("monthly");
 
   const load = useCallback(async (authToken: string) => {
-    const [s, h] = await Promise.all([getMyCredits(authToken), getMyCreditHistory(authToken, 30)]);
+    // Summary first: on a student's first visit it creates the account and records the
+    // welcome credits, which the history must then include.
+    const s = await getMyCredits(authToken);
+    const h = await getMyCreditHistory(authToken, 30);
     setSummary(s);
     setHistory(h);
   }, []);
@@ -79,6 +83,16 @@ export function CreditsStudio() {
       cancelled = true;
     };
   }, [initializing, token, router, load]);
+
+  // Follow the shared live balance: when it changes, reload this page's details too.
+  const liveCredits = useCreditBalance();
+  const liveBalance = liveCredits?.balance;
+  useEffect(() => {
+    if (!token || liveBalance === undefined || !summary || liveBalance === summary.balance) return;
+    void load(token).catch(() => undefined);
+    // Only the live balance should trigger this; the page summary is what it updates.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [liveBalance]);
 
   async function buy(productCode: string, billingCycle: Cycle | null, label: string) {
     if (!token) return;
@@ -108,6 +122,7 @@ export function CreditsStudio() {
           try {
             const updated = await verifyCheckoutPayment(token, payment);
             setSummary(updated);
+            setCreditSummary(updated);
             setHistory(await getMyCreditHistory(token, 30));
             setNotice(`Payment received. ${label} is now on your account.`);
           } catch (err) {

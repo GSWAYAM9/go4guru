@@ -12,7 +12,7 @@ import {
   StatusBadge,
 } from "@go4guru/ui";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { MathText } from "@/components/math-text";
 import { ChapterPicker } from "@/components/practice/chapter-picker";
 import {
@@ -62,9 +62,14 @@ function PracticeContent() {
   const selectChapter = useCallback(
     (chapterId: string) => {
       router.push(`/practice?chapterId=${encodeURIComponent(chapterId)}`);
+      if (token) void launchSessionRef.current?.(token, { chapterId });
     },
-    [router]
+    [router, token]
   );
+  const launchSessionRef = useRef<
+    | ((authToken: string, scope?: { chapterId?: string; subjectId?: string; conceptId?: string }) => Promise<void>)
+    | null
+  >(null);
 
   const runSearch = useCallback(
     async (authToken: string, text: string) => {
@@ -83,15 +88,21 @@ function PracticeContent() {
     [initialChapterId, initialSubjectId]
   );
 
+  // A practice set costs credits (ADR-030), so a set is only started by the student's own
+  // click: choosing a chapter or pressing "New Practice Session". Opening or reloading the
+  // page never starts one.
   const launchSession = useCallback(
-    async (authToken: string) => {
+    async (
+      authToken: string,
+      scope: { chapterId?: string; subjectId?: string; conceptId?: string } = {}
+    ) => {
       setLoading(true);
       setError(null);
       try {
         const ps = await startPracticeSession(authToken, {
-          chapter_id: initialChapterId || null,
-          subject_id: initialSubjectId || null,
-          concept_id: initialConceptId || null,
+          chapter_id: scope.chapterId || null,
+          subject_id: scope.subjectId || null,
+          concept_id: scope.conceptId || null,
           limit: 10,
         });
         setSession(ps);
@@ -106,8 +117,15 @@ function PracticeContent() {
         setLoading(false);
       }
     },
-    [initialChapterId, initialSubjectId, initialConceptId]
+    []
   );
+
+  const currentScope = {
+    chapterId: initialChapterId,
+    subjectId: initialSubjectId,
+    conceptId: initialConceptId,
+  };
+  const hasScope = Boolean(initialChapterId || initialSubjectId || initialConceptId);
 
   useEffect(() => {
     if (initializing) return;
@@ -115,12 +133,15 @@ function PracticeContent() {
       router.push("/login");
       return;
     }
-    void launchSession(token);
     void runSearch(token, "");
     fetchPracticeChapters(token)
       .then(setChapters)
       .catch(() => setChapters(null));
-  }, [initializing, token, router, launchSession, runSearch]);
+  }, [initializing, token, router, runSearch]);
+
+  useEffect(() => {
+    launchSessionRef.current = launchSession;
+  }, [launchSession]);
 
   const selectedChapter = chapters?.find((c) => c.chapter_id === initialChapterId);
 
@@ -237,7 +258,7 @@ function PracticeContent() {
         {token ? (
           <button
             type="button"
-            onClick={() => void launchSession(token)}
+            onClick={() => void launchSession(token, currentScope)}
             className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-800 hover:bg-slate-50"
           >
             New Practice Session
@@ -263,6 +284,28 @@ function PracticeContent() {
         />
       ) : null}
       {loading ? <LoadingCard message="Starting practice session..." /> : null}
+
+      {!loading && !session && token ? (
+        <section className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center">
+          <h2 className="text-base font-semibold text-slate-900">
+            {hasScope
+              ? `Ready to practise ${selectedChapter ? `“${selectedChapter.title}”` : "this chapter"}?`
+              : "Pick a chapter to start practising"}
+          </h2>
+          <p className="mx-auto mt-1 max-w-xl text-sm text-slate-600">
+            {hasScope
+              ? "A set of 10 questions uses 3 credits."
+              : "Choose your class, subject and chapter above, or start a mixed set. A set of 10 questions uses 3 credits."}
+          </p>
+          <button
+            type="button"
+            onClick={() => void launchSession(token, currentScope)}
+            className="mt-4 rounded-md bg-[#0B104A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#17217A]"
+          >
+            {hasScope ? "Start practice set" : "Start a mixed practice set"}
+          </button>
+        </section>
+      ) : null}
 
       {!loading && session && session.questions.length === 0 ? (
         initialChapterId ? (

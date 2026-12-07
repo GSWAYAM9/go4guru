@@ -184,6 +184,12 @@ async function apiFetch<T>(
     credentials: "include",
     cache: "no-store",
   });
+  const method = (opts.method ?? "GET").toUpperCase();
+  if (method !== "GET" && typeof window !== "undefined" && /^\/api\/v1\/(?!auth\/)/.test(path)) {
+    // Any change request may have used credits (tutor, practice, homework, mocks...) or been
+    // refused for lack of them: let the live balance refresh (ADR-030, credit-balance.ts).
+    window.dispatchEvent(new Event("go4guru:credits-changed"));
+  }
   if (!response.ok) {
     return parseErrorOrThrow(response);
   }

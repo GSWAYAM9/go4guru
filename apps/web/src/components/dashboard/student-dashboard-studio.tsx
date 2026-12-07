@@ -6,6 +6,7 @@ import type {
 } from "@go4guru/contracts";
 import { LoadingCard } from "@go4guru/ui";
 import Link from "next/link";
+import { CreditBalanceChip } from "@/components/credits/credit-balance-chip";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import {
@@ -566,12 +567,15 @@ export function StudentDashboardStudio() {
             <span>Go4Guru</span>
           </Link>
 
-          <Link
-            href="/whiteboard"
-            className="rounded-lg bg-[#0B104A] px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap"
-          >
-            Board ↗
-          </Link>
+          <div className="flex items-center gap-2">
+            <CreditBalanceChip className="h-8 px-2.5" />
+            <Link
+              href="/whiteboard"
+              className="rounded-lg bg-[#0B104A] px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap"
+            >
+              Board ↗
+            </Link>
+          </div>
         </header>
 
         <main
@@ -602,6 +606,8 @@ export function StudentDashboardStudio() {
               </p>
             </div>
 
+            <div className="flex flex-wrap items-center gap-3">
+            <CreditBalanceChip className="hidden lg:inline-flex" />
             {/* 3-Mode Segmented Control */}
             <div
               role="tablist"
@@ -627,6 +633,7 @@ export function StudentDashboardStudio() {
                   </button>
                 );
               })}
+            </div>
             </div>
           </header>
 

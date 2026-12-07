@@ -2,6 +2,7 @@
 
 import { StatusBadge } from "@go4guru/ui";
 import Link from "next/link";
+import { CreditBalanceChip } from "@/components/credits/credit-balance-chip";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { fetchMeProfile } from "@/lib/api-client";
@@ -308,6 +309,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
           {/* Right-side actions */}
           <div className="ml-auto flex items-center gap-2">
+            {user ? <CreditBalanceChip /> : null}
             <Link
               href="/languages"
               title={t("nav.languages", "Languages")}

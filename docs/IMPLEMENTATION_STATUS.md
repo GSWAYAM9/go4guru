@@ -12,6 +12,8 @@
 >   - Credits are checked before the AI call and charged only after success.
 >   - Out of credits returns 402. The daily limit (600) and repeat limit return 429.
 > - **Refills.** Every 30 days, automatically on the next visit.
+> - **Live balance.** A credits chip in every page header, the whiteboard toolbar and the dashboard updates by itself after each lesson step, doubt, tutor message, practice set, mock or homework check. In a local Chrome check it went 200 → 170 when a lesson started, with no reload. Web tests: 194 passed.
+> - **Live check fixes.** Practice no longer starts a paid set on page open. Empty sets are free. The Credits page lists the welcome credits on a first visit. Old tutor replies stored as raw JSON display as text. After these fixes: web 188 passed; API unit 166 passed; PostgreSQL integration 37 passed / 1 skipped / 1 failed (the same known failure).
 > - **Full audit.** Every endpoint that calls an AI, OCR or voice provider is now priced and charged: homework page reading, re-checks, OCR-correction re-marking and retries; live-classroom narration and doubts; read-aloud TTS (new 26-credit action, ≤ 1,000 characters); STT with audio. After the audit: API unit 163 passed; PostgreSQL integration 37 passed / 1 skipped / 1 failed (the same known shared-database failure); web 185 passed.
 > - **Payments.** Razorpay Checkout sells prepaid plans (1 month or 1 year) and top-ups, verified by signature and webhook.
 > - **Credits page.** New page at `/credits`.

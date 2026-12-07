@@ -328,9 +328,10 @@ async def start_practice_session(
 ) -> PracticeSessionOut:
     await require_student_credits(db, caller, request, action="practice_set")
     session = await PracticeService(db).start_session(payload, caller)
-    await charge_student_credits(
-        db, caller, request, action="practice_set", ref=f"practice:{session.id}"
-    )
+    if session.questions:  # an empty chapter delivers nothing, so it costs nothing
+        await charge_student_credits(
+            db, caller, request, action="practice_set", ref=f"practice:{session.id}"
+        )
     return session
 
 
