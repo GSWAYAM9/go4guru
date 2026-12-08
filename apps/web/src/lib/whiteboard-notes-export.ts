@@ -119,7 +119,7 @@ export function exportNotesAsPrintablePdf(
       justify-content: space-between;
       align-items: flex-start;
     }
-    .title { font-size: 24px; font-weight: 800; color: #0B104A; margin: 0 0 6px 0; }
+    .title { font-size: 24px; font-weight: 800; color: #0A48CD; margin: 0 0 6px 0; }
     .meta { font-size: 13px; color: #475569; margin: 0; }
     .badge {
       display: inline-block;
@@ -256,7 +256,7 @@ export function exportNotesAsPrintablePdf(
   `).join("")}
 
   ${notes.length > 0 ? `
-    <h2 style="font-size: 18px; color: #0B104A; margin-top: 28px; border-bottom: 1px solid #E2E8F0; padding-bottom: 6px;">Live Doubts &amp; Clarifications</h2>
+    <h2 style="font-size: 18px; color: #0A48CD; margin-top: 28px; border-bottom: 1px solid #E2E8F0; padding-bottom: 6px;">Live Doubts &amp; Clarifications</h2>
     ${notes.map((n, i) => `
       <div class="doubt-card">
         <div style="font-size: 11px; font-weight: bold; text-transform: uppercase; color: ${n.role === "student" ? "#2563EB" : "#C2410C"}; margin-bottom: 4px;">

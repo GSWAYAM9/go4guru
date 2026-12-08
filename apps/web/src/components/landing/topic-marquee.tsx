@@ -41,7 +41,7 @@ export function TopicMarquee() {
         {FORMULAS.map((formula) => (
           <span
             key={formula.text}
-            className={`g4g-formula absolute select-none font-serif text-lg italic text-[#0B104A]/[0.09] sm:text-xl ${formula.className}`}
+            className={`g4g-formula absolute select-none font-serif text-lg italic text-[#0A48CD]/[0.09] sm:text-xl ${formula.className}`}
           >
             {formula.text}
           </span>
@@ -54,7 +54,7 @@ export function TopicMarquee() {
         </p>
         <h2
           id="topics-title"
-          className="mt-2 text-2xl font-extrabold tracking-tight text-[#0B104A] text-balance sm:text-3xl"
+          className="mt-2 text-2xl font-extrabold tracking-tight text-[#0A48CD] text-balance sm:text-3xl"
         >
           Pick a topic. Your AI teacher explains it on the whiteboard.
         </h2>
@@ -74,7 +74,7 @@ export function TopicMarquee() {
                       href={topicLessonHref(topic.label)}
                       tabIndex={copy === 1 ? -1 : undefined}
                       title={`${SUBJECT_NAME[topic.subject]}: open a whiteboard lesson`}
-                      className="group inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-[15px] font-medium text-slate-700 shadow-[0_1px_2px_rgb(15_23_42/0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1D4ED8]/40 hover:text-[#0B104A] hover:shadow-[0_8px_20px_-10px_rgb(29_78_216/0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
+                      className="group inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-[15px] font-medium text-slate-700 shadow-[0_1px_2px_rgb(15_23_42/0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1D4ED8]/40 hover:text-[#0A48CD] hover:shadow-[0_8px_20px_-10px_rgb(29_78_216/0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
                     >
                       <span
                         aria-hidden="true"

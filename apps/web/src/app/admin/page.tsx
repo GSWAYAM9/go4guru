@@ -540,7 +540,7 @@ export default function AdminStudioPage() {
                 <button
                   type="button"
                   onClick={() => void handleMapAndValidate()}
-                  className="rounded bg-slate-900 px-3 py-1.5 text-sm font-medium text-white"
+                  className="rounded bg-[#1565E8] px-3 py-1.5 text-sm font-medium text-white"
                 >
                   Save Mapping &amp; Validate
                 </button>

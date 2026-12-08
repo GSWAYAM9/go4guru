@@ -300,7 +300,7 @@ function PracticeContent() {
           <button
             type="button"
             onClick={() => void launchSession(token, currentScope)}
-            className="mt-4 rounded-md bg-[#0B104A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#17217A]"
+            className="mt-4 rounded-md bg-[#1565E8] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0A48CD]"
           >
             {hasScope ? "Start practice set" : "Start a mixed practice set"}
           </button>
@@ -533,7 +533,7 @@ function PracticeContent() {
             <button
               type="button"
               onClick={() => void handleSaveNote()}
-              className="mt-2 rounded bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800"
+              className="mt-2 rounded bg-[#1565E8] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#0A48CD]"
             >
               Save Personal Note
             </button>

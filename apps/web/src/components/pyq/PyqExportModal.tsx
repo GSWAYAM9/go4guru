@@ -74,7 +74,7 @@ export function PyqExportModal({ questions, trackName, onClose }: PyqExportModal
     if (!printWindow) return;
 
     let html = `<!DOCTYPE html><html><head><title>Nilaa AI Practice Sheet - ${trackName}</title>`;
-    html += `<style>body{font-family:system-ui,-apple-system,sans-serif;line-height:1.6;padding:40px;color:#1e293b;}h1{color:#0B104A;font-size:24px;border-bottom:2px solid #e2e8f0;padding-bottom:12px;}.q-card{margin-bottom:24px;padding:16px;border:1px solid #e2e8f0;border-radius:12px;page-break-inside:avoid;}.badge{font-size:12px;font-weight:bold;color:#1d4ed8;margin-bottom:6px;}.options{margin:12px 0;padding-left:20px;}.sol{background:#f0fdf4;border-left:4px solid #16a34a;padding:12px;margin-top:12px;font-size:13px;color:#14532d;}</style></head><body>`;
+    html += `<style>body{font-family:system-ui,-apple-system,sans-serif;line-height:1.6;padding:40px;color:#1e293b;}h1{color:#0A48CD;font-size:24px;border-bottom:2px solid #e2e8f0;padding-bottom:12px;}.q-card{margin-bottom:24px;padding:16px;border:1px solid #e2e8f0;border-radius:12px;page-break-inside:avoid;}.badge{font-size:12px;font-weight:bold;color:#1d4ed8;margin-bottom:6px;}.options{margin:12px 0;padding-left:20px;}.sol{background:#f0fdf4;border-left:4px solid #16a34a;padding:12px;margin-top:12px;font-size:13px;color:#14532d;}</style></head><body>`;
     html += `<h1>Nilaa AI Authentic PYQ & NCERT Practice Sheet</h1>`;
     html += `<p><strong>Track:</strong> ${trackName} | <strong>Total Questions:</strong> ${questions.length}</p>`;
 
@@ -107,7 +107,7 @@ export function PyqExportModal({ questions, trackName, onClose }: PyqExportModal
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
       <div className="w-full max-w-lg rounded-2xl bg-white shadow-2xl border border-slate-200 p-6 space-y-5">
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-          <h3 className="text-base font-bold text-[#0B104A] font-display">
+          <h3 className="text-base font-bold text-[#0A48CD] font-display">
             📥 Export Practice Sheet
           </h3>
           <button onClick={onClose} className="text-slate-400 hover:text-slate-600">✕</button>
@@ -143,7 +143,7 @@ export function PyqExportModal({ questions, trackName, onClose }: PyqExportModal
           <button
             type="button"
             onClick={handleDownloadFile}
-            className="rounded-xl bg-[#0B104A] hover:bg-[#1D4ED8] py-2.5 text-xs font-semibold text-white transition shadow-xs"
+            className="rounded-xl bg-[#1565E8] hover:bg-[#1D4ED8] py-2.5 text-xs font-semibold text-white transition shadow-xs"
           >
             💾 Download .md
           </button>

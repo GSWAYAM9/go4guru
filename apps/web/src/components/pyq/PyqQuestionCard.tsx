@@ -52,7 +52,7 @@ export function PyqQuestionCard({
           <span className="rounded-md bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-800 border border-blue-200/60">
             {question.grade}
           </span>
-          <span className="rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-[#0B104A] border border-indigo-200/60">
+          <span className="rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-[#0A48CD] border border-indigo-200/60">
             {question.subject}
           </span>
           <span className="text-xs text-slate-600 font-medium">
@@ -117,7 +117,7 @@ export function PyqQuestionCard({
                 btnStyle = "border-rose-400 bg-rose-50 text-rose-900 line-through";
               }
             } else if (isSelected) {
-              btnStyle = "border-[#1D4ED8] bg-blue-50 text-[#0B104A] font-medium";
+              btnStyle = "border-[#1D4ED8] bg-blue-50 text-[#0A48CD] font-medium";
             }
 
             return (
@@ -187,7 +187,7 @@ export function PyqQuestionCard({
           {/* Explain on Whiteboard */}
           <Link
             href={`/whiteboard?topic=${encodeURIComponent(`${question.subject}: ${question.chapter} - ${question.question_text.slice(0, 100)}`)}`}
-            className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-[#0B104A] border border-indigo-200 px-3 py-1.5 text-xs font-semibold transition"
+            className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-[#0A48CD] border border-indigo-200 px-3 py-1.5 text-xs font-semibold transition"
             title="Open in Whiteboard Studio to let Nilaa AI teach and draw this question"
           >
             <span>🧠 Ask Nilaa AI</span>

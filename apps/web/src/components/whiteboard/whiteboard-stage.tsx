@@ -45,7 +45,7 @@ interface WhiteboardStageProps {
 }
 
 const INK_COLORS = [
-  { id: "#0B104A", label: "Indigo" },
+  { id: "#0A48CD", label: "Indigo" },
   { id: "#1D4ED8", label: "Cobalt" },
   { id: "#C2410C", label: "Terracotta" },
   { id: "#059669", label: "Emerald" },
@@ -216,7 +216,7 @@ export function WhiteboardStage({
       const y = Number(p.y ?? 64);
       const fontSize = Number(p.fontSize ?? 18);
       const fontWeight = String(p.fontWeight ?? "normal");
-      const color = String(p.color ?? "#0B104A");
+      const color = String(p.color ?? "#0A48CD");
       const rawText = String(p.text ?? "");
 
       // Split multiline or long text gracefully so board notes wrap naturally
@@ -297,7 +297,7 @@ export function WhiteboardStage({
         >
           <foreignObject x={x} y={y} width={780} height={74}>
             <div
-              className={`inline-block max-w-full rounded-xl border px-3.5 py-2 text-base text-[#0B104A] shadow-xs transition ${
+              className={`inline-block max-w-full rounded-xl border px-3.5 py-2 text-base text-[#0A48CD] shadow-xs transition ${
                 el.highlighted || isFocused
                   ? "border-[#D97706] bg-[#FFFBEB]"
                   : "border-slate-200/90 bg-white/95"
@@ -569,7 +569,7 @@ export function WhiteboardStage({
                     textAnchor="middle"
                     fontSize={13.5}
                     fontWeight="bold"
-                    fill="#0B104A"
+                    fill="#0A48CD"
                   >
                     {ln}
                   </text>
@@ -630,7 +630,7 @@ export function WhiteboardStage({
             y={p.y + 31}
             fontSize={13}
             fontWeight="600"
-            fill="#0B104A"
+            fill="#0A48CD"
           >
             {(ann.text ?? "").slice(0, 26)}
           </text>
@@ -699,7 +699,7 @@ export function WhiteboardStage({
         <div
           role="toolbar"
           aria-label="Whiteboard drawing tools"
-          className="mb-2.5 flex max-w-full items-center gap-1 overflow-x-auto rounded-2xl border border-slate-200/90 bg-white/95 px-2.5 py-1.5 shadow-[0_10px_28px_-10px_rgba(11,16,74,0.16)] backdrop-blur"
+          className="mb-2.5 flex max-w-full items-center gap-1 overflow-x-auto rounded-2xl border border-slate-200/90 bg-white/95 px-2.5 py-1.5 shadow-[0_10px_28px_-10px_rgba(10,72,205,0.16)] backdrop-blur"
         >
           {(
             [
@@ -719,7 +719,7 @@ export function WhiteboardStage({
               aria-pressed={tool === item.id}
               className={`shrink-0 rounded-xl px-2.5 py-1 text-xs font-semibold whitespace-nowrap transition ${
                 tool === item.id
-                  ? "bg-[#0B104A] text-white"
+                  ? "bg-[#1565E8] text-white"
                   : "text-slate-700 hover:bg-slate-100"
               }`}
             >
@@ -738,7 +738,7 @@ export function WhiteboardStage({
                 onClick={() => setInkColor(c.id)}
                 className={`h-4 w-4 rounded-full transition ${
                   inkColor === c.id
-                    ? "ring-2 ring-[#0B104A] ring-offset-2"
+                    ? "ring-2 ring-[#1565E8] ring-offset-2"
                     : "hover:scale-110"
                 }`}
                 style={{ backgroundColor: c.id }}
@@ -877,7 +877,7 @@ export function WhiteboardStage({
           <div className="absolute left-1/2 top-1/2 z-30 w-72 -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-[#1D4ED8]/35 bg-white p-3.5 shadow-xl">
             <label
               htmlFor="sticky-note-input"
-              className="block text-xs font-bold text-[#0B104A]"
+              className="block text-xs font-bold text-[#0A48CD]"
             >
               Pin a note on the board
             </label>
@@ -905,7 +905,7 @@ export function WhiteboardStage({
               <button
                 type="button"
                 onClick={commitStickyNote}
-                className="rounded-lg bg-[#0B104A] px-3 py-1 text-xs font-semibold text-white hover:bg-[#17217A]"
+                className="rounded-lg bg-[#1565E8] px-3 py-1 text-xs font-semibold text-white hover:bg-[#0A48CD]"
               >
                 Pin note
               </button>
@@ -984,7 +984,7 @@ export function WhiteboardStage({
                     <p className="text-[11px] font-bold uppercase tracking-wider text-[#059669]">
                       Board Check-In
                     </p>
-                    <p className="mt-0.5 text-sm font-semibold text-[#0B104A]">
+                    <p className="mt-0.5 text-sm font-semibold text-[#0A48CD]">
                       {checkpoint.question}
                     </p>
                   </div>

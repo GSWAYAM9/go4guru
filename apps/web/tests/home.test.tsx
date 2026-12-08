@@ -103,7 +103,6 @@ describe("Nilaa AI brand", () => {
       </>
     );
     expect(container.querySelector('img[src="/brand/nilaa-ai-logo.png"]')).not.toBeNull();
-    expect(container.textContent).toContain("Nilaa");
-    expect(container.textContent).toContain("AI");
+    expect(container.textContent).toContain("Nilaa AI");
   });
 });

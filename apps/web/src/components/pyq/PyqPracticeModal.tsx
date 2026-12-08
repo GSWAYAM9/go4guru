@@ -73,11 +73,11 @@ export function PyqPracticeModal({ questions, onClose }: PyqPracticeModalProps) 
         {/* Top Header */}
         <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-6 py-4">
           <div className="flex items-center gap-3">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#0B104A] text-white font-bold text-sm">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#1565E8] text-white font-bold text-sm">
               ⏱️
             </span>
             <div>
-              <h2 className="text-base font-bold text-[#0B104A] font-display">
+              <h2 className="text-base font-bold text-[#0A48CD] font-display">
                 Timed Practice Session
               </h2>
               <p className="text-xs text-slate-500">
@@ -133,7 +133,7 @@ export function PyqPracticeModal({ questions, onClose }: PyqPracticeModalProps) 
                 type="button"
                 onClick={() => setCurrentIndex(idx)}
                 className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold border transition ${badgeBg} ${
-                  isCurrent ? "ring-2 ring-[#0B104A] ring-offset-1 scale-105" : ""
+                  isCurrent ? "ring-2 ring-[#1565E8] ring-offset-1 scale-105" : ""
                 }`}
               >
                 {idx + 1}
@@ -148,7 +148,7 @@ export function PyqPracticeModal({ questions, onClose }: PyqPracticeModalProps) 
             /* Score Summary Screen */
             <div className="space-y-6">
               <div className="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-6 text-center space-y-3">
-                <h3 className="text-xl font-bold text-[#0B104A]">Practice Test Results</h3>
+                <h3 className="text-xl font-bold text-[#0A48CD]">Practice Test Results</h3>
                 <div className="flex flex-wrap items-center justify-center gap-6 pt-2">
                   <div className="bg-white rounded-xl p-3 border border-indigo-100 min-w-28 shadow-xs">
                     <p className="text-2xl font-bold text-indigo-700">{score}</p>
@@ -222,7 +222,7 @@ export function PyqPracticeModal({ questions, onClose }: PyqPracticeModalProps) 
                           onClick={() => selectOption(letter)}
                           className={`w-full text-left rounded-xl border p-3.5 text-xs transition flex items-start gap-3 ${
                             isSelected
-                              ? "border-[#1D4ED8] bg-blue-50 text-[#0B104A] font-semibold ring-1 ring-[#1D4ED8]"
+                              ? "border-[#1D4ED8] bg-blue-50 text-[#0A48CD] font-semibold ring-1 ring-[#1D4ED8]"
                               : "border-slate-200 bg-white hover:bg-slate-50 text-slate-800"
                           }`}
                         >
@@ -272,7 +272,7 @@ export function PyqPracticeModal({ questions, onClose }: PyqPracticeModalProps) 
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-xl bg-slate-800 hover:bg-slate-900 px-5 py-2 text-xs font-semibold text-white transition"
+                className="rounded-xl bg-[#1565E8] hover:bg-[#0A48CD] px-5 py-2 text-xs font-semibold text-white transition"
               >
                 Close & Return
               </button>
@@ -282,7 +282,7 @@ export function PyqPracticeModal({ questions, onClose }: PyqPracticeModalProps) 
               <button
                 type="button"
                 onClick={() => setCurrentIndex((prev) => Math.min(questions.length - 1, prev + 1))}
-                className="rounded-xl bg-[#0B104A] hover:bg-[#1D4ED8] px-5 py-2 text-xs font-semibold text-white transition shadow-xs"
+                className="rounded-xl bg-[#1565E8] hover:bg-[#1D4ED8] px-5 py-2 text-xs font-semibold text-white transition shadow-xs"
               >
                 Next →
               </button>

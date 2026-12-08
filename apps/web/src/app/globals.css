@@ -42,8 +42,8 @@ body {
 
 .g4g-hero-grid {
   background-image:
-    linear-gradient(to right, rgb(11 16 74 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(11 16 74 / 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgb(10 72 205 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(10 72 205 / 0.06) 1px, transparent 1px);
   background-size: 44px 44px;
   mask-image: radial-gradient(ellipse 75% 65% at 30% 35%, #000 40%, transparent 100%);
 }

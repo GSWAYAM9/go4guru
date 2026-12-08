@@ -146,7 +146,7 @@ export function WhiteboardLaunchCard({
       <div className="fixed left-4 top-4 z-20 sm:left-6 sm:top-5">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-2.5 rounded-full border border-slate-200/90 bg-white/95 px-4 py-2 text-sm font-semibold text-[#0B104A] shadow-[0_8px_24px_-10px_rgba(11,16,74,0.18)] backdrop-blur transition hover:border-[#1D4ED8]/40 hover:bg-white"
+          className="inline-flex items-center gap-2.5 rounded-full border border-slate-200/90 bg-white/95 px-4 py-2 text-sm font-semibold text-[#0A48CD] shadow-[0_8px_24px_-10px_rgba(10,72,205,0.18)] backdrop-blur transition hover:border-[#1D4ED8]/40 hover:bg-white"
         >
           <svg className="h-4 w-4 text-slate-500" viewBox="0 0 20 20" fill="none">
             <path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
@@ -160,7 +160,7 @@ export function WhiteboardLaunchCard({
       <main className="w-full max-w-[580px]">
         <section
           aria-labelledby="wb-launch-heading"
-          className="rounded-3xl border border-slate-200/90 bg-white/95 p-7 shadow-[0_20px_50px_-18px_rgba(11,16,74,0.16)] backdrop-blur sm:p-9"
+          className="rounded-3xl border border-slate-200/90 bg-white/95 p-7 shadow-[0_20px_50px_-18px_rgba(10,72,205,0.16)] backdrop-blur sm:p-9"
         >
           <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -176,7 +176,7 @@ export function WhiteboardLaunchCard({
 
           <h1
             id="wb-launch-heading"
-            className="font-display text-2xl font-bold tracking-tight text-[#0B104A] sm:text-[27px]"
+            className="font-display text-2xl font-bold tracking-tight text-[#0A48CD] sm:text-[27px]"
           >
             What shall we master today, {firstName}?
           </h1>
@@ -230,7 +230,7 @@ export function WhiteboardLaunchCard({
                       onClick={() => setSelectedTrack(track.id)}
                       className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                         selectedTrack === track.id
-                          ? "bg-[#0B104A] text-white shadow-sm ring-1 ring-[#0B104A]"
+                          ? "bg-[#1565E8] text-white shadow-sm ring-1 ring-[#1565E8]"
                           : "bg-white text-slate-700 hover:bg-slate-200 border border-slate-200/80"
                       }`}
                     >
@@ -251,7 +251,7 @@ export function WhiteboardLaunchCard({
                       onClick={() => setSelectedTrack(track.id)}
                       className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                         selectedTrack === track.id
-                          ? "bg-[#0B104A] text-white shadow-sm ring-1 ring-[#0B104A]"
+                          ? "bg-[#1565E8] text-white shadow-sm ring-1 ring-[#1565E8]"
                           : "bg-white text-slate-700 hover:bg-slate-200 border border-slate-200/80"
                       }`}
                     >
@@ -272,7 +272,7 @@ export function WhiteboardLaunchCard({
                       onClick={() => setSelectedTrack(track.id)}
                       className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                         selectedTrack === track.id
-                          ? "bg-[#0B104A] text-white shadow-sm ring-1 ring-[#0B104A]"
+                          ? "bg-[#1565E8] text-white shadow-sm ring-1 ring-[#1565E8]"
                           : "bg-white text-slate-700 hover:bg-slate-200 border border-slate-200/80"
                       }`}
                     >
@@ -353,7 +353,7 @@ export function WhiteboardLaunchCard({
                     <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-emerald-500" title="Active" />
                   </div>
                   <div className="flex-1">
-                    <span className="text-sm font-bold text-[#0B104A]">Nilaa AI</span>
+                    <span className="text-sm font-bold text-[#0A48CD]">Nilaa AI</span>
                   </div>
                 </div>
               </div>
@@ -391,7 +391,7 @@ export function WhiteboardLaunchCard({
 
             <button
               type="submit"
-              className="w-full rounded-2xl bg-[#0B104A] py-3 text-sm font-bold text-white shadow-lg transition hover:bg-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B104A]"
+              className="w-full rounded-2xl bg-[#1565E8] py-3 text-sm font-bold text-white shadow-lg transition hover:bg-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1565E8]"
             >
               Start Interactive Lesson →
             </button>

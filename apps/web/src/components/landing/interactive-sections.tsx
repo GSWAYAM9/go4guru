@@ -45,8 +45,8 @@ export function PricingSection() {
               onClick={() => setCurrency(code)}
               className={`whitespace-nowrap rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                 currency === code
-                  ? "bg-[#0B104A] text-white"
-                  : "text-slate-600 hover:text-[#0B104A]"
+                  ? "bg-[#1565E8] text-white"
+                  : "text-slate-600 hover:text-[#0A48CD]"
               }`}
             >
               {code === "USD" ? "USA · USD ($)" : "India · INR (₹)"}
@@ -65,8 +65,8 @@ export function PricingSection() {
             onClick={() => setCycle("monthly")}
             className={`whitespace-nowrap rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               cycle === "monthly"
-                ? "bg-[#0B104A] text-white"
-                : "text-slate-600 hover:text-[#0B104A]"
+                ? "bg-[#1565E8] text-white"
+                : "text-slate-600 hover:text-[#0A48CD]"
             }`}
           >
             Monthly
@@ -77,8 +77,8 @@ export function PricingSection() {
             onClick={() => setCycle("yearly")}
             className={`whitespace-nowrap rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               cycle === "yearly"
-                ? "bg-[#0B104A] text-white"
-                : "text-slate-600 hover:text-[#0B104A]"
+                ? "bg-[#1565E8] text-white"
+                : "text-slate-600 hover:text-[#0A48CD]"
             }`}
           >
             Pay yearly (up to {maxSavings}% less)
@@ -89,7 +89,7 @@ export function PricingSection() {
       {/* Free account */}
       <div className="flex flex-col justify-between gap-5 rounded-xl border border-dashed border-slate-300 p-6 sm:flex-row sm:items-center">
         <div className="space-y-1">
-          <h3 className="text-lg font-bold text-[#0B104A]">Free account</h3>
+          <h3 className="text-lg font-bold text-[#0A48CD]">Free account</h3>
           <p className="text-sm font-semibold text-slate-900">
             {formatCredits(FREE_PLAN.signupCredits)} at sign-up, then{" "}
             {formatCredits(FREE_PLAN.monthlyCredits)} a month
@@ -100,7 +100,7 @@ export function PricingSection() {
         </div>
         <Link
           href="/register"
-          className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-md bg-[#0B104A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#17217A]"
+          className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-md bg-[#1565E8] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0A48CD]"
         >
           Create a free account
         </Link>
@@ -116,13 +116,13 @@ export function PricingSection() {
               key={tier.id}
               className={`flex flex-col justify-between rounded-2xl border bg-white p-6 ${
                 tier.highlighted
-                  ? "border-[#0B104A] shadow-[0_20px_48px_-28px_rgba(11,16,74,0.22)]"
+                  ? "border-[#1565E8] shadow-[0_20px_48px_-28px_rgba(10,72,205,0.22)]"
                   : "border-slate-200"
               }`}
             >
               <div>
                 <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="text-2xl font-extrabold text-[#0B104A]">
+                  <h3 className="text-2xl font-extrabold text-[#0A48CD]">
                     {tier.name}
                   </h3>
                   {tier.highlighted ? (
@@ -134,7 +134,7 @@ export function PricingSection() {
                 <p className="mt-1.5 text-sm text-slate-600">{tier.tagline}</p>
 
                 <div className="mt-6 flex items-baseline gap-1.5">
-                  <span className="text-4xl font-extrabold tracking-tight text-[#0B104A] tabular-nums">
+                  <span className="text-4xl font-extrabold tracking-tight text-[#0A48CD] tabular-nums">
                     {priceLabel}
                   </span>
                   <span className="text-sm text-slate-500">/ month</span>
@@ -171,8 +171,8 @@ export function PricingSection() {
                   href={tier.ctaHref}
                   className={`inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors ${
                     tier.highlighted
-                      ? "bg-[#0B104A] text-white hover:bg-[#17217A]"
-                      : "border border-slate-300 bg-white text-[#0B104A] hover:bg-slate-50"
+                      ? "bg-[#1565E8] text-white hover:bg-[#0A48CD]"
+                      : "border border-slate-300 bg-white text-[#0A48CD] hover:bg-slate-50"
                   }`}
                 >
                   <span>Get {tier.name}</span>
@@ -186,7 +186,7 @@ export function PricingSection() {
       {/* Top-ups and what credits buy */}
       <div className="grid gap-6 md:grid-cols-2">
         <div className="rounded-xl border border-slate-200 bg-white p-6">
-          <h3 className="text-base font-bold text-[#0B104A]">Need more credits?</h3>
+          <h3 className="text-base font-bold text-[#0A48CD]">Need more credits?</h3>
           <p className="mt-1 text-xs text-slate-600">
             Top-ups work with every plan, last {TOP_UP_VALIDITY_DAYS} days and are
             used after your plan credits.
@@ -200,7 +200,7 @@ export function PricingSection() {
                 <span className="font-semibold text-slate-900 tabular-nums">
                   {formatCredits(topUp.credits)}
                 </span>
-                <span className="font-bold text-[#0B104A] tabular-nums">
+                <span className="font-bold text-[#0A48CD] tabular-nums">
                   {formatTopUpPrice(topUp, currency)}
                 </span>
               </li>
@@ -209,7 +209,7 @@ export function PricingSection() {
         </div>
 
         <div className="rounded-xl border border-slate-200 bg-white p-6">
-          <h3 className="text-base font-bold text-[#0B104A]">What credits buy</h3>
+          <h3 className="text-base font-bold text-[#0A48CD]">What credits buy</h3>
           <p className="mt-1 text-xs text-slate-600">
             A full 30-minute whiteboard lesson uses {CREDITS_PER_LESSON} credits.
             Plan credits refill each billing date and do not roll over.
@@ -265,7 +265,7 @@ export function FaqAccordion() {
               onClick={() => setOpenId(isOpen ? "" : item.id)}
               className="flex w-full items-center justify-between gap-4 text-left"
             >
-              <span className="text-base font-semibold text-[#0B104A]">
+              <span className="text-base font-semibold text-[#0A48CD]">
                 {item.question}
               </span>
               <span

@@ -51,7 +51,7 @@ export function HandUpPanel({
           ✋
         </span>
         <div>
-          <h2 className="text-[15px] font-bold text-[#0B104A]">
+          <h2 className="text-[15px] font-bold text-[#0A48CD]">
             Nilaa AI has paused. What would you like to go over?
           </h2>
           <p className="mt-0.5 text-xs text-slate-600">
@@ -64,14 +64,14 @@ export function HandUpPanel({
         <button
           type="button"
           onClick={() => onSubmitDoubt("explain_last_step", "")}
-          className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-800 transition hover:border-[#1D4ED8]/40 hover:bg-[#EEF2FF] hover:text-[#0B104A]"
+          className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-800 transition hover:border-[#1D4ED8]/40 hover:bg-[#EEF2FF] hover:text-[#0A48CD]"
         >
           Explain the last step
         </button>
         <button
           type="button"
           onClick={() => onSubmitDoubt("show_example", "")}
-          className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-800 transition hover:border-[#1D4ED8]/40 hover:bg-[#EEF2FF] hover:text-[#0B104A]"
+          className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-800 transition hover:border-[#1D4ED8]/40 hover:bg-[#EEF2FF] hover:text-[#0A48CD]"
         >
           Show me an example
         </button>
@@ -118,7 +118,7 @@ export function HandUpPanel({
         </button>
         <button
           type="submit"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B104A] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#17217A]"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#1565E8] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#0A48CD]"
         >
           <span>Ask</span>
         </button>

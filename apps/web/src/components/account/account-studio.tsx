@@ -468,7 +468,7 @@ export function AccountStudio() {
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-8 px-4 py-3.5 sm:px-6">
           <Link
             href={workspaceHref}
-            className="inline-flex shrink-0 items-center gap-2.5 font-display text-base font-bold tracking-tight text-[#0B104A] whitespace-nowrap"
+            className="inline-flex shrink-0 items-center gap-2.5 font-display text-base font-bold tracking-tight text-[#0A48CD] whitespace-nowrap"
           >
             <BrandLogo className="h-8" />
           </Link>
@@ -479,25 +479,25 @@ export function AccountStudio() {
           >
             <Link
               href={workspaceHref}
-              className="whitespace-nowrap shrink-0 transition hover:text-[#0B104A]"
+              className="whitespace-nowrap shrink-0 transition hover:text-[#0A48CD]"
             >
               Dashboard
             </Link>
             <Link
               href="/whiteboard"
-              className="whitespace-nowrap shrink-0 transition hover:text-[#0B104A]"
+              className="whitespace-nowrap shrink-0 transition hover:text-[#0A48CD]"
             >
               Whiteboard
             </Link>
             <Link
               href="/practice"
-              className="whitespace-nowrap shrink-0 transition hover:text-[#0B104A]"
+              className="whitespace-nowrap shrink-0 transition hover:text-[#0A48CD]"
             >
               Practice
             </Link>
             <Link
               href="/languages"
-              className="whitespace-nowrap shrink-0 transition hover:text-[#0B104A]"
+              className="whitespace-nowrap shrink-0 transition hover:text-[#0A48CD]"
             >
               Languages
             </Link>
@@ -505,7 +505,7 @@ export function AccountStudio() {
 
           <Link
             href={workspaceHref}
-            className="shrink-0 whitespace-nowrap rounded-lg bg-[#0B104A] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#17217A]"
+            className="shrink-0 whitespace-nowrap rounded-lg bg-[#1565E8] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0A48CD]"
           >
             Back to Workspace
           </Link>
@@ -521,12 +521,12 @@ export function AccountStudio() {
           <div className="flex items-center gap-4">
             <div
               aria-hidden="true"
-              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#0B104A] font-display text-lg font-bold text-white"
+              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#1565E8] font-display text-lg font-bold text-white"
             >
               {getInitials(user.display_name)}
             </div>
             <div className="min-w-0">
-              <h1 className="truncate font-display text-2xl font-bold tracking-tight text-[#0B104A] sm:text-[26px]">
+              <h1 className="truncate font-display text-2xl font-bold tracking-tight text-[#0A48CD] sm:text-[26px]">
                 {user.display_name}
               </h1>
               <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm text-slate-600">
@@ -554,7 +554,7 @@ export function AccountStudio() {
           <button
             type="button"
             onClick={() => void handleSignOut()}
-            className="self-start whitespace-nowrap rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-400 hover:text-[#0B104A] sm:self-center"
+            className="self-start whitespace-nowrap rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-400 hover:text-[#0A48CD] sm:self-center"
           >
             Sign out
           </button>
@@ -565,7 +565,7 @@ export function AccountStudio() {
           {welcome ? (
             <div
               role="status"
-              className="rounded-xl border border-[#1D4ED8]/20 bg-[#EEF2FF] px-4 py-3.5 text-sm text-[#0B104A]"
+              className="rounded-xl border border-[#1D4ED8]/20 bg-[#EEF2FF] px-4 py-3.5 text-sm text-[#0A48CD]"
             >
               Welcome to Nilaa AI, <strong>{user.display_name}</strong>. Your
               account is ready — personalize your profile below or jump straight
@@ -619,8 +619,8 @@ export function AccountStudio() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition ${
                   active
-                    ? "bg-white text-[#0B104A] shadow-xs"
-                    : "text-slate-600 hover:text-[#0B104A]"
+                    ? "bg-white text-[#0A48CD] shadow-xs"
+                    : "text-slate-600 hover:text-[#0A48CD]"
                 }`}
               >
                 <span className="truncate">{tab.label}</span>
@@ -651,8 +651,8 @@ export function AccountStudio() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex w-full items-center justify-between rounded-xl px-3.5 py-3 text-left transition ${
                     active
-                      ? "bg-white font-semibold text-[#0B104A] shadow-xs ring-1 ring-slate-200"
-                      : "text-slate-600 hover:bg-white/70 hover:text-[#0B104A]"
+                      ? "bg-white font-semibold text-[#0A48CD] shadow-xs ring-1 ring-slate-200"
+                      : "text-slate-600 hover:bg-white/70 hover:text-[#0A48CD]"
                   }`}
                 >
                   <div>
@@ -679,7 +679,7 @@ export function AccountStudio() {
                 <section className="rounded-2xl border border-slate-200 bg-white p-6">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <h2 className="font-display text-lg font-bold text-[#0B104A]">
+                      <h2 className="font-display text-lg font-bold text-[#0A48CD]">
                         Personal details
                       </h2>
                       <p className="mt-0.5 text-sm text-slate-600">
@@ -692,7 +692,7 @@ export function AccountStudio() {
                   {/* Friendly 1-click suggestion when Google pulled roll-number name */}
                   {suggestedCleanName && !editingName ? (
                     <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#EEF2FF]/70 px-4 py-3 text-sm">
-                      <p className="text-[#0B104A]">
+                      <p className="text-[#0A48CD]">
                         Want a friendlier display name? Switch{" "}
                         <span className="font-medium text-slate-600">
                           {user.display_name}
@@ -703,7 +703,7 @@ export function AccountStudio() {
                         type="button"
                         disabled={busyAction === "save-name"}
                         onClick={() => void saveDisplayName(suggestedCleanName)}
-                        className="shrink-0 whitespace-nowrap rounded-lg bg-[#0B104A] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#17217A] disabled:opacity-60"
+                        className="shrink-0 whitespace-nowrap rounded-lg bg-[#1565E8] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0A48CD] disabled:opacity-60"
                       >
                         {busyAction === "save-name"
                           ? "Updating..."
@@ -771,7 +771,7 @@ export function AccountStudio() {
                               <button
                                 type="submit"
                                 disabled={busyAction === "save-name"}
-                                className="rounded-xl bg-[#0B104A] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#17217A] disabled:opacity-60"
+                                className="rounded-xl bg-[#1565E8] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0A48CD] disabled:opacity-60"
                               >
                                 {busyAction === "save-name"
                                   ? "Saving..."
@@ -831,7 +831,7 @@ export function AccountStudio() {
                           {meta?.pendingVerificationUrl ? (
                             <a
                               href={meta.pendingVerificationUrl}
-                              className="rounded-lg bg-[#0B104A] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#17217A]"
+                              className="rounded-lg bg-[#1565E8] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#0A48CD]"
                             >
                               Verify now
                             </a>
@@ -856,7 +856,7 @@ export function AccountStudio() {
                 <section className="rounded-2xl border border-slate-200 bg-white p-6">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <h2 className="font-display text-lg font-bold text-[#0B104A]">
+                      <h2 className="font-display text-lg font-bold text-[#0A48CD]">
                         Your learning setup
                       </h2>
                       <p className="mt-0.5 text-sm text-slate-600">
@@ -934,7 +934,7 @@ export function AccountStudio() {
                 <section className="rounded-2xl border border-slate-200 bg-white p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <h2 className="font-display text-lg font-bold text-[#0B104A]">
+                      <h2 className="font-display text-lg font-bold text-[#0A48CD]">
                         Account checkup
                       </h2>
                       <p className="mt-0.5 text-sm text-slate-600">
@@ -999,7 +999,7 @@ export function AccountStudio() {
             {activeTab === "security" ? (
               <>
                 <section className="rounded-2xl border border-slate-200 bg-white p-6">
-                  <h2 className="font-display text-lg font-bold text-[#0B104A]">
+                  <h2 className="font-display text-lg font-bold text-[#0A48CD]">
                     How you sign in
                   </h2>
                   <p className="mt-0.5 text-sm text-slate-600">
@@ -1082,7 +1082,7 @@ export function AccountStudio() {
                 <section className="rounded-2xl border border-slate-200 bg-white p-6">
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div className="max-w-lg">
-                      <h2 className="font-display text-lg font-bold text-[#0B104A]">
+                      <h2 className="font-display text-lg font-bold text-[#0A48CD]">
                         Password &amp; account recovery
                       </h2>
                       <p className="mt-1 text-sm text-slate-600">
@@ -1093,7 +1093,7 @@ export function AccountStudio() {
                     </div>
                     <Link
                       href="/forgot-password"
-                      className="shrink-0 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-[#0B104A] transition hover:bg-slate-50"
+                      className="shrink-0 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-[#0A48CD] transition hover:bg-slate-50"
                     >
                       {hasPasswordLinked
                         ? "Change password"
@@ -1109,7 +1109,7 @@ export function AccountStudio() {
               <section className="rounded-2xl border border-slate-200 bg-white p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <h2 className="font-display text-lg font-bold text-[#0B104A]">
+                    <h2 className="font-display text-lg font-bold text-[#0A48CD]">
                       Where you&apos;re signed in
                     </h2>
                     <p className="mt-0.5 text-sm text-slate-600">
@@ -1173,7 +1173,7 @@ export function AccountStudio() {
                                 type="button"
                                 onClick={() => toggleDeviceDetails(s.id)}
                                 aria-expanded={showTech}
-                                className="text-xs font-medium text-slate-500 hover:text-[#0B104A]"
+                                className="text-xs font-medium text-slate-500 hover:text-[#0A48CD]"
                               >
                                 {showTech ? "Hide details" : "Details"}
                               </button>
@@ -1213,7 +1213,7 @@ export function AccountStudio() {
             {/* TAB 4: ACCOUNT MODE (ROLE) */}
             {activeTab === "role" ? (
               <section className="rounded-2xl border border-slate-200 bg-white p-6">
-                <h2 className="font-display text-lg font-bold text-[#0B104A]">
+                <h2 className="font-display text-lg font-bold text-[#0A48CD]">
                   How you use Nilaa AI
                 </h2>
                 <p className="mt-0.5 text-sm text-slate-600">
@@ -1256,13 +1256,13 @@ export function AccountStudio() {
                             key={option.id}
                             className={`flex flex-col justify-between rounded-xl border p-5 transition ${
                               isSelected
-                                ? "border-[#0B104A] bg-[#F8FAFF]"
+                                ? "border-[#1565E8] bg-[#F8FAFF]"
                                 : "border-slate-200 bg-white hover:border-slate-300"
                             }`}
                           >
                             <div>
                               <div className="flex items-center justify-between gap-2">
-                                <h3 className="text-sm font-bold text-[#0B104A]">
+                                <h3 className="text-sm font-bold text-[#0A48CD]">
                                   {option.title}
                                 </h3>
                                 {isSelected ? (
@@ -1294,7 +1294,7 @@ export function AccountStudio() {
                                     onClick={() =>
                                       void handleSelfRoleSwitch(option.id)
                                     }
-                                    className="rounded-lg bg-[#0B104A] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#17217A] disabled:opacity-60"
+                                    className="rounded-lg bg-[#1565E8] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0A48CD] disabled:opacity-60"
                                   >
                                     {busyAction === `role-${option.id}`
                                       ? "Switching..."
@@ -1314,7 +1314,7 @@ export function AccountStudio() {
                                   onClick={() =>
                                     setConfirmRoleSwitch(option.id)
                                   }
-                                  className="rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0B104A] transition hover:bg-slate-50"
+                                  className="rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0A48CD] transition hover:bg-slate-50"
                                 >
                                   Switch to {option.title}
                                 </button>
@@ -1347,7 +1347,7 @@ export function AccountStudio() {
               <section className="rounded-2xl border border-slate-200 bg-white p-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 className="font-display text-lg font-bold text-[#0B104A]">
+                    <h2 className="font-display text-lg font-bold text-[#0A48CD]">
                       Team &amp; user roles
                     </h2>
                     <p className="mt-0.5 text-sm text-slate-600">

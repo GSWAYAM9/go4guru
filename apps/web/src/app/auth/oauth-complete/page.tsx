@@ -59,7 +59,7 @@ function OAuthCompleteContent() {
 
   return (
     <main className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center px-4 text-center">
-      <h1 className="font-display text-2xl font-bold text-[#0B104A]">
+      <h1 className="font-display text-2xl font-bold text-[#0A48CD]">
         Authentication Complete
       </h1>
       <p className="mt-2 text-sm text-slate-600">

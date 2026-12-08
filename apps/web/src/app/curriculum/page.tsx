@@ -190,7 +190,7 @@ function ChapterExplorer() {
                     onClick={() => go(g, g === myGrade ? undefined : null)}
                     className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold transition ${
                       active
-                        ? "border-[#0B104A] bg-[#0B104A] text-white"
+                        ? "border-[#1565E8] bg-[#1565E8] text-white"
                         : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
                     }`}
                   >

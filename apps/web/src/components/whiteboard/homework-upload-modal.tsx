@@ -80,7 +80,7 @@ export function HomeworkUploadModal({
             </p>
             <h2
               id="hw-modal-heading"
-              className="mt-1 font-display text-xl font-bold text-[#0B104A]"
+              className="mt-1 font-display text-xl font-bold text-[#0A48CD]"
             >
               Show Nilaa AI your homework
             </h2>
@@ -113,7 +113,7 @@ export function HomeworkUploadModal({
               type="file"
               accept="image/png,image/jpeg,image/webp"
               onChange={handleFileChange}
-              className="mt-1.5 block w-full rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3 py-2.5 text-xs text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-[#0B104A] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-[#17217A]"
+              className="mt-1.5 block w-full rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3 py-2.5 text-xs text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-[#1565E8] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-[#0A48CD]"
             />
             {imagePreview ? (
               <div className="mt-2.5 flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-2">
@@ -180,7 +180,7 @@ export function HomeworkUploadModal({
             </button>
             <button
               type="submit"
-              className="rounded-xl bg-[#0B104A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#17217A]"
+              className="rounded-xl bg-[#1565E8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0A48CD]"
             >
               Pin to Board &amp; Get Hint 1
             </button>

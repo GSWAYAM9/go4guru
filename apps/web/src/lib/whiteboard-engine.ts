@@ -397,7 +397,7 @@ function buildRealNumbersLesson(
             text: "Understanding Real Numbers (ℝ)",
             fontSize: 28,
             fontWeight: "bold",
-            color: "#0B104A",
+            color: "#0A48CD",
           }),
           makeAction("rn-sub", "WRITE_TEXT", 2, 1200, "Subtitle explaining number line taxonomy", {
             x: 56,
@@ -447,7 +447,7 @@ function buildRealNumbersLesson(
             text: "Step 2: Euclid's Division Lemma & Prime Building Blocks",
             fontSize: 25,
             fontWeight: "bold",
-            color: "#0B104A",
+            color: "#0A48CD",
           }),
           makeAction("rn-lemma-card", "DRAW_SHAPE", 7, 12000, "Lemma Definition Box", {
             shape: "rect",
@@ -558,7 +558,7 @@ function buildRealNumbersLesson(
             text: "Step 4: Classic Proof by Contradiction — Why √2 ∉ ℚ",
             fontSize: 24,
             fontWeight: "bold",
-            color: "#0B104A",
+            color: "#0A48CD",
           }),
           makeAction("rn-p1", "INSERT_FORMULA", 17, 24200, "Step 1 assumption root 2 equals p over q", {
             x: 64,
@@ -662,7 +662,7 @@ function buildQuadraticLesson(
             text: "Quadratic Equations: Visualising Roots on a Parabola",
             fontSize: 25,
             fontWeight: "bold",
-            color: "#0B104A",
+            color: "#0A48CD",
           }),
           makeAction("qe-graph", "DRAW_GRAPH", 2, 1600, "Parabola graph of y equals x squared minus 2x minus 3 with roots at minus 1 and 3", {
             x: 60,
@@ -732,7 +732,7 @@ function buildQuadraticLesson(
             text: "Step 2: Quadratic Formula & Discriminant (D)",
             fontSize: 25,
             fontWeight: "bold",
-            color: "#0B104A",
+            color: "#0A48CD",
           }),
           makeAction("qe-qf", "INSERT_FORMULA", 8, 12200, "Quadratic formula", {
             x: 64,
@@ -811,7 +811,7 @@ function buildChemicalReactionsLesson(
             text: "Chemical Reactions & Step-by-Step Balancing",
             fontSize: 26,
             fontWeight: "bold",
-            color: "#0B104A",
+            color: "#0A48CD",
           }),
           makeAction("cr-unbal", "INSERT_FORMULA", 2, 1600, "Unbalanced skeletal equation of iron and steam", {
             x: 64,
@@ -873,7 +873,7 @@ function buildChemicalReactionsLesson(
             text: "Step 2: Spotting the 4 Core Reaction Patterns",
             fontSize: 25,
             fontWeight: "bold",
-            color: "#0B104A",
+            color: "#0A48CD",
           }),
           makeAction("cr-types", "DRAW_DIAGRAM", 8, 12800, "Four reaction types diagram", {
             nodes: [
@@ -931,7 +931,7 @@ function buildPhotosynthesisLesson(
             text: "Photosynthesis: Converting Sunlight into Glucose",
             fontSize: 25,
             fontWeight: "bold",
-            color: "#0B104A",
+            color: "#0A48CD",
           }),
           makeAction("ps-diag", "DRAW_DIAGRAM", 2, 1800, "Chloroplast inputs and outputs process diagram", {
             nodes: [
@@ -989,7 +989,7 @@ function buildPhotosynthesisLesson(
             text: "Step 2: Two Stages — Light Reaction → Calvin Cycle",
             fontSize: 25,
             fontWeight: "bold",
-            color: "#0B104A",
+            color: "#0A48CD",
           }),
           makeAction("ps-stage-diag", "DRAW_DIAGRAM", 6, 13000, "Light reaction feeding ATP and NADPH into Calvin Cycle", {
             nodes: [
@@ -1006,7 +1006,7 @@ function buildPhotosynthesisLesson(
             text: "Exam Tip: Guard cells open stomata in daylight to admit CO₂ while limiting water loss.",
             fontSize: 16,
             fontWeight: "bold",
-            color: "#0B104A",
+            color: "#0A48CD",
           }),
         ],
       },
@@ -1071,7 +1071,7 @@ function buildGenericTopicLesson(
             text: `Understanding ${cleanTopic}`,
             fontSize: 27,
             fontWeight: "bold",
-            color: "#0B104A",
+            color: "#0A48CD",
           }),
           makeAction("gen-sub", "WRITE_TEXT", 2, 1200, `Subject and grade subtitle`, {
             x: 56,
@@ -1108,7 +1108,7 @@ function buildGenericTopicLesson(
                   text: "Structure Tip: State your main idea → back it with evidence → explain the link clearly.",
                   fontSize: 16,
                   fontWeight: "bold",
-                  color: "#0B104A",
+                  color: "#0A48CD",
                 }),
               ]),
         ],
@@ -1131,7 +1131,7 @@ function buildGenericTopicLesson(
             text: `Step 2: Visual Model & Exam Strategy — ${cleanTopic}`,
             fontSize: 23,
             fontWeight: "bold",
-            color: "#0B104A",
+            color: "#0A48CD",
           }),
           makeAction("gen-graph", "DRAW_GRAPH", 7, 12500, `Trend relationship graph for ${cleanTopic}`, {
             x: 60,
@@ -1175,7 +1175,7 @@ function buildGenericTopicLesson(
             text: "1. List Given & Target clearly",
             fontSize: 16,
             fontWeight: "bold",
-            color: "#0B104A",
+            color: "#0A48CD",
           }),
           makeAction("gen-b2", "WRITE_TEXT", 10, 16200, "Checklist step 2", {
             x: 568,
@@ -1315,7 +1315,7 @@ function buildMotionLesson(
             text: "Newton's Laws of Motion (Physics)",
             fontSize: 27,
             fontWeight: "bold",
-            color: "#0B104A",
+            color: "#0A48CD",
           }),
           makeAction("mot_1_sub", "WRITE_TEXT", 2, 1200, "Subtitle", {
             x: 56,
@@ -1665,7 +1665,7 @@ export function buildWhiteboardDoubtResponse(params: {
         text: `Quick Check: ${q.slice(0, 74)}`,
         fontSize: 15,
         fontWeight: "bold",
-        color: "#0B104A",
+        color: "#0A48CD",
       }
     );
     return {

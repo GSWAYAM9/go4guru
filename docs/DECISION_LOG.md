@@ -613,3 +613,14 @@ Records significant architectural, security, legal, cost, and data decisions wit
   - Internal identifiers (package names, storage keys, event names, database names) and seeded content-source names, because renaming those would break stored data or sessions.
   - The sender address `no-reply@go4guru.com`, because no Nilaa AI mailbox has been set up yet. `EMAIL_FROM` overrides it.
 - **Consequences:** Existing authenticator entries keep working; only new set-ups show "Nilaa AI".
+
+## ADR-035: Logo sky blue replaces dark navy across the web app
+
+- **Date:** 2026-12-08 · **Status:** Accepted
+- **Context:** The owner asked for the very dark navy (#0B104A) on every page to become the light blue of the Nilaa AI logo's background.
+- **Decision:**
+  - Filled surfaces (buttons, active tabs, badges, borders, rings) now use the logo blue #1565E8, with the logo's deeper top blue #0A48CD on hover. This replaced the navy and the solid slate-900 buttons.
+  - Text that was navy uses #0A48CD, which keeps about 7:1 contrast on white; white text on #1565E8 is about 5:1. Both meet WCAG AA.
+  - The home page exam section now uses the logo's sky gradient (#0A48CD → #1565E8 → #1E90FF) with soft cloud glows, and lighter blue secondary text.
+  - Shadows, the hero grid, whiteboard ink and the auth email button follow the same palette.
+- **Kept dark on purpose:** the semi-transparent overlays behind dialogs and the AI teacher's video frame.

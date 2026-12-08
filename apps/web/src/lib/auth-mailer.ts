@@ -98,11 +98,11 @@ export async function dispatchAuthEmail(params: {
           to: [params.to],
           subject: params.subject,
           text: bodyText,
-          html: `<div style="font-family:sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#0B104A;">
+          html: `<div style="font-family:sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#0A48CD;">
             <h2 style="margin:0 0 12px;">Nilaa AI</h2>
             <p>${greetingHtml}</p>
             <p>${params.kind === "verify-email" ? "Click below to verify your email address and activate full access." : "Click below to choose a new password for your Nilaa AI account."}</p>
-            <p style="margin:24px 0;"><a href="${safeUrl}" style="background:#0B104A;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600;">${actionLabel}</a></p>
+            <p style="margin:24px 0;"><a href="${safeUrl}" style="background:#1565E8;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600;">${actionLabel}</a></p>
             <p style="font-size:12px;color:#64748b;">Or copy and paste this URL: ${safeUrl}</p>
           </div>`,
         }),

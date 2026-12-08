@@ -196,7 +196,7 @@ export default function PyqDashboardPage() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="rounded-full bg-indigo-50 border border-indigo-200 px-3 py-1 text-xs font-bold text-[#0B104A]">
+                  <span className="rounded-full bg-indigo-50 border border-indigo-200 px-3 py-1 text-xs font-bold text-[#0A48CD]">
                     Previous-year question bank
                   </span>
                   {overview ? (
@@ -211,7 +211,7 @@ export default function PyqDashboardPage() {
                   ) : null}
                 </div>
 
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B104A] font-display tracking-tight">
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0A48CD] font-display tracking-tight">
                   Previous-Year Questions &amp; NCERT Solutions
                 </h1>
                 <p className="text-sm text-slate-600 max-w-3xl leading-relaxed">
@@ -258,7 +258,7 @@ export default function PyqDashboardPage() {
                   type="button"
                   onClick={() => setExportModalOpen(true)}
                   disabled={!queryResult || queryResult.questions.length === 0}
-                  className="flex items-center gap-1.5 rounded-xl bg-[#0B104A] hover:bg-[#1D4ED8] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition disabled:opacity-40"
+                  className="flex items-center gap-1.5 rounded-xl bg-[#1565E8] hover:bg-[#1D4ED8] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition disabled:opacity-40"
                 >
                   <span>📥</span>
                   <span>Export Sheet</span>
@@ -267,7 +267,7 @@ export default function PyqDashboardPage() {
                 {/* Whiteboard Studio Shortcut */}
                 <Link
                   href="/whiteboard"
-                  className="flex items-center gap-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-4 py-2.5 text-xs font-bold text-[#0B104A] transition"
+                  className="flex items-center gap-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-4 py-2.5 text-xs font-bold text-[#0A48CD] transition"
                 >
                   <span>🧠</span>
                   <span>Whiteboard Studio</span>
@@ -367,7 +367,7 @@ export default function PyqDashboardPage() {
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="rounded-xl bg-[#0B104A] hover:bg-[#1D4ED8] px-5 py-2.5 text-xs font-bold text-white transition shadow-xs"
+                  className="rounded-xl bg-[#1565E8] hover:bg-[#1D4ED8] px-5 py-2.5 text-xs font-bold text-white transition shadow-xs"
                 >
                   Reset All Filters
                 </button>

@@ -34,7 +34,7 @@ export function MoreSettingsMenu({
     <div
       role="menu"
       aria-label="More classroom settings"
-      className="w-[292px] rounded-2xl border border-slate-200/90 bg-white p-2 shadow-[0_20px_50px_-14px_rgba(11,16,74,0.22)]"
+      className="w-[292px] rounded-2xl border border-slate-200/90 bg-white p-2 shadow-[0_20px_50px_-14px_rgba(10,72,205,0.22)]"
     >
       {view === "root" ? (
         <div className="space-y-0.5">
@@ -133,7 +133,7 @@ export function MoreSettingsMenu({
               onClose();
               onOpenHomeworkModal();
             }}
-            className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-800 transition hover:bg-[#EEF2FF]/70 hover:text-[#0B104A]"
+            className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-800 transition hover:bg-[#EEF2FF]/70 hover:text-[#0A48CD]"
           >
             <span aria-hidden="true" className="text-[#1D4ED8]">
               ↑
@@ -182,7 +182,7 @@ export function MoreSettingsMenu({
                 }}
                 className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm ${
                   active
-                    ? "bg-[#EEF2FF] font-semibold text-[#0B104A]"
+                    ? "bg-[#EEF2FF] font-semibold text-[#0A48CD]"
                     : "text-slate-700 hover:bg-slate-50"
                 }`}
               >
@@ -217,7 +217,7 @@ export function MoreSettingsMenu({
                 }
                 className={`w-full rounded-xl px-3 py-2 text-left ${
                   active
-                    ? "bg-[#EEF2FF] text-[#0B104A]"
+                    ? "bg-[#EEF2FF] text-[#0A48CD]"
                     : "text-slate-700 hover:bg-slate-50"
                 }`}
               >
@@ -241,7 +241,7 @@ export function MoreSettingsMenu({
                   onClick={() => onUpdatePreferences({ voiceSpeed: spd })}
                   className={`rounded-lg py-1.5 text-xs font-semibold ${
                     preferences.voiceSpeed === spd
-                      ? "bg-[#0B104A] text-white"
+                      ? "bg-[#1565E8] text-white"
                       : "border border-slate-200 text-slate-700 hover:bg-slate-50"
                   }`}
                 >
@@ -277,7 +277,7 @@ export function MoreSettingsMenu({
                 }}
                 className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm ${
                   active
-                    ? "bg-[#EEF2FF] font-semibold text-[#0B104A]"
+                    ? "bg-[#EEF2FF] font-semibold text-[#0A48CD]"
                     : "text-slate-700 hover:bg-slate-50"
                 }`}
               >

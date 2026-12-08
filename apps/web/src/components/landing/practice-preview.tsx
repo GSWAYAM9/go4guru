@@ -28,7 +28,7 @@ export function PracticePreview() {
   const correct = picked === SAMPLE.answer;
 
   return (
-    <div className="w-full rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_18px_40px_-28px_rgba(11,16,74,0.35)]">
+    <div className="w-full rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_18px_40px_-28px_rgba(10,72,205,0.35)]">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <span className="text-xs font-semibold text-slate-500">{SAMPLE.chapter}</span>
         <span className="rounded bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
@@ -36,7 +36,7 @@ export function PracticePreview() {
         </span>
       </div>
 
-      <p className="mt-4 text-lg font-semibold text-[#0B104A]">{SAMPLE.stem}</p>
+      <p className="mt-4 text-lg font-semibold text-[#0A48CD]">{SAMPLE.stem}</p>
 
       <div className="mt-4 grid grid-cols-2 gap-2" role="radiogroup" aria-label="Answer options">
         {SAMPLE.options.map((opt) => {
@@ -68,7 +68,7 @@ export function PracticePreview() {
         {picked === null ? (
           showHint ? (
             <p className="rounded-lg bg-[#F5F7FC] p-3 text-slate-700">
-              <span className="font-semibold text-[#0B104A]">Hint: </span>
+              <span className="font-semibold text-[#0A48CD]">Hint: </span>
               {SAMPLE.hint}
             </p>
           ) : (

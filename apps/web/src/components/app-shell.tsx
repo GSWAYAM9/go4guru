@@ -217,7 +217,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const linkBase =
     "inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-lg px-3 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]";
   const linkIdle = "text-slate-600 hover:bg-slate-100 hover:text-slate-900";
-  const linkActive = "bg-[#EEF2FF] text-[#0B104A]";
+  const linkActive = "bg-[#EEF2FF] text-[#0A48CD]";
 
   return (
     <div className="flex min-h-screen flex-col" dir={isRtl ? "rtl" : "ltr"}>
@@ -230,7 +230,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           {/* Brand */}
           <Link
             href="/"
-            className="inline-flex shrink-0 items-center gap-2 text-lg font-bold tracking-tight text-[#0B104A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
+            className="inline-flex shrink-0 items-center gap-2 text-lg font-bold tracking-tight text-[#0A48CD] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
           >
             <BrandLogo className="h-8" />
           </Link>
@@ -284,7 +284,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                                   active ? "bg-[#EEF2FF]" : "hover:bg-slate-50"
                                 }`}
                               >
-                                <span className={`text-sm font-semibold ${active ? "text-[#0B104A]" : "text-slate-800"}`}>
+                                <span className={`text-sm font-semibold ${active ? "text-[#0A48CD]" : "text-slate-800"}`}>
                                   {item.label}
                                 </span>
                                 {item.description && (
@@ -326,7 +326,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   onClick={() => setOpenMenu(openMenu === "account" ? null : "account")}
                   className="inline-flex h-9 items-center gap-2 rounded-full border border-slate-200 bg-white pl-1 pr-2.5 text-sm font-medium text-slate-800 hover:bg-slate-50"
                 >
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0B104A] text-xs font-bold text-white">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1565E8] text-xs font-bold text-white">
                     {initialsOf(user.display_name)}
                   </span>
                   <span className="max-w-[10rem] truncate">{user.display_name}</span>
@@ -380,7 +380,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </Link>
                 <Link
                   href="/register"
-                  className="inline-flex h-9 items-center rounded-lg bg-[#0B104A] px-4 text-sm font-semibold text-white hover:bg-[#17217A]"
+                  className="inline-flex h-9 items-center rounded-lg bg-[#1565E8] px-4 text-sm font-semibold text-white hover:bg-[#0A48CD]"
                 >
                   {t("auth.register", "Register")}
                 </Link>
@@ -412,7 +412,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   key={entry.link.href}
                   href={entry.link.href}
                   className={`block rounded-lg px-3 py-2.5 text-sm font-semibold ${
-                    isActivePath(pathname, entry.link.href) ? "bg-[#EEF2FF] text-[#0B104A]" : "text-slate-800 hover:bg-slate-50"
+                    isActivePath(pathname, entry.link.href) ? "bg-[#EEF2FF] text-[#0A48CD]" : "text-slate-800 hover:bg-slate-50"
                   }`}
                 >
                   {entry.link.label}
@@ -427,7 +427,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                       key={item.href}
                       href={item.href}
                       className={`block rounded-lg px-3 py-2 text-sm ${
-                        isActivePath(pathname, item.href) ? "bg-[#EEF2FF] font-semibold text-[#0B104A]" : "text-slate-700 hover:bg-slate-50"
+                        isActivePath(pathname, item.href) ? "bg-[#EEF2FF] font-semibold text-[#0A48CD]" : "text-slate-700 hover:bg-slate-50"
                       }`}
                     >
                       {item.label}
@@ -441,7 +441,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               {user ? (
                 <div className="flex items-center justify-between gap-3">
                   <Link href="/account" className="flex min-w-0 items-center gap-2">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0B104A] text-xs font-bold text-white">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1565E8] text-xs font-bold text-white">
                       {initialsOf(user.display_name)}
                     </span>
                     <span className="truncate text-sm font-medium text-slate-800">{user.display_name}</span>
@@ -459,7 +459,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   <Link href="/login" className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-center text-sm font-medium text-slate-800">
                     {t("auth.sign_in", "Sign In")}
                   </Link>
-                  <Link href="/register" className="flex-1 rounded-lg bg-[#0B104A] px-3 py-2 text-center text-sm font-semibold text-white">
+                  <Link href="/register" className="flex-1 rounded-lg bg-[#1565E8] px-3 py-2 text-center text-sm font-semibold text-white">
                     {t("auth.register", "Register")}
                   </Link>
                 </div>

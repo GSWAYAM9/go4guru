@@ -88,7 +88,7 @@ function VerifyEmailContent() {
   return (
     <main id="main-content" className="mx-auto max-w-md px-4 py-12 sm:py-16">
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
-        <h1 className="font-display text-2xl font-bold tracking-tight text-[#0B104A]">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-[#0A48CD]">
           Email Verification
         </h1>
 
@@ -110,7 +110,7 @@ function VerifyEmailContent() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/account"
-                className="rounded-lg bg-[#0B104A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#17217A]"
+                className="rounded-lg bg-[#1565E8] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0A48CD]"
               >
                 Open Account &amp; Security
               </Link>
@@ -147,7 +147,7 @@ function VerifyEmailContent() {
                 <p className="font-semibold">Preview Verification Link</p>
                 <a
                   href={previewUrl}
-                  className="mt-2 inline-block rounded-lg bg-[#0B104A] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#17217A]"
+                  className="mt-2 inline-block rounded-lg bg-[#1565E8] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0A48CD]"
                 >
                   Verify Email Now
                 </a>
@@ -159,7 +159,7 @@ function VerifyEmailContent() {
                 type="button"
                 disabled={resending}
                 onClick={() => void handleResend()}
-                className="w-full rounded-lg bg-[#0B104A] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#17217A] disabled:opacity-60"
+                className="w-full rounded-lg bg-[#1565E8] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A48CD] disabled:opacity-60"
               >
                 {resending
                   ? "Sending Verification Email..."
@@ -168,7 +168,7 @@ function VerifyEmailContent() {
             ) : (
               <Link
                 href="/login"
-                className="inline-block rounded-lg bg-[#0B104A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#17217A]"
+                className="inline-block rounded-lg bg-[#1565E8] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0A48CD]"
               >
                 Sign In to Resend Verification
               </Link>

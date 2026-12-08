@@ -37,7 +37,7 @@ export function LandingHeader() {
             <a
               key={item.href}
               href={item.href}
-              className="whitespace-nowrap shrink-0 transition-colors hover:text-[#0B104A] hover:underline hover:underline-offset-8"
+              className="whitespace-nowrap shrink-0 transition-colors hover:text-[#0A48CD] hover:underline hover:underline-offset-8"
             >
               {item.label}
             </a>
@@ -50,13 +50,13 @@ export function LandingHeader() {
             <>
               <Link
                 href="/account"
-                className="hidden whitespace-nowrap shrink-0 text-sm font-medium text-slate-700 transition-colors hover:text-[#0B104A] sm:inline-block"
+                className="hidden whitespace-nowrap shrink-0 text-sm font-medium text-slate-700 transition-colors hover:text-[#0A48CD] sm:inline-block"
               >
                 Account
               </Link>
               <Link
                 href="/dashboard"
-                className="inline-flex whitespace-nowrap shrink-0 items-center gap-1.5 rounded-lg bg-[#0B104A] px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#17217A] sm:px-4"
+                className="inline-flex whitespace-nowrap shrink-0 items-center gap-1.5 rounded-lg bg-[#1565E8] px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0A48CD] sm:px-4"
               >
                 <span>Open Dashboard</span>
                 <span aria-hidden="true">→</span>
@@ -66,13 +66,13 @@ export function LandingHeader() {
             <>
               <Link
                 href="/login"
-                className="hidden whitespace-nowrap shrink-0 text-sm font-medium text-slate-700 transition-colors hover:text-[#0B104A] sm:inline-block"
+                className="hidden whitespace-nowrap shrink-0 text-sm font-medium text-slate-700 transition-colors hover:text-[#0A48CD] sm:inline-block"
               >
                 Sign in
               </Link>
               <Link
                 href="/register"
-                className="inline-flex whitespace-nowrap shrink-0 items-center gap-1.5 rounded-lg bg-[#0B104A] px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#17217A] sm:px-4"
+                className="inline-flex whitespace-nowrap shrink-0 items-center gap-1.5 rounded-lg bg-[#1565E8] px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0A48CD] sm:px-4"
               >
                 <span>Create account</span>
                 <span aria-hidden="true">→</span>
@@ -85,7 +85,7 @@ export function LandingHeader() {
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-[#0B104A] md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-[#0A48CD] md:hidden"
           >
             <span className="font-mono text-base" aria-hidden="true">
               {menuOpen ? "×" : "≡"}
@@ -103,7 +103,7 @@ export function LandingHeader() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="py-1.5 hover:text-[#0B104A]"
+                className="py-1.5 hover:text-[#0A48CD]"
               >
                 {item.label}
               </a>
@@ -112,7 +112,7 @@ export function LandingHeader() {
               <Link
                 href="/login"
                 onClick={() => setMenuOpen(false)}
-                className="border-t border-slate-100 pt-3 text-[#0B104A]"
+                className="border-t border-slate-100 pt-3 text-[#0A48CD]"
               >
                 Sign in
               </Link>
@@ -120,7 +120,7 @@ export function LandingHeader() {
               <Link
                 href="/account"
                 onClick={() => setMenuOpen(false)}
-                className="border-t border-slate-100 pt-3 text-[#0B104A]"
+                className="border-t border-slate-100 pt-3 text-[#0A48CD]"
               >
                 Account &amp; Security
               </Link>

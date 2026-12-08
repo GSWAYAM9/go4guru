@@ -66,7 +66,7 @@ function ResetPasswordContent() {
   return (
     <main id="main-content" className="mx-auto max-w-md px-4 py-12 sm:py-16">
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
-        <h1 className="font-display text-2xl font-bold tracking-tight text-[#0B104A]">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-[#0A48CD]">
           Choose a new password
         </h1>
         <p className="mt-1.5 text-sm text-slate-600">
@@ -87,7 +87,7 @@ function ResetPasswordContent() {
             </p>
             <Link
               href="/forgot-password"
-              className="inline-block rounded-lg bg-[#0B104A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#17217A]"
+              className="inline-block rounded-lg bg-[#1565E8] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0A48CD]"
             >
               Request New Reset Link
             </Link>
@@ -138,7 +138,7 @@ function ResetPasswordContent() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-lg bg-[#0B104A] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#17217A] disabled:opacity-60"
+              className="w-full rounded-lg bg-[#1565E8] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0A48CD] disabled:opacity-60"
             >
               {submitting ? "Updating Password..." : "Update Password"}
             </button>

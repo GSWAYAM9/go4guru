@@ -30,7 +30,7 @@ function Pill({
       aria-pressed={active}
       className={`flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition shadow-xs ${
         active
-          ? "bg-[#0B104A] text-white ring-2 ring-[#0B104A] ring-offset-1"
+          ? "bg-[#1565E8] text-white ring-2 ring-[#1565E8] ring-offset-1"
           : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
       }`}
     >

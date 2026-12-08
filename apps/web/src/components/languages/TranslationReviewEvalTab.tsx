@@ -428,7 +428,7 @@ export function TranslationReviewEvalTab({
               type="button"
               disabled={!canReview || !token || runningEval}
               onClick={() => void handleRunEval()}
-              className="whitespace-nowrap shrink-0 rounded-md bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-slate-800 disabled:opacity-50"
+              className="whitespace-nowrap shrink-0 rounded-md bg-[#1565E8] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#0A48CD] disabled:opacity-50"
             >
               {runningEval
                 ? "Evaluating..."

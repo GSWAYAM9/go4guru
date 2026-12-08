@@ -17,7 +17,7 @@ import { TopicMarquee } from "@/components/landing/topic-marquee";
 import { BrandLogo, BrandName } from "@/components/brand/brand";
 
 const SECTION_LABEL = "text-xs font-semibold uppercase tracking-[0.14em] text-[#1D4ED8]";
-const SECTION_TITLE = "text-3xl font-extrabold tracking-tight text-[#0B104A] text-balance";
+const SECTION_TITLE = "text-3xl font-extrabold tracking-tight text-[#0A48CD] text-balance";
 
 export function LandingPage() {
   return (
@@ -40,7 +40,7 @@ export function LandingPage() {
 
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:py-20">
             <div className="space-y-6">
-              <p className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#0B104A]/10 bg-white/80 px-3 py-1.5 text-xs font-semibold text-[#0B104A] shadow-sm backdrop-blur">
+              <p className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#1565E8]/10 bg-white/80 px-3 py-1.5 text-xs font-semibold text-[#0A48CD] shadow-sm backdrop-blur">
                 <span className="flex h-2 w-2 rounded-full bg-[#16A34A]" aria-hidden="true" />
                 NCERT Class 6–12
                 <span className="text-slate-300" aria-hidden="true">|</span>
@@ -53,7 +53,7 @@ export function LandingPage() {
                 <span>— your AI teacher.</span>
               </p>
 
-              <h1 className="text-[2.5rem] font-extrabold leading-[1.06] tracking-tight text-[#0B104A] sm:text-5xl lg:text-[3.35rem]">
+              <h1 className="text-[2.5rem] font-extrabold leading-[1.06] tracking-tight text-[#0A48CD] sm:text-5xl lg:text-[3.35rem]">
                 <span className="sr-only">
                   Master every subject one chapter at a time, with every step checked.
                 </span>
@@ -85,14 +85,14 @@ export function LandingPage() {
               <div className="flex flex-wrap gap-3">
                 <Link
                   href="/register"
-                  className="group inline-flex items-center gap-2 rounded-md bg-[#0B104A] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(11,16,74,0.7)] transition-all hover:-translate-y-0.5 hover:bg-[#17217A]"
+                  className="group inline-flex items-center gap-2 rounded-md bg-[#1565E8] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(10,72,205,0.7)] transition-all hover:-translate-y-0.5 hover:bg-[#0A48CD]"
                 >
                   Create a free account
                   <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
                 </Link>
                 <Link
                   href="/curriculum"
-                  className="rounded-md border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#0B104A] transition-colors hover:border-[#0B104A]"
+                  className="rounded-md border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#0A48CD] transition-colors hover:border-[#1565E8]"
                 >
                   Browse chapters
                 </Link>
@@ -128,7 +128,7 @@ export function LandingPage() {
                 See the full chapter list
               </Link>
             </div>
-            <Reveal className="overflow-hidden rounded-xl border border-slate-200 shadow-[0_20px_45px_-30px_rgb(11_16_74/0.35)]">
+            <Reveal className="overflow-hidden rounded-xl border border-slate-200 shadow-[0_20px_45px_-30px_rgb(10_72_205/0.35)]">
               <table className="w-full text-left text-sm">
                 <caption className="sr-only">Chapters covered by subject</caption>
                 <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
@@ -141,7 +141,7 @@ export function LandingPage() {
                 <tbody className="divide-y divide-slate-100">
                   {COVERAGE.map((row) => (
                     <tr key={row.subject}>
-                      <th scope="row" className="px-4 py-3 font-medium text-[#0B104A]">
+                      <th scope="row" className="px-4 py-3 font-medium text-[#0A48CD]">
                         {row.subject}
                       </th>
                       <td className="px-4 py-3 text-slate-600">{row.classes}</td>
@@ -174,7 +174,7 @@ export function LandingPage() {
                       aria-hidden="true"
                       className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-[#1D4ED8] via-[#4F46E5] to-[#16A34A] transition-transform duration-500 group-hover:scale-x-100"
                     />
-                    <h3 className="text-lg font-bold text-[#0B104A]">{tool.title}</h3>
+                    <h3 className="text-lg font-bold text-[#0A48CD]">{tool.title}</h3>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{tool.body}</p>
                     <Link href={tool.href} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#1D4ED8] hover:underline">
                       {tool.linkLabel}
@@ -201,12 +201,12 @@ export function LandingPage() {
                 <li key={stage.id}>
                   <Reveal
                     delayMs={index * 110}
-                    className="group relative h-full rounded-xl border border-slate-200 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-28px_rgb(11_16_74/0.5)]"
+                    className="group relative h-full rounded-xl border border-slate-200 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-28px_rgb(10_72_205/0.5)]"
                   >
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0B104A] text-sm font-bold text-white transition-colors duration-300 group-hover:bg-[#1D4ED8]">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1565E8] text-sm font-bold text-white transition-colors duration-300 group-hover:bg-[#1D4ED8]">
                       {index + 1}
                     </span>
-                    <h3 className="mt-3 text-base font-bold text-[#0B104A]">{stage.title}</h3>
+                    <h3 className="mt-3 text-base font-bold text-[#0A48CD]">{stage.title}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-slate-600">{stage.body}</p>
                   </Reveal>
                 </li>
@@ -216,34 +216,36 @@ export function LandingPage() {
         </section>
 
         {/* Exams */}
-        <section id="exams" aria-labelledby="exams-title" className="scroll-mt-20 border-y border-slate-200 bg-[#0B104A] py-16 text-white sm:py-20">
-          <div className="mx-auto max-w-6xl space-y-8 px-4 sm:px-6">
+        <section id="exams" aria-labelledby="exams-title" className="relative scroll-mt-20 overflow-hidden border-y border-[#1565E8]/20 bg-gradient-to-br from-[#0A48CD] via-[#1565E8] to-[#1E90FF] py-16 text-white sm:py-20">
+          <div aria-hidden="true" className="pointer-events-none absolute -left-24 bottom-0 h-40 w-[28rem] rounded-full bg-white/15 blur-3xl" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-20 top-6 h-32 w-[24rem] rounded-full bg-white/10 blur-3xl" />
+          <div className="relative mx-auto max-w-6xl space-y-8 px-4 sm:px-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="max-w-2xl space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A6F038]">Board and entrance exams</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-cyan-100">Board and entrance exams</p>
                 <h2 id="exams-title" className="text-3xl font-extrabold tracking-tight text-balance">
                   Five exam tracks, each with its own marking scheme.
                 </h2>
               </div>
               <Link
                 href="/exams"
-                className="rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-[#0B104A] transition-colors hover:bg-[#ECFCCB]"
+                className="rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-[#0A48CD] shadow-sm transition-colors hover:bg-sky-50"
               >
                 Open exam tracks
               </Link>
             </div>
             <Reveal>
-            <ul className="divide-y divide-white/15 rounded-xl border border-white/15">
+            <ul className="divide-y divide-white/20 rounded-xl border border-white/25 bg-white/[0.06] backdrop-blur-sm">
               {EXAM_TRACKS.map((exam) => (
-                <li key={exam.id} className="grid gap-1 px-5 py-4 transition-colors duration-200 hover:bg-white/[0.06] sm:grid-cols-[180px_1fr_1.3fr] sm:items-center sm:gap-6">
+                <li key={exam.id} className="grid gap-1 px-5 py-4 transition-colors duration-200 hover:bg-white/[0.1] sm:grid-cols-[180px_1fr_1.3fr] sm:items-center sm:gap-6">
                   <span className="font-bold">{exam.title}</span>
-                  <span className="text-sm text-slate-300">{exam.papers}</span>
-                  <span className="text-sm text-slate-200">{exam.focus}</span>
+                  <span className="text-sm text-sky-100">{exam.papers}</span>
+                  <span className="text-sm text-white/90">{exam.focus}</span>
                 </li>
               ))}
             </ul>
             </Reveal>
-            <p className="text-xs text-slate-300">
+            <p className="text-xs text-sky-100">
               Previous-year questions are labelled only when the exam, year and source have been
               verified. Practice questions written with AI help are never labelled as past papers.
             </p>
@@ -270,7 +272,7 @@ export function LandingPage() {
                   delayMs={index * 100}
                   className="flex flex-col rounded-xl border-t-4 border-[#1D4ED8] bg-[#F5F7FC] p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_22px_45px_-30px_rgb(29_78_216/0.55)]"
                 >
-                  <h3 className="text-lg font-bold text-[#0B104A]">{group.title}</h3>
+                  <h3 className="text-lg font-bold text-[#0A48CD]">{group.title}</h3>
                   <ul className="mt-3 flex-1 list-disc space-y-2 pl-5 text-sm text-slate-600">
                     {group.points.map((point) => (
                       <li key={point}>{point}</li>
@@ -290,7 +292,7 @@ export function LandingPage() {
           <div className="mx-auto flex max-w-6xl flex-col justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
             <div className="max-w-2xl space-y-2">
               <p className={SECTION_LABEL}>Beyond the screen</p>
-              <h2 id="tours-title" className="text-2xl font-extrabold tracking-tight text-[#0B104A]">
+              <h2 id="tours-title" className="text-2xl font-extrabold tracking-tight text-[#0A48CD]">
                 GO4GURU Inc. also runs international educational tours.
               </h2>
               <p className="text-sm leading-relaxed text-slate-700">
@@ -302,7 +304,7 @@ export function LandingPage() {
               href="https://www.go4guru.com"
               target="_blank"
               rel="noreferrer"
-              className="shrink-0 rounded-md bg-[#0B104A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#17217A]"
+              className="shrink-0 rounded-md bg-[#1565E8] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0A48CD]"
             >
               Tours at go4guru.com ↗
             </a>
@@ -422,11 +424,11 @@ function FooterColumn({
         {links.map((link) => (
           <li key={link.href}>
             {link.href.startsWith("#") ? (
-              <a href={link.href} className="hover:text-[#0B104A]">
+              <a href={link.href} className="hover:text-[#0A48CD]">
                 {link.label}
               </a>
             ) : (
-              <Link href={link.href} className="hover:text-[#0B104A]">
+              <Link href={link.href} className="hover:text-[#0A48CD]">
                 {link.label}
               </Link>
             )}

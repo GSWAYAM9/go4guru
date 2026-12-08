@@ -1913,13 +1913,13 @@ export function WhiteboardStudio() {
         {/* Course Header */}
         <Link
           href="/dashboard"
-          className="mb-3 inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#0B104A]"
+          className="mb-3 inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#0A48CD]"
         >
           <span>← Course</span>
         </Link>
 
         <div className="mb-4">
-          <h2 className="font-display text-sm font-bold leading-snug text-[#0B104A]">
+          <h2 className="font-display text-sm font-bold leading-snug text-[#0A48CD]">
             {lesson?.displayTitle || lesson?.topic}
           </h2>
           <div className="mt-1 flex items-center gap-2 text-[11px] font-semibold text-slate-500">
@@ -1947,14 +1947,14 @@ export function WhiteboardStudio() {
                   onClick={() => handleSelectStage(idx)}
                   className={`flex items-start gap-2.5 rounded-xl px-3 py-2 text-left text-xs transition ${
                     isActive
-                      ? "bg-white font-bold text-[#0B104A] shadow-xs border border-slate-200"
+                      ? "bg-white font-bold text-[#0A48CD] shadow-xs border border-slate-200"
                       : "text-slate-600 hover:bg-white/60"
                   }`}
                 >
                   <span
                     className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] ${
                       isActive
-                        ? "bg-[#0B104A] text-white"
+                        ? "bg-[#1565E8] text-white"
                         : isPast
                           ? "bg-emerald-100 text-emerald-800 font-bold"
                           : "border border-slate-300 text-slate-400"
@@ -1980,7 +1980,7 @@ export function WhiteboardStudio() {
         <div className="border-t border-slate-200 pt-3 flex flex-col gap-2">
           <div className="flex items-center justify-between text-xs font-semibold text-slate-600">
             <span>Timer:{isPaused ? <span className="ml-1.5 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">Paused</span> : null}</span>
-            <span className="font-mono text-[#0B104A] font-bold">
+            <span className="font-mono text-[#0A48CD] font-bold">
               {formatSessionTimer(remainingSeconds)}
             </span>
           </div>
@@ -2011,7 +2011,7 @@ export function WhiteboardStudio() {
           />
           <aside className="relative flex w-72 flex-col bg-[#FAF8F5] p-5 shadow-2xl">
             <div className="flex items-center justify-between mb-4">
-              <span className="font-display text-sm font-bold text-[#0B104A]">Lesson Boards</span>
+              <span className="font-display text-sm font-bold text-[#0A48CD]">Lesson Boards</span>
               <button
                 type="button"
                 onClick={() => setMobileBoardsOpen(false)}
@@ -2034,14 +2034,14 @@ export function WhiteboardStudio() {
                     }}
                     className={`w-full flex items-start gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs transition ${
                       isActive
-                        ? "bg-white font-bold text-[#0B104A] shadow-xs border border-slate-200"
+                        ? "bg-white font-bold text-[#0A48CD] shadow-xs border border-slate-200"
                         : "text-slate-600 hover:bg-white/60"
                     }`}
                   >
                     <span
                       className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] ${
                         isActive
-                          ? "bg-[#0B104A] text-white"
+                          ? "bg-[#1565E8] text-white"
                           : isPast
                             ? "bg-emerald-100 text-emerald-800 font-bold"
                             : "border border-slate-300 text-slate-400"
@@ -2071,7 +2071,7 @@ export function WhiteboardStudio() {
             <button
               type="button"
               onClick={() => setMobileBoardsOpen((o) => !o)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-[#0B104A] shadow-xs hover:bg-slate-50 md:hidden"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-[#0A48CD] shadow-xs hover:bg-slate-50 md:hidden"
             >
               <span>📋 Boards</span>
               <span className="rounded-full bg-blue-100 px-1.5 py-0.5 text-[10px] text-blue-700">
@@ -2079,7 +2079,7 @@ export function WhiteboardStudio() {
               </span>
             </button>
             <div className="flex items-center gap-2 min-w-0">
-              <span className="font-display text-xs font-bold text-[#0B104A] truncate">
+              <span className="font-display text-xs font-bold text-[#0A48CD] truncate">
                 {lesson?.topic}
               </span>
               <span className="hidden text-slate-300 sm:inline">·</span>
@@ -2095,7 +2095,7 @@ export function WhiteboardStudio() {
               onClick={() => setWriteMode((w) => !w)}
               className={`rounded-xl px-3 py-1 text-xs font-semibold transition ${
                 writeMode
-                  ? "bg-[#0B104A] text-white shadow-xs"
+                  ? "bg-[#1565E8] text-white shadow-xs"
                   : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50"
               }`}
             >
@@ -2133,7 +2133,7 @@ export function WhiteboardStudio() {
                   >
                     <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-100 text-sm">📄</span>
                     <div>
-                      <div className="font-bold text-[#0B104A]">Print / Save PDF</div>
+                      <div className="font-bold text-[#0A48CD]">Print / Save PDF</div>
                       <div className="text-[10px] text-slate-500">Formatted study sheet with KaTeX math</div>
                     </div>
                   </button>
@@ -2148,7 +2148,7 @@ export function WhiteboardStudio() {
                   >
                     <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-100 text-sm">📝</span>
                     <div>
-                      <div className="font-bold text-[#0B104A]">Markdown (.md)</div>
+                      <div className="font-bold text-[#0A48CD]">Markdown (.md)</div>
                       <div className="text-[10px] text-slate-500">For Notion, Obsidian &amp; Docs</div>
                     </div>
                   </button>
@@ -2163,7 +2163,7 @@ export function WhiteboardStudio() {
                   >
                     <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-100 text-sm">🖼️</span>
                     <div>
-                      <div className="font-bold text-[#0B104A]">Board Canvas (.svg)</div>
+                      <div className="font-bold text-[#0A48CD]">Board Canvas (.svg)</div>
                       <div className="text-[10px] text-slate-500">Vector graphic of this stage</div>
                     </div>
                   </button>
@@ -2186,7 +2186,7 @@ export function WhiteboardStudio() {
             <div className="flex h-full flex-col items-center justify-center px-6 text-center">
               <div className="rounded-3xl border border-slate-200/80 bg-white/95 px-8 py-7 shadow-sm">
                 <Go4GuruMark className="mx-auto h-10 w-10 animate-pulse" />
-                <p className="mt-4 font-display text-lg font-bold text-[#0B104A]">
+                <p className="mt-4 font-display text-lg font-bold text-[#0A48CD]">
                   Nilaa AI is planning your lesson...
                 </p>
                 <p className="mt-1 text-xs text-slate-500">
@@ -2237,7 +2237,7 @@ export function WhiteboardStudio() {
                 aria-live="polite"
                 className="pointer-events-auto rounded-2xl border border-slate-200 bg-white px-6 py-5 text-center shadow-lg"
               >
-                <p className="text-base font-bold text-[#0B104A]">Lesson paused</p>
+                <p className="text-base font-bold text-[#0A48CD]">Lesson paused</p>
                 <p className="mt-1 text-xs text-slate-600">
                   Board {segmentIndex + 1} of {lesson?.segments.length ?? 1} ·{" "}
                   {formatSessionTimer(remainingSeconds)} left · your place is saved
@@ -2322,7 +2322,7 @@ export function WhiteboardStudio() {
                   &ldquo;{activeDialogue.studentQuery}&rdquo;
                 </div>
               )}
-              <div className="flex items-center gap-1.5 font-bold mb-1 text-[11px] text-[#0B104A]">
+              <div className="flex items-center gap-1.5 font-bold mb-1 text-[11px] text-[#0A48CD]">
                 <span>👩‍🏫 {teacherPersona}:</span>
                 {doubtIsSubmitting && (
                   <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-600 animate-pulse ml-auto">
@@ -2461,7 +2461,7 @@ export function WhiteboardStudio() {
             </div>
           ) : (
             <div className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-3 text-xs text-slate-600">
-              <div className="font-bold text-[#0B104A] mb-1">
+              <div className="font-bold text-[#0A48CD] mb-1">
                 {currentSegment?.title}
               </div>
               <p>{currentSegment?.noteSummary}</p>
@@ -2471,7 +2471,7 @@ export function WhiteboardStudio() {
           {/* Checkpoint Question (If on step with checkpoint) */}
           {currentSegment?.checkpoint && (
             <div className="rounded-xl border border-indigo-200/80 bg-indigo-50/60 p-3 text-xs">
-              <div className="font-bold text-[#0B104A] mb-1.5">
+              <div className="font-bold text-[#0A48CD] mb-1.5">
                 Practice Checkpoint:
               </div>
               <p className="font-medium text-slate-800 mb-2">
@@ -2526,7 +2526,7 @@ export function WhiteboardStudio() {
               className={`flex-1 rounded-lg py-1.5 text-center text-xs font-bold transition shadow-2xs disabled:cursor-not-allowed disabled:opacity-50 ${
                 isPaused
                   ? "bg-emerald-600 text-white hover:bg-emerald-700"
-                  : "bg-[#0B104A] text-white hover:bg-[#17217A]"
+                  : "bg-[#1565E8] text-white hover:bg-[#0A48CD]"
               }`}
             >
               {isPaused ? "▶ Resume" : "⏸ Pause"}
@@ -2636,7 +2636,7 @@ export function WhiteboardStudio() {
                   }}
                   className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold transition ${
                     preferences.teachingLanguage === lng
-                      ? "bg-[#0B104A] text-white shadow-xs"
+                      ? "bg-[#1565E8] text-white shadow-xs"
                       : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                 >
@@ -2743,7 +2743,7 @@ export function WhiteboardStudio() {
             <button
               type="submit"
               disabled={doubtIsSubmitting || !doubtInputText.trim()}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0B104A] text-white transition hover:bg-[#1D4ED8] disabled:opacity-40"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1565E8] text-white transition hover:bg-[#1D4ED8] disabled:opacity-40"
               aria-label="Send answer or doubt"
             >
               ➤
@@ -2756,7 +2756,7 @@ export function WhiteboardStudio() {
       {notesOpen && (
         <aside className="fixed inset-y-0 right-0 z-40 w-96 border-l border-slate-200 bg-white p-5 shadow-2xl overflow-y-auto">
           <div className="flex items-center justify-between mb-3 border-b pb-3">
-            <h3 className="font-display text-base font-bold text-[#0B104A]">
+            <h3 className="font-display text-base font-bold text-[#0A48CD]">
               Lesson Notes &amp; Derivations
             </h3>
             <button
@@ -2773,7 +2773,7 @@ export function WhiteboardStudio() {
             <button
               type="button"
               onClick={() => lesson && exportNotesAsPrintablePdf(lesson, notes)}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0B104A] py-1.5 text-xs font-bold text-white shadow-xs hover:bg-[#1D4ED8] transition"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#1565E8] py-1.5 text-xs font-bold text-white shadow-xs hover:bg-[#1D4ED8] transition"
               title="Print or Save complete notes as PDF"
             >
               📄 Print / PDF

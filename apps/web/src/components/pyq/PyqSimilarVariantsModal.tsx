@@ -36,7 +36,7 @@ export function PyqSimilarVariantsModal({
               </span>
               <span className="text-xs text-slate-500 font-mono">Parent ID: {question.id}</span>
             </div>
-            <h2 className="text-lg font-bold text-[#0B104A] font-display">
+            <h2 className="text-lg font-bold text-[#0A48CD] font-display">
               {question.subject} · {question.chapter} ({question.grade})
             </h2>
           </div>
@@ -116,7 +116,7 @@ export function PyqSimilarVariantsModal({
                           <button
                             type="button"
                             onClick={() => onSelectVariantForWhiteboard(v.variant_question, question.chapter)}
-                            className="text-xs font-medium text-slate-600 hover:text-[#0B104A] transition flex items-center gap-1"
+                            className="text-xs font-medium text-slate-600 hover:text-[#0A48CD] transition flex items-center gap-1"
                           >
                             <span>Whiteboard</span> →
                           </button>
@@ -140,7 +140,7 @@ export function PyqSimilarVariantsModal({
         <div className="border-t border-slate-200 bg-slate-50 px-6 py-3 flex justify-end">
           <button
             onClick={onClose}
-            className="rounded-xl bg-slate-800 px-5 py-2 text-xs font-semibold text-white hover:bg-slate-900 transition"
+            className="rounded-xl bg-[#1565E8] px-5 py-2 text-xs font-semibold text-white hover:bg-[#0A48CD] transition"
           >
             Done Practicing
           </button>

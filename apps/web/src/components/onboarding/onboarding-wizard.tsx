@@ -265,7 +265,7 @@ export function OnboardingWizard() {
         className="flex min-h-screen items-center justify-center bg-[#F8FAFC] px-4"
       >
         <div className="text-center">
-          <p className="font-display text-xl font-bold text-[#0B104A]">
+          <p className="font-display text-xl font-bold text-[#0A48CD]">
             Preparing your Nilaa AI setup...
           </p>
           <p className="mt-1 text-sm text-slate-500">
@@ -288,7 +288,7 @@ export function OnboardingWizard() {
           <div className="flex items-center justify-between">
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-[#0B104A]"
+              className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-[#0A48CD]"
             >
               <BrandLogo className="h-8" />
             </Link>
@@ -299,7 +299,7 @@ export function OnboardingWizard() {
                 await clearSession();
                 router.push("/login");
               }}
-              className="text-xs font-medium text-slate-500 underline-offset-4 hover:text-[#0B104A] hover:underline"
+              className="text-xs font-medium text-slate-500 underline-offset-4 hover:text-[#0A48CD] hover:underline"
             >
               Sign out
             </button>
@@ -311,7 +311,7 @@ export function OnboardingWizard() {
               type="button"
               onClick={() => (step > 1 ? setStep(step - 1) : router.push("/"))}
               aria-label={step > 1 ? "Previous step" : "Return to home"}
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition hover:border-[#0B104A] hover:text-[#0B104A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition hover:border-[#1565E8] hover:text-[#0A48CD] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
             >
               <svg
                 width="16"
@@ -362,7 +362,7 @@ export function OnboardingWizard() {
           {step === 1 ? (
             <form onSubmit={handleStep1Continue} className="mt-8 space-y-5" noValidate>
               <div>
-                <h1 className="font-display text-3xl font-bold tracking-tight text-[#0B104A]">
+                <h1 className="font-display text-3xl font-bold tracking-tight text-[#0A48CD]">
                   A safe start, together.
                 </h1>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -374,7 +374,7 @@ export function OnboardingWizard() {
               <div>
                 <label
                   htmlFor="onb-guardian-name"
-                  className="block text-sm font-semibold text-[#0B104A]"
+                  className="block text-sm font-semibold text-[#0A48CD]"
                 >
                   Parent or guardian&apos;s name
                 </label>
@@ -423,7 +423,7 @@ export function OnboardingWizard() {
               <div>
                 <label
                   htmlFor="onb-guardian-email"
-                  className="block text-sm font-semibold text-[#0B104A]"
+                  className="block text-sm font-semibold text-[#0A48CD]"
                 >
                   Parent or guardian&apos;s email
                 </label>
@@ -460,7 +460,7 @@ export function OnboardingWizard() {
               <div>
                 <label
                   htmlFor="onb-relationship"
-                  className="block text-sm font-semibold text-[#0B104A]"
+                  className="block text-sm font-semibold text-[#0A48CD]"
                 >
                   Relationship to the learner
                 </label>
@@ -483,7 +483,7 @@ export function OnboardingWizard() {
                   type="checkbox"
                   checked={guardianConsent}
                   onChange={(e) => setGuardianConsent(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-[#0B104A] focus:ring-[#1D4ED8]"
+                  className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-[#0A48CD] focus:ring-[#1D4ED8]"
                 />
                 <span>
                   I am the learner&apos;s parent, legal guardian, or an adult
@@ -500,7 +500,7 @@ export function OnboardingWizard() {
 
               <button
                 type="submit"
-                className="w-full rounded-xl bg-[#0B104A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#17217A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
+                className="w-full rounded-xl bg-[#1565E8] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0A48CD] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
               >
                 Continue together
               </button>
@@ -511,7 +511,7 @@ export function OnboardingWizard() {
           {step === 2 ? (
             <div className="mt-8 space-y-6">
               <div>
-                <h1 className="font-display text-3xl font-bold tracking-tight text-[#0B104A]">
+                <h1 className="font-display text-3xl font-bold tracking-tight text-[#0A48CD]">
                   Which class are you in?
                 </h1>
                 <p className="mt-2 text-sm text-slate-600">
@@ -537,7 +537,7 @@ export function OnboardingWizard() {
                             aria-pressed={selected}
                             className={`rounded-xl border px-3 py-3 text-sm font-semibold transition ${
                               selected
-                                ? "border-[#1D4ED8] bg-[#EEF3FF] text-[#0B104A] ring-1 ring-[#1D4ED8]"
+                                ? "border-[#1D4ED8] bg-[#EEF3FF] text-[#0A48CD] ring-1 ring-[#1D4ED8]"
                                 : "border-slate-200 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50"
                             }`}
                           >
@@ -553,7 +553,7 @@ export function OnboardingWizard() {
               <button
                 type="button"
                 onClick={() => setStep(3)}
-                className="w-full rounded-xl bg-[#0B104A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#17217A]"
+                className="w-full rounded-xl bg-[#1565E8] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0A48CD]"
               >
                 Continue with {gradeLabel}
               </button>
@@ -564,7 +564,7 @@ export function OnboardingWizard() {
           {step === 3 ? (
             <div className="mt-8 space-y-6">
               <div>
-                <h1 className="font-display text-3xl font-bold tracking-tight text-[#0B104A]">
+                <h1 className="font-display text-3xl font-bold tracking-tight text-[#0A48CD]">
                   Which board do you study?
                 </h1>
                 <p className="mt-2 text-sm text-slate-600">
@@ -588,7 +588,7 @@ export function OnboardingWizard() {
                       }`}
                     >
                       <div>
-                        <p className="text-sm font-semibold text-[#0B104A]">
+                        <p className="text-sm font-semibold text-[#0A48CD]">
                           {opt.title}
                         </p>
                         <p className="mt-0.5 text-xs text-slate-600">
@@ -608,7 +608,7 @@ export function OnboardingWizard() {
               <button
                 type="button"
                 onClick={() => setStep(4)}
-                className="w-full rounded-xl bg-[#0B104A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#17217A]"
+                className="w-full rounded-xl bg-[#1565E8] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0A48CD]"
               >
                 Continue with {board}
               </button>
@@ -619,7 +619,7 @@ export function OnboardingWizard() {
           {step === 4 ? (
             <div className="mt-8 space-y-5">
               <div>
-                <h1 className="font-display text-3xl font-bold tracking-tight text-[#0B104A]">
+                <h1 className="font-display text-3xl font-bold tracking-tight text-[#0A48CD]">
                   Preparing for a competitive exam?
                 </h1>
                 <p className="mt-2 text-sm text-slate-600">
@@ -644,7 +644,7 @@ export function OnboardingWizard() {
                       }`}
                     >
                       <div>
-                        <p className="text-sm font-semibold text-[#0B104A]">
+                        <p className="text-sm font-semibold text-[#0A48CD]">
                           {opt.title}
                         </p>
                         <p className="mt-0.5 text-xs text-slate-600">
@@ -665,7 +665,7 @@ export function OnboardingWizard() {
                 <button
                   type="button"
                   onClick={() => setStep(5)}
-                  className="w-full rounded-xl bg-[#0B104A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#17217A]"
+                  className="w-full rounded-xl bg-[#1565E8] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0A48CD]"
                 >
                   Continue
                 </button>
@@ -675,7 +675,7 @@ export function OnboardingWizard() {
                     setExams([]);
                     setStep(5);
                   }}
-                  className="w-full py-2 text-center text-xs font-medium text-slate-500 hover:text-[#0B104A]"
+                  className="w-full py-2 text-center text-xs font-medium text-slate-500 hover:text-[#0A48CD]"
                 >
                   Skip for now
                 </button>
@@ -687,7 +687,7 @@ export function OnboardingWizard() {
           {step === 5 ? (
             <div className="mt-8 space-y-6">
               <div>
-                <h1 className="font-display text-3xl font-bold tracking-tight text-[#0B104A]">
+                <h1 className="font-display text-3xl font-bold tracking-tight text-[#0A48CD]">
                   Which subjects do you want help with?
                 </h1>
                 <p className="mt-2 text-sm text-slate-600">
@@ -707,7 +707,7 @@ export function OnboardingWizard() {
                       aria-pressed={selected}
                       className={`rounded-xl border px-4 py-2.5 text-sm font-semibold transition ${
                         selected
-                          ? "border-[#1D4ED8] bg-[#EEF3FF] text-[#0B104A] ring-1 ring-[#1D4ED8]"
+                          ? "border-[#1D4ED8] bg-[#EEF3FF] text-[#0A48CD] ring-1 ring-[#1D4ED8]"
                           : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
                       }`}
                     >
@@ -739,7 +739,7 @@ export function OnboardingWizard() {
                 type="button"
                 disabled={subjects.length === 0}
                 onClick={() => setStep(6)}
-                className="w-full rounded-xl bg-[#0B104A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#17217A] disabled:opacity-50"
+                className="w-full rounded-xl bg-[#1565E8] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0A48CD] disabled:opacity-50"
               >
                 Continue ({subjects.length} selected)
               </button>
@@ -750,7 +750,7 @@ export function OnboardingWizard() {
           {step === 6 ? (
             <form onSubmit={handleStep6Continue} className="mt-8 space-y-5" noValidate>
               <div>
-                <h1 className="font-display text-3xl font-bold tracking-tight text-[#0B104A]">
+                <h1 className="font-display text-3xl font-bold tracking-tight text-[#0A48CD]">
                   Where do you learn?
                 </h1>
                 <p className="mt-2 text-sm text-slate-600">
@@ -763,7 +763,7 @@ export function OnboardingWizard() {
                 <div className="flex items-center justify-between">
                   <label
                     htmlFor="onb-school"
-                    className="block text-sm font-semibold text-[#0B104A]"
+                    className="block text-sm font-semibold text-[#0A48CD]"
                   >
                     School name
                   </label>
@@ -794,7 +794,7 @@ export function OnboardingWizard() {
               <div>
                 <label
                   htmlFor="onb-city"
-                  className="block text-sm font-semibold text-[#0B104A]"
+                  className="block text-sm font-semibold text-[#0A48CD]"
                 >
                   City
                 </label>
@@ -819,7 +819,7 @@ export function OnboardingWizard() {
 
               <button
                 type="submit"
-                className="w-full rounded-xl bg-[#0B104A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#17217A]"
+                className="w-full rounded-xl bg-[#1565E8] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0A48CD]"
               >
                 Continue
               </button>
@@ -830,7 +830,7 @@ export function OnboardingWizard() {
           {step === 7 ? (
             <div className="mt-8 space-y-5">
               <div>
-                <h1 className="font-display text-3xl font-bold tracking-tight text-[#0B104A]">
+                <h1 className="font-display text-3xl font-bold tracking-tight text-[#0A48CD]">
                   Which languages should Nilaa AI teach in?
                 </h1>
                 <p className="mt-2 text-sm text-slate-600">
@@ -873,7 +873,7 @@ export function OnboardingWizard() {
                           ✓
                         </span>
                         <span>
-                          <span className="block text-sm font-semibold text-[#0B104A]">
+                          <span className="block text-sm font-semibold text-[#0A48CD]">
                             {lang.title}
                           </span>
                           <span className="mt-0.5 block text-xs text-slate-600">
@@ -894,7 +894,7 @@ export function OnboardingWizard() {
                               promotePrimaryLanguage(prev, lang.code)
                             )
                           }
-                          className="shrink-0 text-xs font-medium text-slate-600 underline hover:text-[#0B104A]"
+                          className="shrink-0 text-xs font-medium text-slate-600 underline hover:text-[#0A48CD]"
                         >
                           Make primary
                         </button>
@@ -908,7 +908,7 @@ export function OnboardingWizard() {
                 type="button"
                 disabled={saving}
                 onClick={() => void handleFinish()}
-                className="w-full rounded-xl bg-[#0B104A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#17217A] disabled:opacity-60"
+                className="w-full rounded-xl bg-[#1565E8] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0A48CD] disabled:opacity-60"
               >
                 {saving ? "Saving your workspace..." : "Finish & Open Nilaa AI"}
               </button>
@@ -919,7 +919,7 @@ export function OnboardingWizard() {
         {/* Quiet Legal Footer */}
         <p className="mx-auto mt-10 max-w-md text-center text-xs text-slate-500">
           Nilaa AI (USA &amp; India) ·{" "}
-          <Link href="/account" className="underline hover:text-[#0B104A]">
+          <Link href="/account" className="underline hover:text-[#0A48CD]">
             Account &amp; Privacy
           </Link>
         </p>

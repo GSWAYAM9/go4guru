@@ -122,7 +122,7 @@ export default function RegisterPage() {
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
         <div className="mb-6">
           <BrandLogo className="h-11" />
-          <h1 className="mt-4 font-display text-2xl font-bold tracking-tight text-[#0B104A]">
+          <h1 className="mt-4 font-display text-2xl font-bold tracking-tight text-[#0A48CD]">
             Start free with <BrandName className="text-[1.6rem]" />
           </h1>
           <p className="mt-1 text-sm text-slate-600">
@@ -275,7 +275,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-[#0B104A] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#17217A] disabled:opacity-60"
+            className="w-full rounded-lg bg-[#1565E8] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0A48CD] disabled:opacity-60"
           >
             {submitting ? "Creating Account..." : "Create Free Account"}
           </button>

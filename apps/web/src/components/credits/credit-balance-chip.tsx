@@ -35,7 +35,7 @@ export function CreditBalanceChip({ className = "" }: { className?: string }) {
       ? "border-rose-300 bg-rose-50 text-rose-800"
       : balance < LOW_BALANCE
         ? "border-amber-300 bg-amber-50 text-amber-900"
-        : "border-slate-200 bg-white text-[#0B104A]";
+        : "border-slate-200 bg-white text-[#0A48CD]";
 
   return (
     <Link
@@ -55,7 +55,7 @@ export function CreditBalanceChip({ className = "" }: { className?: string }) {
         <span
           role="status"
           className={`absolute -bottom-6 right-0 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[11px] font-bold shadow-sm ${
-            delta < 0 ? "bg-slate-900 text-white" : "bg-emerald-600 text-white"
+            delta < 0 ? "bg-[#1565E8] text-white" : "bg-emerald-600 text-white"
           }`}
         >
           {delta > 0 ? `+${delta}` : delta}

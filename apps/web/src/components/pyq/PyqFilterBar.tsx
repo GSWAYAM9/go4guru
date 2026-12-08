@@ -169,7 +169,7 @@ export function PyqFilterBar({
         </div>
         <button
           type="submit"
-          className="rounded-lg bg-[#0B104A] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1D4ED8]"
+          className="rounded-lg bg-[#1565E8] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1D4ED8]"
         >
           Search
         </button>

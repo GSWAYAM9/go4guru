@@ -61,7 +61,7 @@ export function MemoryCurveCard({
       <div>
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="font-display text-xl font-bold tracking-tight text-[#0B104A]">
+            <h2 className="font-display text-xl font-bold tracking-tight text-[#0A48CD]">
               Keep it in memory
             </h2>
             <p className="mt-1 text-sm text-emerald-900/80 tabular-nums">
@@ -114,7 +114,7 @@ export function MemoryCurveCard({
                     cx={node.x}
                     cy={node.y}
                     r={isSelected ? 6 : 4}
-                    fill={isSelected ? "#0B104A" : "#059669"}
+                    fill={isSelected ? "#0A48CD" : "#059669"}
                     stroke="#FFFFFF"
                     strokeWidth="2"
                   />
@@ -124,7 +124,7 @@ export function MemoryCurveCard({
                     textAnchor="middle"
                     fontSize="9.5"
                     fontWeight={isSelected ? "700" : "500"}
-                    fill={isSelected ? "#0B104A" : "#64748B"}
+                    fill={isSelected ? "#0A48CD" : "#64748B"}
                   >
                     {node.day}
                   </text>
@@ -149,7 +149,7 @@ export function MemoryCurveCard({
                   onClick={() => setSelectedIdx(idx)}
                   className={`rounded-lg px-2.5 py-1 text-xs font-medium transition whitespace-nowrap ${
                     isSelected
-                      ? "bg-[#0B104A] text-white"
+                      ? "bg-[#1565E8] text-white"
                       : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                   }`}
                 >
@@ -173,7 +173,7 @@ export function MemoryCurveCard({
             <p className="text-[11px] font-semibold text-emerald-800">
               Next card in queue · {active.day} checkpoint
             </p>
-            <p className="mt-0.5 truncate text-xs font-medium text-[#0B104A]">
+            <p className="mt-0.5 truncate text-xs font-medium text-[#0A48CD]">
               {nextTopicTitle}
             </p>
           </div>

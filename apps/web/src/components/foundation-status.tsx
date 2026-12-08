@@ -79,7 +79,7 @@ export function FoundationStatus() {
           type="button"
           onClick={() => void loadStatus()}
           disabled={state.loading}
-          className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 disabled:opacity-60"
+          className="rounded-md bg-[#1565E8] px-4 py-2 text-sm font-medium text-white hover:bg-[#0A48CD] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 disabled:opacity-60"
         >
           {state.loading ? "Checking..." : "Refresh Probe"}
         </button>

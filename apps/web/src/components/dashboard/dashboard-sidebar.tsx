@@ -126,7 +126,7 @@ export function DashboardSidebar({
         <div className="flex items-center justify-between gap-2">
           <Link
             href="/"
-            className="inline-flex min-w-0 items-center gap-2 text-lg font-bold tracking-tight text-[#0B104A] whitespace-nowrap"
+            className="inline-flex min-w-0 items-center gap-2 text-lg font-bold tracking-tight text-[#0A48CD] whitespace-nowrap"
           >
             {collapsed ? <BrandMark className="h-8 w-8" label="Nilaa AI" /> : <BrandLogo className="h-8" />}
           </Link>
@@ -135,7 +135,7 @@ export function DashboardSidebar({
             type="button"
             onClick={onToggleCollapse}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 hover:text-[#0B104A] lg:inline-flex"
+            className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 hover:text-[#0A48CD] lg:inline-flex"
           >
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path
@@ -206,13 +206,13 @@ export function DashboardSidebar({
                 />
                 <circle cx="95" cy="44" r="3.5" fill="#D97706" />
                 <circle cx="162" cy="76" r="3.5" fill="#059669" />
-                <text x="122" y="27" fill="#0B104A" fontSize="10" fontWeight="600" fontFamily="monospace">
+                <text x="122" y="27" fill="#0A48CD" fontSize="10" fontWeight="600" fontFamily="monospace">
                   y = ax² + bx + c
                 </text>
               </svg>
             </div>
 
-            <p className="mt-3 text-sm font-semibold text-[#0B104A]">
+            <p className="mt-3 text-sm font-semibold text-[#0A48CD]">
               Stuck on a concept?
             </p>
             <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
@@ -220,7 +220,7 @@ export function DashboardSidebar({
             </p>
             <Link
               href="/whiteboard"
-              className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#0B104A] px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#17217A] whitespace-nowrap"
+              className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#1565E8] px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#0A48CD] whitespace-nowrap"
             >
               <span>Teach me on the board</span>
               <span aria-hidden="true">↗</span>
@@ -231,7 +231,7 @@ export function DashboardSidebar({
             href="/whiteboard"
             title="Teach me on the board"
             aria-label="Teach me on the board"
-            className="flex h-10 w-10 mx-auto items-center justify-center rounded-xl bg-[#0B104A] text-white transition hover:bg-[#17217A]"
+            className="flex h-10 w-10 mx-auto items-center justify-center rounded-xl bg-[#1565E8] text-white transition hover:bg-[#0A48CD]"
           >
             ↗
           </Link>
@@ -242,7 +242,7 @@ export function DashboardSidebar({
           <div className="rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-3">
             <div className="flex items-center justify-between text-xs">
               <span className="font-medium text-slate-600">Today&apos;s pace</span>
-              <span className="font-mono font-semibold text-[#0B104A] tabular-nums">
+              <span className="font-mono font-semibold text-[#0A48CD] tabular-nums">
                 {completedToday} / {totalToday} done
               </span>
             </div>
@@ -272,8 +272,8 @@ export function DashboardSidebar({
                 title={collapsed ? item.label : undefined}
                 className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition whitespace-nowrap ${
                   active
-                    ? "bg-[#EEF3FF] text-[#0B104A] font-semibold"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-[#0B104A]"
+                    ? "bg-[#EEF3FF] text-[#0A48CD] font-semibold"
+                    : "text-slate-600 hover:bg-slate-100 hover:text-[#0A48CD]"
                 } ${collapsed ? "justify-center px-2" : ""}`}
               >
                 <NavIcon href={item.href} />
@@ -313,12 +313,12 @@ export function DashboardSidebar({
             <div className="flex items-center gap-2.5">
               <div
                 aria-hidden="true"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0B104A] text-xs font-bold text-white"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1565E8] text-xs font-bold text-white"
               >
                 {initials}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-[#0B104A]">
+                <p className="truncate text-sm font-semibold text-[#0A48CD]">
                   {userName}
                 </p>
                 <p className="truncate text-xs text-slate-500">
@@ -336,7 +336,7 @@ export function DashboardSidebar({
               </Link>
               <Link
                 href="/account"
-                className="font-medium text-slate-600 hover:text-[#0B104A] hover:underline whitespace-nowrap"
+                className="font-medium text-slate-600 hover:text-[#0A48CD] hover:underline whitespace-nowrap"
               >
                 Account
               </Link>
@@ -355,7 +355,7 @@ export function DashboardSidebar({
             onClick={onSignOut}
             title="Sign out"
             aria-label="Sign out"
-            className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-[#0B104A] text-xs font-bold text-white"
+            className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-[#1565E8] text-xs font-bold text-white"
           >
             {initials}
           </button>

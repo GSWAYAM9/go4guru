@@ -126,7 +126,7 @@ function LoginFormContent() {
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
         <div className="mb-6">
           <BrandLogo className="h-11" />
-          <h1 className="mt-4 font-display text-2xl font-bold tracking-tight text-[#0B104A]">
+          <h1 className="mt-4 font-display text-2xl font-bold tracking-tight text-[#0A48CD]">
             Sign in to <BrandName className="text-[1.6rem]" />
           </h1>
           <p className="mt-1 text-sm text-slate-600">
@@ -154,7 +154,7 @@ function LoginFormContent() {
         ) : null}
 
         {user ? (
-          <div className="mb-4 rounded-lg border border-indigo-200 bg-indigo-50 p-3.5 text-sm text-[#0B104A]">
+          <div className="mb-4 rounded-lg border border-indigo-200 bg-indigo-50 p-3.5 text-sm text-[#0A48CD]">
             Signed in as <strong>{user.email}</strong>.{" "}
             <Link
               href={getDefaultRedirectForRole(user.roles)}
@@ -257,7 +257,7 @@ function LoginFormContent() {
               type="checkbox"
               checked={rememberMe}
               onChange={(e) => setRememberMe(e.target.checked)}
-              className="h-4 w-4 rounded border-slate-300 text-[#0B104A] focus:ring-[#1D4ED8]"
+              className="h-4 w-4 rounded border-slate-300 text-[#0A48CD] focus:ring-[#1D4ED8]"
             />
             <span>Keep me signed in on this device</span>
           </label>
@@ -265,7 +265,7 @@ function LoginFormContent() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-[#0B104A] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#17217A] disabled:opacity-60"
+            className="w-full rounded-lg bg-[#1565E8] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0A48CD] disabled:opacity-60"
           >
             {submitting ? "Signing In..." : "Sign In"}
           </button>

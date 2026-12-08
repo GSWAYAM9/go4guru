@@ -133,7 +133,7 @@ export function InteractiveLabPreview({
       className="relative flex flex-col justify-between bg-[#EEF3FF] px-6 py-8 sm:px-10 lg:min-h-screen lg:px-12 lg:py-10"
       style={{
         backgroundImage:
-          "radial-gradient(rgba(11, 16, 74, 0.08) 1px, transparent 1px)",
+          "radial-gradient(rgba(10, 72, 205, 0.08) 1px, transparent 1px)",
         backgroundSize: "20px 20px",
       }}
     >
@@ -143,7 +143,7 @@ export function InteractiveLabPreview({
         </p>
 
         <h2
-          className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-[#0B104A] sm:text-4xl"
+          className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-[#0A48CD] sm:text-4xl"
           style={{ textWrap: "balance" }}
         >
           Learn interactively,{" "}
@@ -170,8 +170,8 @@ export function InteractiveLabPreview({
               onClick={() => setManualLab("projectile")}
               className={`whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold transition ${
                 activeLab === "projectile"
-                  ? "bg-[#0B104A] text-white"
-                  : "text-slate-600 hover:text-[#0B104A]"
+                  ? "bg-[#1565E8] text-white"
+                  : "text-slate-600 hover:text-[#0A48CD]"
               }`}
             >
               Physics: Motion Lab
@@ -183,8 +183,8 @@ export function InteractiveLabPreview({
               onClick={() => setManualLab("geometry")}
               className={`whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold transition ${
                 activeLab === "geometry"
-                  ? "bg-[#0B104A] text-white"
-                  : "text-slate-600 hover:text-[#0B104A]"
+                  ? "bg-[#1565E8] text-white"
+                  : "text-slate-600 hover:text-[#0A48CD]"
               }`}
             >
               Math: Pythagoras Board
@@ -199,7 +199,7 @@ export function InteractiveLabPreview({
         <div className="mt-3 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm">
           <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
             <div>
-              <p className="text-sm font-semibold text-[#0B104A]">
+              <p className="text-sm font-semibold text-[#0A48CD]">
                 {activeLab === "projectile"
                   ? "How launch angle changes projectile range"
                   : "Visualizing right triangles & area squares"}
@@ -306,7 +306,7 @@ export function InteractiveLabPreview({
                   cx={projectile.originX}
                   cy={projectile.groundY}
                   r="4.5"
-                  fill="#0B104A"
+                  fill="#0A48CD"
                 />
 
                 {/* Peak marker */}
@@ -390,7 +390,7 @@ export function InteractiveLabPreview({
                   width="12"
                   height="12"
                   fill="none"
-                  stroke="#0B104A"
+                  stroke="#0A48CD"
                   strokeWidth="1.25"
                 />
 
@@ -399,7 +399,7 @@ export function InteractiveLabPreview({
                   x={geometry.originX + geometry.basePx / 2}
                   y={geometry.originY + 18}
                   textAnchor="middle"
-                  fill="#0B104A"
+                  fill="#0A48CD"
                   fontSize="11.5"
                   fontWeight="600"
                   fontFamily="monospace"
@@ -428,7 +428,7 @@ export function InteractiveLabPreview({
                 <text
                   x="290"
                   y="62"
-                  fill="#0B104A"
+                  fill="#0A48CD"
                   fontSize="11.5"
                   fontWeight="700"
                   fontFamily="monospace"
@@ -446,7 +446,7 @@ export function InteractiveLabPreview({
                 <label className="block">
                   <div className="flex items-center justify-between text-xs font-medium text-slate-700">
                     <span>Launch Angle</span>
-                    <span className="font-mono font-semibold text-[#0B104A] tabular-nums">
+                    <span className="font-mono font-semibold text-[#0A48CD] tabular-nums">
                       {angleDeg}°
                     </span>
                   </div>
@@ -465,7 +465,7 @@ export function InteractiveLabPreview({
                 <label className="block">
                   <div className="flex items-center justify-between text-xs font-medium text-slate-700">
                     <span>Initial Speed</span>
-                    <span className="font-mono font-semibold text-[#0B104A] tabular-nums">
+                    <span className="font-mono font-semibold text-[#0A48CD] tabular-nums">
                       {speedMs} m/s
                     </span>
                   </div>
@@ -486,7 +486,7 @@ export function InteractiveLabPreview({
                 <label className="block">
                   <div className="flex items-center justify-between text-xs font-medium text-slate-700">
                     <span>Base (a)</span>
-                    <span className="font-mono font-semibold text-[#0B104A] tabular-nums">
+                    <span className="font-mono font-semibold text-[#0A48CD] tabular-nums">
                       {sideA} units
                     </span>
                   </div>
@@ -505,7 +505,7 @@ export function InteractiveLabPreview({
                 <label className="block">
                   <div className="flex items-center justify-between text-xs font-medium text-slate-700">
                     <span>Height (b)</span>
-                    <span className="font-mono font-semibold text-[#0B104A] tabular-nums">
+                    <span className="font-mono font-semibold text-[#0A48CD] tabular-nums">
                       {sideB} units
                     </span>
                   </div>
@@ -526,7 +526,7 @@ export function InteractiveLabPreview({
 
           {/* Interactive Tutor Quick-Check */}
           <div className="border-t border-slate-100 bg-slate-50/70 px-5 py-3.5">
-            <p className="text-xs font-semibold text-[#0B104A]">
+            <p className="text-xs font-semibold text-[#0A48CD]">
               Nilaa AI Tutor Check-In
             </p>
             {activeLab === "projectile" ? (
@@ -552,7 +552,7 @@ export function InteractiveLabPreview({
                             ? correct
                               ? "border-emerald-600 bg-emerald-50 text-emerald-900"
                               : "border-amber-600 bg-amber-50 text-amber-900"
-                            : "border-slate-200 bg-white text-slate-700 hover:border-[#1D4ED8] hover:text-[#0B104A]"
+                            : "border-slate-200 bg-white text-slate-700 hover:border-[#1D4ED8] hover:text-[#0A48CD]"
                         }`}
                       >
                         {opt}°
@@ -599,7 +599,7 @@ export function InteractiveLabPreview({
                             ? correct
                               ? "border-emerald-600 bg-emerald-50 text-emerald-900"
                               : "border-amber-600 bg-amber-50 text-amber-900"
-                            : "border-slate-200 bg-white text-slate-700 hover:border-[#1D4ED8] hover:text-[#0B104A]"
+                            : "border-slate-200 bg-white text-slate-700 hover:border-[#1D4ED8] hover:text-[#0A48CD]"
                         }`}
                       >
                         c = {opt}
@@ -625,8 +625,8 @@ export function InteractiveLabPreview({
         </div>
 
         {/* Live Personalized Plan Summary (Zero-pill clean metadata) */}
-        <div className="mt-6 border-t border-[#0B104A]/10 pt-4">
-          <p className="text-xs font-semibold text-[#0B104A]">
+        <div className="mt-6 border-t border-[#1565E8]/10 pt-4">
+          <p className="text-xs font-semibold text-[#0A48CD]">
             Your personalized Nilaa AI learning track
           </p>
           <p className="mt-1.5 text-xs leading-relaxed text-slate-600">

@@ -65,7 +65,7 @@ export function LessonNotesPanel({
       {/* Header */}
       <div className="flex items-center justify-between border-b border-slate-200/80 px-5 py-4">
         <div className="flex items-center gap-2">
-          <h2 className="font-display text-base font-bold text-[#0B104A]">
+          <h2 className="font-display text-base font-bold text-[#0A48CD]">
             Lesson notes
           </h2>
           {notes.length > 0 ? (
@@ -80,7 +80,7 @@ export function LessonNotesPanel({
             onClick={onDownloadNotes}
             aria-label="Download lesson notes"
             title="Download lesson notes (.md)"
-            className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-[#0B104A]"
+            className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-[#0A48CD]"
           >
             <svg
               className="h-4 w-4"
@@ -101,7 +101,7 @@ export function LessonNotesPanel({
             type="button"
             onClick={onClose}
             aria-label="Close lesson notes"
-            className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-[#0B104A]"
+            className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-[#0A48CD]"
           >
             <svg
               className="h-4 w-4"
@@ -139,7 +139,7 @@ export function LessonNotesPanel({
                 key={entry.id}
                 className={`rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                   isStudent
-                    ? "ml-6 bg-[#0B104A] text-white"
+                    ? "ml-6 bg-[#1565E8] text-white"
                     : isHomework
                       ? "border border-[#1D4ED8]/25 bg-[#EFF6FF] text-slate-800"
                       : "mr-3 border border-slate-200/70 bg-[#F8F9FC] text-slate-800"
@@ -161,7 +161,7 @@ export function LessonNotesPanel({
                     className={`mt-2 overflow-x-auto rounded-lg px-2.5 py-1.5 text-xs ${
                       isStudent
                         ? "bg-white/10 text-white"
-                        : "border border-slate-200/80 bg-white text-[#0B104A]"
+                        : "border border-slate-200/80 bg-white text-[#0A48CD]"
                     }`}
                     dangerouslySetInnerHTML={{
                       __html: renderMathSafe(entry.formulaLatex),
@@ -237,7 +237,7 @@ export function LessonNotesPanel({
             type="submit"
             aria-label="Send question to Nilaa AI"
             disabled={!inputValue.trim()}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0B104A] text-white transition hover:bg-[#17217A] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1565E8] text-white transition hover:bg-[#0A48CD] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400"
           >
             <svg
               className="h-4 w-4"

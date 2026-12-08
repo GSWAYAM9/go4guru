@@ -468,7 +468,7 @@ export function layoutSegmentActions(seg: ValidatedSegment, stageIdx: number, to
 
   let y = 48;
   push("WRITE_TEXT", "Stage title", {
-    x: LEFT, y, text: seg.title.replace(/^Stage\s*\d+\s*:\s*/i, "") || topic, fontSize: 22, fontWeight: "bold", color: "#0B104A",
+    x: LEFT, y, text: seg.title.replace(/^Stage\s*\d+\s*:\s*/i, "") || topic, fontSize: 22, fontWeight: "bold", color: "#0A48CD",
   });
   y += 24;
 

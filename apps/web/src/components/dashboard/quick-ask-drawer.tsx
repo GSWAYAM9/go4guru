@@ -113,7 +113,7 @@ export function QuickAskDrawer({
               <p className="text-xs font-semibold text-[#1D4ED8]">
                 {gradeLabel} · {board} · Socratic Quick Check
               </p>
-              <h2 className="mt-1 font-display text-2xl font-bold text-[#0B104A]">
+              <h2 className="mt-1 font-display text-2xl font-bold text-[#0A48CD]">
                 Ask Nilaa AI
               </h2>
             </div>
@@ -121,7 +121,7 @@ export function QuickAskDrawer({
               type="button"
               onClick={onClose}
               aria-label="Close Ask Nilaa AI drawer"
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-[#0B104A]"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-[#0A48CD]"
             >
               ×
             </button>
@@ -131,7 +131,7 @@ export function QuickAskDrawer({
           <form onSubmit={handleAskSubmit} className="mt-5 space-y-2.5">
             <label
               htmlFor="quick-ask-input"
-              className="block text-sm font-semibold text-[#0B104A]"
+              className="block text-sm font-semibold text-[#0A48CD]"
             >
               Type a doubt, formula, or chapter
             </label>
@@ -146,7 +146,7 @@ export function QuickAskDrawer({
               />
               <button
                 type="submit"
-                className="shrink-0 rounded-xl bg-[#0B104A] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#17217A]"
+                className="shrink-0 rounded-xl bg-[#1565E8] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#0A48CD]"
               >
                 Guide
               </button>
@@ -154,7 +154,7 @@ export function QuickAskDrawer({
           </form>
 
           {submittedNote ? (
-            <div className="mt-4 rounded-xl border border-[#1D4ED8]/20 bg-[#EEF3FF] p-4 text-sm text-[#0B104A]">
+            <div className="mt-4 rounded-xl border border-[#1D4ED8]/20 bg-[#EEF3FF] p-4 text-sm text-[#0A48CD]">
               <p className="font-semibold">Guided Step 1 for &ldquo;{submittedNote}&rdquo;</p>
               <p className="mt-1 text-xs leading-relaxed text-slate-700">
                 Before jumping to the final answer, identify what is given and which core rule connects the quantities. Open the Live Whiteboard or AI Tutor below to draw it out together.
@@ -162,13 +162,13 @@ export function QuickAskDrawer({
               <div className="mt-3 flex flex-wrap gap-2">
                 <Link
                   href={`/whiteboard?topic=${encodedTopic}`}
-                  className="rounded-lg bg-[#0B104A] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#17217A]"
+                  className="rounded-lg bg-[#1565E8] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0A48CD]"
                 >
                   Sketch on Live Board ↗
                 </Link>
                 <Link
                   href={`/tutor?topic=${encodedTopic}`}
-                  className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-[#0B104A] hover:bg-slate-50"
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-[#0A48CD] hover:bg-slate-50"
                 >
                   Open AI Tutor →
                 </Link>
@@ -182,7 +182,7 @@ export function QuickAskDrawer({
               <div className="flex items-center justify-between gap-2">
                 <label
                   htmlFor="quick-check-chapter"
-                  className="text-sm font-semibold text-[#0B104A]"
+                  className="text-sm font-semibold text-[#0A48CD]"
                 >
                   1-Question Concept Pulse
                 </label>
@@ -208,7 +208,7 @@ export function QuickAskDrawer({
               </select>
 
               <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
-                <p className="text-sm font-medium leading-relaxed text-[#0B104A]">
+                <p className="text-sm font-medium leading-relaxed text-[#0A48CD]">
                   {activeChapter.quickQuestion.prompt}
                 </p>
 
@@ -264,13 +264,13 @@ export function QuickAskDrawer({
         <div className="flex items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-6 py-4">
           <Link
             href={`/whiteboard?topic=${encodedTopic}`}
-            className="flex-1 rounded-xl bg-[#0B104A] px-4 py-2.5 text-center text-xs font-semibold text-white transition hover:bg-[#17217A] whitespace-nowrap"
+            className="flex-1 rounded-xl bg-[#1565E8] px-4 py-2.5 text-center text-xs font-semibold text-white transition hover:bg-[#0A48CD] whitespace-nowrap"
           >
             Launch Live Whiteboard
           </Link>
           <Link
             href={`/tutor?topic=${encodedTopic}`}
-            className="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-center text-xs font-semibold text-[#0B104A] transition hover:bg-slate-100 whitespace-nowrap"
+            className="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-center text-xs font-semibold text-[#0A48CD] transition hover:bg-slate-100 whitespace-nowrap"
           >
             Full AI Tutor
           </Link>

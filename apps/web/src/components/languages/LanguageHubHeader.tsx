@@ -116,7 +116,7 @@ export function LanguageHubHeader({
               onClick={() => onSelectTab(tab.id)}
               className={`whitespace-nowrap shrink-0 rounded-md px-3.5 py-2 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 ${
                 selected
-                  ? "bg-slate-900 text-white"
+                  ? "bg-[#1565E8] text-white"
                   : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
               }`}
             >

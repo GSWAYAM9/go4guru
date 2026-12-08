@@ -117,7 +117,7 @@ export function CreditsStudio() {
         name: "Nilaa AI",
         description: order.description,
         prefill: { email: user?.email ?? undefined, name: user?.display_name ?? undefined },
-        theme: { color: "#0B104A" },
+        theme: { color: "#0A48CD" },
         handler: async (payment) => {
           try {
             const updated = await verifyCheckoutPayment(token, payment);
@@ -190,7 +190,7 @@ export function CreditsStudio() {
                 Credits left
               </p>
               <p
-                className="mt-1 text-4xl font-extrabold text-[#0B104A] tabular-nums"
+                className="mt-1 text-4xl font-extrabold text-[#0A48CD] tabular-nums"
                 data-testid="credit-balance"
               >
                 {summary.balance.toLocaleString("en-IN")}
@@ -255,7 +255,7 @@ export function CreditsStudio() {
                     aria-pressed={cycle === value}
                     onClick={() => setCycle(value)}
                     className={`rounded-md px-3 py-1.5 text-xs font-semibold ${
-                      cycle === value ? "bg-[#0B104A] text-white" : "text-slate-600"
+                      cycle === value ? "bg-[#1565E8] text-white" : "text-slate-600"
                     }`}
                   >
                     {value === "monthly" ? "Pay monthly" : "Pay for a year"}
@@ -272,12 +272,12 @@ export function CreditsStudio() {
                   <div
                     key={tier.id}
                     className={`flex flex-col justify-between rounded-xl border bg-white p-5 ${
-                      tier.highlighted ? "border-[#0B104A]" : "border-slate-200"
+                      tier.highlighted ? "border-[#1565E8]" : "border-slate-200"
                     }`}
                   >
                     <div>
                       <div className="flex items-baseline justify-between gap-2">
-                        <h3 className="text-lg font-bold text-[#0B104A]">{tier.name}</h3>
+                        <h3 className="text-lg font-bold text-[#0A48CD]">{tier.name}</h3>
                         {isCurrent ? (
                           <span className="text-xs font-semibold text-emerald-700">
                             Current plan
@@ -299,7 +299,7 @@ export function CreditsStudio() {
                       type="button"
                       disabled={!paymentsEnabled || busyProduct !== null}
                       onClick={() => void buy(tier.planCode, cycle, label)}
-                      className="mt-4 rounded-lg bg-[#0B104A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#17217A] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="mt-4 rounded-lg bg-[#1565E8] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0A48CD] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {busyProduct === tier.planCode
                         ? "Opening payment..."
@@ -335,7 +335,7 @@ export function CreditsStudio() {
                   onClick={() =>
                     void buy(topUp.id, null, formatCredits(topUp.credits))
                   }
-                  className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-[#0B104A] hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-[#0A48CD] hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {busyProduct === topUp.id
                     ? "Opening payment..."

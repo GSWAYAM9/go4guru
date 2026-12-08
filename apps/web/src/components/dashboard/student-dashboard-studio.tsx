@@ -103,9 +103,9 @@ function getSubjectAccent(subject: string): {
     };
   }
   return {
-    bar: "bg-[#0B104A]",
+    bar: "bg-[#1565E8]",
     activeBg: "bg-slate-100",
-    activeBorder: "border-[#0B104A]",
+    activeBorder: "border-[#1565E8]",
     symbol: "</>",
   };
 }
@@ -548,7 +548,7 @@ export function StudentDashboardStudio() {
             type="button"
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Open navigation menu"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-[#0B104A]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-[#0A48CD]"
           >
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -557,7 +557,7 @@ export function StudentDashboardStudio() {
 
           <Link
             href="/"
-            className="inline-flex items-center gap-2 font-display text-base font-bold text-[#0B104A] whitespace-nowrap"
+            className="inline-flex items-center gap-2 font-display text-base font-bold text-[#0A48CD] whitespace-nowrap"
           >
             <BrandLogo className="h-7" />
           </Link>
@@ -566,7 +566,7 @@ export function StudentDashboardStudio() {
             <CreditBalanceChip className="h-8 px-2.5" />
             <Link
               href="/whiteboard"
-              className="rounded-lg bg-[#0B104A] px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap"
+              className="rounded-lg bg-[#1565E8] px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap"
             >
               Board ↗
             </Link>
@@ -581,7 +581,7 @@ export function StudentDashboardStudio() {
           <header className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <h1
-                className="font-display text-3xl font-bold tracking-tight text-[#0B104A] sm:text-4xl"
+                className="font-display text-3xl font-bold tracking-tight text-[#0A48CD] sm:text-4xl"
                 style={{ textWrap: "balance" }}
               >
                 {greeting}, {displayName}
@@ -620,8 +620,8 @@ export function StudentDashboardStudio() {
                     onClick={() => handleModeChange(tab.id)}
                     className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:text-sm whitespace-nowrap shrink-0 ${
                       isActive
-                        ? "bg-[#0B104A] text-white"
-                        : "text-slate-600 hover:bg-slate-100 hover:text-[#0B104A]"
+                        ? "bg-[#1565E8] text-white"
+                        : "text-slate-600 hover:bg-slate-100 hover:text-[#0A48CD]"
                     }`}
                   >
                     {tab.label}
@@ -636,7 +636,7 @@ export function StudentDashboardStudio() {
           {!onboarding ? (
             <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-amber-200 bg-[#FFFDF6] px-5 py-4 text-sm text-amber-950">
               <div>
-                <p className="font-semibold text-[#0B104A]">
+                <p className="font-semibold text-[#0A48CD]">
                   Personalize your syllabus in 60 seconds
                 </p>
                 <p className="mt-0.5 text-slate-600">
@@ -645,7 +645,7 @@ export function StudentDashboardStudio() {
               </div>
               <Link
                 href="/onboarding"
-                className="rounded-xl bg-[#0B104A] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#17217A] whitespace-nowrap"
+                className="rounded-xl bg-[#1565E8] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0A48CD] whitespace-nowrap"
               >
                 Complete setup →
               </Link>
@@ -660,7 +660,7 @@ export function StudentDashboardStudio() {
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <h2 className="font-display text-lg font-bold text-[#0B104A] sm:text-xl">
+                  <h2 className="font-display text-lg font-bold text-[#0A48CD] sm:text-xl">
                     Plan your year with Nilaa AI
                   </h2>
                   <p className="mt-0.5 text-sm text-slate-600">
@@ -685,7 +685,7 @@ export function StudentDashboardStudio() {
                       onClick={() => handleToggleExamDraft(exam.id)}
                       className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition sm:text-sm whitespace-nowrap ${
                         selected
-                          ? "border-[#1D4ED8] bg-[#EEF3FF] text-[#0B104A] ring-1 ring-[#1D4ED8]"
+                          ? "border-[#1D4ED8] bg-[#EEF3FF] text-[#0A48CD] ring-1 ring-[#1D4ED8]"
                           : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
                       }`}
                     >
@@ -708,7 +708,7 @@ export function StudentDashboardStudio() {
                   type="button"
                   disabled={savingExams}
                   onClick={() => void handleSaveExamRoadmap(true)}
-                  className="text-sm font-medium text-slate-600 underline-offset-4 hover:text-[#0B104A] hover:underline whitespace-nowrap"
+                  className="text-sm font-medium text-slate-600 underline-offset-4 hover:text-[#0A48CD] hover:underline whitespace-nowrap"
                 >
                   Not preparing for any
                 </button>
@@ -723,7 +723,7 @@ export function StudentDashboardStudio() {
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 text-xs text-slate-600">
               <span>
                 Track:{" "}
-                <strong className="text-[#0B104A]">
+                <strong className="text-[#0A48CD]">
                   {activeExams.length > 0
                     ? activeExams.join(" · ")
                     : `${gradeLabel} ${board} School Focus`}
@@ -754,7 +754,7 @@ export function StudentDashboardStudio() {
                 onClick={() => setSelectedSubject("ALL")}
                 className={`flex min-w-[132px] shrink-0 flex-col justify-center rounded-2xl border px-4 py-3 text-left transition whitespace-nowrap ${
                   selectedSubject === "ALL"
-                    ? "border-[#0B104A] bg-[#0B104A] text-white"
+                    ? "border-[#1565E8] bg-[#1565E8] text-white"
                     : "border-slate-200 bg-white text-slate-800 hover:border-slate-300"
                 }`}
               >
@@ -793,10 +793,10 @@ export function StudentDashboardStudio() {
                     }`}
                   >
                     <div className="flex items-center justify-between gap-3">
-                      <span className="flex items-center gap-2 text-sm font-semibold text-[#0B104A] whitespace-nowrap">
+                      <span className="flex items-center gap-2 text-sm font-semibold text-[#0A48CD] whitespace-nowrap">
                         <span
                           aria-hidden="true"
-                          className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-white font-mono text-xs font-bold text-[#0B104A]"
+                          className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-white font-mono text-xs font-bold text-[#0A48CD]"
                         >
                           {accent.symbol}
                         </span>
@@ -836,7 +836,7 @@ export function StudentDashboardStudio() {
                     {primaryTask?.dueLabel ?? "Today's plan"}
                   </p>
                   <h2
-                    className="mt-1.5 font-display text-2xl font-bold leading-tight tracking-tight text-[#0B104A] sm:text-[1.75rem]"
+                    className="mt-1.5 font-display text-2xl font-bold leading-tight tracking-tight text-[#0A48CD] sm:text-[1.75rem]"
                     style={{ textWrap: "balance" }}
                   >
                     {primaryTask
@@ -864,7 +864,7 @@ export function StudentDashboardStudio() {
                             type="checkbox"
                             checked={task.completed}
                             onChange={() => handleToggleTask(task.id)}
-                            className="h-4 w-4 shrink-0 rounded border-amber-400 text-[#0B104A] focus:ring-[#1D4ED8]"
+                            className="h-4 w-4 shrink-0 rounded border-amber-400 text-[#0A48CD] focus:ring-[#1D4ED8]"
                           />
                           <span
                             className={`truncate ${
@@ -897,7 +897,7 @@ export function StudentDashboardStudio() {
                     <path
                       d="M 22 36 Q 56 28 90 38 L 90 118 Q 56 108 22 116 Z"
                       fill="#FFFFFF"
-                      stroke="#0B104A"
+                      stroke="#0A48CD"
                       strokeWidth="2.2"
                       strokeLinejoin="round"
                     />
@@ -905,7 +905,7 @@ export function StudentDashboardStudio() {
                     <path
                       d="M 158 36 Q 124 28 90 38 L 90 118 Q 124 108 158 116 Z"
                       fill="#FFFFFF"
-                      stroke="#0B104A"
+                      stroke="#0A48CD"
                       strokeWidth="2.2"
                       strokeLinejoin="round"
                     />
@@ -939,7 +939,7 @@ export function StudentDashboardStudio() {
                       ? `${primaryTask.targetRoute}?topic=${encodeURIComponent(primaryTask.title)}`
                       : "/practice"
                   }
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#0B104A] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#17217A] whitespace-nowrap"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#1565E8] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0A48CD] whitespace-nowrap"
                 >
                   <span aria-hidden="true">▶</span>
                   <span>Start now</span>
@@ -962,7 +962,7 @@ export function StudentDashboardStudio() {
                 <div className="flex items-center gap-2.5">
                   <BrandMark className="h-10 w-10" />
                   <div>
-                    <h2 className="font-display text-lg font-bold leading-snug text-[#0B104A]">
+                    <h2 className="font-display text-lg font-bold leading-snug text-[#0A48CD]">
                       Learn with <BrandName className="text-lg" swoosh={false} />
                     </h2>
                     <p className="text-xs text-slate-500">
@@ -974,7 +974,7 @@ export function StudentDashboardStudio() {
                 <form onSubmit={handleBoardPromptSubmit} className="mt-4">
                   <label
                     htmlFor="board-topic-input"
-                    className="block text-sm font-semibold text-[#0B104A]"
+                    className="block text-sm font-semibold text-[#0A48CD]"
                   >
                     What in {activeSubjectForPanels} should we sketch?
                   </label>
@@ -1004,7 +1004,7 @@ export function StudentDashboardStudio() {
                       key={topic}
                       type="button"
                       onClick={() => setBoardPrompt(topic)}
-                      className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-left text-xs font-medium text-[#0B104A] transition hover:border-[#1D4ED8]/40 hover:bg-[#EEF3FF]"
+                      className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-left text-xs font-medium text-[#0A48CD] transition hover:border-[#1D4ED8]/40 hover:bg-[#EEF3FF]"
                     >
                       {topic}
                     </button>
@@ -1016,19 +1016,19 @@ export function StudentDashboardStudio() {
               <div className="mt-4 grid grid-cols-3 gap-2 border-t border-slate-100 pt-3.5">
                 <Link
                   href="/whiteboard"
-                  className="flex flex-col items-center justify-center rounded-xl border border-slate-200 px-2 py-2 text-center text-xs font-semibold text-[#0B104A] transition hover:border-[#1D4ED8]/40 hover:bg-[#EEF3FF]"
+                  className="flex flex-col items-center justify-center rounded-xl border border-slate-200 px-2 py-2 text-center text-xs font-semibold text-[#0A48CD] transition hover:border-[#1D4ED8]/40 hover:bg-[#EEF3FF]"
                 >
                   <span>Voice Board</span>
                 </Link>
                 <Link
                   href="/tutor"
-                  className="flex flex-col items-center justify-center rounded-xl border border-slate-200 px-2 py-2 text-center text-xs font-semibold text-[#0B104A] transition hover:border-[#1D4ED8]/40 hover:bg-[#EEF3FF]"
+                  className="flex flex-col items-center justify-center rounded-xl border border-slate-200 px-2 py-2 text-center text-xs font-semibold text-[#0A48CD] transition hover:border-[#1D4ED8]/40 hover:bg-[#EEF3FF]"
                 >
                   <span>AI Chat</span>
                 </Link>
                 <Link
                   href="/homework"
-                  className="flex flex-col items-center justify-center rounded-xl border border-slate-200 px-2 py-2 text-center text-xs font-semibold text-[#0B104A] transition hover:border-[#1D4ED8]/40 hover:bg-[#EEF3FF]"
+                  className="flex flex-col items-center justify-center rounded-xl border border-slate-200 px-2 py-2 text-center text-xs font-semibold text-[#0A48CD] transition hover:border-[#1D4ED8]/40 hover:bg-[#EEF3FF]"
                 >
                   <span>Homework</span>
                 </Link>
@@ -1045,7 +1045,7 @@ export function StudentDashboardStudio() {
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h2 className="font-display text-2xl font-bold text-[#0B104A]">
+                  <h2 className="font-display text-2xl font-bold text-[#0A48CD]">
                     {activeSubjectForPanels} chapters
                   </h2>
                   <p className="mt-1 text-xs font-medium text-slate-600 tabular-nums">
@@ -1104,7 +1104,7 @@ export function StudentDashboardStudio() {
                         className="flex flex-col justify-between gap-3 py-3.5 sm:flex-row sm:items-center"
                       >
                         <div className="min-w-0">
-                          <p className="font-semibold text-[#0B104A]">
+                          <p className="font-semibold text-[#0A48CD]">
                             {chapter.sequenceNo ? (
                               <span className="mr-2 font-mono text-xs text-slate-400 tabular-nums">
                                 {String(chapter.sequenceNo).padStart(2, "0")}
@@ -1140,7 +1140,7 @@ export function StudentDashboardStudio() {
                                 setQuickAskChapterId(chapter.id);
                                 setQuickAskOpen(true);
                               }}
-                              className="rounded-lg border border-[#1D4ED8]/25 bg-[#EEF3FF] px-3 py-1.5 text-xs font-semibold text-[#0B104A] transition hover:bg-[#E0E8FF] whitespace-nowrap"
+                              className="rounded-lg border border-[#1D4ED8]/25 bg-[#EEF3FF] px-3 py-1.5 text-xs font-semibold text-[#0A48CD] transition hover:bg-[#E0E8FF] whitespace-nowrap"
                             >
                               Quick check
                             </button>
@@ -1175,7 +1175,7 @@ export function StudentDashboardStudio() {
               className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-4"
             >
               <div>
-                <h2 className="font-display text-xl font-bold text-[#0B104A]">
+                <h2 className="font-display text-xl font-bold text-[#0A48CD]">
                   {activeSubjectForPanels} mastery
                 </h2>
                 <p className="mt-1 text-xs text-slate-500 tabular-nums">
@@ -1222,19 +1222,19 @@ export function StudentDashboardStudio() {
                 <dl className="mt-5 space-y-2.5 text-sm">
                   <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                     <dt className="font-medium text-emerald-800">Mastered</dt>
-                    <dd className="font-mono font-semibold text-[#0B104A] tabular-nums">
+                    <dd className="font-mono font-semibold text-[#0A48CD] tabular-nums">
                       {activeSubjectMastery.mastered}
                     </dd>
                   </div>
                   <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                     <dt className="font-medium text-[#1D4ED8]">Proficient</dt>
-                    <dd className="font-mono font-semibold text-[#0B104A] tabular-nums">
+                    <dd className="font-mono font-semibold text-[#0A48CD] tabular-nums">
                       {activeSubjectMastery.proficient}
                     </dd>
                   </div>
                   <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                     <dt className="font-medium text-amber-800">Familiar</dt>
-                    <dd className="font-mono font-semibold text-[#0B104A] tabular-nums">
+                    <dd className="font-mono font-semibold text-[#0A48CD] tabular-nums">
                       {activeSubjectMastery.familiar}
                     </dd>
                   </div>
@@ -1276,7 +1276,7 @@ export function StudentDashboardStudio() {
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="font-display text-xl font-bold text-[#0B104A]">
+                <h2 className="font-display text-xl font-bold text-[#0A48CD]">
                   This week&apos;s goal
                 </h2>
                 <p className="mt-1 text-sm text-slate-600">
@@ -1285,7 +1285,7 @@ export function StudentDashboardStudio() {
                 </p>
               </div>
               {liveMetrics ? (
-                <p className="font-mono text-xs font-semibold text-[#0B104A] tabular-nums">
+                <p className="font-mono text-xs font-semibold text-[#0A48CD] tabular-nums">
                   Verified accuracy: {liveMetrics.accuracy_pct}% ({liveMetrics.total_attempts} attempts)
                 </p>
               ) : null}
@@ -1304,7 +1304,7 @@ export function StudentDashboardStudio() {
                   >
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div>
-                        <p className="text-sm font-semibold text-[#0B104A]">
+                        <p className="text-sm font-semibold text-[#0A48CD]">
                           {goal.title}
                         </p>
                         <p className="text-xs text-slate-500">
@@ -1328,7 +1328,7 @@ export function StudentDashboardStudio() {
                         </button>
                         <Link
                           href={`/practice?topic=${encodeURIComponent(goal.title)}`}
-                          className="text-xs font-semibold text-[#0B104A] hover:text-[#1D4ED8] whitespace-nowrap"
+                          className="text-xs font-semibold text-[#0A48CD] hover:text-[#1D4ED8] whitespace-nowrap"
                         >
                           Practice →
                         </Link>
@@ -1354,7 +1354,7 @@ export function StudentDashboardStudio() {
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <h2 className="font-display text-xl font-bold text-[#0B104A]">
+                  <h2 className="font-display text-xl font-bold text-[#0A48CD]">
                     Foundations to work on
                   </h2>
                   <p className="mt-1 text-sm text-slate-600">
@@ -1381,7 +1381,7 @@ export function StudentDashboardStudio() {
                       className="flex flex-col justify-between gap-3 rounded-xl border border-amber-200/70 bg-[#FFFDF8] px-4 py-3.5 sm:flex-row sm:items-center"
                     >
                       <div className="min-w-0">
-                        <p className="font-semibold text-[#0B104A]">
+                        <p className="font-semibold text-[#0A48CD]">
                           {topic.title}
                         </p>
                         <p className="mt-0.5 text-xs text-amber-800 tabular-nums">
@@ -1424,7 +1424,7 @@ export function StudentDashboardStudio() {
               aria-label="Curriculum Textbook Desk"
               className="flex items-center gap-5 rounded-2xl border border-slate-200 bg-[#EEF3FF]/60 p-6 lg:col-span-5"
             >
-              <div className="flex h-36 w-28 shrink-0 flex-col justify-between rounded-r-xl rounded-l-sm border border-[#0B104A]/20 bg-[#0B104A] p-3.5 text-white shadow-sm">
+              <div className="flex h-36 w-28 shrink-0 flex-col justify-between rounded-r-xl rounded-l-sm border border-[#1565E8]/20 bg-[#1565E8] p-3.5 text-white shadow-sm">
                 <span className="font-mono text-[10px] tracking-wide text-indigo-200">
                   {board}
                 </span>
@@ -1442,7 +1442,7 @@ export function StudentDashboardStudio() {
               </div>
 
               <div className="min-w-0">
-                <h2 className="font-display text-xl font-bold text-[#0B104A]">
+                <h2 className="font-display text-xl font-bold text-[#0A48CD]">
                   {activeSubjectForPanels} textbook
                 </h2>
                 <p className="mt-1 text-xs font-medium text-slate-600">
@@ -1470,7 +1470,7 @@ export function StudentDashboardStudio() {
                 <p className="text-xs font-semibold text-amber-800">
                   From school · Sync classroom &amp; home study
                 </p>
-                <h2 className="mt-1 font-display text-2xl font-bold text-[#0B104A]">
+                <h2 className="mt-1 font-display text-2xl font-bold text-[#0A48CD]">
                   Bring today&apos;s school lesson in
                 </h2>
                 <p className="mt-1 text-sm text-slate-600">
@@ -1495,7 +1495,7 @@ export function StudentDashboardStudio() {
                   />
                   <button
                     type="submit"
-                    className="shrink-0 rounded-xl bg-[#0B104A] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#17217A] whitespace-nowrap"
+                    className="shrink-0 rounded-xl bg-[#1565E8] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0A48CD] whitespace-nowrap"
                   >
                     Add to my plan
                   </button>
@@ -1518,7 +1518,7 @@ export function StudentDashboardStudio() {
                       key={example}
                       type="button"
                       onClick={() => setSchoolLessonInput(example)}
-                      className="rounded-lg border border-amber-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-[#1D4ED8]/40 hover:text-[#0B104A]"
+                      className="rounded-lg border border-amber-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-[#1D4ED8]/40 hover:text-[#0A48CD]"
                     >
                       {example}
                     </button>
@@ -1549,7 +1549,7 @@ export function StudentDashboardStudio() {
             </span>
             <Link
               href="/onboarding"
-              className="font-semibold text-[#0B104A] underline-offset-4 hover:text-[#1D4ED8] hover:underline whitespace-nowrap"
+              className="font-semibold text-[#0A48CD] underline-offset-4 hover:text-[#1D4ED8] hover:underline whitespace-nowrap"
             >
               Personalize this desk from your setup
             </Link>
@@ -1564,7 +1564,7 @@ export function StudentDashboardStudio() {
           setQuickAskChapterId(activeSubjectChapters[0]?.id ?? null);
           setQuickAskOpen(true);
         }}
-        className="fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full bg-[#0B104A] px-4 py-2.5 text-xs font-semibold text-white shadow-lg transition hover:bg-[#17217A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] sm:text-sm whitespace-nowrap"
+        className="fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full bg-[#1565E8] px-4 py-2.5 text-xs font-semibold text-white shadow-lg transition hover:bg-[#0A48CD] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] sm:text-sm whitespace-nowrap"
       >
         <span aria-hidden="true">✦</span>
         <span>Ask Nilaa AI</span>

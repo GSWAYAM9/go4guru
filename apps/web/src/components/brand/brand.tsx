@@ -44,7 +44,7 @@ export function BrandName({
 }) {
   return (
     <span className={`g4g-brand-name ${tone === "dark" ? "is-dark" : ""} ${swoosh ? "has-swoosh" : ""} ${className}`}>
-      <span className="g4g-brand-nilaa">Nilaa</span>
+      <span className="g4g-brand-nilaa">Nilaa</span>{" "}
       <span className="g4g-brand-ai">AI</span>
     </span>
   );
