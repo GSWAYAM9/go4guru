@@ -52,9 +52,9 @@ describe("Nilaa AI LandingPage & Core Components", () => {
 
     // Switch currency from USD to INR and billing cycle to Yearly
     fireEvent.click(screen.getByRole("button", { name: /India · INR/i }));
-    expect(screen.getByText("₹1,899")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /Pay yearly/i }));
     expect(screen.getByText("₹1,599")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Pay yearly/i }));
+    expect(screen.getByText("₹1,349")).toBeInTheDocument();
 
     // Expand an FAQ item
     const toursBtn = screen.getByRole("button", {

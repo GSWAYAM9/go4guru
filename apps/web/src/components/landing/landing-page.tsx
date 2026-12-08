@@ -314,14 +314,29 @@ export function LandingPage() {
         {/* Plans */}
         <section id="plans" aria-labelledby="plans-title" className="scroll-mt-20 py-16 sm:py-20">
           <div className="mx-auto max-w-6xl space-y-10 px-4 sm:px-6">
-            <div className="max-w-2xl space-y-3">
-              <p className={SECTION_LABEL}>Plans in USD and INR</p>
+            <div className="max-w-3xl space-y-3">
+              <p className={SECTION_LABEL}>Nilaa AI Teacher plans</p>
               <h2 id="plans-title" className={SECTION_TITLE}>
-                Pick a plan by how often you study.
+                Your personal AI teacher, anytime, anywhere.
               </h2>
               <p className="text-base leading-relaxed text-slate-600">
                 All plans include chapter practice, revision cards and homework hints. Higher
                 plans add more tutoring time, parent summaries and full mock papers.
+              </p>
+              <ul aria-label="What every plan includes" className="flex flex-wrap gap-2 pt-1">
+                {["Interactive AI teacher", "Digital whiteboard", "Voice learning", "Homework assistance"].map(
+                  (item) => (
+                    <li
+                      key={item}
+                      className="rounded-full border border-[#1565E8]/20 bg-[#1565E8]/[0.06] px-3 py-1 text-xs font-semibold text-[#0A48CD]"
+                    >
+                      {item}
+                    </li>
+                  )
+                )}
+              </ul>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+                NCERT · NEET · IIT-JEE <span aria-hidden="true">·</span> A Go4Guru initiative
               </p>
             </div>
             <PricingSection />

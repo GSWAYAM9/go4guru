@@ -624,3 +624,23 @@ Records significant architectural, security, legal, cost, and data decisions wit
   - The home page exam section now uses the logo's sky gradient (#0A48CD → #1565E8 → #1E90FF) with soft cloud glows, and lighter blue secondary text.
   - Shadows, the hero grid, whiteboard ink and the auth email button follow the same palette.
 - **Kept dark on purpose:** the semi-transparent overlays behind dialogs and the AI teacher's video frame.
+
+## ADR-036: New student plan prices in India (₹999 / ₹1,599 / ₹2,499)
+
+- **Date:** 2026-12-08 · **Status:** Accepted (owner decision)
+- **Context:** A competitor review showed the India prices (₹1,199 / ₹1,899 / ₹2,899) were high for the market. The owner set new monthly prices on the "Nilaa AI Teacher" plan sheet.
+- **Decision:**
+  - The INR prices are now:
+
+    | Plan | Monthly | Yearly (per month) | Credits per month |
+    |---|---|---|---|
+    | Starter | ₹999 | ₹849 | 1,500 |
+    | Scholar | ₹1,599 | ₹1,349 | 2,400 |
+    | Exam Pro | ₹2,499 | ₹2,099 | 3,600 |
+
+  - The owner gave no yearly prices. They were set about 15% below monthly. Yearly checkout charges 12 × the yearly price per month.
+  - Unchanged: credits, the Free plan (200 at sign-up, then 50 a month), top-ups, credit prices and USD prices.
+  - The prices live in `apps/api/src/modules/billing/student_plans.json`; checkout reads its amounts from there. The web copy is in `landing-data.ts`. No migration is needed: each payment order already stores the amount actually charged, so past orders are unaffected.
+  - The minimum worst-case margins (every credit spent at the ₹0.30 ceiling) are lowered from 50% monthly / 40% yearly to 45% / 35%. The new plans come to 45.6–47.8% monthly and 35.5–37.8% yearly; for a typical student it is about 62% monthly and 55% yearly.
+  - The plans section uses the owner's copy: "Your personal AI teacher, anytime, anywhere.", feature chips, and "NCERT · NEET · IIT-JEE · A Go4Guru initiative".
+- **Risk:** Margins depend on the lesson cache. If cached lessons are not reused, real cost moves toward the worst case.

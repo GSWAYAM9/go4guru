@@ -29,6 +29,6 @@ describe("PricingSection", () => {
     fireEvent.click(screen.getByRole("button", { name: "India · INR (₹)" }));
     expect(screen.getByText("₹299")).toBeTruthy();
     expect(screen.getByText("₹799")).toBeTruthy();
-    expect(screen.getByText("₹1,899")).toBeTruthy();
+    expect(screen.getByText("₹1,599")).toBeTruthy();
   });
 });

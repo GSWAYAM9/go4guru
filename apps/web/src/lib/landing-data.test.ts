@@ -18,7 +18,7 @@ test("formats USD and INR plan prices for monthly and yearly billing", () => {
   assert.ok(scholar);
   assert.equal(formatPlanPrice(scholar, "USD", "monthly"), "$35");
   assert.equal(formatPlanPrice(scholar, "USD", "yearly"), "$29");
-  assert.equal(formatPlanPrice(scholar, "INR", "monthly"), "₹1,899");
+  assert.equal(formatPlanPrice(scholar, "INR", "monthly"), "₹1,599");
   assert.equal(formatPlanPrice(scholar, "INR", "yearly"), "₹1,599");
 });
 

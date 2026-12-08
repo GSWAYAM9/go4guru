@@ -297,8 +297,8 @@ export const PRICING_TIERS: readonly PricingTier[] = [
     tagline: "For a few study sessions a week.",
     monthlyUsd: 19,
     yearlyMonthlyUsd: 15,
-    monthlyInr: 1199,
-    yearlyMonthlyInr: 949,
+    monthlyInr: 999,
+    yearlyMonthlyInr: 849,
     monthlyCredits: 1500,
     maxLessons: 10,
     features: [
@@ -316,8 +316,8 @@ export const PRICING_TIERS: readonly PricingTier[] = [
     tagline: "For daily study across all school subjects.",
     monthlyUsd: 35,
     yearlyMonthlyUsd: 29,
-    monthlyInr: 1899,
-    yearlyMonthlyInr: 1599,
+    monthlyInr: 1599,
+    yearlyMonthlyInr: 1349,
     monthlyCredits: 2400,
     maxLessons: 16,
     features: [
@@ -336,8 +336,8 @@ export const PRICING_TIERS: readonly PricingTier[] = [
     tagline: "For CBSE board, JEE and NEET preparation.",
     monthlyUsd: 55,
     yearlyMonthlyUsd: 45,
-    monthlyInr: 2899,
-    yearlyMonthlyInr: 2399,
+    monthlyInr: 2499,
+    yearlyMonthlyInr: 2099,
     monthlyCredits: 3600,
     maxLessons: 24,
     features: [

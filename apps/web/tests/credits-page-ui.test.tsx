@@ -149,7 +149,7 @@ describe("CreditsStudio", () => {
     };
     render(<CreditsStudio />);
     fireEvent.click(await screen.findByRole("button", { name: "Pay for a year" }));
-    expect(await screen.findByText("₹19,188")).toBeTruthy();
+    expect(await screen.findByText("₹16,188")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Get Scholar" }));
     await waitFor(() =>
       expect(calls.find((c) => c.path === "/api/v1/billing/checkout/orders")?.body).toEqual({

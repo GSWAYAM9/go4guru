@@ -294,7 +294,7 @@ async def test_plan_purchase_grants_credits_and_top_ups_are_spent_last(
     headers, user = await _new_student(pay_client)
     caller = _caller(user)
     settings = pay_app.state.settings
-    await _add_order(pay_app, user["id"], "student_scholar", "monthly", 1899, f"order_plan_1_{RUN}")
+    await _add_order(pay_app, user["id"], "student_scholar", "monthly", 1599, f"order_plan_1_{RUN}")
     signature = _sign(f"order_plan_1_{RUN}|pay_plan_1_{RUN}".encode(), KEY_SECRET)
     verified = await pay_client.post(
         "/api/v1/billing/checkout/verify",
@@ -346,7 +346,7 @@ async def test_yearly_plan_refills_every_period(pay_app: Any, pay_client: AsyncC
     caller = _caller(user)
     settings = pay_app.state.settings
     await _add_order(
-        pay_app, user["id"], "student_exam_pro", "yearly", 2399 * 12, f"order_year_1_{RUN}"
+        pay_app, user["id"], "student_exam_pro", "yearly", 2099 * 12, f"order_year_1_{RUN}"
     )
     async with pay_app.state.db.session_factory() as db:
         await credit_service.fulfil_order(
@@ -467,9 +467,9 @@ async def test_checkout_order_uses_catalogue_price(
         json={"product_code": "student_scholar", "billing_cycle": "yearly"},
     )
     assert created.status_code == 201, created.text
-    assert created.json()["amount_paise"] == 1599 * 12 * 100
+    assert created.json()["amount_paise"] == 1349 * 12 * 100
     assert created.json()["key_id"] == "rzp_test_fixture"
-    assert seen["amount_paise"] == 1599 * 12 * 100
+    assert seen["amount_paise"] == 1349 * 12 * 100
     unknown = await pay_client.post(
         "/api/v1/billing/checkout/orders",
         headers=headers,

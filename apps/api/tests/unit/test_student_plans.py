@@ -22,9 +22,9 @@ def _raw() -> dict:
 def test_catalogue_loads_with_agreed_plans() -> None:
     cat = load_student_plan_catalogue()
     assert [(p.code, p.monthly_price_inr, p.monthly_credits, p.max_lessons) for p in cat.plans] == [
-        ("student_starter", 1199, 1500, 10),
-        ("student_scholar", 1899, 2400, 16),
-        ("student_exam_pro", 2899, 3600, 24),
+        ("student_starter", 999, 1500, 10),
+        ("student_scholar", 1599, 2400, 16),
+        ("student_exam_pro", 2499, 3600, 24),
     ]
     assert [p.code for p in cat.plans if p.highlighted] == ["student_scholar"]
     assert cat.free_plan.signup_credits == 200
@@ -47,7 +47,8 @@ def test_paid_plans_keep_margin_when_every_credit_is_spent(yearly: bool) -> None
     for plan in cat.plans:
         price = plan.yearly_monthly_price_inr if yearly else plan.monthly_price_inr
         margin = worst_case_margin(price, plan.monthly_credits, cat.credit_cost_ceiling_inr)
-        assert margin >= (0.40 if yearly else 0.50), plan.code
+        # Floors agreed in ADR-036: 45% monthly, 35% yearly, even if every credit is spent.
+        assert margin >= (0.35 if yearly else 0.45), plan.code
 
 
 def test_top_ups_never_sell_below_cost() -> None:
