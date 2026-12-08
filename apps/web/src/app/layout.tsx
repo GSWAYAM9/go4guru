@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, IBM_Plex_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import "katex/dist/katex.min.css";
 import { AppShell } from "@/components/app-shell";
@@ -7,26 +7,39 @@ import { AuthProvider } from "@/lib/auth-context";
 import { LanguageProvider } from "@/lib/language-context";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
+// Fonts are bundled with the app (src/fonts, SIL Open Font License, from Fontsource) so the
+// build never depends on downloading from Google Fonts, whose file links this Next.js
+// version can no longer parse.
+const fraunces = localFont({
   variable: "--font-display",
   display: "swap",
-  weight: ["600", "700"],
-  style: ["normal", "italic"],
+  src: [
+    { path: "../fonts/fraunces-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/fraunces-latin-600-italic.woff2", weight: "600", style: "italic" },
+    { path: "../fonts/fraunces-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "../fonts/fraunces-latin-700-italic.woff2", weight: "700", style: "italic" },
+  ],
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
+const plusJakarta = localFont({
   variable: "--font-sans",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  src: [
+    { path: "../fonts/plus-jakarta-sans-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/plus-jakarta-sans-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/plus-jakarta-sans-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/plus-jakarta-sans-latin-700-normal.woff2", weight: "700", style: "normal" },
+  ],
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
+const ibmPlexMono = localFont({
   variable: "--font-mono",
   display: "swap",
-  weight: ["400", "500", "600"],
+  src: [
+    { path: "../fonts/ibm-plex-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/ibm-plex-mono-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/ibm-plex-mono-latin-600-normal.woff2", weight: "600", style: "normal" },
+  ],
 });
 
 export const metadata: Metadata = {

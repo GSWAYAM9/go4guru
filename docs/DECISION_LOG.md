@@ -592,3 +592,10 @@ Records significant architectural, security, legal, cost, and data decisions wit
   - Added a `Reveal` client component that fades sections up on scroll. It hides only content still below the screen after load, so nothing stays hidden without JavaScript. Also added hover lifts on tool, progress and audience cards.
   - `prefers-reduced-motion` turns all of this off: the pills wrap and stay still.
 - **Alternatives rejected:** A JavaScript marquee library (adds weight, adds nothing), and copying another site's topics and wording (we use our own syllabus topics, colours and formulas).
+
+## ADR-033: Self-host web fonts instead of fetching from Google at build time
+
+- **Date:** 2026-12-08 · **Status:** Accepted
+- **Context:** Two production builds failed in a row inside `next/font/google` with `TypeError: Cannot read properties of null (reading '1')`. Next 15.5's loader expects Google font file URLs to end in `.woff2`/`.woff`; Google's responses no longer match, so every Vercel build failed and the site was stuck on the previous deployment.
+- **Decision:** Ship Fraunces (600/700, normal+italic), Plus Jakarta Sans (400–700) and IBM Plex Mono (400–600) Latin woff2 files in `apps/web/src/fonts/`, taken from the official Fontsource npm packages (SIL Open Font License 1.1; licence files included). Load them with `next/font/local` using the same CSS variables, so the look is unchanged. Total size is about 200 KB.
+- **Consequences:** Builds no longer need network access to Google, and visitors make no requests to Google Fonts (a small privacy gain). Only the Latin subset is shipped, the same as before. Adding a weight now means adding a file.
