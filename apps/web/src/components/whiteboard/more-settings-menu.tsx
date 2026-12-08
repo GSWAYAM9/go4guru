@@ -77,7 +77,7 @@ export function MoreSettingsMenu({
           >
             <div>
               <p className="text-sm font-medium text-slate-900">
-                Go4Guru teaches in
+                Nilaa AI teaches in
               </p>
               <p className="text-xs text-slate-500">
                 {preferences.teachingLanguage}
@@ -96,7 +96,7 @@ export function MoreSettingsMenu({
           >
             <div>
               <p className="text-sm font-medium text-slate-900">
-                Go4Guru&apos;s voice
+                Nilaa AI&apos;s voice
               </p>
               <p className="text-xs text-slate-500">
                 {preferences.voicePersona} · {preferences.voiceSpeed}x
@@ -138,7 +138,7 @@ export function MoreSettingsMenu({
             <span aria-hidden="true" className="text-[#1D4ED8]">
               ↑
             </span>
-            <span>Show Go4Guru my homework</span>
+            <span>Show Nilaa AI my homework</span>
           </button>
 
           <button

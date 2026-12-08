@@ -1374,7 +1374,7 @@ UI_STRINGS_CATALOG: dict[str, dict[str, str]] = {
         "languages.subtitle": "Configure independent languages for UI, explanations, voice, subtitles, questions, and answers with transparent provider capability tracking.",
         "languages.save_preferences": "Save Language Preferences",
         "footer.disclaimer": (
-            "Go4Guru by GO4GURU Inc. — Independent educational platform; "
+            "Nilaa AI — Independent educational platform; "
             "not endorsed by or affiliated with NCERT, CBSE, or NTA."
         ),
     },
@@ -1405,7 +1405,7 @@ UI_STRINGS_CATALOG: dict[str, dict[str, str]] = {
         "languages.title": "बहुभाषी शिक्षण और भाषा क्षमता केंद्र",
         "languages.subtitle": "UI, व्याख्या, आवाज़, उपशीर्षक, प्रश्न और उत्तर के लिए स्वतंत्र भाषाएँ चुनें और वास्तविक प्रदाता क्षमता देखें।",
         "languages.save_preferences": "भाषा प्राथमिकताएँ सहेजें",
-        "footer.disclaimer": "Go4Guru — स्वतंत्र शैक्षिक मंच; NCERT, CBSE या NTA से संबद्ध नहीं।",
+        "footer.disclaimer": "Nilaa AI — स्वतंत्र शैक्षिक मंच; NCERT, CBSE या NTA से संबद्ध नहीं।",
     },
     "bn": {
         "nav.home": "হোম",

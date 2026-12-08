@@ -8,6 +8,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { fetchMeProfile } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-context";
 import { useLanguage } from "@/lib/language-context";
+import { BrandLogo } from "@/components/brand/brand";
 
 const PRIVILEGED_ROLES = new Set([
   "content_admin",
@@ -231,13 +232,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             href="/"
             className="inline-flex shrink-0 items-center gap-2 text-lg font-bold tracking-tight text-[#0B104A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
           >
-            <img
-              src="/assets/aistudio/image_2e20d262.png"
-              alt="Go4Guru"
-              referrerPolicy="no-referrer"
-              className="h-7 w-16 rounded bg-[#090B46] object-cover object-center"
-            />
-            <span className="font-display">Go4Guru</span>
+            <BrandLogo className="h-8" />
           </Link>
 
           {/* Desktop primary nav */}
@@ -482,7 +477,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
         {t(
           "footer.disclaimer",
-          "Go4Guru by GO4GURU Inc. (USA & India · www.go4guru.com) — Independent educational platform; not endorsed by or affiliated with NCERT, CBSE, or NTA."
+          "Nilaa AI (USA & India) — Independent educational platform; not endorsed by or affiliated with NCERT, CBSE, or NTA."
         )}
       </footer>
     </div>

@@ -6,7 +6,7 @@ export default function WhiteboardPage() {
     <Suspense
       fallback={
         <div className="flex min-h-screen items-center justify-center bg-[#FDFBF7] text-sm font-medium text-slate-600">
-          Loading Go4Guru Whiteboard Studio...
+          Loading Nilaa AI Whiteboard Studio...
         </div>
       }
     >

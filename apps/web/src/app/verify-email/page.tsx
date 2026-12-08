@@ -94,7 +94,7 @@ function VerifyEmailContent() {
 
         {status === "verifying" ? (
           <p className="mt-4 text-sm text-slate-600">
-            Verifying your Go4Guru email address...
+            Verifying your Nilaa AI email address...
           </p>
         ) : null}
 
@@ -104,7 +104,7 @@ function VerifyEmailContent() {
               role="status"
               className="rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-950"
             >
-              Your email address is verified. Full Go4Guru account access is
+              Your email address is verified. Full Nilaa AI account access is
               active.
             </div>
             <div className="flex flex-wrap gap-3">
@@ -128,7 +128,7 @@ function VerifyEmailContent() {
               <ErrorBanner title="Verification Error" message={errorMessage} />
             ) : (
               <p className="text-sm text-slate-600">
-                Verify your email address to protect your Go4Guru account and
+                Verify your email address to protect your Nilaa AI account and
                 enable recovery notifications.
               </p>
             )}

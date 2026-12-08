@@ -156,7 +156,7 @@ test("formatLessonNotesMarkdown exports clean markdown with formulas and metadat
     "English"
   );
 
-  assert.match(md, /# Go4Guru Lesson Notes — Quadratic Equations & Parabolas/);
+  assert.match(md, /# Nilaa AI Lesson Notes — Quadratic Equations & Parabolas/);
   assert.match(md, /\$\$x\^2 - 2x - 3 = 0\$\$/);
   assert.match(md, /\*\*You asked\*\*/);
 });

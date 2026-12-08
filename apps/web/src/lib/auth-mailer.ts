@@ -72,7 +72,7 @@ export async function dispatchAuthEmail(params: {
 }): Promise<void> {
   const resendKey = process.env.RESEND_API_KEY?.trim();
   const fromAddress =
-    process.env.EMAIL_FROM?.trim() || "Go4Guru Auth <no-reply@go4guru.com>";
+    process.env.EMAIL_FROM?.trim() || "Nilaa AI <no-reply@go4guru.com>";
 
   if (resendKey) {
     const safeName = params.userName ? escapeHtml(params.userName) : "";
@@ -83,8 +83,8 @@ export async function dispatchAuthEmail(params: {
       params.kind === "verify-email" ? "Verify your email" : "Reset your password";
     const bodyText =
       params.kind === "verify-email"
-        ? `${greetingText}\n\nVerify your Go4Guru account email by opening this link:\n${params.url}\n\nIf you did not create this account, you can ignore this email.`
-        : `${greetingText}\n\nReset your Go4Guru password by opening this link:\n${params.url}\n\nIf you did not request a password reset, you can safely ignore this message.`;
+        ? `${greetingText}\n\nVerify your Nilaa AI account email by opening this link:\n${params.url}\n\nIf you did not create this account, you can ignore this email.`
+        : `${greetingText}\n\nReset your Nilaa AI password by opening this link:\n${params.url}\n\nIf you did not request a password reset, you can safely ignore this message.`;
 
     try {
       const response = await fetch("https://api.resend.com/emails", {
@@ -99,9 +99,9 @@ export async function dispatchAuthEmail(params: {
           subject: params.subject,
           text: bodyText,
           html: `<div style="font-family:sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#0B104A;">
-            <h2 style="margin:0 0 12px;">Go4Guru by GO4GURU Inc.</h2>
+            <h2 style="margin:0 0 12px;">Nilaa AI</h2>
             <p>${greetingHtml}</p>
-            <p>${params.kind === "verify-email" ? "Click below to verify your email address and activate full access." : "Click below to choose a new password for your Go4Guru account."}</p>
+            <p>${params.kind === "verify-email" ? "Click below to verify your email address and activate full access." : "Click below to choose a new password for your Nilaa AI account."}</p>
             <p style="margin:24px 0;"><a href="${safeUrl}" style="background:#0B104A;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600;">${actionLabel}</a></p>
             <p style="font-size:12px;color:#64748b;">Or copy and paste this URL: ${safeUrl}</p>
           </div>`,
@@ -110,9 +110,9 @@ export async function dispatchAuthEmail(params: {
       if (response.ok) {
         return;
       }
-      console.error("[Go4Guru Auth] Resend delivery failed with status:", response.status);
+      console.error("[Nilaa AI Auth] Resend delivery failed with status:", response.status);
     } catch (error) {
-      console.error("[Go4Guru Auth] Resend request error:", error);
+      console.error("[Nilaa AI Auth] Resend request error:", error);
     }
   }
 

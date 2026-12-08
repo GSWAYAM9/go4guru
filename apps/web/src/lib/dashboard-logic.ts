@@ -624,7 +624,7 @@ export function getCurriculumChaptersForGrade(
           unit: "Unit 2",
           examWeight: "High Yield" as const,
           quickQuestion: {
-            prompt: `How does Go4Guru verify mastery in ${subject}?`,
+            prompt: `How does Nilaa AI verify mastery in ${subject}?`,
             options: [
               "Step-by-step practice and spaced recall",
               "Guessing answers quickly",

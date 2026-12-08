@@ -8,7 +8,7 @@ export function buildMarkdownNotesContent(
   const lines: string[] = [];
   lines.push(`# ${lesson.displayTitle || lesson.topic}`);
   lines.push(`**Subject:** ${lesson.subject} | **Class:** ${lesson.gradeLabel} | **Mode:** ${lesson.mode}`);
-  lines.push(`**Platform:** GO4GURU AI Teacher Studio | **Generated:** ${new Date().toLocaleDateString("en-IN", { dateStyle: "long" })}`);
+  lines.push(`**Platform:** Nilaa AI Teacher Studio | **Generated:** ${new Date().toLocaleDateString("en-IN", { dateStyle: "long" })}`);
   lines.push(`\n---\n`);
 
   lesson.segments.forEach((seg, idx) => {
@@ -67,7 +67,7 @@ export function exportNotesAsMarkdown(
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${lesson.topic.replace(/[^a-zA-Z0-9_-]/g, "_")}_Go4Guru_Study_Notes.md`;
+    a.download = `${lesson.topic.replace(/[^a-zA-Z0-9_-]/g, "_")}_Nilaa_AI_Study_Notes.md`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -99,7 +99,7 @@ export function exportNotesAsPrintablePdf(
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>${lesson.displayTitle || lesson.topic} — Go4Guru Study Notes</title>
+  <title>${lesson.displayTitle || lesson.topic} — Nilaa AI Study Notes</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
   <style>
     @page { margin: 18mm 15mm; size: A4 portrait; }
@@ -213,7 +213,7 @@ export function exportNotesAsPrintablePdf(
   <div class="header">
     <div>
       <h1 class="title">${lesson.displayTitle || lesson.topic}</h1>
-      <p class="meta"><strong>Subject:</strong> ${lesson.subject} · <strong>Class:</strong> ${lesson.gradeLabel} · <strong>Platform:</strong> Go4Guru AI Teacher Studio</p>
+      <p class="meta"><strong>Subject:</strong> ${lesson.subject} · <strong>Class:</strong> ${lesson.gradeLabel} · <strong>Platform:</strong> Nilaa AI AI Teacher Studio</p>
     </div>
     <span class="badge">Master Class Notes</span>
   </div>
@@ -269,7 +269,7 @@ export function exportNotesAsPrintablePdf(
   ` : ""}
 
   <div style="text-align: center; font-size: 11px; color: #94A3B8; margin-top: 32px; border-top: 1px solid #F1F5F9; padding-top: 12px;">
-    Go4Guru AI Teacher Studio · CBSE, NCERT, NEET &amp; JEE Learning Ecosystem · Generated on ${new Date().toLocaleDateString("en-IN")}
+    Nilaa AI AI Teacher Studio · CBSE, NCERT, NEET &amp; JEE Learning Ecosystem · Generated on ${new Date().toLocaleDateString("en-IN")}
   </div>
 </body>
 </html>`;

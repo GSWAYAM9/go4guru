@@ -814,7 +814,7 @@ export function WhiteboardStage({
           data-testid="whiteboard-stage-svg"
           data-write-mode={writeMode ? "on" : "off"}
           data-annotation-count={studentAnnotations.length}
-          aria-label="Go4Guru Interactive Whiteboard Canvas"
+          aria-label="Nilaa AI Interactive Whiteboard Canvas"
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}

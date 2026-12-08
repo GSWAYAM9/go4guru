@@ -7,7 +7,7 @@ import {
   getPyqQuestionById,
 } from "@/lib/pyq-db";
 
-describe("Go4Guru PYQ & NCERT Master Question Bank", () => {
+describe("Nilaa AI PYQ & NCERT Master Question Bank", () => {
   it("loads global overview with 46,000+ questions across all 12 sections", () => {
     const overview = getPyqOverview();
 

@@ -7,6 +7,7 @@ import {
   type SavedWhiteboardSession,
   type WhiteboardTeachingLanguage,
 } from "@/lib/whiteboard-engine";
+import { BrandName } from "@/components/brand/brand";
 import { Go4GuruMark } from "./go4guru-mark";
 
 interface StarterChip {
@@ -151,7 +152,7 @@ export function WhiteboardLaunchCard({
             <path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <Go4GuruMark className="h-6 w-6" />
-          <span>GO4GURU AI Teacher Classroom</span>
+          <span>Nilaa AI Teacher Classroom</span>
         </Link>
       </div>
 
@@ -165,7 +166,7 @@ export function WhiteboardLaunchCard({
             <div className="flex items-center gap-2">
               <Go4GuruMark className="h-10 w-10" />
               <div>
-                <div className="font-display text-base font-bold text-[#0B104A]">GO4GURU</div>
+                <BrandName className="text-lg" />
               </div>
             </div>
             <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 border border-emerald-200">

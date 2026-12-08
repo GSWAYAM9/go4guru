@@ -133,7 +133,7 @@ export function buildLessonPrompt(r: RobustLessonRequest, feedback: string[] = [
         ? `Write ALL text — narration (spokenText), noteSummary, bullets, keyTakeaway, checkpoint — in natural, standard Tamil using TAMIL SCRIPT (தமிழ் எழுத்து). NEVER write Tamil in English/Latin letters (no "Tanglish" like "romba nalla", "enna"): the narration is spoken by a voice model that mispronounces Romanized Tamil. Keep English science terms, names and symbols in English inside the Tamil sentence (e.g. "inertia என்பது…", "DNA", "F = ma"). Use simple classroom Tamil a Tamil-medium student understands.`
         : `Everything in clear, simple Indian-classroom English.`;
 
-  return `You are GO4GURU's master teacher for Indian students (Classes 6–12, CBSE/NCERT, NEET, JEE Main & Advanced), teaching live at a whiteboard.
+  return `You are Nilaa AI's master teacher for Indian students (Classes 6–12, CBSE/NCERT, NEET, JEE Main & Advanced), teaching live at a whiteboard.
 
 Teach this lesson:
 - Topic: "${r.topic}"

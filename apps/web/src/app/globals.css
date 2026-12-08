@@ -171,3 +171,58 @@ body {
     transition: none;
   }
 }
+
+/* ---- Nilaa AI wordmark text (components/brand/brand.tsx) ---- */
+.g4g-brand-name {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28em;
+  font-family: var(--font-brand), var(--font-sans), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  white-space: nowrap;
+  padding-bottom: 0.12em;
+}
+
+.g4g-brand-nilaa {
+  background: linear-gradient(100deg, #0a48cd 0%, #1565e8 45%, #1e90ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.g4g-brand-ai {
+  background: linear-gradient(100deg, #1e90ff 0%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.g4g-brand-name.is-dark .g4g-brand-nilaa {
+  background: linear-gradient(100deg, #ffffff 0%, #dbeafe 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.g4g-brand-name.is-dark .g4g-brand-ai {
+  background: linear-gradient(100deg, #7dd3fc 0%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* The logo's swoosh, drawn under the name. */
+.g4g-brand-name.has-swoosh::after {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: -2%;
+  bottom: -0.04em;
+  height: 0.22em;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, #1e90ff 35%, #22d3ee 100%);
+  -webkit-mask: radial-gradient(120% 140% at 50% -40%, transparent 55%, #000 57%);
+  mask: radial-gradient(120% 140% at 50% -40%, transparent 55%, #000 57%);
+  opacity: 0.85;
+}

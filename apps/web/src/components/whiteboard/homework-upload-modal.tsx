@@ -82,11 +82,11 @@ export function HomeworkUploadModal({
               id="hw-modal-heading"
               className="mt-1 font-display text-xl font-bold text-[#0B104A]"
             >
-              Show Go4Guru your homework
+              Show Nilaa AI your homework
             </h2>
             <p className="mt-1 text-xs text-slate-600">
               Pin a problem from <strong>{topicTitle}</strong> onto the board.
-              Go4Guru starts with a guided first hint instead of spoiling the
+              Nilaa AI starts with a guided first hint instead of spoiling the
               answer.
             </p>
           </div>

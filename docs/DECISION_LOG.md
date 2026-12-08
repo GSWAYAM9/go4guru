@@ -599,3 +599,17 @@ Records significant architectural, security, legal, cost, and data decisions wit
 - **Context:** Two production builds failed in a row inside `next/font/google` with `TypeError: Cannot read properties of null (reading '1')`. Next 15.5's loader expects Google font file URLs to end in `.woff2`/`.woff`; Google's responses no longer match, so every Vercel build failed and the site was stuck on the previous deployment.
 - **Decision:** Ship Fraunces (600/700, normal+italic), Plus Jakarta Sans (400–700) and IBM Plex Mono (400–600) Latin woff2 files in `apps/web/src/fonts/`, taken from the official Fontsource npm packages (SIL Open Font License 1.1; licence files included). Load them with `next/font/local` using the same CSS variables, so the look is unchanged. Total size is about 200 KB.
 - **Consequences:** Builds no longer need network access to Google, and visitors make no requests to Google Fonts (a small privacy gain). Only the Latin subset is shipped, the same as before. Adding a weight now means adding a file.
+
+## ADR-034: Rebrand the product from Go4Guru to Nilaa AI
+
+- **Date:** 2026-12-08 · **Status:** Accepted
+- **Context:** The owner asked for the supplied Nilaa AI logo to replace the old logo, and for "Go4Guru" to read "Nilaa AI" wherever users see it, with the name presented attractively. The site already runs at teacher.nilaaai.com (ADR-031).
+- **Decision:**
+  - Logo assets in `apps/web/public/brand/` are cut from the supplied picture: a wordmark (`nilaa-ai-logo.png`), a square "N" icon (`nilaa-ai-icon.png`, also `favicon.ico` and the app icon) and a link-preview banner.
+  - `components/brand/brand.tsx` provides `BrandLogo`, `BrandMark` and `BrandName`. `BrandName` writes the name in Comfortaa 700 (bundled, OFL), with a sky-blue gradient, a cyan "AI" and the logo's swoosh. The hero now says "Meet Nilaa AI — your AI teacher."
+  - Every user-facing "Go4Guru" is now "Nilaa AI": headers, sign-in and registration, dashboards, whiteboard, emails (subjects and display name), exported notes, page metadata, the AI's self-name in prompts, homework feedback, the disclaimer footer, the authenticator-app label and the OpenAPI title.
+- **Kept on purpose:**
+  - "GO4GURU Inc." where it names the legal company: the copyright line, "a product of GO4GURU Inc.", and the educational-tours section with its go4guru.com link.
+  - Internal identifiers (package names, storage keys, event names, database names) and seeded content-source names, because renaming those would break stored data or sessions.
+  - The sender address `no-reply@go4guru.com`, because no Nilaa AI mailbox has been set up yet. `EMAIL_FROM` overrides it.
+- **Consequences:** Existing authenticator entries keep working; only new set-ups show "Nilaa AI".

@@ -1,7 +1,7 @@
 /**
  * Content for the public home page.
  *
- * All wording here is written for Go4Guru. Do not copy or closely paraphrase another
+ * All wording here is written for Nilaa AI. Do not copy or closely paraphrase another
  * company's website copy, section order or demo examples (ADR-026). Coverage figures must
  * match the seeded curriculum and question pack; update them when those change.
  */
@@ -123,7 +123,7 @@ export const TOOL_CARDS: readonly ToolCard[] = [
   {
     id: "homework",
     title: "Homework help",
-    body: "Upload a photo of your working. Go4Guru points to the step that went wrong and offers hints one at a time instead of the final answer.",
+    body: "Upload a photo of your working. Nilaa AI points to the step that went wrong and offers hints one at a time instead of the final answer.",
     href: "/homework",
     linkLabel: "Get homework help",
   },
@@ -374,7 +374,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   },
   {
     id: "who-is-go4guru",
-    question: "What is Go4Guru and how does GO4GURU Inc. operate across USA & India?",
+    question: "What is Nilaa AI and how does GO4GURU Inc. operate across USA & India?",
     answer:
       "GO4GURU Inc. is an online tutoring company and international educational tour operator based in the USA and India (www.go4guru.com). This web platform brings our structured tutoring methodology online with interactive whiteboards, curriculum-aligned practice, competitive exam prep, and multilingual support.",
   },

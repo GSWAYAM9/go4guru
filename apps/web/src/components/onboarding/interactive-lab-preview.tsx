@@ -129,7 +129,7 @@ export function InteractiveLabPreview({
 
   return (
     <aside
-      aria-label="Interactive Go4Guru Whiteboard Preview"
+      aria-label="Interactive Nilaa AI Whiteboard Preview"
       className="relative flex flex-col justify-between bg-[#EEF3FF] px-6 py-8 sm:px-10 lg:min-h-screen lg:px-12 lg:py-10"
       style={{
         backgroundImage:
@@ -151,7 +151,7 @@ export function InteractiveLabPreview({
         </h2>
 
         <p className="mt-3 max-w-lg text-sm leading-relaxed text-slate-600 sm:text-base">
-          Go4Guru sketches live models on a shared whiteboard, explains in your
+          Nilaa AI sketches live models on a shared whiteboard, explains in your
           preferred language, and checks understanding before moving ahead. Try
           the mini-board below while you set up your workspace.
         </p>
@@ -527,7 +527,7 @@ export function InteractiveLabPreview({
           {/* Interactive Tutor Quick-Check */}
           <div className="border-t border-slate-100 bg-slate-50/70 px-5 py-3.5">
             <p className="text-xs font-semibold text-[#0B104A]">
-              Go4Guru Tutor Check-In
+              Nilaa AI Tutor Check-In
             </p>
             {activeLab === "projectile" ? (
               <>
@@ -627,7 +627,7 @@ export function InteractiveLabPreview({
         {/* Live Personalized Plan Summary (Zero-pill clean metadata) */}
         <div className="mt-6 border-t border-[#0B104A]/10 pt-4">
           <p className="text-xs font-semibold text-[#0B104A]">
-            Your personalized Go4Guru learning track
+            Your personalized Nilaa AI learning track
           </p>
           <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
             {summaryParts.join(" · ")}

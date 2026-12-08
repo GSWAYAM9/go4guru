@@ -40,7 +40,7 @@ export function HandUpPanel({
   return (
     <section
       role="dialog"
-      aria-label="Hand up — pause and ask Go4Guru"
+      aria-label="Hand up — pause and ask Nilaa AI"
       className="mx-auto w-full max-w-[540px] rounded-2xl border-2 border-[#C2410C]/45 bg-white p-5 shadow-[0_18px_42px_-14px_rgba(194,65,12,0.22)]"
     >
       <div className="flex items-start gap-2.5">
@@ -52,7 +52,7 @@ export function HandUpPanel({
         </span>
         <div>
           <h2 className="text-[15px] font-bold text-[#0B104A]">
-            Go4Guru has paused. What would you like to go over?
+            Nilaa AI has paused. What would you like to go over?
           </h2>
           <p className="mt-0.5 text-xs text-slate-600">
             Take your time — type it, say it, or choose a quick recap below.

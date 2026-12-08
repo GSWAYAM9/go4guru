@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 /**
- * A working sample from the Go4Guru question pack (Class 10 Mathematics, Arithmetic
+ * A working sample from the Nilaa AI question pack (Class 10 Mathematics, Arithmetic
  * Progressions). Visitors can answer it; marking here mirrors how practice marks the
  * same question after sign-in.
  */

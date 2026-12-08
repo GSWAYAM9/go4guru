@@ -14,7 +14,7 @@ const SUBJECTS = [
 const INTERVAL_MS = 2200;
 
 /**
- * Cycles through the subjects Go4Guru covers. Decorative only: the hero heading carries a
+ * Cycles through the subjects Nilaa AI covers. Decorative only: the hero heading carries a
  * static screen-reader label, and the word stays still when the visitor prefers reduced motion.
  */
 export function RotatingSubject() {

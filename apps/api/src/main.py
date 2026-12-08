@@ -111,7 +111,7 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
     expose_docs = settings.app_env != "production"
 
     application = FastAPI(
-        title="Go4Guru Platform API",
+        title="Nilaa AI Platform API",
         version=settings.app_version,
         description=(
             "Multilingual AI Learning Ecosystem API. "

@@ -47,7 +47,7 @@ export const UI_LOCALIZATION_CATALOG: Record<string, Record<string, string>> = {
       "Configure independent languages for UI, explanations, voice, subtitles, questions, and answers with transparent provider capability tracking.",
     "languages.save_preferences": "Save Language Preferences",
     "footer.disclaimer":
-      "Go4Guru by GO4GURU Inc. (USA & India · www.go4guru.com) — Independent educational platform; not endorsed by or affiliated with NCERT, CBSE, or NTA.",
+      "Nilaa AI (USA & India) — Independent educational platform; not endorsed by or affiliated with NCERT, CBSE, or NTA.",
   },
   hi: {
     "nav.home": "होम",
@@ -78,7 +78,7 @@ export const UI_LOCALIZATION_CATALOG: Record<string, Record<string, string>> = {
       "UI, व्याख्या, आवाज़, उपशीर्षक, प्रश्न और उत्तर के लिए स्वतंत्र भाषाएँ चुनें और वास्तविक प्रदाता क्षमता देखें।",
     "languages.save_preferences": "भाषा प्राथमिकताएँ सहेजें",
     "footer.disclaimer":
-      "Go4Guru by GO4GURU Inc. — स्वतंत्र शैक्षिक मंच; NCERT, CBSE या NTA से संबद्ध नहीं।",
+      "Nilaa AI — स्वतंत्र शैक्षिक मंच; NCERT, CBSE या NTA से संबद्ध नहीं।",
   },
   bn: {
     "nav.home": "হোম",

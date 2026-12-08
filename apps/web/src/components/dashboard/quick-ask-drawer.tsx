@@ -99,7 +99,7 @@ export function QuickAskDrawer({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Ask Go4Guru Quick Tutor"
+      aria-label="Ask Nilaa AI Quick Tutor"
       onClick={onClose}
       className="fixed inset-0 z-50 flex justify-end bg-slate-900/35 backdrop-blur-[1px]"
     >
@@ -114,13 +114,13 @@ export function QuickAskDrawer({
                 {gradeLabel} · {board} · Socratic Quick Check
               </p>
               <h2 className="mt-1 font-display text-2xl font-bold text-[#0B104A]">
-                Ask Go4Guru
+                Ask Nilaa AI
               </h2>
             </div>
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close Ask Go4Guru drawer"
+              aria-label="Close Ask Nilaa AI drawer"
               className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-[#0B104A]"
             >
               ×

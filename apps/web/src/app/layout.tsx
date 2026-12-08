@@ -32,6 +32,13 @@ const plusJakarta = localFont({
   ],
 });
 
+// Rounded display face used only for the "Nilaa AI" wordmark (matches the logo's letters).
+const comfortaa = localFont({
+  variable: "--font-brand",
+  display: "swap",
+  src: [{ path: "../fonts/comfortaa-latin-700-normal.woff2", weight: "700", style: "normal" }],
+});
+
 const ibmPlexMono = localFont({
   variable: "--font-mono",
   display: "swap",
@@ -43,11 +50,15 @@ const ibmPlexMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Go4Guru by GO4GURU Inc. — Online Tutoring & Global Learning Platform",
+  title: "Nilaa AI — Online Tutoring & Global Learning Platform",
   description:
-    "Online Tutoring (USA & India) and International Educational Tour Operators by GO4GURU Inc. Live whiteboard tutoring, Grades 6–12 STEM practice, CBSE, JEE, NEET & SAT prep.",
+    "Nilaa AI: live AI whiteboard tutoring for Classes 6–12, with CBSE, JEE, NEET and SAT prep, practice and progress tracking. By GO4GURU Inc. (USA & India).",
+  applicationName: "Nilaa AI",
+  icons: { icon: "/brand/nilaa-ai-icon.png", apple: "/brand/nilaa-ai-icon.png" },
   openGraph: {
-    title: "Go4Guru by GO4GURU Inc. — Online Tutoring & Global Learning Platform",
+    siteName: "Nilaa AI",
+    images: [{ url: "/brand/nilaa-ai-banner.jpg", width: 1200, height: 400, alt: "Nilaa AI" }],
+    title: "Nilaa AI — Online Tutoring & Global Learning Platform",
     description:
       "Live whiteboard online tutoring across USA & India, Grades 6–12 STEM mastery, exam prep, parent progress summaries, and international educational tours.",
   },
@@ -57,7 +68,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${plusJakarta.variable} ${ibmPlexMono.variable}`}
+      className={`${fraunces.variable} ${plusJakarta.variable} ${ibmPlexMono.variable} ${comfortaa.variable}`}
     >
       <body className="min-h-screen font-sans antialiased">
         <a

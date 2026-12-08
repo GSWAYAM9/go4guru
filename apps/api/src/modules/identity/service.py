@@ -389,7 +389,7 @@ class IdentityService:
         secret = pyotp.random_base32()
         user.mfa_secret = secret
         totp = pyotp.TOTP(secret)
-        uri = totp.provisioning_uri(name=user.email, issuer_name="Go4Guru")
+        uri = totp.provisioning_uri(name=user.email, issuer_name="Nilaa AI")
         write_audit_log(
             self.db,
             actor_id=caller.id,

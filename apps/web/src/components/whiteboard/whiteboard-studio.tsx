@@ -2806,7 +2806,7 @@ export function WhiteboardStudio() {
                 }`}
               >
                 <div className="font-bold text-[10px] text-slate-500 uppercase mb-1">
-                  {entry.role === "student" ? "Your Question" : entry.title || "Go4Guru AI Teacher"}
+                  {entry.role === "student" ? "Your Question" : entry.title || "Nilaa AI AI Teacher"}
                 </div>
                 <p>{entry.text}</p>
                 {entry.formulaLatex && (

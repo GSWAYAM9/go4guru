@@ -18,9 +18,9 @@ export function PyqExportModal({ questions, trackName, onClose }: PyqExportModal
     (text ?? "").replace(/\/api\/pyq\/figure\//g, `${window.location.origin}/api/pyq/figure/`);
 
   const generateMarkdown = () => {
-    let md = `# Go4Guru Authentic PYQ & NCERT Practice Sheet\n`;
+    let md = `# Nilaa AI Authentic PYQ & NCERT Practice Sheet\n`;
     md += `**Track:** ${trackName} | **Total Questions:** ${questions.length}\n`;
-    md += `*Generated from Go4Guru Official Examination Question Bank*\n\n---\n\n`;
+    md += `*Generated from Nilaa AI Official Examination Question Bank*\n\n---\n\n`;
 
     questions.forEach((q, idx) => {
       md += `### Q${idx + 1}. [${q.subject} · ${q.chapter}] (${q.difficulty} - ${q.marks} Marks)\n`;
@@ -62,7 +62,7 @@ export function PyqExportModal({ questions, trackName, onClose }: PyqExportModal
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `Go4Guru_${trackName.replace(/[^a-zA-Z0-9]/g, "_")}_Practice_Sheet.md`;
+    a.download = `Nilaa_AI_${trackName.replace(/[^a-zA-Z0-9]/g, "_")}_Practice_Sheet.md`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -73,9 +73,9 @@ export function PyqExportModal({ questions, trackName, onClose }: PyqExportModal
     const printWindow = window.open("", "_blank");
     if (!printWindow) return;
 
-    let html = `<!DOCTYPE html><html><head><title>Go4Guru Practice Sheet - ${trackName}</title>`;
+    let html = `<!DOCTYPE html><html><head><title>Nilaa AI Practice Sheet - ${trackName}</title>`;
     html += `<style>body{font-family:system-ui,-apple-system,sans-serif;line-height:1.6;padding:40px;color:#1e293b;}h1{color:#0B104A;font-size:24px;border-bottom:2px solid #e2e8f0;padding-bottom:12px;}.q-card{margin-bottom:24px;padding:16px;border:1px solid #e2e8f0;border-radius:12px;page-break-inside:avoid;}.badge{font-size:12px;font-weight:bold;color:#1d4ed8;margin-bottom:6px;}.options{margin:12px 0;padding-left:20px;}.sol{background:#f0fdf4;border-left:4px solid #16a34a;padding:12px;margin-top:12px;font-size:13px;color:#14532d;}</style></head><body>`;
-    html += `<h1>Go4Guru Authentic PYQ & NCERT Practice Sheet</h1>`;
+    html += `<h1>Nilaa AI Authentic PYQ & NCERT Practice Sheet</h1>`;
     html += `<p><strong>Track:</strong> ${trackName} | <strong>Total Questions:</strong> ${questions.length}</p>`;
 
     questions.forEach((q, idx) => {

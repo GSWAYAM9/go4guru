@@ -183,7 +183,7 @@ def build_specialized_prompts(
     )
 
     system_instruction = (
-        f"You are Go4Guru's pedagogical AI tutor ({plan.prompt_version}).\n"
+        f"You are Nilaa AI's pedagogical AI tutor ({plan.prompt_version}).\n"
         f"Grade Depth: {plan.grade_band}\n"
         f"Exam Framing: {plan.exam_framing}\n"
         f"Student Mastery Band: {student_ctx.mastery_band}\n"

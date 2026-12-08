@@ -71,7 +71,7 @@ export default function ForgotPasswordPage() {
           Reset your password
         </h1>
         <p className="mt-1.5 text-sm text-slate-600">
-          Enter the email linked to your Go4Guru account and we&apos;ll send a
+          Enter the email linked to your Nilaa AI account and we&apos;ll send a
           one-time reset link.
         </p>
 

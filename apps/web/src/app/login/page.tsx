@@ -11,6 +11,7 @@ import {
   getDefaultRedirectForRole,
   sanitizeCallbackUrl,
 } from "@/lib/auth-helpers";
+import { BrandLogo, BrandName } from "@/components/brand/brand";
 
 function LoginFormContent() {
   const router = useRouter();
@@ -124,19 +125,9 @@ function LoginFormContent() {
     <main id="main-content" className="mx-auto max-w-md px-4 py-12 sm:py-16">
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
         <div className="mb-6">
-          <div className="flex items-center gap-2.5">
-            <img
-              src="/assets/aistudio/image_2e20d262.png"
-              alt="Go4Guru"
-              referrerPolicy="no-referrer"
-              className="h-7 w-16 rounded bg-[#090B46] object-cover object-center"
-            />
-            <span className="font-display text-lg font-bold text-[#0B104A]">
-              Go4Guru
-            </span>
-          </div>
+          <BrandLogo className="h-11" />
           <h1 className="mt-4 font-display text-2xl font-bold tracking-tight text-[#0B104A]">
-            Sign in to Go4Guru
+            Sign in to <BrandName className="text-[1.6rem]" />
           </h1>
           <p className="mt-1 text-sm text-slate-600">
             Access your live whiteboard sessions, exam prep tracks, and saved
@@ -281,7 +272,7 @@ function LoginFormContent() {
         </form>
 
         <p className="mt-6 text-center text-sm text-slate-600">
-          New to Go4Guru?{" "}
+          New to Nilaa AI?{" "}
           <Link
             href="/register"
             className="font-semibold text-[#1D4ED8] hover:underline"

@@ -156,7 +156,7 @@ export default function AdminStudioPage() {
         grade_id: grade10.id,
         subject_id: subj.id,
         title: "Class 10 Mathematics Foundation",
-        publisher: "Go4Guru Original",
+        publisher: "Nilaa AI Original",
       })) as { id: string };
       const chap = (await createCurriculumEntity(token, "/chapters", {
         book_id: book.id,

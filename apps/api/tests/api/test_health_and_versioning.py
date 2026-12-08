@@ -111,4 +111,4 @@ async def test_app_error_and_openapi_versioned_endpoint(api_app) -> None:
 
         openapi_resp = await client.get("/api/v1/openapi.json")
         assert openapi_resp.status_code == 200
-        assert openapi_resp.json()["info"]["title"] == "Go4Guru Platform API"
+        assert openapi_resp.json()["info"]["title"] == "Nilaa AI Platform API"

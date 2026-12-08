@@ -21,6 +21,7 @@ import {
   validateSchoolName,
 } from "@/lib/onboarding-logic";
 import { InteractiveLabPreview } from "./interactive-lab-preview";
+import { BrandLogo } from "@/components/brand/brand";
 
 const TOTAL_STEPS = 7;
 
@@ -265,7 +266,7 @@ export function OnboardingWizard() {
       >
         <div className="text-center">
           <p className="font-display text-xl font-bold text-[#0B104A]">
-            Preparing your Go4Guru setup...
+            Preparing your Nilaa AI setup...
           </p>
           <p className="mt-1 text-sm text-slate-500">
             Loading your learning profile and interactive whiteboard.
@@ -289,13 +290,7 @@ export function OnboardingWizard() {
               href="/"
               className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-[#0B104A]"
             >
-              <img
-                src="/assets/aistudio/image_2e20d262.png"
-                alt="Go4Guru"
-                referrerPolicy="no-referrer"
-                className="h-7 w-16 rounded bg-[#090B46] object-cover object-center"
-              />
-              <span className="font-display">Go4Guru</span>
+              <BrandLogo className="h-8" />
             </Link>
 
             <button
@@ -372,7 +367,7 @@ export function OnboardingWizard() {
                 </h1>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
                   Have a parent or guardian confirm these details so we can
-                  personalize your Go4Guru study workspace safely.
+                  personalize your Nilaa AI study workspace safely.
                 </p>
               </div>
 
@@ -492,7 +487,7 @@ export function OnboardingWizard() {
                 />
                 <span>
                   I am the learner&apos;s parent, legal guardian, or an adult
-                  learner (18+). I agree to Go4Guru&apos;s Terms, Privacy
+                  learner (18+). I agree to Nilaa AI&apos;s Terms, Privacy
                   Policy, and Child Safety Policy.
                 </span>
               </label>
@@ -520,7 +515,7 @@ export function OnboardingWizard() {
                   Which class are you in?
                 </h1>
                 <p className="mt-2 text-sm text-slate-600">
-                  Go4Guru tailors live whiteboard lessons, practice problems,
+                  Nilaa AI tailors live whiteboard lessons, practice problems,
                   and examples to your grade level.
                 </p>
               </div>
@@ -629,7 +624,7 @@ export function OnboardingWizard() {
                 </h1>
                 <p className="mt-2 text-sm text-slate-600">
                   Optional. Pick any entrance tracks you are aiming for and
-                  Go4Guru adds targeted mock tests and practice drills.
+                  Nilaa AI adds targeted mock tests and practice drills.
                 </p>
               </div>
 
@@ -696,7 +691,7 @@ export function OnboardingWizard() {
                   Which subjects do you want help with?
                 </h1>
                 <p className="mt-2 text-sm text-slate-600">
-                  Pick one or more for {gradeLabel}. Go4Guru builds lessons,
+                  Pick one or more for {gradeLabel}. Nilaa AI builds lessons,
                   drills, and revision reminders around your choices.
                 </p>
               </div>
@@ -836,7 +831,7 @@ export function OnboardingWizard() {
             <div className="mt-8 space-y-5">
               <div>
                 <h1 className="font-display text-3xl font-bold tracking-tight text-[#0B104A]">
-                  Which languages should Go4Guru teach in?
+                  Which languages should Nilaa AI teach in?
                 </h1>
                 <p className="mt-2 text-sm text-slate-600">
                   Pick one or more. Your first choice becomes your primary tutor
@@ -915,7 +910,7 @@ export function OnboardingWizard() {
                 onClick={() => void handleFinish()}
                 className="w-full rounded-xl bg-[#0B104A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#17217A] disabled:opacity-60"
               >
-                {saving ? "Saving your workspace..." : "Finish & Open Go4Guru"}
+                {saving ? "Saving your workspace..." : "Finish & Open Nilaa AI"}
               </button>
             </div>
           ) : null}
@@ -923,7 +918,7 @@ export function OnboardingWizard() {
 
         {/* Quiet Legal Footer */}
         <p className="mx-auto mt-10 max-w-md text-center text-xs text-slate-500">
-          Go4Guru by GO4GURU Inc. (USA &amp; India) ·{" "}
+          Nilaa AI (USA &amp; India) ·{" "}
           <Link href="/account" className="underline hover:text-[#0B104A]">
             Account &amp; Privacy
           </Link>

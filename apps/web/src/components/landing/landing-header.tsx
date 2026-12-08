@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand/brand";
 import { useState } from "react";
 import { useAuth } from "@/lib/auth-context";
 
@@ -24,15 +25,7 @@ export function LandingHeader() {
           href="/"
           className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
         >
-          <img
-            src="/assets/aistudio/image_2e20d262.png"
-            alt="Go4Guru logo"
-            referrerPolicy="no-referrer"
-            className="h-8 w-[76px] rounded-lg bg-[#090B46] object-cover object-center sm:h-9 sm:w-[84px]"
-          />
-          <span className="hidden font-display text-xl font-bold tracking-tight text-[#0B104A] sm:inline">
-            Go4Guru
-          </span>
+          <BrandLogo className="h-9 sm:h-10" />
         </Link>
 
         {/* Zone 2: 5 concise single-line text nav links */}

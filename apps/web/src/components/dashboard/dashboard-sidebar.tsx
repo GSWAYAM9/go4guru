@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BrandLogo, BrandMark } from "@/components/brand/brand";
 
 interface DashboardSidebarProps {
   collapsed: boolean;
@@ -127,13 +128,7 @@ export function DashboardSidebar({
             href="/"
             className="inline-flex min-w-0 items-center gap-2 text-lg font-bold tracking-tight text-[#0B104A] whitespace-nowrap"
           >
-            <img
-              src="/assets/aistudio/image_2e20d262.png"
-              alt="Go4Guru"
-              referrerPolicy="no-referrer"
-              className="h-7 w-14 shrink-0 rounded bg-[#090B46] object-cover object-center"
-            />
-            {!collapsed ? <span className="font-display">Go4Guru</span> : null}
+            {collapsed ? <BrandMark className="h-8 w-8" label="Nilaa AI" /> : <BrandLogo className="h-8" />}
           </Link>
 
           <button
@@ -171,7 +166,7 @@ export function DashboardSidebar({
                 viewBox="0 0 220 96"
                 className="h-20 w-full"
                 role="img"
-                aria-label="Go4Guru interactive whiteboard diagram"
+                aria-label="Nilaa AI interactive whiteboard diagram"
               >
                 <defs>
                   <pattern
@@ -221,7 +216,7 @@ export function DashboardSidebar({
               Stuck on a concept?
             </p>
             <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
-              Go4Guru sketches it live on the board and checks each step.
+              Nilaa AI sketches it live on the board and checks each step.
             </p>
             <Link
               href="/whiteboard"
@@ -373,7 +368,7 @@ export function DashboardSidebar({
     <>
       {/* Desktop Sticky Sidebar */}
       <aside
-        aria-label="Go4Guru Studio Sidebar"
+        aria-label="Nilaa AI Studio Sidebar"
         className={`hidden shrink-0 border-r border-slate-200 bg-white transition-all duration-200 lg:sticky lg:top-0 lg:block lg:h-screen ${
           collapsed ? "w-[74px]" : "w-[264px]"
         }`}

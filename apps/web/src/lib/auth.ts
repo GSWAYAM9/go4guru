@@ -107,7 +107,7 @@ function createAuthInstance() {
   const dashApiKey = resolveBetterAuthApiKey();
 
   return betterAuth({
-    appName: "Go4Guru",
+    appName: "Nilaa AI",
     basePath: "/api/auth",
     baseURL: explicitBaseURL ?? {
       allowedHosts: [
@@ -185,7 +185,7 @@ function createAuthInstance() {
         await dispatchAuthEmail({
           to: user.email,
           kind: "reset-password",
-          subject: "Reset your Go4Guru password",
+          subject: "Reset your Nilaa AI password",
           url,
           userName: user.name,
         });
@@ -198,7 +198,7 @@ function createAuthInstance() {
         await dispatchAuthEmail({
           to: user.email,
           kind: "verify-email",
-          subject: "Verify your Go4Guru email address",
+          subject: "Verify your Nilaa AI email address",
           url,
           userName: user.name,
         });
@@ -290,7 +290,7 @@ export async function ensureAuthSchemaReady(): Promise<void> {
           await runMigrations();
         }
       } catch (error) {
-        console.error("[Go4Guru Auth] Schema migration error:", error);
+        console.error("[Nilaa AI Auth] Schema migration error:", error);
         globalThis.__go4guruBetterAuthMigrated = undefined;
         throw error;
       }

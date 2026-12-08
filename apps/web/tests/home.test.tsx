@@ -5,12 +5,12 @@ import { FoundationStatus } from "@/components/foundation-status";
 import { MathText } from "@/components/math-text";
 import { AuthProvider } from "@/lib/auth-context";
 
-describe("Go4Guru LandingPage & Core Components", () => {
+describe("Nilaa AI LandingPage & Core Components", () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
 
-  it("renders Go4Guru by GO4GURU Inc. hero, logo, and interactive sections", () => {
+  it("renders Nilaa AI hero, logo, and interactive sections", () => {
     render(
       <AuthProvider>
         <HomePage />
@@ -23,9 +23,9 @@ describe("Go4Guru LandingPage & Core Components", () => {
         name: /Master every subject one chapter at a time, with every step checked\./i,
       })
     ).toBeInTheDocument();
-    expect(screen.getAllByAltText(/Go4Guru logo/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByAltText(/^Nilaa AI$/i).length).toBeGreaterThan(0);
     expect(
-      screen.getByText(/Go4Guru by GO4GURU Inc\. · India and the USA/i)
+      screen.getByText(/Nilaa AI · India and the USA/i)
     ).toBeInTheDocument();
     expect(
       screen.getAllByRole("link", { name: /go4guru\.com/i }).length
@@ -89,5 +89,21 @@ describe("Go4Guru LandingPage & Core Components", () => {
     expect(container.querySelector("script")).toBeNull();
     expect(container.querySelector(".katex")).not.toBeNull();
     expect(container.textContent).toContain('<script>alert("xss")</script>');
+  });
+});
+
+describe("Nilaa AI brand", () => {
+  it("renders the logo picture and the styled Nilaa AI name", async () => {
+    const { BrandName, BrandLogo } = await import("@/components/brand/brand");
+    const { render: r } = await import("@testing-library/react");
+    const { container } = r(
+      <>
+        <BrandLogo />
+        <BrandName />
+      </>
+    );
+    expect(container.querySelector('img[src="/brand/nilaa-ai-logo.png"]')).not.toBeNull();
+    expect(container.textContent).toContain("Nilaa");
+    expect(container.textContent).toContain("AI");
   });
 });

@@ -141,7 +141,7 @@ describe("Phase 3 Grounded AI Tutor UI", () => {
                   section_title: "Linear Equations",
                   language_code: "en",
                   excerpt: "Isolate variable x cleanly.",
-                  source_attribution: "Go4Guru Original",
+                  source_attribution: "Nilaa AI Original",
                   score: 0.032,
                 },
               ],

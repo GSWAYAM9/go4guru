@@ -63,7 +63,7 @@ function OAuthCompleteContent() {
         Authentication Complete
       </h1>
       <p className="mt-2 text-sm text-slate-600">
-        Returning to Go4Guru. This window will close automatically.
+        Returning to Nilaa AI. This window will close automatically.
       </p>
     </main>
   );

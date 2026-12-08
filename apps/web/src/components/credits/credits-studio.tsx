@@ -114,7 +114,7 @@ export function CreditsStudio() {
         order_id: order.order_id,
         amount: order.amount_paise,
         currency: order.currency,
-        name: "Go4Guru",
+        name: "Nilaa AI",
         description: order.description,
         prefill: { email: user?.email ?? undefined, name: user?.display_name ?? undefined },
         theme: { color: "#0B104A" },

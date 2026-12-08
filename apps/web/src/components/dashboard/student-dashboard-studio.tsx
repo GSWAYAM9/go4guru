@@ -44,6 +44,7 @@ import { DashboardSidebar } from "./dashboard-sidebar";
 import { FocusTimerModal } from "./focus-timer-modal";
 import { MemoryCurveCard } from "./memory-curve-card";
 import { QuickAskDrawer } from "./quick-ask-drawer";
+import { BrandLogo, BrandMark, BrandName } from "@/components/brand/brand";
 
 const MODE_TABS: { id: DashboardMode; label: string }[] = [
   { id: "daily", label: "Daily Study" },
@@ -517,7 +518,7 @@ export function StudentDashboardStudio() {
         className="flex min-h-screen items-center justify-center bg-[#F8FAFC] p-6"
       >
         <div className="w-full max-w-md">
-          <LoadingCard message="Opening your Go4Guru study studio..." />
+          <LoadingCard message="Opening your Nilaa AI study studio..." />
         </div>
       </main>
     );
@@ -558,13 +559,7 @@ export function StudentDashboardStudio() {
             href="/"
             className="inline-flex items-center gap-2 font-display text-base font-bold text-[#0B104A] whitespace-nowrap"
           >
-            <img
-              src="/assets/aistudio/image_2e20d262.png"
-              alt="Go4Guru"
-              referrerPolicy="no-referrer"
-              className="h-6 w-12 rounded bg-[#090B46] object-cover object-center"
-            />
-            <span>Go4Guru</span>
+            <BrandLogo className="h-7" />
           </Link>
 
           <div className="flex items-center gap-2">
@@ -666,10 +661,10 @@ export function StudentDashboardStudio() {
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <h2 className="font-display text-lg font-bold text-[#0B104A] sm:text-xl">
-                    Plan your year with Go4Guru
+                    Plan your year with Nilaa AI
                   </h2>
                   <p className="mt-0.5 text-sm text-slate-600">
-                    Select any competitive exams you are preparing for so Go4Guru tunes your weekly drills and mock sets.
+                    Select any competitive exams you are preparing for so Nilaa AI tunes your weekly drills and mock sets.
                   </p>
                 </div>
                 {activeExams.length > 0 ? (
@@ -958,22 +953,17 @@ export function StudentDashboardStudio() {
               </div>
             </section>
 
-            {/* Right: Learn with Go4Guru Live Board Prompt Box */}
+            {/* Right: Learn with Nilaa AI Live Board Prompt Box */}
             <section
-              aria-label="Learn with Go4Guru Live Board"
+              aria-label="Learn with Nilaa AI Live Board"
               className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-4"
             >
               <div>
                 <div className="flex items-center gap-2.5">
-                  <img
-                    src="/assets/aistudio/image_2e20d262.png"
-                    alt="Go4Guru"
-                    referrerPolicy="no-referrer"
-                    className="h-7 w-14 rounded bg-[#090B46] object-cover object-center"
-                  />
+                  <BrandMark className="h-10 w-10" />
                   <div>
                     <h2 className="font-display text-lg font-bold leading-snug text-[#0B104A]">
-                      Learn with Go4Guru
+                      Learn with <BrandName className="text-lg" swoosh={false} />
                     </h2>
                     <p className="text-xs text-slate-500">
                       Live whiteboard &amp; voice in {primaryLanguageTitle}
@@ -999,7 +989,7 @@ export function StudentDashboardStudio() {
                     />
                     <button
                       type="submit"
-                      aria-label="Open topic on Go4Guru Live Whiteboard"
+                      aria-label="Open topic on Nilaa AI Live Whiteboard"
                       className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1D4ED8] text-white transition hover:bg-[#1E40AF]"
                     >
                       ↗
@@ -1447,7 +1437,7 @@ export function StudentDashboardStudio() {
                   </p>
                 </div>
                 <span className="text-[10px] font-medium text-amber-300">
-                  Go4Guru Desk
+                  Nilaa AI Desk
                 </span>
               </div>
 
@@ -1484,7 +1474,7 @@ export function StudentDashboardStudio() {
                   Bring today&apos;s school lesson in
                 </h2>
                 <p className="mt-1 text-sm text-slate-600">
-                  Type what your teacher covered today. Go4Guru adds it straight to your daily study queue and links it to your chapters.
+                  Type what your teacher covered today. Nilaa AI adds it straight to your daily study queue and links it to your chapters.
                 </p>
 
                 <form
@@ -1555,7 +1545,7 @@ export function StudentDashboardStudio() {
           {/* Quiet Footer Link */}
           <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5 pb-20 text-xs text-slate-500">
             <span>
-              Go4Guru by GO4GURU Inc. (USA &amp; India) — Independent educational platform; not endorsed by NCERT, CBSE, or NTA.
+              Nilaa AI (USA &amp; India) — Independent educational platform; not endorsed by NCERT, CBSE, or NTA.
             </span>
             <Link
               href="/onboarding"
@@ -1567,7 +1557,7 @@ export function StudentDashboardStudio() {
         </main>
       </div>
 
-      {/* Floating Bottom-Right Interactive Ask Go4Guru Button */}
+      {/* Floating Bottom-Right Interactive Ask Nilaa AI Button */}
       <button
         type="button"
         onClick={() => {
@@ -1577,7 +1567,7 @@ export function StudentDashboardStudio() {
         className="fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full bg-[#0B104A] px-4 py-2.5 text-xs font-semibold text-white shadow-lg transition hover:bg-[#17217A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] sm:text-sm whitespace-nowrap"
       >
         <span aria-hidden="true">✦</span>
-        <span>Ask Go4Guru</span>
+        <span>Ask Nilaa AI</span>
       </button>
 
       {/* Modals & Drawers */}

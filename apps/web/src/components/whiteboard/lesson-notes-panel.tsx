@@ -126,7 +126,7 @@ export function LessonNotesPanel({
           <div className="flex h-full min-h-[240px] flex-col items-center justify-center px-6 text-center">
             <p className="text-sm leading-relaxed text-slate-500">
               {isPlanning
-                ? "Everything Go4Guru explains will appear here, so you can read back over it. Ask a question below any time."
+                ? "Everything Nilaa AI explains will appear here, so you can read back over it. Ask a question below any time."
                 : "Your synchronized whiteboard notes and step-by-step formulas will collect here as the class runs."}
             </p>
           </div>
@@ -179,7 +179,7 @@ export function LessonNotesPanel({
       <div className="border-t border-slate-200/80 bg-white p-4">
         <form onSubmit={handleSubmit} className="flex items-end gap-2">
           <label htmlFor="lesson-notes-composer" className="sr-only">
-            Ask Go4Guru about this lesson
+            Ask Nilaa AI about this lesson
           </label>
           <textarea
             id="lesson-notes-composer"
@@ -192,7 +192,7 @@ export function LessonNotesPanel({
                 handleSubmit(e);
               }
             }}
-            placeholder="Ask Go4Guru about this lesson..."
+            placeholder="Ask Nilaa AI about this lesson..."
             className="min-h-[54px] flex-1 resize-none rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20"
           />
           <button
@@ -235,7 +235,7 @@ export function LessonNotesPanel({
           </button>
           <button
             type="submit"
-            aria-label="Send question to Go4Guru"
+            aria-label="Send question to Nilaa AI"
             disabled={!inputValue.trim()}
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0B104A] text-white transition hover:bg-[#17217A] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400"
           >

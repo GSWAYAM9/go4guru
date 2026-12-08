@@ -11,7 +11,7 @@ import {
   type FormEvent,
 } from "react";
 import { GoogleAuthButton } from "@/components/auth/google-auth-button";
-import { Go4GuruMark } from "@/components/whiteboard/go4guru-mark";
+import { BrandLogo } from "@/components/brand/brand";
 import {
   computeAccountSafetySummary,
   formatFriendlyExpiry,
@@ -470,8 +470,7 @@ export function AccountStudio() {
             href={workspaceHref}
             className="inline-flex shrink-0 items-center gap-2.5 font-display text-base font-bold tracking-tight text-[#0B104A] whitespace-nowrap"
           >
-            <Go4GuruMark className="h-7 w-7" />
-            <span>Go4Guru</span>
+            <BrandLogo className="h-8" />
           </Link>
 
           <nav
@@ -568,7 +567,7 @@ export function AccountStudio() {
               role="status"
               className="rounded-xl border border-[#1D4ED8]/20 bg-[#EEF2FF] px-4 py-3.5 text-sm text-[#0B104A]"
             >
-              Welcome to Go4Guru, <strong>{user.display_name}</strong>. Your
+              Welcome to Nilaa AI, <strong>{user.display_name}</strong>. Your
               account is ready — personalize your profile below or jump straight
               into your{" "}
               <Link
@@ -684,7 +683,7 @@ export function AccountStudio() {
                         Personal details
                       </h2>
                       <p className="mt-0.5 text-sm text-slate-600">
-                        This is how Go4Guru greets you on your dashboard and live
+                        This is how Nilaa AI greets you on your dashboard and live
                         whiteboard.
                       </p>
                     </div>
@@ -1215,7 +1214,7 @@ export function AccountStudio() {
             {activeTab === "role" ? (
               <section className="rounded-2xl border border-slate-200 bg-white p-6">
                 <h2 className="font-display text-lg font-bold text-[#0B104A]">
-                  How you use Go4Guru
+                  How you use Nilaa AI
                 </h2>
                 <p className="mt-0.5 text-sm text-slate-600">
                   Your account mode shapes your home dashboard and available

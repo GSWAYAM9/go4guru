@@ -14,6 +14,7 @@ import { PracticePreview } from "@/components/landing/practice-preview";
 import { Reveal } from "@/components/landing/reveal";
 import { RotatingSubject } from "@/components/landing/rotating-subject";
 import { TopicMarquee } from "@/components/landing/topic-marquee";
+import { BrandLogo, BrandName } from "@/components/brand/brand";
 
 const SECTION_LABEL = "text-xs font-semibold uppercase tracking-[0.14em] text-[#1D4ED8]";
 const SECTION_TITLE = "text-3xl font-extrabold tracking-tight text-[#0B104A] text-balance";
@@ -24,7 +25,7 @@ export function LandingPage() {
       <LandingHeader />
 
       <main id="main-content">
-        {/* Hero: what Go4Guru covers, with a real practice question */}
+        {/* Hero: what Nilaa AI covers, with a real practice question */}
         <section className="relative isolate overflow-hidden border-b border-slate-200 bg-[#F5F7FC]">
           {/* Decorative backdrop: fading grid and two soft colour glows */}
           <div aria-hidden="true" className="g4g-hero-grid pointer-events-none absolute inset-0 -z-10" />
@@ -44,6 +45,12 @@ export function LandingPage() {
                 NCERT Class 6–12
                 <span className="text-slate-300" aria-hidden="true">|</span>
                 <span className="font-medium text-slate-600">CBSE · JEE · NEET</span>
+              </p>
+
+              <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-lg font-semibold text-slate-600">
+                <span>Meet</span>
+                <BrandName className="text-[2.6rem] sm:text-[3.1rem]" />
+                <span>— your AI teacher.</span>
               </p>
 
               <h1 className="text-[2.5rem] font-extrabold leading-[1.06] tracking-tight text-[#0B104A] sm:text-5xl lg:text-[3.35rem]">
@@ -91,7 +98,7 @@ export function LandingPage() {
                 </Link>
               </div>
               <p className="text-xs text-slate-500">
-                Go4Guru by GO4GURU Inc. · India and the USA · Free monthly credits, no payment
+                Nilaa AI · India and the USA · Free monthly credits, no payment
                 details asked at sign-up
               </p>
             </div>
@@ -252,7 +259,7 @@ export function LandingPage() {
                 The adults around a student each get their own view.
               </h2>
               <p className="text-base leading-relaxed text-slate-600">
-                Go4Guru has separate portals for parents, teachers, mentors and school
+                Nilaa AI has separate portals for parents, teachers, mentors and school
                 administrators. Each one shows only what that role is allowed to see.
               </p>
             </div>
@@ -338,13 +345,7 @@ export function LandingPage() {
           <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
             <div className="space-y-4">
               <Link href="/" className="inline-flex items-center gap-3 whitespace-nowrap">
-                <img
-                  src="/assets/aistudio/image_2e20d262.png"
-                  alt="Go4Guru logo"
-                  referrerPolicy="no-referrer"
-                  className="h-9 w-[84px] rounded-lg bg-[#090B46] object-cover object-center"
-                />
-                <span className="text-xl font-extrabold text-[#0B104A]">Go4Guru</span>
+                <BrandLogo className="h-11" />
               </Link>
               <p className="max-w-xs text-sm leading-relaxed text-slate-600">
                 Online tutoring and international educational tours by GO4GURU Inc., for
@@ -396,7 +397,7 @@ export function LandingPage() {
 
           <div className="mt-12 flex flex-col justify-between gap-3 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
             <p>
-              Go4Guru is a product of GO4GURU Inc. (USA &amp; India). Independent educational
+              Nilaa AI is a product of GO4GURU Inc. (USA &amp; India). Independent educational
               platform; not endorsed by or affiliated with NCERT, CBSE, NTA, or College Board.
             </p>
             <p className="shrink-0">© {new Date().getFullYear()} GO4GURU Inc. All rights reserved.</p>
