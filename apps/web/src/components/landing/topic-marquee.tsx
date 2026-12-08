@@ -17,7 +17,7 @@ const SUBJECT_NAME: Record<TopicSubject, string> = {
   social: "Social Science",
 };
 
-/* Faint formulas drifting behind the strip (decoration only). */
+/* Faint formulas drifting behind the strip (decoration only; hidden from screen readers). */
 const FORMULAS: readonly { text: string; className: string }[] = [
   { text: "F = ma", className: "left-[4%] top-5" },
   { text: "sin²θ + cos²θ = 1", className: "right-[6%] top-6 hidden sm:block" },
