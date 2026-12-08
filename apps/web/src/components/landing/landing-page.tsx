@@ -11,7 +11,9 @@ import {
 import { FaqAccordion, PricingSection } from "@/components/landing/interactive-sections";
 import { LandingHeader } from "@/components/landing/landing-header";
 import { PracticePreview } from "@/components/landing/practice-preview";
+import { Reveal } from "@/components/landing/reveal";
 import { RotatingSubject } from "@/components/landing/rotating-subject";
+import { TopicMarquee } from "@/components/landing/topic-marquee";
 
 const SECTION_LABEL = "text-xs font-semibold uppercase tracking-[0.14em] text-[#1D4ED8]";
 const SECTION_TITLE = "text-3xl font-extrabold tracking-tight text-[#0B104A] text-balance";
@@ -98,6 +100,9 @@ export function LandingPage() {
           </div>
         </section>
 
+        {/* Endless two-row topic strip: each pill opens a whiteboard lesson on that topic */}
+        <TopicMarquee />
+
         {/* Coverage: real numbers from the seeded curriculum and question pack */}
         <section aria-labelledby="coverage-title" className="py-16 sm:py-20">
           <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.4fr]">
@@ -116,7 +121,7 @@ export function LandingPage() {
                 See the full chapter list
               </Link>
             </div>
-            <div className="overflow-hidden rounded-xl border border-slate-200">
+            <Reveal className="overflow-hidden rounded-xl border border-slate-200 shadow-[0_20px_45px_-30px_rgb(11_16_74/0.35)]">
               <table className="w-full text-left text-sm">
                 <caption className="sr-only">Chapters covered by subject</caption>
                 <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
@@ -138,7 +143,7 @@ export function LandingPage() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </Reveal>
           </div>
         </section>
 
@@ -152,13 +157,23 @@ export function LandingPage() {
               </h2>
             </div>
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {TOOL_CARDS.map((tool) => (
-                <li key={tool.id} className="flex flex-col rounded-xl border border-slate-200 bg-white p-6">
-                  <h3 className="text-lg font-bold text-[#0B104A]">{tool.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{tool.body}</p>
-                  <Link href={tool.href} className="mt-4 text-sm font-semibold text-[#1D4ED8] hover:underline">
-                    {tool.linkLabel}
-                  </Link>
+              {TOOL_CARDS.map((tool, index) => (
+                <li key={tool.id}>
+                  <Reveal
+                    delayMs={(index % 3) * 90}
+                    className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#1D4ED8]/30 hover:shadow-[0_22px_45px_-28px_rgb(29_78_216/0.55)]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-[#1D4ED8] via-[#4F46E5] to-[#16A34A] transition-transform duration-500 group-hover:scale-x-100"
+                    />
+                    <h3 className="text-lg font-bold text-[#0B104A]">{tool.title}</h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{tool.body}</p>
+                    <Link href={tool.href} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#1D4ED8] hover:underline">
+                      {tool.linkLabel}
+                      <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+                    </Link>
+                  </Reveal>
                 </li>
               ))}
             </ul>
@@ -176,12 +191,17 @@ export function LandingPage() {
             </div>
             <ol className="grid gap-4 md:grid-cols-5">
               {PROGRESS_STAGES.map((stage, index) => (
-                <li key={stage.id} className="relative rounded-xl border border-slate-200 bg-white p-5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0B104A] text-sm font-bold text-white">
-                    {index + 1}
-                  </span>
-                  <h3 className="mt-3 text-base font-bold text-[#0B104A]">{stage.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-600">{stage.body}</p>
+                <li key={stage.id}>
+                  <Reveal
+                    delayMs={index * 110}
+                    className="group relative h-full rounded-xl border border-slate-200 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-28px_rgb(11_16_74/0.5)]"
+                  >
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0B104A] text-sm font-bold text-white transition-colors duration-300 group-hover:bg-[#1D4ED8]">
+                      {index + 1}
+                    </span>
+                    <h3 className="mt-3 text-base font-bold text-[#0B104A]">{stage.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-600">{stage.body}</p>
+                  </Reveal>
                 </li>
               ))}
             </ol>
@@ -205,15 +225,17 @@ export function LandingPage() {
                 Open exam tracks
               </Link>
             </div>
+            <Reveal>
             <ul className="divide-y divide-white/15 rounded-xl border border-white/15">
               {EXAM_TRACKS.map((exam) => (
-                <li key={exam.id} className="grid gap-1 px-5 py-4 sm:grid-cols-[180px_1fr_1.3fr] sm:items-center sm:gap-6">
+                <li key={exam.id} className="grid gap-1 px-5 py-4 transition-colors duration-200 hover:bg-white/[0.06] sm:grid-cols-[180px_1fr_1.3fr] sm:items-center sm:gap-6">
                   <span className="font-bold">{exam.title}</span>
                   <span className="text-sm text-slate-300">{exam.papers}</span>
                   <span className="text-sm text-slate-200">{exam.focus}</span>
                 </li>
               ))}
             </ul>
+            </Reveal>
             <p className="text-xs text-slate-300">
               Previous-year questions are labelled only when the exam, year and source have been
               verified. Practice questions written with AI help are never labelled as past papers.
@@ -235,8 +257,12 @@ export function LandingPage() {
               </p>
             </div>
             <div className="grid gap-5 md:grid-cols-3">
-              {AUDIENCES.map((group) => (
-                <div key={group.id} className="flex flex-col rounded-xl border-t-4 border-[#1D4ED8] bg-[#F5F7FC] p-6">
+              {AUDIENCES.map((group, index) => (
+                <Reveal
+                  key={group.id}
+                  delayMs={index * 100}
+                  className="flex flex-col rounded-xl border-t-4 border-[#1D4ED8] bg-[#F5F7FC] p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_22px_45px_-30px_rgb(29_78_216/0.55)]"
+                >
                   <h3 className="text-lg font-bold text-[#0B104A]">{group.title}</h3>
                   <ul className="mt-3 flex-1 list-disc space-y-2 pl-5 text-sm text-slate-600">
                     {group.points.map((point) => (
@@ -246,7 +272,7 @@ export function LandingPage() {
                   <Link href={group.href} className="mt-5 text-sm font-semibold text-[#1D4ED8] hover:underline">
                     {group.linkLabel}
                   </Link>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>

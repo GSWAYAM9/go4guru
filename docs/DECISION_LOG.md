@@ -580,3 +580,15 @@ Records significant architectural, security, legal, cost, and data decisions wit
   - Google OAuth client "Go4Guru Better Auth": origin `https://teacher.nilaaai.com` and redirect `https://teacher.nilaaai.com/api/auth/callback/google` added. Google's account chooser now opens with that redirect and no mismatch error.
   - `go4guru.vercel.app` now redirects (307, temporary so it can be undone) to `teacher.nilaaai.com`.
   - The API answers through `https://teacher.nilaaai.com/api/v1/...`.
+
+## ADR-032: Home page topic strip and motion
+
+- **Date:** 2026-12-08 · **Status:** Accepted
+- **Context:** The home page felt static. The owner asked for an endless, two-row moving strip of topic pills.
+- **Decision:**
+  - Added `TopicMarquee` under the hero. It shows two rows of real NCERT topics (`TOPIC_ROWS` in landing-data) that slide in opposite directions, with faded edges, subject colour dots and faint formulas behind.
+  - The animation is pure CSS: each row is rendered twice and the track moves by half its width. The second copy is `aria-hidden` and taken out of the tab order. Hover or focus pauses the strip.
+  - Each pill links to `/whiteboard?topic=<topic>`. That only fills in the topic: no autostart, so no credits are used until the student presses Start.
+  - Added a `Reveal` client component that fades sections up on scroll. It hides only content still below the screen after load, so nothing stays hidden without JavaScript. Also added hover lifts on tool, progress and audience cards.
+  - `prefers-reduced-motion` turns all of this off: the pills wrap and stay still.
+- **Alternatives rejected:** A JavaScript marquee library (adds weight, adds nothing), and copying another site's topics and wording (we use our own syllabus topics, colours and formulas).

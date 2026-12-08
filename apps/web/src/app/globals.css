@@ -78,3 +78,96 @@ body {
     stroke-dashoffset: 0;
   }
 }
+
+/* ---- Home page topic strip: endless two-row marquee ---- */
+.g4g-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+}
+
+.g4g-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0.875rem;
+  padding: 0.35rem 0;
+  animation: g4g-marquee-left 42s linear infinite;
+}
+
+.g4g-marquee-track > li {
+  flex: none;
+}
+
+/* Each list holds its pills twice. Moving by half the track plus half a gap shifts it by
+   exactly one copy (pills + gaps), so the loop has no jump. */
+.g4g-marquee-reverse {
+  animation-name: g4g-marquee-right;
+}
+
+.g4g-marquee:hover .g4g-marquee-track,
+.g4g-marquee:focus-within .g4g-marquee-track {
+  animation-play-state: paused;
+}
+
+.g4g-formula {
+  animation: g4g-float 9s ease-in-out infinite alternate;
+}
+
+.g4g-formula:nth-child(2n) {
+  animation-duration: 12s;
+  animation-delay: -4s;
+}
+
+/* Scroll-in reveal for home page sections (see components/landing/reveal.tsx). */
+.g4g-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 700ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.g4g-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes g4g-marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 0.4375rem)); }
+}
+
+@keyframes g4g-marquee-right {
+  from { transform: translateX(calc(-50% - 0.4375rem)); }
+  to { transform: translateX(0); }
+}
+
+@keyframes g4g-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g4g-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .g4g-marquee-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0 1rem;
+  }
+  .g4g-marquee-track > li[aria-hidden="true"] {
+    display: none;
+  }
+  .g4g-formula {
+    animation: none;
+  }
+  .g4g-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

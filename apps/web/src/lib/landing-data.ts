@@ -450,3 +450,46 @@ export function computeYearlySavingsPercent(
   if (monthly <= 0) return 0;
   return Math.round(((monthly - yearlyMonthly) / monthly) * 100);
 }
+
+/*
+ * Topic strip under the hero: two rows of real NCERT topics that slide past in opposite
+ * directions. Each opens the whiteboard with the topic filled in (the lesson only starts,
+ * and only uses credits, when the student presses Start).
+ */
+export type TopicSubject = "maths" | "physics" | "chemistry" | "biology" | "social";
+
+export interface MarqueeTopic {
+  label: string;
+  subject: TopicSubject;
+}
+
+export const TOPIC_ROWS: readonly (readonly MarqueeTopic[])[] = [
+  [
+    { label: "Quadratic equations", subject: "maths" },
+    { label: "Newton's laws of motion", subject: "physics" },
+    { label: "Acids, bases and salts", subject: "chemistry" },
+    { label: "Life processes", subject: "biology" },
+    { label: "Federalism", subject: "social" },
+    { label: "Trigonometry", subject: "maths" },
+    { label: "Electricity", subject: "physics" },
+    { label: "Carbon and its compounds", subject: "chemistry" },
+    { label: "Heredity and evolution", subject: "biology" },
+    { label: "Rise of nationalism in Europe", subject: "social" },
+  ],
+  [
+    { label: "Probability", subject: "maths" },
+    { label: "Light: reflection and refraction", subject: "physics" },
+    { label: "Chemical reactions and equations", subject: "chemistry" },
+    { label: "Photosynthesis", subject: "biology" },
+    { label: "Democracy and diversity", subject: "social" },
+    { label: "Integrals", subject: "maths" },
+    { label: "Electrostatic potential", subject: "physics" },
+    { label: "Chemical kinetics", subject: "chemistry" },
+    { label: "Human reproduction", subject: "biology" },
+    { label: "Resources and development", subject: "social" },
+  ],
+] as const;
+
+export function topicLessonHref(topic: string): string {
+  return `/whiteboard?topic=${encodeURIComponent(topic)}`;
+}

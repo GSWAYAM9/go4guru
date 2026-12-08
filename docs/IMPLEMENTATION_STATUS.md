@@ -109,6 +109,8 @@
 
 > **2026-12-05 — AI tutor answers formatted:** Tutor answers now render Markdown (headings, nested lists, bold/italic, code, rules) with KaTeX math through a new safe `MarkdownMath` component instead of showing `###`/`**` markers. The tutor's output budget rose from 1,200 to 8,192 tokens (thinking models used up the old budget and cut answers mid-formula); an answer that still hits the limit drops its half-written formula and tells the student to ask "continue". Tests after final edit: API unit 140 passed; web 120 passed.
 
+> **2026-12-08 — Home page topic strip (ADR-032):** Endless two-row topic pill strip under the hero (opposite directions, faded edges, pause on hover, reduced-motion fallback). Each pill opens the whiteboard with that topic filled in, with no autostart and no credit use. Sections fade in on scroll, and cards lift on hover. Tests after final edit: web 197 passed; type-check clean.
+
 > **2026-12-05 — Live Classroom removed (ADR-022); tutor timeout fix (ADR-022a):** Menu entry and landing links removed, `/classroom` redirects to `/whiteboard`, classroom page UI and its tests deleted; backend classroom API kept. AI tutor: per-call timeout 25 s → 45 s, and a timed-out Gemini model now falls through to the lite model. Tests after final edit: API unit 137 passed; web 118 passed; web type-check clean.
 
 > **2026-12-05 — Computer Science removed:** No longer offered at sign-up for Classes 11–12, and dropped from saved profiles when they are read or saved, so it disappears from the dashboard subject tabs. Web tests: 119 passed.
