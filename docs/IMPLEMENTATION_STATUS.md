@@ -109,6 +109,8 @@
 
 > **2026-12-05 — AI tutor answers formatted:** Tutor answers now render Markdown (headings, nested lists, bold/italic, code, rules) with KaTeX math through a new safe `MarkdownMath` component instead of showing `###`/`**` markers. The tutor's output budget rose from 1,200 to 8,192 tokens (thinking models used up the old budget and cut answers mid-formula); an answer that still hits the limit drops its half-written formula and tells the student to ask "continue". Tests after final edit: API unit 140 passed; web 120 passed.
 
+> **2026-12-09 — Homepage intro video (ADR-037):** The sample-question card is replaced by a 23 s recording of the Nilaa AI teacher (Simli lip-sync + ElevenLabs voice, measured sync within one frame). The video has captions, tap-for-sound and an end screen with topics. An admin/allowlist-only recorder is at /record-intro. Tests after final edit: web 211 passed; production build passes.
+
 > **2026-12-08 — New India prices (ADR-036):** Starter ₹999 (yearly ₹849/mo), Scholar ₹1,599 (₹1,349), Exam Pro ₹2,499 (₹2,099). Credits, Free plan, top-ups and USD unchanged. The plans section uses the owner's plan-sheet copy. Tests after final edit: web 198 passed; API unit+api 166 passed; PG credits 17 passed; production build passes.
 
 > **2026-12-08 — Logo blue palette (ADR-035):** Dark navy replaced sitewide by the logo sky blue (#1565E8 fills, #0A48CD text and hover) across 55 web files; exam section restyled as the logo sky. The styled name now includes a real space ("Nilaa AI"). Tests after final edit: web 198 passed; production build passes.

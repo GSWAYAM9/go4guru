@@ -35,6 +35,6 @@ export const config = {
   // Run on every page. API routes check the session themselves (require-session.ts), and
   // static files and images are skipped.
   matcher: [
-    "/((?!api/|_next/static|_next/image|favicon.ico|assets/|avatars/|.*\\.(?:png|jpg|jpeg|gif|svg|webp|ico|txt|xml|webmanifest|woff2?)$).*)",
+    "/((?!api/|_next/static|_next/image|favicon.ico|assets/|avatars/|brand/|.*\\.(?:png|jpg|jpeg|gif|svg|webp|ico|txt|xml|webmanifest|woff2?)$).*)",
   ],
 };

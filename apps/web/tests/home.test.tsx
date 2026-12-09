@@ -32,7 +32,7 @@ describe("Nilaa AI LandingPage & Core Components", () => {
     ).toBeGreaterThan(0);
   });
 
-  it("marks the sample question, shows real coverage, switches currency pricing, and expands FAQ items", () => {
+  it("shows the teacher intro video, real coverage, switches currency pricing, and expands FAQ items", () => {
     render(
       <AuthProvider>
         <HomePage />
@@ -42,13 +42,11 @@ describe("Nilaa AI LandingPage & Core Components", () => {
     // Coverage figures come from the seeded curriculum (315 chapters).
     expect(screen.getByRole("heading", { name: /315 chapters\./i })).toBeInTheDocument();
 
-    // Hint before answering, then a wrong and a right answer on the sample question.
-    fireEvent.click(screen.getByRole("button", { name: /Show a hint first/i }));
-    expect(screen.getByText(/a = 11 and d = 3/i)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("radio", { name: /A 30/i }));
-    expect(screen.getByText(/Not this one\./i)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("radio", { name: /D 31/i }));
-    expect(screen.getByText(/n − 1 = 30 and n = 31/i)).toBeInTheDocument();
+    // The sample question card is replaced by the teacher's intro video with captions.
+    const intro = screen.getByLabelText(/Nilaa, the AI teacher, introduces herself/i);
+    expect(intro.tagName).toBe("VIDEO");
+    expect(intro.querySelector('track[kind="captions"]')).not.toBeNull();
+    expect(screen.queryByText(/Which term of the AP/i)).toBeNull();
 
     // Switch currency from USD to INR and billing cycle to Yearly
     fireEvent.click(screen.getByRole("button", { name: /India · INR/i }));

@@ -10,7 +10,7 @@ import {
 } from "@/lib/landing-data";
 import { FaqAccordion, PricingSection } from "@/components/landing/interactive-sections";
 import { LandingHeader } from "@/components/landing/landing-header";
-import { PracticePreview } from "@/components/landing/practice-preview";
+import { IntroVideo } from "@/components/landing/intro-video";
 import { Reveal } from "@/components/landing/reveal";
 import { RotatingSubject } from "@/components/landing/rotating-subject";
 import { TopicMarquee } from "@/components/landing/topic-marquee";
@@ -103,7 +103,7 @@ export function LandingPage() {
               </p>
             </div>
 
-            <PracticePreview />
+            <IntroVideo />
           </div>
         </section>
 

@@ -644,3 +644,21 @@ Records significant architectural, security, legal, cost, and data decisions wit
   - The minimum worst-case margins (every credit spent at the ₹0.30 ceiling) are lowered from 50% monthly / 40% yearly to 45% / 35%. The new plans come to 45.6–47.8% monthly and 35.5–37.8% yearly; for a typical student it is about 62% monthly and 55% yearly.
   - The plans section uses the owner's copy: "Your personal AI teacher, anytime, anywhere.", feature chips, and "NCERT · NEET · IIT-JEE · A Go4Guru initiative".
 - **Risk:** Margins depend on the lesson cache. If cached lessons are not reused, real cost moves toward the worst case.
+
+## ADR-037: Homepage intro video of the Nilaa AI teacher
+
+- **Date:** 2026-12-09 · **Status:** Accepted
+- **Context:** The owner asked to replace the homepage sample-question card with an English video of the AI teacher introducing herself, with a proper voice and lip-sync.
+- **Decision:**
+  - **Recorded once, not live.** A live avatar for every visitor would cost money on every view and would need sign-in.
+  - **Recorder:** `/record-intro` is a signed-in page backed by `/api/admin/intro-video`. The route voices only the fixed `INTRO_SCRIPT` (ElevenLabs, "Nilaa AI" voice) and returns a Simli session token. Only platform/content admins, or emails listed in the `INTRO_RECORDER_EMAILS` server setting, may use it; anyone else gets 401/403.
+  - **Lip-sync:** the page records Simli's returned video and audio tracks together, so voice and lips stay in step. Measured: the mouth leads the voice by about one frame (≈33 ms).
+  - **Assets** live in `apps/web/public/brand/intro/`: the clip trimmed to 23.2 s, a 720×720 H.264 MP4 (1.2 MB) for Safari and iOS, a VP9 WebM (0.9 MB), a poster frame, and English WebVTT captions built from ElevenLabs word timings.
+  - **`IntroVideo` component** replaces `PracticePreview` in the hero:
+    - plays muted with on-screen captions;
+    - "Tap for sound" restarts it with the voice;
+    - the end screen offers topic buttons, "Start a free lesson" and "Watch again";
+    - with reduce-motion on, it waits for a tap instead of autoplaying.
+  - **Middleware** now exempts the public `brand/` folder. Before this, video and caption files were redirected to sign-in.
+- **Kept:** `practice-preview.tsx` stays in the code base, unused on the homepage.
+- **Follow-up:** remove `INTRO_RECORDER_EMAILS` from Vercel (both projects) when no more recordings are planned.
