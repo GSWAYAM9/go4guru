@@ -17,10 +17,11 @@ const NO_STORE = { "Cache-Control": "no-store" };
 export async function POST(request: NextRequest) {
   const gate = await requireSession(request);
   if (gate.denied) return gate.denied;
-  const roles = parseUserRoles((gate.session.user as { role?: string | null }).role);
-  if (!canRecordIntro(roles)) {
+  const user = gate.session.user as { role?: string | null; email?: string | null };
+  const roles = parseUserRoles(user.role);
+  if (!canRecordIntro(roles, user.email)) {
     return NextResponse.json(
-      { error: "Only platform or content admins can record the intro video." },
+      { error: "You are not allowed to record the intro video." },
       { status: 403, headers: NO_STORE }
     );
   }

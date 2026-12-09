@@ -129,7 +129,7 @@ export default function IntroVideoRecorderPage() {
       <div>
         <h1 className="text-2xl font-extrabold text-[#0A48CD]">Homepage intro video</h1>
         <p className="mt-1 text-sm text-slate-600">
-          Records the Nilaa AI teacher speaking the homepage introduction. Admins only.
+          Records the Nilaa AI teacher speaking the homepage introduction. Admins and allowed emails only.
         </p>
       </div>
       <div className="flex items-center gap-3">

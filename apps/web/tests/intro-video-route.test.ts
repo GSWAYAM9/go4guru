@@ -20,10 +20,11 @@ const req = (body: unknown = {}) =>
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
-const signedInAs = (role: string | null) =>
-  requireSession.mockResolvedValue({ session: { user: { id: "u1", role } }, denied: null });
+const signedInAs = (role: string | null, email = "someone@example.com") =>
+  requireSession.mockResolvedValue({ session: { user: { id: "u1", role, email } }, denied: null });
 
 beforeEach(() => {
+  process.env.INTRO_RECORDER_EMAILS = "owner@example.com";
   process.env.SIMLI_API_KEY = "simli-test";
   process.env.ELEVENLABS_API_KEY = "eleven-test";
   synthesizeLessonChunkSpeech.mockResolvedValue({
@@ -77,8 +78,17 @@ describe("POST /api/admin/intro-video", () => {
     expect((await POST(req())).status).toBe(502);
   });
 
+  it("lets a student account record only when its email is allowed", async () => {
+    signedInAs("student", "Owner@Example.com");
+    expect((await POST(req())).status).toBe(200);
+    signedInAs("student", "other@example.com");
+    expect((await POST(req())).status).toBe(403);
+  });
+
   it("knows which roles may record", () => {
     expect(canRecordIntro(["platform_admin"])).toBe(true);
-    expect(canRecordIntro(["student", "teacher"])).toBe(false);
+    expect(canRecordIntro(["student", "teacher"], "a@b.com", "")).toBe(false);
+    expect(canRecordIntro(["student"], null, "a@b.com")).toBe(false);
+    expect(canRecordIntro(["student"], " A@B.com ", "x@y.com, a@b.com")).toBe(true);
   });
 });

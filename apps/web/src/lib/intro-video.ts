@@ -12,6 +12,21 @@ export const INTRO_SCRIPT =
 /** Roles allowed to record the homepage introduction. */
 export const INTRO_RECORDER_ROLES = ["platform_admin", "content_admin"] as const;
 
-export function canRecordIntro(roles: readonly string[]): boolean {
-  return roles.some((role) => (INTRO_RECORDER_ROLES as readonly string[]).includes(role));
+/**
+ * Admins may record, and so may the email addresses listed in the INTRO_RECORDER_EMAILS
+ * server setting (comma-separated). The list is read on the server only.
+ */
+export function canRecordIntro(
+  roles: readonly string[],
+  email?: string | null,
+  allowedEmails: string = process.env.INTRO_RECORDER_EMAILS ?? ""
+): boolean {
+  if (roles.some((role) => (INTRO_RECORDER_ROLES as readonly string[]).includes(role))) return true;
+  const normalized = email?.trim().toLowerCase();
+  if (!normalized) return false;
+  return allowedEmails
+    .split(",")
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean)
+    .includes(normalized);
 }
