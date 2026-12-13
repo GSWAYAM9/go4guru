@@ -9,7 +9,7 @@ import {
   type WhiteboardLesson,
   type WhiteboardTeachingLanguage,
 } from "./whiteboard-engine";
-import { generateRobustLesson, isMostlyDevanagari, isMostlyTamilScript } from "./lesson-generator";
+import { generateRobustLesson } from "./lesson-generator";
 
 const CANDIDATE_MODELS = [
   process.env.GEMINI_MODEL?.trim(),
@@ -82,37 +82,14 @@ export interface DoubtResolutionResponse {
   detectedLanguage?: WhiteboardTeachingLanguage;
 }
 
+/** Nilaa AI answers doubts in English only (ADR-038). */
 export function detectDoubtLanguage(
-  prompt: string,
-  defaultLanguage: WhiteboardTeachingLanguage = "English"
+  prompt?: string,
+  defaultLanguage?: WhiteboardTeachingLanguage
 ): WhiteboardTeachingLanguage {
-  const p = (prompt || "").trim();
-  if (!p) return defaultLanguage || "English";
-  // Native scripts: go by whichever script most of the question is written in, so a single
-  // loanword in another script (e.g. "बस" inside a Tamil sentence) doesn't flip the language.
-  const devanagari = (p.match(/[\u0900-\u097F]/g) ?? []).length;
-  const tamil = (p.match(/[\u0B80-\u0BFF]/g) ?? []).length;
-  if (devanagari || tamil) return tamil > devanagari ? "Tamil" : "Hindi";
-  // Romanized Hindi / Hinglish keywords (avoid words common in Indian English like "sir"/"maam")
-  if (
-    /\b(kya|kaise|kaisa|kaisi|kyun|kyu|kyunki|samjha|samjhao|samajh|samajhna|samjhaiye|samajhayein|nahi|nahin|batao|bataiye|mujhe|mera|meri|mere|hota|hoti|hote|phir|fir|ek\s*baar|kripya|chahiye|bolo|thoda|kuch|karein|karo|karna|hai|hain|hoga|hogi|yeh|ye|woh|wo|kaha|kahan|kab|kitna|kitni|aur|mein|bhi|toh|matlab|wala|wali|lekin|sakte|sakta|sakti|raha|rahe|rahi|tha|thi|kaun|kis|kisko|iska|uska)\b/i.test(
-      p
-    )
-  ) {
-    return "Hindi";
-  }
-  // Romanized Tamil / Tanglish keywords
-  if (
-    /\b(enna|ennanu|puriyala|puriyavillai|puriyalai|sollunga|sollu|solli|thadava|innoru|eppadi|epdi|yen|yaen|vanakkam|theriyala|theriyum|vilakkunga|kelvi|konjam|marubadiyum|oru\s*murai|solla\s*mudiyuma|purithal|illai|illa|aamaam|edhukku|ethukku|enakku|ungalukku|pathi|venum|irukku|aagum|pannunga|panna)\b/i.test(
-      p
-    )
-  ) {
-    return "Tamil";
-  }
-  // Plain Latin-script text with no Hindi/Tamil markers: the student asked in English,
-  // so answer in English even if the lesson itself is being taught in Hindi or Tamil.
-  if (/[A-Za-z]/.test(p)) return "English";
-  return defaultLanguage || "English";
+  void prompt;
+  void defaultLanguage;
+  return "English";
 }
 
 function sanitizeText(str: unknown, fallback = ""): string {
@@ -151,8 +128,7 @@ Each lesson contains exactly 5 pedagogical stages (chunks):
 
 Rules:
 - Output valid JSON only, no markdown wrapping, matching the schema.
-- For teachingLanguage = "Hindi", write narration and board notes in simple Hindi using Devanagari script (देवनागरी), never Romanized Hinglish; keep English technical terms in English.
-- For teachingLanguage = "Tamil", write narration and board notes in standard Tamil using Tamil script (தமிழ்), never Romanized "Tanglish"; keep English technical terms in English.
+- Write all narration and board notes in clear, simple English.
 - Whiteboard actions must use only valid opcodes: WRITE_TEXT, INSERT_FORMULA, DRAW_DIAGRAM, DRAW_SHAPE, DRAW_LINE, DRAW_ARROW, HIGHLIGHT.
 - LaTeX formulas must be valid KaTeX syntax without single dollar signs (e.g. "a^2 + b^2 = c^2").
 - Diagram nodes must have numeric x, y, width, height, label, fill, stroke.`;
@@ -238,24 +214,8 @@ Active Board Context: ${req.activeBoardSummary || "Standard lesson canvas"}
 Teaching Language: ${effectiveLanguage}
 Student's Doubt Query: "${req.doubtPrompt}"
 
-MULTILINGUAL INSTRUCTION RULES:
-- The student asked their doubt in: ${effectiveLanguage} (Query: "${req.doubtPrompt}").
-- Respond warmly, accurately, and conceptually in ${effectiveLanguage}.
-- If ${effectiveLanguage} is "Hindi":
-  * ALL Hindi text MUST be written in DEVANAGARI SCRIPT (देवनागरी). NEVER write Hindi in English/Latin letters ("kya", "hota hai", "bahut badhiya") — the voice model pronounces Devanagari most reliably. Keep English science terms in English inside the Hindi sentence (e.g. "inertia का मतलब है…", "force", "acceleration").
-  * spokenText: conversational, friendly spoken Hindi in Devanagari (30-45 seconds, clear and reassuring) for ElevenLabs TTS.
-  * writtenNote: concise 1-2 sentence note in Devanagari (English technical terms allowed).
-  * boardAction: WRITE_TEXT action containing a crisp note in Devanagari.
-  * socraticHint & followUpQuestion: in Devanagari Hindi.
-- If ${effectiveLanguage} is "Hinglish":
-  * spokenText, writtenNote, boardAction, socraticHint & followUpQuestion: friendly Hinglish in Latin letters, English technical terms kept in English.
-- If ${effectiveLanguage} is "Tamil":
-  * ALL Tamil text MUST be written in TAMIL SCRIPT (தமிழ் எழுத்து). NEVER write Tamil in English/Latin letters ("Tanglish" like "romba nalla question", "enna") — the voice model mispronounces Romanized Tamil. Keep English science terms in English inside the Tamil sentence (e.g. "inertia என்பது…", "force", "acceleration").
-  * spokenText: conversational, friendly spoken Tamil in Tamil script (30-45 seconds, clear and reassuring) for ElevenLabs TTS.
-  * writtenNote: concise 1-2 sentence note in Tamil script (English technical terms allowed).
-  * boardAction: WRITE_TEXT action containing a crisp note in Tamil script.
-  * socraticHint & followUpQuestion: in Tamil script.
-- If ${effectiveLanguage} is "English":
+LANGUAGE RULES:
+- Answer in clear, simple English.
   * spokenText: articulate, encouraging English explanation (30-45 seconds).
   * writtenNote: concise 1-2 sentence English note.
   * boardAction: WRITE_TEXT action on board.
@@ -310,15 +270,6 @@ Respond strictly in JSON:
       if (!text) continue;
 
       const parsed = parseGeminiJsonResponse<DoubtResolutionResponse>(text);
-      if (effectiveLanguage === "Tamil" && parsed.spokenText && !isMostlyTamilScript(parsed.spokenText)) {
-        // Romanized Tamil is mispronounced by the voice model — ask the next model instead.
-        console.warn(`[doubt] ${model} answered Tamil in Latin letters; trying next model`);
-        continue;
-      }
-      if (effectiveLanguage === "Hindi" && parsed.spokenText && !isMostlyDevanagari(parsed.spokenText)) {
-        console.warn(`[doubt] ${model} answered Hindi in Latin letters; trying next model`);
-        continue;
-      }
       if (parsed.spokenText && parsed.boardAction) {
         parsed.detectedLanguage = effectiveLanguage;
         if (!isValidWhiteboardAction(parsed.boardAction)) {
@@ -353,20 +304,9 @@ function buildFallbackDoubtResolution(
   seq: number
 ): DoubtResolutionResponse {
   const effectiveLanguage = detectDoubtLanguage(req.doubtPrompt, req.teachingLanguage);
-  const isHindi = effectiveLanguage === "Hindi" || effectiveLanguage === "Hinglish";
-  const isTamil = effectiveLanguage === "Tamil";
+  const spoken = `Great question about "${req.doubtPrompt}". Connecting it to ${req.currentSegmentTitle}: ${req.currentSegmentSummary} Notice how each piece connects logically to the fundamental law. Check the clarification note pinned to our board!`;
 
-  const spoken = isHindi
-    ? `बहुत अच्छा सवाल है! "${req.doubtPrompt}" को समझने के लिए, ध्यान दें कि ${req.currentSegmentSummary}। जब हम बेसिक नियमों पर टिके रहते हैं, तो हर स्टेप बिल्कुल साफ हो जाता है। बोर्ड पर यह नोट देखें।`
-    : isTamil
-      ? `மிகச் சிறந்த கேள்வி! "${req.doubtPrompt}" என்பதைப் புரிந்து கொள்ள, ${req.currentSegmentSummary} என்பதை நினைவில் கொள்ளுங்கள். போர்டில் உள்ள புதிய குறிப்பைப் பாருங்கள்.`
-      : `Great question about "${req.doubtPrompt}". Connecting it to ${req.currentSegmentTitle}: ${req.currentSegmentSummary} Notice how each piece connects logically to the fundamental law. Check the clarification note pinned to our board!`;
-
-  const note = isHindi
-    ? `संदेह निवारण: ${req.doubtPrompt} → ${req.currentSegmentSummary.slice(0, 80)}`
-    : isTamil
-      ? `சந்தேக விளக்கம்: ${req.doubtPrompt} → ${req.currentSegmentSummary.slice(0, 80)}`
-      : `Doubt resolved: ${req.doubtPrompt} → ${req.currentSegmentSummary.slice(0, 80)}`;
+  const note = `Doubt resolved: ${req.doubtPrompt} → ${req.currentSegmentSummary.slice(0, 80)}`;
 
   const boardAction = makeAction(
     `doubt_action_${seq}`,
@@ -389,16 +329,8 @@ function buildFallbackDoubtResolution(
     writtenNote: note,
     formulaLatex: req.currentFormulaLatex,
     boardAction,
-    socraticHint: isHindi
-      ? "कौन सा नियम ज्ञात मानों को अज्ञात चर से जोड़ता है?"
-      : isTamil
-        ? "தெரிந்த மதிப்புகளைத் தெரியாத மாறியுடன் இணைக்கும் அடிப்படை விதி எது?"
-        : "What fundamental rule relates the known values to the unknown variable?",
-    followUpQuestion: isHindi
-      ? "क्या यह स्पष्ट है, या हम एक उदाहरण साथ में हल करें?"
-      : isTamil
-        ? "இது தெளிவாக உள்ளதா, அல்லது நாம் ஒன்றாக ஒரு கணக்கைச் செய்யலாமா?"
-        : "Does this clear the doubt, or would you like to solve a numerical together?",
+    socraticHint: "What fundamental rule relates the known values to the unknown variable?",
+    followUpQuestion: "Does this clear the doubt, or would you like to solve a numerical together?",
     detectedLanguage: effectiveLanguage,
   };
 }

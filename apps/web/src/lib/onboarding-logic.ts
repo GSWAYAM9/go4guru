@@ -122,31 +122,12 @@ export const RELATIONSHIP_OPTIONS = [
   "Self (18+ Learner)",
 ] as const;
 
+/** Nilaa AI teaches in English only (ADR-038). */
 export const LANGUAGE_OPTIONS = [
   {
     code: "en",
     title: "English",
     subtitle: "Live whiteboard, voice & explanations in English",
-  },
-  {
-    code: "hi",
-    title: "हिन्दी · Hindi",
-    subtitle: "Speak in Hindi or Hinglish; keep formulas & board in English",
-  },
-  {
-    code: "ta",
-    title: "தமிழ் · Tamil",
-    subtitle: "Explain concepts in Tamil with English STEM terminology",
-  },
-  {
-    code: "es",
-    title: "Español · Spanish",
-    subtitle: "Interactive whiteboard and voice tutoring in Spanish",
-  },
-  {
-    code: "fr",
-    title: "Français · French",
-    subtitle: "Interactive whiteboard and voice tutoring in French",
   },
 ] as const;
 
@@ -219,7 +200,7 @@ export function validateCityName(raw: string): ValidationResult {
 }
 
 /** Subjects no longer offered; dropped from saved profiles when they are read or saved. */
-export const RETIRED_SUBJECTS: ReadonlyArray<string> = ["Computer Science"];
+export const RETIRED_SUBJECTS: ReadonlyArray<string> = ["Computer Science", "Hindi"]; // Hindi: English-only (ADR-038)
 
 export function withoutRetiredSubjects(subjects: ReadonlyArray<string>): string[] {
   return subjects.filter(
@@ -248,7 +229,6 @@ export function getSubjectsForGrade(gradeLabel: string): string[] {
       "Science",
       "English",
       "Social Studies",
-      "Hindi",
       "Logic & Puzzles",
     ];
   }
@@ -257,7 +237,6 @@ export function getSubjectsForGrade(gradeLabel: string): string[] {
     "Science",
     "English",
     "Social Science",
-    "Hindi",
     "Coding & Robotics",
   ];
 }
@@ -391,24 +370,9 @@ export function validateOnboardingPayload(
     };
   }
 
-  const validLangCodes = new Set<string>(LANGUAGE_OPTIONS.map((l) => l.code));
-  const languages = Array.isArray(raw.languages)
-    ? raw.languages
-        .map((item) => String(item).trim())
-        .filter((code) => validLangCodes.has(code))
-    : [];
-  if (languages.length === 0) {
-    return {
-      valid: false,
-      field: "languages",
-      message: "Please pick at least one learning language.",
-    };
-  }
-
-  const primaryLanguage =
-    raw.primaryLanguage && languages.includes(raw.primaryLanguage)
-      ? raw.primaryLanguage
-      : languages[0];
+  // English only (ADR-038): whatever the client sends, the saved learning language is English.
+  const languages = ["en"];
+  const primaryLanguage = "en";
 
   return {
     valid: true,

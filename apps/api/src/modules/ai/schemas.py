@@ -8,6 +8,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field
 
+from src.core.languages import EnglishLanguageCode, OptionalEnglishLanguageCode
+
 TeachingMode = Literal[
     "explain",
     "hint",
@@ -154,7 +156,7 @@ class AiSessionCreateRequest(BaseModel):
     session_type: Literal["tutor", "doubt", "lesson_companion", "revision"] = "tutor"
     title: str = Field(min_length=2, max_length=200)
     teaching_mode: TeachingMode = "explain"
-    language_code: str | None = Field(default=None, max_length=16)
+    language_code: OptionalEnglishLanguageCode = Field(default=None, max_length=16)
     subject_id: UUID | None = None
     chapter_id: UUID | None = None
     topic_id: UUID | None = None
@@ -176,13 +178,13 @@ class AiSessionOut(BaseModel):
 
 class AiModeUpdateRequest(BaseModel):
     teaching_mode: TeachingMode
-    language_code: str | None = Field(default=None, max_length=16)
+    language_code: OptionalEnglishLanguageCode = Field(default=None, max_length=16)
 
 
 class AiTurnRequest(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
     teaching_mode: TeachingMode | None = None
-    language_code: str | None = Field(default=None, max_length=16)
+    language_code: OptionalEnglishLanguageCode = Field(default=None, max_length=16)
     preferred_provider: Literal["auto", "gemini", "openai", "anthropic"] = "auto"
 
 
@@ -221,7 +223,7 @@ class KnowledgeDocIngestRequest(BaseModel):
     title: str = Field(min_length=2, max_length=240)
     content_markdown: str = Field(min_length=10, max_length=200000)
     hierarchy_path: str = Field(min_length=3, max_length=512)
-    language_code: str = Field(default="en", max_length=16)
+    language_code: EnglishLanguageCode = Field(default="en", max_length=16)
     curriculum_version_id: UUID | None = None
     grade_id: UUID | None = None
     subject_id: UUID | None = None

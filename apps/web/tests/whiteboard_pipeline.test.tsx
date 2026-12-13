@@ -51,7 +51,7 @@ describe("GO4GURU Whiteboard AI Teacher Pipeline", () => {
 
   it("Step 2: ElevenLabs chunk speech normalizes LaTeX and handles multilingual text", async () => {
     const englishMath = "Let's apply F = \\frac{m \\times a}{2} and x^2 + y^2 = r^2";
-    const spoken = normalizeMathForSpeech(englishMath, "English");
+    const spoken = normalizeMathForSpeech(englishMath);
     expect(spoken).toContain("over");
     expect(spoken).toContain("times");
     expect(spoken).toContain("squared");
@@ -86,32 +86,19 @@ describe("GO4GURU Whiteboard AI Teacher Pipeline", () => {
     expect(doubt.socraticHint).toBeTruthy();
   });
 
-  it("Multilingual support: Tamil and Hindi doubt resolution produces culturally aligned explanations", async () => {
-    const hindiDoubt = await resolveDoubtWithGemini({
+  it("Doubts asked in another language are still answered in English (ADR-038)", async () => {
+    const doubt = await resolveDoubtWithGemini({
       doubtPrompt: "इनर्शिया क्या होता है?",
       topic: "Laws of Motion",
       subject: "Physics",
       gradeLabel: "Class 10 · CBSE",
-      teachingLanguage: "Hindi",
+      teachingLanguage: "English",
       currentSegmentTitle: "Step 1: Try it first",
       currentSegmentSummary: "Inertia is resistance to change of motion.",
     });
-
-    expect(hindiDoubt.spokenText).toBeTruthy();
-    expect(hindiDoubt.boardAction).toBeDefined();
-
-    const tamilDoubt = await resolveDoubtWithGemini({
-      doubtPrompt: "நிலைமம் என்றால் என்ன?",
-      topic: "Laws of Motion",
-      subject: "Physics",
-      gradeLabel: "Class 10 · CBSE",
-      teachingLanguage: "Tamil",
-      currentSegmentTitle: "Step 1: Try it first",
-      currentSegmentSummary: "Inertia is resistance to change of motion.",
-    });
-
-    expect(tamilDoubt.spokenText).toBeTruthy();
-    expect(tamilDoubt.boardAction).toBeDefined();
+    expect(doubt.spokenText).toBeTruthy();
+    expect(doubt.detectedLanguage).toBe("English");
+    expect(doubt.boardAction).toBeDefined();
   });
 
   it("Step 1: Real Numbers generates Mathematics content without physics/inertia notes", async () => {
@@ -202,12 +189,10 @@ describe("GO4GURU Whiteboard AI Teacher Pipeline", () => {
     expect(doubt.boardAction.opcode).toBe("WRITE_TEXT");
   });
 
-  it("Step 8: detectDoubtLanguage identifies English, Hindi (Devanagari & Hinglish), and Tamil (Tamil script & Tanglish)", () => {
+  it("Step 8: detectDoubtLanguage always answers in English (ADR-038)", () => {
     expect(detectDoubtLanguage("why is momentum conserved?", "English")).toBe("English");
-    expect(detectDoubtLanguage("गति का दूसरा नियम समझाइए", "English")).toBe("Hindi");
-    expect(detectDoubtLanguage("mujhe inertia samajh nahi aaya fir se samjhao", "English")).toBe("Hindi");
-    expect(detectDoubtLanguage("நிலைமம் என்றால் என்ன?", "English")).toBe("Tamil");
-    expect(detectDoubtLanguage("enaku puriyala innoru thadava sollunga", "English")).toBe("Tamil");
+    expect(detectDoubtLanguage("गति का दूसरा नियम समझाइए", "English")).toBe("English");
+    expect(detectDoubtLanguage("நிலைமம் என்றால் என்ன?", "English")).toBe("English");
   });
 
   it("Step 9: resolveDoubtWithGemini handles speech synthesis fallback cleanly", async () => {
@@ -226,8 +211,7 @@ describe("GO4GURU Whiteboard AI Teacher Pipeline", () => {
     expect(doubt.boardAction.payload.color).toBe("#C2410C");
   });
 
-  it("Step 10: Multimodal Audio Transcription API route handles base64 audio in Hindi, Tamil, and English", async () => {
-    // English test
+  it("Step 10: Audio transcription route handles base64 audio in English", async () => {
     const reqEn = new NextRequest("http://localhost:3000/api/whiteboard/transcribe-audio", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -242,40 +226,12 @@ describe("GO4GURU Whiteboard AI Teacher Pipeline", () => {
     expect(dataEn.ok).toBe(true);
     expect(dataEn.transcript).toBeTruthy();
 
-    // Hindi test
-    const reqHi = new NextRequest("http://localhost:3000/api/whiteboard/transcribe-audio", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        audioBase64: "dGVzdC1hdWRpby1oaW5kaQ==",
-        language: "Hindi",
-      }),
-    });
-    const resHi = await transcribeAudioRoute(reqHi);
-    const dataHi = await resHi.json();
-    expect(dataHi.ok).toBe(true);
-    expect(dataHi.transcript).toMatch(/[\u0900-\u097F]|inertia|explain/i);
-
-    // Tamil test
-    const reqTa = new NextRequest("http://localhost:3000/api/whiteboard/transcribe-audio", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        audioBase64: "dGVzdC1hdWRpby10YW1pbA==",
-        language: "Tamil",
-      }),
-    });
-    const resTa = await transcribeAudioRoute(reqTa);
-    const dataTa = await resTa.json();
-    expect(dataTa.ok).toBe(true);
-    expect(dataTa.transcript).toMatch(/[\u0B80-\u0BFF]|inertia|explain/i);
   });
 
-  it("Step 11: 1-Click Quick Doubt chips resolve reliably for English, Hindi, and Tamil without mic hardware dependencies", async () => {
+  it("Step 11: 1-Click Quick Doubt chips resolve reliably without mic hardware dependencies", async () => {
     const doubts = [
       { text: "Can you explain once again in simple words?", lang: "English" as const },
-      { text: "क्या आप इसे दोबारा आसान शब्दों में समझा सकते हैं?", lang: "Hindi" as const },
-      { text: "இதை மீண்டும் எளிய முறையில் விளக்க முடியுமா?", lang: "Tamil" as const },
+      { text: "Why does inertia depend on mass?", lang: "English" as const },
     ];
 
     for (const item of doubts) {

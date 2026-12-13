@@ -8,6 +8,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field
 
+from src.core.languages import EnglishLanguageCode
+
 HomeworkSubjectArea = Literal[
     "mathematics",
     "physics",
@@ -335,7 +337,7 @@ class StagedSubmissionRequest(BaseModel):
     upload_ids: list[UUID] = Field(min_length=1, max_length=50)
     title: str = Field(default="Homework Submission", min_length=1, max_length=200)
     selected_subject: HomeworkSubjectSelection = "auto"
-    language_code: str = Field(default="en", min_length=2, max_length=16)
+    language_code: EnglishLanguageCode = Field(default="en", min_length=2, max_length=16)
     manual_transcript: str | None = Field(default=None, max_length=20000)
 
 

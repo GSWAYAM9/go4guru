@@ -10,11 +10,8 @@ import {
   EXAM_OPTIONS,
   getSubjectsForGrade,
   GRADE_GROUPS,
-  LANGUAGE_OPTIONS,
   type OnboardingProfileRecord,
-  promotePrimaryLanguage,
   RELATIONSHIP_OPTIONS,
-  toggleLanguageSelection,
   validateCityName,
   validateEmailAddress,
   validateLettersOnlyName,
@@ -23,7 +20,7 @@ import {
 import { InteractiveLabPreview } from "./interactive-lab-preview";
 import { BrandLogo } from "@/components/brand/brand";
 
-const TOTAL_STEPS = 7;
+const TOTAL_STEPS = 6;
 
 export function OnboardingWizard() {
   const router = useRouter();
@@ -205,10 +202,11 @@ export function OnboardingWizard() {
     }
     setSchoolName(schoolCheck.normalized);
     setCity(cityCheck.normalized);
-    setStep(7);
+    // Step 6 is the last step: lessons are in English, so there is no language step (ADR-038).
+    void handleFinish(schoolCheck.normalized, cityCheck.normalized);
   }
 
-  async function handleFinish() {
+  async function handleFinish(finalSchoolName = schoolName, finalCity = city) {
     setSaving(true);
     setSubmitError(null);
     try {
@@ -224,10 +222,10 @@ export function OnboardingWizard() {
           board,
           exams,
           subjects,
-          schoolName: schoolName.trim(),
-          city: city.trim(),
-          languages,
-          primaryLanguage: languages[0] ?? "en",
+          schoolName: finalSchoolName.trim(),
+          city: finalCity.trim(),
+          languages: ["en"],
+          primaryLanguage: "en",
         }),
       });
       const data = (await res.json()) as {
@@ -819,100 +817,12 @@ export function OnboardingWizard() {
 
               <button
                 type="submit"
-                className="w-full rounded-xl bg-[#1565E8] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0A48CD]"
-              >
-                Continue
-              </button>
-            </form>
-          ) : null}
-
-          {/* STEP 7: Learning Languages */}
-          {step === 7 ? (
-            <div className="mt-8 space-y-5">
-              <div>
-                <h1 className="font-display text-3xl font-bold tracking-tight text-[#0A48CD]">
-                  Which languages should Nilaa AI teach in?
-                </h1>
-                <p className="mt-2 text-sm text-slate-600">
-                  Pick one or more. Your first choice becomes your primary tutor
-                  voice and whiteboard language. Last step, then you&apos;re in.
-                </p>
-              </div>
-
-              <div className="space-y-2.5">
-                {LANGUAGE_OPTIONS.map((lang) => {
-                  const selected = languages.includes(lang.code);
-                  const isPrimary = languages[0] === lang.code;
-                  return (
-                    <div
-                      key={lang.code}
-                      className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3.5 transition ${
-                        selected
-                          ? "border-[#1D4ED8] bg-[#EEF3FF] ring-1 ring-[#1D4ED8]"
-                          : "border-slate-200 bg-white hover:border-slate-300"
-                      }`}
-                    >
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setLanguages((prev) =>
-                            toggleLanguageSelection(prev, lang.code)
-                          )
-                        }
-                        aria-pressed={selected}
-                        className="flex flex-1 items-start gap-2.5 text-left"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border text-[10px] font-bold ${
-                            selected
-                              ? "border-[#1D4ED8] bg-[#1D4ED8] text-white"
-                              : "border-slate-300 bg-white text-transparent"
-                          }`}
-                        >
-                          ✓
-                        </span>
-                        <span>
-                          <span className="block text-sm font-semibold text-[#0A48CD]">
-                            {lang.title}
-                          </span>
-                          <span className="mt-0.5 block text-xs text-slate-600">
-                            {lang.subtitle}
-                          </span>
-                        </span>
-                      </button>
-
-                      {isPrimary ? (
-                        <span className="shrink-0 text-xs font-semibold text-[#1D4ED8]">
-                          Primary
-                        </span>
-                      ) : selected ? (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setLanguages((prev) =>
-                              promotePrimaryLanguage(prev, lang.code)
-                            )
-                          }
-                          className="shrink-0 text-xs font-medium text-slate-600 underline hover:text-[#0A48CD]"
-                        >
-                          Make primary
-                        </button>
-                      ) : null}
-                    </div>
-                  );
-                })}
-              </div>
-
-              <button
-                type="button"
                 disabled={saving}
-                onClick={() => void handleFinish()}
                 className="w-full rounded-xl bg-[#1565E8] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0A48CD] disabled:opacity-60"
               >
                 {saving ? "Saving your workspace..." : "Finish & Open Nilaa AI"}
               </button>
-            </div>
+            </form>
           ) : null}
         </div>
 

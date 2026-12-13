@@ -72,7 +72,8 @@ describe("whiteboard store playback", () => {
 
     // A fresh read, as after a page reload.
     const reloaded = await store.getWhiteboardState("u1");
-    expect(reloaded.preferences.teachingLanguage).toBe("Hindi");
+    // Saved before the English-only change: an old Hindi preference now loads as English.
+    expect(reloaded.preferences.teachingLanguage).toBe("English");
     expect(reloaded.activeSession).toMatchObject({
       id: "wb-store-1",
       isPaused: true,

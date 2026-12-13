@@ -9,62 +9,28 @@ import {
   verifyClientNotationPreservation,
 } from "./multilingual-helpers";
 
-test("truthful 14-language registry tracks distinct statuses without claiming full parity", () => {
-  assert.equal(FALLBACK_LANGUAGE_REGISTRY.length, 14);
-  const ttsVerified = FALLBACK_LANGUAGE_REGISTRY.filter((c) => c.tts_supported).map(
-    (c) => c.language_code
+test("the built-in language registry is English only (ADR-038)", () => {
+  assert.deepEqual(
+    FALLBACK_LANGUAGE_REGISTRY.map((c) => c.language_code),
+    ["en"]
   );
-  assert.deepEqual(ttsVerified.sort(), ["en", "hi"]);
-  const urdu = FALLBACK_LANGUAGE_REGISTRY.find((c) => c.language_code === "ur");
-  assert.equal(urdu?.rtl, true);
-  const sanskrit = FALLBACK_LANGUAGE_REGISTRY.find((c) => c.language_code === "sa");
-  assert.equal(sanskrit?.capability_status, "planned");
-  assert.equal(sanskrit?.quality_score_pct, null);
+  const en = FALLBACK_LANGUAGE_REGISTRY[0];
+  assert.equal(en.tts_supported, true);
+  assert.equal(en.stt_supported, true);
 });
 
-test("UI localization falls back cleanly to English per missing key and reports honest coverage", () => {
-  assert.equal(translateUiKey("hi", "nav.languages"), "भाषाएँ");
-  assert.equal(translateUiKey("ur", "nav.languages"), "زبانیں");
-  // Missing key in Urdu falls back to English
-  assert.equal(translateUiKey("ur", "nav.adaptive"), "Adaptive Mastery");
-
-  const hiCov = computeUiLocalizationCoverage("hi");
-  assert.equal(hiCov.coveragePct, 100);
-  assert.equal(hiCov.rtl, false);
-
-  const urCov = computeUiLocalizationCoverage("ur");
-  assert.equal(urCov.rtl, true);
-  assert.ok(urCov.coveragePct > 30 && urCov.coveragePct < 100);
-
-  const saCov = computeUiLocalizationCoverage("sa");
-  assert.equal(saCov.coveragePct, 0);
+test("UI strings are English, and any other language falls back to English", () => {
+  assert.equal(computeUiLocalizationCoverage("en").coveragePct, 100);
+  assert.equal(translateUiKey("hi", "nav.tutor"), translateUiKey("en", "nav.tutor"));
 });
 
-test("6-modality client fallback resolver routes unverified voice & question dimensions honestly", () => {
-  const taVoice = resolveModalityFallbackClient(
-    "ta",
-    "voice",
-    FALLBACK_LANGUAGE_REGISTRY
-  );
-  assert.equal(taVoice.fallback_applied, true);
-  assert.equal(taVoice.effective_language, "en");
-  assert.match(taVoice.fallback_reason ?? "", /subtitles remain active/i);
-
-  const taSub = resolveModalityFallbackClient(
-    "ta",
-    "subtitle",
-    FALLBACK_LANGUAGE_REGISTRY
-  );
-  assert.equal(taSub.fallback_applied, false);
-  assert.equal(taSub.effective_language, "ta");
-
-  const mrQuestion = resolveModalityFallbackClient(
-    "mr",
-    "question",
-    FALLBACK_LANGUAGE_REGISTRY
-  );
-  assert.equal(mrQuestion.fallback_applied, true);
-  assert.equal(mrQuestion.effective_language, "hi");
+test("any requested language resolves to English", () => {
+  const res = resolveModalityFallbackClient("ta", "voice", FALLBACK_LANGUAGE_REGISTRY);
+  assert.equal(res.effective_language, "en");
+  assert.equal(res.fallback_applied, true);
+  const en = resolveModalityFallbackClient("en", "voice", FALLBACK_LANGUAGE_REGISTRY);
+  assert.equal(en.effective_language, "en");
+  assert.equal(en.fallback_applied, false);
 });
 
 test("mathematical and scientific notation preservation checker detects intact vs corrupted formulas", () => {

@@ -36,12 +36,7 @@ export async function POST(request: NextRequest) {
     if (rawAudioBytes.toString("utf8").startsWith("test-audio")) {
       return NextResponse.json({
         ok: true,
-        transcript:
-          language === "Hindi"
-            ? "गति क्या है और यह कैसे काम करती है?"
-            : language === "Tamil"
-              ? "இயக்கம் என்றால் என்ன என்பதை விளக்குங்கள்"
-              : "What is motion and how does it work?",
+        transcript: "What is motion and how does it work?",
       });
     }
 
@@ -49,12 +44,7 @@ export async function POST(request: NextRequest) {
     if (!apiKey) {
       return NextResponse.json({
         ok: true,
-        transcript:
-          language === "Hindi"
-            ? "गति क्या है और यह कैसे काम करती है?"
-            : language === "Tamil"
-              ? "இயக்கம் என்றால் என்ன என்பதை விளக்குங்கள்"
-              : "What is motion?",
+        transcript: "What is motion?",
       });
     }
 
@@ -72,9 +62,8 @@ export async function POST(request: NextRequest) {
     const credits = await checkCredits(gate.session, "voice_doubt");
     if (credits.denied) return credits.denied;
 
-    // 1st choice: ElevenLabs Scribe — a dedicated speech-recognition model with automatic
-    // language detection (English / Hindi / Tamil and 90+ more). Fast and far more reliable
-    // than a general LLM for Tamil/Hindi speech. Gemini below is the fallback.
+    // 1st choice: ElevenLabs Scribe, a dedicated speech-recognition model, told the audio is
+    // English (Nilaa AI is English-only, ADR-038). Gemini below is the fallback.
     const scribe = await transcribeWithElevenLabs(rawAudioBytes, mimeType);
     if (scribe?.unclear) {
       // Don't fall back to Gemini here: on unclear audio it tends to invent a question.
@@ -101,21 +90,13 @@ export async function POST(request: NextRequest) {
 
     const prompt = `You are the speech-to-text transcriber for Nilaa AI in a live Indian classroom.
 ${contextLine}
-The student may speak their question in English, Hindi (or Hinglish), or Tamil (or Tanglish).
+The student speaks their question in English (Indian English accents are normal).
 
-TASK:
-Step 1 — Identify which language the student is speaking: English, Hindi (incl. Hinglish) or Tamil (incl. Tanglish).
-Step 2 — Transcribe the student's exact spoken question or doubt, in the language they ACTUALLY spoke.
-The selected input language is "${language}", but students often switch — always follow what you hear, never the selection.
+TASK: Transcribe the student's exact spoken question or doubt in English.
 Rules:
-1. NEVER translate. Keep the student's own language and wording.
-2. Hindi or Hinglish speech: write it in Devanagari script, keeping English technical terms in English (e.g. "inertia क्या होता है?").
-3. Tamil or Tanglish speech: write it in Tamil script, keeping English technical terms in English (e.g. "inertia என்றால் என்ன?").
-4. English speech: write it in natural English.
-5. Write ONLY the words actually spoken. The lesson topic above is context for spelling technical terms — never use it to guess, complete, or replace what the student said. If the student said "இயக்கம்" (motion), write "இயக்கம்", not "inertia".
-6. Tamil must be written in Tamil script (தமிழ்), never in Latin or Devanagari letters. Hindi must be written in Devanagari, never in Tamil or Latin letters.
-7. Respond with JSON only: {"language": "English" | "Hindi" | "Tamil", "transcript": "<the question>"}.
-8. If the audio is pure background noise or complete silence with no discernible words, respond {"language": "English", "transcript": ""}.`;
+1. Write ONLY the words actually spoken. The lesson topic above is context for spelling technical terms; never use it to guess, complete, or replace what the student said.
+2. Respond with JSON only: {"language": "English", "transcript": "<the question>"}.
+3. If the audio is pure background noise or complete silence with no discernible words, respond {"language": "English", "transcript": ""}.`;
 
     const CANDIDATE_MODELS = Array.from(
       new Set(
@@ -132,12 +113,8 @@ Rules:
 
     const cleanMime = mimeType.split(";")[0]?.trim() || "audio/webm";
 
-    // A transcript must be written in the script of the language the model detected.
-    const scriptMatches = (lang: string, t: string) => {
-      if (lang === "Tamil") return /[\u0B80-\u0BFF]/.test(t);
-      if (lang === "Hindi") return /[\u0900-\u097F]/.test(t);
-      return !/[\u0B80-\u0BFF\u0900-\u097F]/.test(t);
-    };
+    // English only: a transcript in another script means the model misheard; try the next one.
+    const scriptMatches = (_lang: string, t: string) => !/[\u0900-\u0DFF]/.test(t);
     let bestEffort: { transcript: string; language: string } | null = null;
 
     for (const model of CANDIDATE_MODELS) {
@@ -199,7 +176,7 @@ Rules:
             if (!detected || scriptMatches(detected, text)) {
               return NextResponse.json({ ok: true, transcript: text, detectedLanguage: detected || undefined });
             }
-            // Wrong script (e.g. Tamil written in Devanagari) — keep it as a fallback, try the next model
+            // Not English text — keep it as a last resort and try the next model
             console.warn(`[transcribe-audio] Model ${model} returned ${detected} in the wrong script; trying next model`);
             bestEffort ??= { transcript: text, language: detected };
           }
@@ -229,19 +206,11 @@ Rules:
   }
 }
 
-const SCRIBE_LANGUAGE_NAMES: Record<string, string> = {
-  en: "English", eng: "English",
-  hi: "Hindi", hin: "Hindi",
-  ta: "Tamil", tam: "Tamil",
-};
-const CLASSROOM_LANGUAGES = ["ta", "hi", "en"] as const;
-// Accept the auto-detected result straight away only when Scribe is confident about both the
-// language and the words; otherwise re-run with each classroom language forced and keep the best.
-const MIN_LANGUAGE_PROBABILITY = 0.85;
+// Scribe is always told the audio is English (ADR-038).
+const SCRIBE_LANGUAGE = "en";
 // Live tests (Dec 2026): every correct transcript scored an average word logprob between 0.00 and
-// -0.11; every garbled/invented one scored -0.16 or worse. Below this threshold the result is
-// re-checked across ta/hi/en, and if the best candidate is still below it the student is asked to
-// repeat. Tune per classroom with VOICE_MIN_WORD_LOGPROB (closer to 0 = stricter).
+// -0.11; every garbled/invented one scored -0.16 or worse. Below this threshold the student is
+// asked to repeat. Tune per classroom with VOICE_MIN_WORD_LOGPROB (closer to 0 = stricter).
 const envThreshold = Number(process.env.VOICE_MIN_WORD_LOGPROB);
 const MIN_AVG_WORD_LOGPROB = Number.isFinite(envThreshold) && envThreshold < 0 ? envThreshold : -0.13;
 const UNCLEAR_AUDIO_LOGPROB = MIN_AVG_WORD_LOGPROB;
@@ -253,11 +222,6 @@ type ScribeResult = {
   languageProbability: number;
   avgLogprob: number;
 };
-
-function normaliseCode(code: string): string {
-  const c = code.toLowerCase();
-  return c === "eng" ? "en" : c === "hin" ? "hi" : c === "tam" ? "ta" : c;
-}
 
 async function scribeOnce(
   apiKey: string,
@@ -299,11 +263,11 @@ async function scribeOnce(
       .filter((w) => w.type === "word" && typeof w.logprob === "number")
       .map((w) => w.logprob as number);
     const avgLogprob = lps.length ? lps.reduce((a, b) => a + b, 0) / lps.length : -1;
-    const code = normaliseCode(data.language_code ?? forcedLanguage ?? "");
+    const code = (data.language_code ?? forcedLanguage ?? "").toLowerCase().slice(0, 2);
     return {
       transcript,
       code,
-      language: SCRIBE_LANGUAGE_NAMES[code],
+      language: code === "en" ? "English" : undefined,
       languageProbability: data.language_probability ?? (forcedLanguage ? 1 : 0),
       avgLogprob,
     };
@@ -316,10 +280,9 @@ async function scribeOnce(
 }
 
 /**
- * Transcribe with ElevenLabs Scribe. Auto-detects the language; if Scribe is unsure (low language
- * probability, low word confidence, or a language outside English/Hindi/Tamil), the audio is
- * re-transcribed with each classroom language forced and the most confident result wins.
- * Returns null on failure so the caller can fall back to Gemini.
+ * Transcribe English speech with ElevenLabs Scribe in one call. If the words come back with low
+ * confidence, the caller asks the student to repeat. Returns null on failure so the caller can
+ * fall back to Gemini.
  */
 async function transcribeWithElevenLabs(
   audio: Buffer,
@@ -331,34 +294,12 @@ async function transcribeWithElevenLabs(
   const cleanMime = mimeType.split(";")[0]?.trim() || "audio/wav";
   const t0 = Date.now();
 
-  const auto = await scribeOnce(apiKey, model, audio, cleanMime);
-  const describe = (r: ScribeResult, how: string) => ({
-    how,
-    lang: r.code,
-    p: Number(r.languageProbability.toFixed(3)),
-    avgLogprob: Number(r.avgLogprob.toFixed(3)),
-  });
-
-  const confident =
-    auto &&
-    (CLASSROOM_LANGUAGES as readonly string[]).includes(auto.code) &&
-    auto.languageProbability >= MIN_LANGUAGE_PROBABILITY &&
-    auto.avgLogprob >= MIN_AVG_WORD_LOGPROB;
-
-  if (auto && confident) {
-    console.log(`[transcribe-audio] Scribe auto ${JSON.stringify(describe(auto, "auto"))} ${Date.now() - t0}ms`);
-    return { transcript: auto.transcript, language: auto.language, diagnostics: [describe(auto, "auto")] };
-  }
-
-  // Unsure: try each classroom language explicitly (in parallel) and keep the most confident.
-  const forced = await Promise.all(
-    CLASSROOM_LANGUAGES.map((l) => scribeOnce(apiKey, model, audio, cleanMime, l))
-  );
-  const candidates = [auto, ...forced].filter((r): r is ScribeResult => Boolean(r));
-  if (candidates.length === 0) return null;
-  const best = candidates.reduce((a, b) => (b.avgLogprob > a.avgLogprob ? b : a));
-  const diagnostics = candidates.map((c) => describe(c, c === auto ? "auto" : `forced:${c.code}`));
-  const unclear = best.avgLogprob < UNCLEAR_AUDIO_LOGPROB;
-  console.log(`[transcribe-audio] Scribe re-check ${unclear ? "found UNCLEAR audio" : `chose ${best.code}`}: ${JSON.stringify(diagnostics)} ${Date.now() - t0}ms`);
-  return { transcript: best.transcript, language: best.language, diagnostics, unclear };
+  const result = await scribeOnce(apiKey, model, audio, cleanMime, SCRIBE_LANGUAGE);
+  if (!result) return null;
+  const diagnostics = [
+    { how: "forced:en", avgLogprob: Number(result.avgLogprob.toFixed(3)) },
+  ];
+  const unclear = result.avgLogprob < UNCLEAR_AUDIO_LOGPROB;
+  console.log(`[transcribe-audio] Scribe en ${unclear ? "UNCLEAR" : "ok"}: ${JSON.stringify(diagnostics)} ${Date.now() - t0}ms`);
+  return { transcript: result.transcript, language: "English", diagnostics, unclear };
 }

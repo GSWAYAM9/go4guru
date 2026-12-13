@@ -631,6 +631,14 @@ async def test_read_aloud_is_capped_for_students(pay_client: AsyncClient) -> Non
     hint = await pay_client.post(
         "/api/v1/voice/stt",
         headers=headers,
-        json={"language_code": "xx", "browser_transcript_hint": "hello"},
+        json={"language_code": "en", "browser_transcript_hint": "hello"},
     )
     assert hint.status_code == 200, hint.text
+    # Other languages are refused before any provider or credit check (English only, ADR-038).
+    other = await pay_client.post(
+        "/api/v1/voice/stt",
+        headers=headers,
+        json={"language_code": "xx", "browser_transcript_hint": "hello"},
+    )
+    assert other.status_code == 422
+    assert other.json()["error"]["code"] == "LANGUAGE_NOT_SUPPORTED"

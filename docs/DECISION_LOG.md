@@ -662,3 +662,29 @@ Records significant architectural, security, legal, cost, and data decisions wit
   - **Middleware** now exempts the public `brand/` folder. Before this, video and caption files were redirected to sign-in.
 - **Kept:** `practice-preview.tsx` stays in the code base, unused on the homepage.
 - **Follow-up:** remove `INTRO_RECORDER_EMAILS` from Vercel (both projects) when no more recordings are planned.
+
+## ADR-038: English-only platform; Simli kept for the avatar
+
+- **Date:** 2026-12-13 · **Status:** Accepted (owner decision)
+- **Context:** The owner asked to (a) replace Simli with "Nuance" for the avatar, voice sync and lip sync, and (b) make Nilaa AI English-only, removing Hindi and Tamil from the frontend, backend and database.
+- **Avatar provider: no change.** The only matching product is Nuance Labs' Nuplex beta API (Nov 2026). Its own published terms rule it out:
+  - adults (18+) only, with anything involving under-18s, including education, excluded;
+  - regions limited to the US, EU, UK and Canada (not India);
+  - no custom face or voice, a visible watermark on API video, its own LLM, and no documented way to drive lip-sync from our lesson audio.
+  - Simli (lip-sync from our ElevenLabs audio) stays. Revisit if Nuance opens the API to education and minors in India.
+- **English only, everywhere:**
+  - **Backend:**
+    - `core/languages.py` adds `EnglishLanguageCode`, which every request schema that takes a language uses (AI sessions/turns/mode, knowledge ingest, lesson generation, classroom sessions and controls, TTS, homework staging). The profile update has the same validator. Other languages get 422.
+    - The language registry (`multilingual_logic.py`) holds only English: seeds, UI strings, bilingual framing and script ranges.
+    - `MultilingualService` refuses any other language with `422 LANGUAGE_NOT_SUPPORTED` for preferences, capability patches, UI bundles, glossary, translations, evaluations, bilingual preview and STT. Capability listings return English only. The tutor's `supported_languages` is `["en"]`.
+  - **Database:** migration `0015_english_only` (data only):
+    - every profile's six language preferences are set to `en`;
+    - every non-English `language_capabilities` row is disabled (all support flags false, status `disabled`).
+    - Rows are kept because glossary, translation and evaluation tables reference them. Downgrade is a no-op: users' earlier choices cannot be restored.
+  - **Website:**
+    - Removed: the language pickers (whiteboard launch card, whiteboard toolbar, tutor page), onboarding's language step (onboarding now has 6 steps; step 6 saves), the `/languages` lab page and its components, and all links to it.
+    - Lessons, doubts, voice and speech-to-text are English only. ElevenLabs Scribe is called once with `language_code=en` instead of auto-detect plus three forced retries. Hindi and Tamil prompts, script checks and canned text are gone.
+    - Hindi is no longer offered as a school subject (added to `RETIRED_SUBJECTS`, so it is also removed from saved profiles).
+    - Old saved whiteboard preferences load as English.
+- **Kept:** non-Latin names are still accepted for people (e.g. a guardian's name in Devanagari); only the teaching language changed.
+- **Impact on AGENTS.md §14 (multilingual architecture):** the six-preference model and the capability registry remain in code, restricted to English. Re-adding a language means re-enabling its registry row, adding it to `SUPPORTED_LANGUAGE_CODES` and the web types, and restoring prompts.

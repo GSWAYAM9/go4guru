@@ -495,12 +495,6 @@ export function AccountStudio() {
             >
               Practice
             </Link>
-            <Link
-              href="/languages"
-              className="whitespace-nowrap shrink-0 transition hover:text-[#0A48CD]"
-            >
-              Languages
-            </Link>
           </nav>
 
           <Link

@@ -14,6 +14,16 @@ from typing import Any
 # ---------------------------------------------------------------------------
 # Supported Modalities & Bilingual Modes
 # ---------------------------------------------------------------------------
+# Nilaa AI is English-only (ADR-038). Every language endpoint checks this list; other
+# languages were removed from the registry, UI strings and bilingual framing.
+SUPPORTED_LANGUAGE_CODES: tuple[str, ...] = ("en",)
+
+
+def is_supported_language(code: str | None) -> bool:
+    """True only for languages Nilaa AI currently teaches in (English)."""
+    return (code or "").strip().lower() in SUPPORTED_LANGUAGE_CODES
+
+
 LANGUAGE_MODALITIES: tuple[str, ...] = (
     "ui",
     "explanation",
@@ -32,16 +42,6 @@ BILINGUAL_MODES: tuple[str, ...] = (
 # Unicode script ranges used for empirical script-fidelity validation
 SCRIPT_UNICODE_RANGES: dict[str, tuple[tuple[int, int], ...]] = {
     "Latin": ((0x0041, 0x007A), (0x00C0, 0x024F)),
-    "Devanagari": ((0x0900, 0x097F),),
-    "Bengali": ((0x0980, 0x09FF),),
-    "Tamil": ((0x0B80, 0x0BFF),),
-    "Telugu": ((0x0C00, 0x0C7F),),
-    "Gujarati": ((0x0A80, 0x0AFF),),
-    "Kannada": ((0x0C80, 0x0CFF),),
-    "Malayalam": ((0x0D00, 0x0D7F),),
-    "Gurmukhi": ((0x0A00, 0x0A7F),),
-    "Perso-Arabic": ((0x0600, 0x06FF), (0x0750, 0x077F)),
-    "Odia": ((0x0B00, 0x0B7F),),
 }
 
 
@@ -113,498 +113,29 @@ CANONICAL_LANGUAGE_SEEDS: tuple[dict[str, Any], ...] = (
             "ELEVENLABS_API_KEY; otherwise timed subtitles and browser speech/text fallback apply."
         ),
         "provider_matrix": {
-            "llm": {"provider": "gemini/openai/anthropic", "status": "verified", "quality": "tier_1"},
+            "llm": {
+                "provider": "gemini/openai/anthropic",
+                "status": "verified",
+                "quality": "tier_1",
+            },
             "tts": {"provider": "elevenlabs", "status": "verified_key_required", "quality": "high"},
-            "stt": {"provider": "elevenlabs_scribe", "status": "verified_key_required", "quality": "high"},
-            "translation": {"provider": "native_canonical", "status": "verified", "quality": "native"},
-        },
-    },
-    {
-        "language_code": "hi",
-        "display_name": "Hindi",
-        "native_name": "हिन्दी",
-        "script_name": "Devanagari",
-        "rtl": False,
-        "capability_status": "production",
-        "testing_status": "passed",
-        "availability_status": "available",
-        "text_quality_tier": "tier_1",
-        "translation_status": "glossary_guided",
-        "ui_supported": True,
-        "explanation_supported": True,
-        "bilingual_supported": True,
-        "tts_supported": True,
-        "stt_supported": True,
-        "subtitle_supported": True,
-        "question_supported": True,
-        "answer_supported": True,
-        "voice_provider": "elevenlabs",
-        "stt_provider": "elevenlabs_scribe",
-        "translation_provider": "glossary_guided_llm",
-        "pronunciation_tier": "good_bilingual",
-        "academic_review_status": "approved",
-        "fallback_language_code": "en",
-        "quality_score_pct": 91.5,
-        "known_limitations": (
-            "Recommended in Bilingual STEM mode (Devanagari prose + English technical symbols). "
-            "Complex symbolic formulas remain KaTeX-rendered; ElevenLabs key required for live TTS/STT."
-        ),
-        "provider_matrix": {
-            "llm": {"provider": "gemini/openai/anthropic", "status": "verified", "quality": "tier_1"},
-            "tts": {"provider": "elevenlabs", "status": "verified_key_required", "quality": "good_bilingual"},
-            "stt": {"provider": "elevenlabs_scribe", "status": "verified_key_required", "quality": "good"},
-            "translation": {"provider": "glossary_guided_llm", "status": "reviewed", "quality": "high"},
-        },
-    },
-    {
-        "language_code": "bn",
-        "display_name": "Bengali",
-        "native_name": "বাংলা",
-        "script_name": "Bengali",
-        "rtl": False,
-        "capability_status": "beta",
-        "testing_status": "partial",
-        "availability_status": "limited",
-        "text_quality_tier": "tier_2_beta",
-        "translation_status": "beta_review",
-        "ui_supported": True,
-        "explanation_supported": True,
-        "bilingual_supported": True,
-        "tts_supported": False,
-        "stt_supported": False,
-        "subtitle_supported": True,
-        "question_supported": False,
-        "answer_supported": True,
-        "voice_provider": None,
-        "stt_provider": None,
-        "translation_provider": "glossary_guided_llm",
-        "pronunciation_tier": None,
-        "academic_review_status": "in_review",
-        "fallback_language_code": "en",
-        "quality_score_pct": 81.0,
-        "known_limitations": (
-            "UI localization, bilingual explanations, and subtitles available in beta. "
-            "TTS/STT disabled and question stems fall back to English until native STEM QA passes."
-        ),
-        "provider_matrix": {
-            "llm": {"provider": "gemini/openai", "status": "beta", "quality": "tier_2"},
-            "tts": {"provider": "unverified", "status": "disabled_pending_qa", "quality": "untested"},
-            "stt": {"provider": "unverified", "status": "disabled_pending_qa", "quality": "untested"},
-            "translation": {"provider": "glossary_guided_llm", "status": "in_review", "quality": "beta"},
-        },
-    },
-    {
-        "language_code": "ta",
-        "display_name": "Tamil",
-        "native_name": "தமிழ்",
-        "script_name": "Tamil",
-        "rtl": False,
-        "capability_status": "beta",
-        "testing_status": "partial",
-        "availability_status": "limited",
-        "text_quality_tier": "tier_2_beta",
-        "translation_status": "beta_review",
-        "ui_supported": True,
-        "explanation_supported": True,
-        "bilingual_supported": True,
-        "tts_supported": False,
-        "stt_supported": False,
-        "subtitle_supported": True,
-        "question_supported": False,
-        "answer_supported": True,
-        "voice_provider": None,
-        "stt_provider": None,
-        "translation_provider": "glossary_guided_llm",
-        "pronunciation_tier": None,
-        "academic_review_status": "in_review",
-        "fallback_language_code": "en",
-        "quality_score_pct": 82.0,
-        "known_limitations": (
-            "UI, bilingual STEM explanations, and subtitles available in beta. "
-            "TTS/STT disabled until Indic pronunciation QA for mathematical/scientific terms completes."
-        ),
-        "provider_matrix": {
-            "llm": {"provider": "gemini/openai", "status": "beta", "quality": "tier_2"},
-            "tts": {"provider": "unverified", "status": "disabled_pending_qa", "quality": "untested"},
-            "stt": {"provider": "unverified", "status": "disabled_pending_qa", "quality": "untested"},
-            "translation": {"provider": "glossary_guided_llm", "status": "in_review", "quality": "beta"},
-        },
-    },
-    {
-        "language_code": "te",
-        "display_name": "Telugu",
-        "native_name": "తెలుగు",
-        "script_name": "Telugu",
-        "rtl": False,
-        "capability_status": "beta",
-        "testing_status": "partial",
-        "availability_status": "limited",
-        "text_quality_tier": "tier_2_beta",
-        "translation_status": "beta_review",
-        "ui_supported": True,
-        "explanation_supported": True,
-        "bilingual_supported": True,
-        "tts_supported": False,
-        "stt_supported": False,
-        "subtitle_supported": True,
-        "question_supported": False,
-        "answer_supported": True,
-        "voice_provider": None,
-        "stt_provider": None,
-        "translation_provider": "glossary_guided_llm",
-        "pronunciation_tier": None,
-        "academic_review_status": "in_review",
-        "fallback_language_code": "en",
-        "quality_score_pct": 80.5,
-        "known_limitations": (
-            "UI, bilingual explanations, and subtitles active in beta. "
-            "TTS/STT disabled and question banks default to English until academic review finishes."
-        ),
-        "provider_matrix": {
-            "llm": {"provider": "gemini/openai", "status": "beta", "quality": "tier_2"},
-            "tts": {"provider": "unverified", "status": "disabled_pending_qa", "quality": "untested"},
-            "stt": {"provider": "unverified", "status": "disabled_pending_qa", "quality": "untested"},
-            "translation": {"provider": "glossary_guided_llm", "status": "in_review", "quality": "beta"},
-        },
-    },
-    {
-        "language_code": "mr",
-        "display_name": "Marathi",
-        "native_name": "मराठी",
-        "script_name": "Devanagari",
-        "rtl": False,
-        "capability_status": "beta",
-        "testing_status": "partial",
-        "availability_status": "limited",
-        "text_quality_tier": "tier_2_beta",
-        "translation_status": "beta_review",
-        "ui_supported": True,
-        "explanation_supported": True,
-        "bilingual_supported": True,
-        "tts_supported": False,
-        "stt_supported": False,
-        "subtitle_supported": True,
-        "question_supported": False,
-        "answer_supported": True,
-        "voice_provider": None,
-        "stt_provider": None,
-        "translation_provider": "glossary_guided_llm",
-        "pronunciation_tier": None,
-        "academic_review_status": "in_review",
-        "fallback_language_code": "hi",
-        "quality_score_pct": 83.0,
-        "known_limitations": (
-            "Shares Devanagari script with Hindi; bilingual STEM text and UI strings in beta. "
-            "Voice TTS/STT falls back to Hindi/English until native Marathi voice QA passes."
-        ),
-        "provider_matrix": {
-            "llm": {"provider": "gemini/openai", "status": "beta", "quality": "tier_2"},
-            "tts": {"provider": "unverified", "status": "disabled_pending_qa", "quality": "untested"},
-            "stt": {"provider": "unverified", "status": "disabled_pending_qa", "quality": "untested"},
-            "translation": {"provider": "glossary_guided_llm", "status": "in_review", "quality": "beta"},
-        },
-    },
-    {
-        "language_code": "gu",
-        "display_name": "Gujarati",
-        "native_name": "ગુજરાતી",
-        "script_name": "Gujarati",
-        "rtl": False,
-        "capability_status": "beta",
-        "testing_status": "partial",
-        "availability_status": "limited",
-        "text_quality_tier": "tier_2_beta",
-        "translation_status": "beta_review",
-        "ui_supported": True,
-        "explanation_supported": True,
-        "bilingual_supported": True,
-        "tts_supported": False,
-        "stt_supported": False,
-        "subtitle_supported": True,
-        "question_supported": False,
-        "answer_supported": True,
-        "voice_provider": None,
-        "stt_provider": None,
-        "translation_provider": "glossary_guided_llm",
-        "pronunciation_tier": None,
-        "academic_review_status": "pending",
-        "fallback_language_code": "en",
-        "quality_score_pct": 78.5,
-        "known_limitations": (
-            "UI localization and bilingual explanations in beta; TTS, STT, and translated "
-            "assessment papers remain disabled pending subject-matter review."
-        ),
-        "provider_matrix": {
-            "llm": {"provider": "gemini/openai", "status": "beta", "quality": "tier_2"},
-            "tts": {"provider": "unverified", "status": "disabled_pending_qa", "quality": "untested"},
-            "stt": {"provider": "unverified", "status": "disabled_pending_qa", "quality": "untested"},
-            "translation": {"provider": "glossary_guided_llm", "status": "pending", "quality": "beta"},
-        },
-    },
-    {
-        "language_code": "kn",
-        "display_name": "Kannada",
-        "native_name": "ಕನ್ನಡ",
-        "script_name": "Kannada",
-        "rtl": False,
-        "capability_status": "beta",
-        "testing_status": "partial",
-        "availability_status": "limited",
-        "text_quality_tier": "tier_2_beta",
-        "translation_status": "beta_review",
-        "ui_supported": True,
-        "explanation_supported": True,
-        "bilingual_supported": True,
-        "tts_supported": False,
-        "stt_supported": False,
-        "subtitle_supported": True,
-        "question_supported": False,
-        "answer_supported": True,
-        "voice_provider": None,
-        "stt_provider": None,
-        "translation_provider": "glossary_guided_llm",
-        "pronunciation_tier": None,
-        "academic_review_status": "pending",
-        "fallback_language_code": "en",
-        "quality_score_pct": 79.0,
-        "known_limitations": (
-            "UI chrome, bilingual text, and subtitles in beta. Voice synthesis/recognition and "
-            "translated exam questions are disabled until verified."
-        ),
-        "provider_matrix": {
-            "llm": {"provider": "gemini/openai", "status": "beta", "quality": "tier_2"},
-            "tts": {"provider": "unverified", "status": "disabled_pending_qa", "quality": "untested"},
-            "stt": {"provider": "unverified", "status": "disabled_pending_qa", "quality": "untested"},
-            "translation": {"provider": "glossary_guided_llm", "status": "pending", "quality": "beta"},
-        },
-    },
-    {
-        "language_code": "ml",
-        "display_name": "Malayalam",
-        "native_name": "മലയാളം",
-        "script_name": "Malayalam",
-        "rtl": False,
-        "capability_status": "beta",
-        "testing_status": "partial",
-        "availability_status": "limited",
-        "text_quality_tier": "tier_2_beta",
-        "translation_status": "beta_review",
-        "ui_supported": True,
-        "explanation_supported": True,
-        "bilingual_supported": True,
-        "tts_supported": False,
-        "stt_supported": False,
-        "subtitle_supported": True,
-        "question_supported": False,
-        "answer_supported": True,
-        "voice_provider": None,
-        "stt_provider": None,
-        "translation_provider": "glossary_guided_llm",
-        "pronunciation_tier": None,
-        "academic_review_status": "pending",
-        "fallback_language_code": "en",
-        "quality_score_pct": 77.5,
-        "known_limitations": (
-            "UI localization and bilingual STEM prose in beta; TTS/STT and exam paper translation "
-            "fall back to English pending native academic evaluation."
-        ),
-        "provider_matrix": {
-            "llm": {"provider": "gemini/openai", "status": "beta", "quality": "tier_2"},
-            "tts": {"provider": "unverified", "status": "disabled_pending_qa", "quality": "untested"},
-            "stt": {"provider": "unverified", "status": "disabled_pending_qa", "quality": "untested"},
-            "translation": {"provider": "glossary_guided_llm", "status": "pending", "quality": "beta"},
-        },
-    },
-    {
-        "language_code": "pa",
-        "display_name": "Punjabi",
-        "native_name": "ਪੰਜਾਬੀ",
-        "script_name": "Gurmukhi",
-        "rtl": False,
-        "capability_status": "beta",
-        "testing_status": "partial",
-        "availability_status": "limited",
-        "text_quality_tier": "tier_2_beta",
-        "translation_status": "beta_review",
-        "ui_supported": True,
-        "explanation_supported": True,
-        "bilingual_supported": True,
-        "tts_supported": False,
-        "stt_supported": False,
-        "subtitle_supported": True,
-        "question_supported": False,
-        "answer_supported": True,
-        "voice_provider": None,
-        "stt_provider": None,
-        "translation_provider": "glossary_guided_llm",
-        "pronunciation_tier": None,
-        "academic_review_status": "pending",
-        "fallback_language_code": "hi",
-        "quality_score_pct": 76.0,
-        "known_limitations": (
-            "Gurmukhi UI and bilingual explanations in beta. Voice and formal exam papers fall "
-            "back to Hindi/English until Gurmukhi STEM review completes."
-        ),
-        "provider_matrix": {
-            "llm": {"provider": "gemini/openai", "status": "beta", "quality": "tier_2"},
-            "tts": {"provider": "unverified", "status": "disabled_pending_qa", "quality": "untested"},
-            "stt": {"provider": "unverified", "status": "disabled_pending_qa", "quality": "untested"},
-            "translation": {"provider": "glossary_guided_llm", "status": "pending", "quality": "beta"},
-        },
-    },
-    {
-        "language_code": "ur",
-        "display_name": "Urdu",
-        "native_name": "اردو",
-        "script_name": "Perso-Arabic",
-        "rtl": True,
-        "capability_status": "beta",
-        "testing_status": "partial",
-        "availability_status": "limited",
-        "text_quality_tier": "tier_2_beta",
-        "translation_status": "beta_review",
-        "ui_supported": True,
-        "explanation_supported": True,
-        "bilingual_supported": True,
-        "tts_supported": False,
-        "stt_supported": False,
-        "subtitle_supported": True,
-        "question_supported": False,
-        "answer_supported": True,
-        "voice_provider": None,
-        "stt_provider": None,
-        "translation_provider": "glossary_guided_llm",
-        "pronunciation_tier": None,
-        "academic_review_status": "pending",
-        "fallback_language_code": "en",
-        "quality_score_pct": 78.0,
-        "known_limitations": (
-            "RTL document direction active while mathematical equations stay strictly LTR via KaTeX. "
-            "TTS/STT disabled until native Urdu STEM pronunciation QA completes."
-        ),
-        "provider_matrix": {
-            "llm": {"provider": "gemini/openai", "status": "beta", "quality": "tier_2"},
-            "tts": {"provider": "unverified", "status": "disabled_pending_qa", "quality": "untested"},
-            "stt": {"provider": "unverified", "status": "disabled_pending_qa", "quality": "untested"},
-            "translation": {"provider": "glossary_guided_llm", "status": "pending", "quality": "beta"},
-        },
-    },
-    {
-        "language_code": "or",
-        "display_name": "Odia",
-        "native_name": "ଓଡ଼ିଆ",
-        "script_name": "Odia",
-        "rtl": False,
-        "capability_status": "experimental",
-        "testing_status": "pending",
-        "availability_status": "limited",
-        "text_quality_tier": "tier_3_experimental",
-        "translation_status": "pending",
-        "ui_supported": False,
-        "explanation_supported": True,
-        "bilingual_supported": True,
-        "tts_supported": False,
-        "stt_supported": False,
-        "subtitle_supported": True,
-        "question_supported": False,
-        "answer_supported": False,
-        "voice_provider": None,
-        "stt_provider": None,
-        "translation_provider": "experimental_llm",
-        "pronunciation_tier": None,
-        "academic_review_status": "pending",
-        "fallback_language_code": "en",
-        "quality_score_pct": None,
-        "known_limitations": (
-            "Experimental bilingual text and subtitle preview only. UI chrome, voice, STT, "
-            "and question/answer workflows fall back to English until native QA passes."
-        ),
-        "provider_matrix": {
-            "llm": {"provider": "gemini", "status": "experimental", "quality": "tier_3"},
-            "tts": {"provider": "none", "status": "unavailable", "quality": "untested"},
-            "stt": {"provider": "none", "status": "unavailable", "quality": "untested"},
-            "translation": {"provider": "experimental_llm", "status": "unreviewed", "quality": "experimental"},
-        },
-    },
-    {
-        "language_code": "as",
-        "display_name": "Assamese",
-        "native_name": "অসমীয়া",
-        "script_name": "Bengali",
-        "rtl": False,
-        "capability_status": "experimental",
-        "testing_status": "pending",
-        "availability_status": "limited",
-        "text_quality_tier": "tier_3_experimental",
-        "translation_status": "pending",
-        "ui_supported": False,
-        "explanation_supported": True,
-        "bilingual_supported": True,
-        "tts_supported": False,
-        "stt_supported": False,
-        "subtitle_supported": True,
-        "question_supported": False,
-        "answer_supported": False,
-        "voice_provider": None,
-        "stt_provider": None,
-        "translation_provider": "experimental_llm",
-        "pronunciation_tier": None,
-        "academic_review_status": "pending",
-        "fallback_language_code": "bn",
-        "quality_score_pct": None,
-        "known_limitations": (
-            "Experimental bilingual explanation preview only; not yet benchmarked by native "
-            "academic reviewers. UI and voice fall back through Bengali/English."
-        ),
-        "provider_matrix": {
-            "llm": {"provider": "gemini", "status": "experimental", "quality": "tier_3"},
-            "tts": {"provider": "none", "status": "unavailable", "quality": "untested"},
-            "stt": {"provider": "none", "status": "unavailable", "quality": "untested"},
-            "translation": {"provider": "experimental_llm", "status": "unreviewed", "quality": "experimental"},
-        },
-    },
-    {
-        "language_code": "sa",
-        "display_name": "Sanskrit",
-        "native_name": "संस्कृतम्",
-        "script_name": "Devanagari",
-        "rtl": False,
-        "capability_status": "planned",
-        "testing_status": "pending",
-        "availability_status": "unavailable",
-        "text_quality_tier": "tier_3_experimental",
-        "translation_status": "pending",
-        "ui_supported": False,
-        "explanation_supported": False,
-        "bilingual_supported": True,
-        "tts_supported": False,
-        "stt_supported": False,
-        "subtitle_supported": False,
-        "question_supported": False,
-        "answer_supported": False,
-        "voice_provider": None,
-        "stt_provider": None,
-        "translation_provider": "planned_academic_review",
-        "pronunciation_tier": None,
-        "academic_review_status": "pending",
-        "fallback_language_code": "hi",
-        "quality_score_pct": None,
-        "known_limitations": (
-            "Planned classical/academic track. Modern STEM explanations, UI localization, and "
-            "voice synthesis are disabled and fall back to Hindi/English until vetted."
-        ),
-        "provider_matrix": {
-            "llm": {"provider": "unverified", "status": "planned", "quality": "untested"},
-            "tts": {"provider": "none", "status": "unavailable", "quality": "untested"},
-            "stt": {"provider": "none", "status": "unavailable", "quality": "untested"},
-            "translation": {"provider": "none", "status": "planned", "quality": "untested"},
+            "stt": {
+                "provider": "elevenlabs_scribe",
+                "status": "verified_key_required",
+                "quality": "high",
+            },
+            "translation": {
+                "provider": "native_canonical",
+                "status": "verified",
+                "quality": "native",
+            },
         },
     },
 )
 
 
 def default_capability_map() -> dict[str, LanguageCapabilityRecord]:
-    """Build an in-memory map of the truthful 14-language baseline."""
+    """Build the in-memory capability map (English only, ADR-038)."""
     out: dict[str, LanguageCapabilityRecord] = {}
     for row in CANONICAL_LANGUAGE_SEEDS:
         out[row["language_code"]] = LanguageCapabilityRecord(
@@ -644,9 +175,7 @@ def default_capability_map() -> dict[str, LanguageCapabilityRecord]:
 # ---------------------------------------------------------------------------
 _LATEX_BLOCK_RE = re.compile(r"\$\$[\s\S]+?\$\$")
 _LATEX_INLINE_RE = re.compile(r"(?<!\$)\$(?!\$)[^$\n]+?(?<!\$)\$(?!\$)")
-_SCI_EXP_RE = re.compile(
-    r"\b\d+(?:\.\d+)?\s*(?:[×x*]\s*10\^\{?[+-]?\d+\}?|[eE][+-]?\d+)\b"
-)
+_SCI_EXP_RE = re.compile(r"\b\d+(?:\.\d+)?\s*(?:[×x*]\s*10\^\{?[+-]?\d+\}?|[eE][+-]?\d+)\b")
 _SI_UNIT_RE = re.compile(
     r"\b\d+(?:\.\d+)?\s*(?:m/s\^2|m/s²|m/s|km/h|kg·m/s\^2|kg·m/s|kJ/mol|J/mol|mol\^?-?1|"
     r"mol/L|N·m|W/m\^2|Hz|kHz|MHz|Pa|kPa|kJ|MeV|eV|Ω|μF|mA|kV|mol)\b"
@@ -777,9 +306,7 @@ def verify_notation_preservation(source_text: str, target_text: str) -> Notation
         expr for expr in src.math_expressions if not _contains_normalized(target_text, expr)
     )
     science_tokens = (
-        list(src.scientific_notations)
-        + list(src.si_unit_values)
-        + list(src.chemical_formulas)
+        list(src.scientific_notations) + list(src.si_unit_values) + list(src.chemical_formulas)
     )
     missing_science: list[str] = []
     for tok in science_tokens:
@@ -1006,58 +533,6 @@ class BilingualPreviewOutput:
 
 _BILINGUAL_FRAMING: dict[str, tuple[str, str]] = {
     "en": ("Concept Explanation", "Key STEM terms and equations preserved in canonical form."),
-    "hi": (
-        "संकल्पना व्याख्या (Concept Explanation)",
-        "गणितीय सूत्र और वैज्ञानिक इकाइयाँ (KaTeX / SI units) अपने मानक रूप में सुरक्षित हैं।",
-    ),
-    "bn": (
-        "ধারণা ব্যাখ্যা (Concept Explanation)",
-        "গাণিতিক সূত্র ও বৈজ্ঞানিক একক (KaTeX / SI units) অপরিবর্তিত রাখা হয়েছে।",
-    ),
-    "ta": (
-        "கருத்து விளக்கம் (Concept Explanation)",
-        "கணிதச் சமன்பாடுகள் மற்றும் அறிவியல் அலகுகள் (KaTeX / SI units) மாற்றமின்றி பாதுகாக்கப்பட்டுள்ளன.",
-    ),
-    "te": (
-        "భావన వివరణ (Concept Explanation)",
-        "గణిత సూత్రాలు మరియు శాస్త్రీయ ప్రమాణాలు (KaTeX / SI units) మార్పు లేకుండా ఉంచబడ్డాయి.",
-    ),
-    "mr": (
-        "संकल्पना स्पष्टीकरण (Concept Explanation)",
-        "गणितीय सूत्रे आणि वैज्ञानिक एकके (KaTeX / SI units) जशीच्या तशी सुरक्षित ठेवली आहेत.",
-    ),
-    "gu": (
-        "ખ્યાલ સમજૂતી (Concept Explanation)",
-        "ગાણિતિક સૂત્રો અને વૈજ્ઞાનિક એકમો (KaTeX / SI units) મૂળ સ્વરૂપમાં જાળવવામાં આવ્યા છે.",
-    ),
-    "kn": (
-        "ಪರಿಕಲ್ಪನೆ ವಿವರಣೆ (Concept Explanation)",
-        "ಗಣಿತದ ಸೂತ್ರಗಳು ಮತ್ತು ವೈಜ್ಞಾನಿಕ ಏಕಮಾನಗಳು (KaTeX / SI units) ಮೂಲ ರೂಪದಲ್ಲಿಯೇ ಇವೆ.",
-    ),
-    "ml": (
-        "ആശയ വിശദീകരണം (Concept Explanation)",
-        "ഗണിത സൂത്രവാക്യങ്ങളും ശാസ്ത്രീയ യൂണിറ്റുകളും (KaTeX / SI units) അതേപടി നിലനിർത്തിയിരിക്കുന്നു.",
-    ),
-    "pa": (
-        "ਸੰਕਲਪ ਵਿਆਖਿਆ (Concept Explanation)",
-        "ਗਣਿਤਕ ਸੂਤਰ ਅਤੇ ਵਿਗਿਆਨਕ ਇਕਾਈਆਂ (KaTeX / SI units) ਮੂਲ ਰੂਪ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹਨ।",
-    ),
-    "ur": (
-        "تصور کی وضاحت (Concept Explanation)",
-        "ریاضیاتی فارمولے اور سائنسی اکائیاں (KaTeX / SI units) اصل شکل میں محفوظ ہیں۔",
-    ),
-    "or": (
-        "ଧାରଣା ବ୍ୟାଖ୍ୟା (Concept Explanation)",
-        "ଗାଣିତିକ ସୂତ୍ର ଏବଂ ବୈଜ୍ଞାନିକ ଏକକ (KaTeX / SI units) ଅପରିବର୍ତ୍ତିତ ରହିଛି।",
-    ),
-    "as": (
-        "ধাৰণা ব্যাখ্যা (Concept Explanation)",
-        "গাণিতিক সূত্ৰ আৰু বৈজ্ঞানিক একক (KaTeX / SI units) অপৰিৱৰ্তিতভাৱে ৰখা হৈছে।",
-    ),
-    "sa": (
-        "संकल्पना विवरणम् (Concept Explanation)",
-        "गणितसूत्राणि वैज्ञानिकमात्राश्च मानकरूपे रक्षितानि।",
-    ),
 }
 
 
@@ -1311,20 +786,13 @@ def run_language_quality_suite(
     avg_fluency = round(sum(fluency_scores) / len(fluency_scores), 2)
 
     overall = round(
-        avg_math * 0.30
-        + avg_sci * 0.25
-        + avg_script * 0.20
-        + avg_term * 0.15
-        + avg_fluency * 0.10,
+        avg_math * 0.30 + avg_sci * 0.25 + avg_script * 0.20 + avg_term * 0.15 + avg_fluency * 0.10,
         2,
     )
     # Hard gate: math & science notation must not fail catastrophically (<90%),
     # and script fidelity must be >= 50% for non-Latin scripts.
     passed = (
-        overall >= pass_threshold
-        and avg_math >= 90.0
-        and avg_sci >= 90.0
-        and avg_script >= 50.0
+        overall >= pass_threshold and avg_math >= 90.0 and avg_sci >= 90.0 and avg_script >= 50.0
     )
 
     return LanguageEvaluationResult(
@@ -1377,164 +845,6 @@ UI_STRINGS_CATALOG: dict[str, dict[str, str]] = {
             "Nilaa AI — Independent educational platform; "
             "not endorsed by or affiliated with NCERT, CBSE, or NTA."
         ),
-    },
-    "hi": {
-        "nav.home": "होम",
-        "nav.curriculum": "पाठ्यक्रम",
-        "nav.dashboard": "डैशबोर्ड",
-        "nav.practice": "अभ्यास",
-        "nav.quizzes": "क्विज़",
-        "nav.assessments": "मूल्यांकन",
-        "nav.exams": "परीक्षा तैयारी",
-        "nav.tutor": "AI ट्यूटर",
-        "nav.classroom": "लाइव क्लासरूम",
-        "nav.homework": "होमवर्क AI",
-        "nav.adaptive": "अनुकूली महारत",
-        "nav.revision": "पुनरावृत्ति योजना",
-        "nav.analytics": "विश्लेषण",
-        "nav.notes": "नोट्स",
-        "nav.languages": "भाषाएँ",
-        "nav.teacher": "शिक्षक केंद्र",
-        "nav.mentor": "मेंटर केंद्र",
-        "nav.parent": "अभिभावक पोर्टल",
-        "nav.institution": "संस्थान",
-        "nav.admin": "एडमिन स्टूडियो",
-        "auth.sign_in": "साइन इन",
-        "auth.register": "पंजीकरण",
-        "auth.sign_out": "साइन आउट",
-        "languages.title": "बहुभाषी शिक्षण और भाषा क्षमता केंद्र",
-        "languages.subtitle": "UI, व्याख्या, आवाज़, उपशीर्षक, प्रश्न और उत्तर के लिए स्वतंत्र भाषाएँ चुनें और वास्तविक प्रदाता क्षमता देखें।",
-        "languages.save_preferences": "भाषा प्राथमिकताएँ सहेजें",
-        "footer.disclaimer": "Nilaa AI — स्वतंत्र शैक्षिक मंच; NCERT, CBSE या NTA से संबद्ध नहीं।",
-    },
-    "bn": {
-        "nav.home": "হোম",
-        "nav.curriculum": "পাঠ্যক্রম",
-        "nav.dashboard": "ড্যাশবোর্ড",
-        "nav.practice": "অনুশীলন",
-        "nav.quizzes": "কুইজ",
-        "nav.assessments": "মূল্যায়ন",
-        "nav.exams": "পরীক্ষার প্রস্তুতি",
-        "nav.tutor": "AI টিউটর",
-        "nav.classroom": "লাইভ ক্লাসরুম",
-        "nav.homework": "হোমওয়ার্ক AI",
-        "nav.languages": "ভাষাসমূহ",
-        "auth.sign_in": "সাইন ইন",
-        "auth.register": "নিবন্ধন",
-        "auth.sign_out": "সাইন আউট",
-        "languages.title": "বহুভাষিক শিক্ষণ ও ভাষা সক্ষমতা কেন্দ্র",
-        "languages.save_preferences": "ভাষা পছন্দ সংরক্ষণ করুন",
-    },
-    "ta": {
-        "nav.home": "முகப்பு",
-        "nav.curriculum": "பாடத்திட்டம்",
-        "nav.dashboard": "கட்டுப்பாட்டுப் பலகம்",
-        "nav.practice": "பயிற்சி",
-        "nav.quizzes": "வினாடி வினா",
-        "nav.exams": "தேர்வு தயாரிப்பு",
-        "nav.tutor": "AI ஆசிரியர்",
-        "nav.classroom": "நேரலை வகுப்பறை",
-        "nav.homework": "வீட்டுப்பாடம் AI",
-        "nav.languages": "மொழிகள்",
-        "auth.sign_in": "உள்நுழை",
-        "auth.register": "பதிவு செய்",
-        "auth.sign_out": "வெளியேறு",
-        "languages.title": "பன்மொழி கற்றல் மற்றும் மொழி திறன் மையம்",
-        "languages.save_preferences": "மொழி விருப்பங்களைச் சேமி",
-    },
-    "te": {
-        "nav.home": "హోమ్",
-        "nav.curriculum": "పాఠ్యాంశాలు",
-        "nav.dashboard": "డాష్‌బోర్డ్",
-        "nav.practice": "అభ్యాసం",
-        "nav.exams": "పరీక్ష సన్నద్ధత",
-        "nav.tutor": "AI ట్యూటర్",
-        "nav.classroom": "లైవ్ క్లాస్‌రూమ్",
-        "nav.languages": "భాషలు",
-        "auth.sign_in": "సైన్ ఇన్",
-        "auth.register": "నమోదు",
-        "auth.sign_out": "సైన్ అవుట్",
-        "languages.title": "బహుభాషా అభ్యాస & భాషా సామర్థ్య కేంద్రం",
-        "languages.save_preferences": "భాషా ప్రాధాన్యతలను సేవ్ చేయండి",
-    },
-    "mr": {
-        "nav.home": "मुख्यपृष्ठ",
-        "nav.curriculum": "अभ्यासक्रम",
-        "nav.dashboard": "डॅशबोर्ड",
-        "nav.practice": "सराव",
-        "nav.exams": "परीक्षा तयारी",
-        "nav.tutor": "AI शिक्षक",
-        "nav.classroom": "लाइव्ह वर्ग",
-        "nav.languages": "भाषा",
-        "auth.sign_in": "साइन इन",
-        "auth.register": "नोंदणी",
-        "auth.sign_out": "साइन आउट",
-        "languages.title": "बहुभाषिक शिक्षण आणि भाषा क्षमता केंद्र",
-        "languages.save_preferences": "भाषा प्राधान्ये जतन करा",
-    },
-    "gu": {
-        "nav.home": "હોમ",
-        "nav.curriculum": "અભ્યાસક્રમ",
-        "nav.dashboard": "ડેશબોર્ડ",
-        "nav.practice": "અભ્યાસ",
-        "nav.exams": "પરીક્ષા તૈયારી",
-        "nav.tutor": "AI ટ્યુટર",
-        "nav.languages": "ભાષાઓ",
-        "auth.sign_in": "સાઇન ઇન",
-        "auth.sign_out": "સાઇન આઉટ",
-        "languages.title": "બહુભાષી શિક્ષણ અને ભાષા ક્ષમતા કેન્દ્ર",
-    },
-    "kn": {
-        "nav.home": "ಮುಖಪುಟ",
-        "nav.curriculum": "ಪಠ್ಯಕ್ರಮ",
-        "nav.dashboard": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
-        "nav.practice": "ಅಭ್ಯಾಸ",
-        "nav.exams": "ಪರೀಕ್ಷಾ ತಯಾರಿ",
-        "nav.tutor": "AI ಬೋಧಕ",
-        "nav.languages": "ಭಾಷೆಗಳು",
-        "auth.sign_in": "ಸೈನ್ ಇನ್",
-        "auth.sign_out": "ಸೈನ್ ಔಟ್",
-        "languages.title": "ಬಹುಭಾಷಾ ಕಲಿಕೆ ಮತ್ತು ಭಾಷಾ ಸಾಮರ್ಥ್ಯ ಕೇಂದ್ರ",
-    },
-    "ml": {
-        "nav.home": "ഹോം",
-        "nav.curriculum": "പാഠ്യപദ്ധതി",
-        "nav.dashboard": "ഡാഷ്ബോർഡ്",
-        "nav.practice": "പരിശീലനം",
-        "nav.exams": "പരീക്ഷാ തയ്യാറെടുപ്പ്",
-        "nav.tutor": "AI ട്യൂട്ടർ",
-        "nav.languages": "ഭാഷകൾ",
-        "auth.sign_in": "സൈൻ ഇൻ",
-        "auth.sign_out": "സൈൻ ഔട്ട്",
-        "languages.title": "ബഹുഭാഷാ പഠനവും ഭാഷാ ശേഷി കേന്ദ്രവും",
-    },
-    "pa": {
-        "nav.home": "ਹੋਮ",
-        "nav.curriculum": "ਪਾਠਕ੍ਰਮ",
-        "nav.dashboard": "ਡੈਸ਼ਬੋਰਡ",
-        "nav.practice": "ਅਭਿਆਸ",
-        "nav.exams": "ਪ੍ਰੀਖਿਆ ਤਿਆਰੀ",
-        "nav.tutor": "AI ਟਿਊਟਰ",
-        "nav.languages": "ਭਾਸ਼ਾਵਾਂ",
-        "auth.sign_in": "ਸਾਈਨ ਇਨ",
-        "auth.sign_out": "ਸਾਈਨ ਆਉਟ",
-        "languages.title": "ਬਹੁ-ਭਾਸ਼ਾਈ ਸਿੱਖਿਆ ਅਤੇ ਭਾਸ਼ਾ ਸਮਰੱਥਾ ਕੇਂਦਰ",
-    },
-    "ur": {
-        "nav.home": "ہوم",
-        "nav.curriculum": "نصاب",
-        "nav.dashboard": "ڈیش بورڈ",
-        "nav.practice": "مشق",
-        "nav.quizzes": "کوئز",
-        "nav.exams": "امتحان کی تیاری",
-        "nav.tutor": "AI ٹیوٹر",
-        "nav.classroom": "لائیو کلاس روم",
-        "nav.languages": "زبانیں",
-        "auth.sign_in": "سائن ان",
-        "auth.register": "رجسٹر",
-        "auth.sign_out": "سائن آؤٹ",
-        "languages.title": "کثیر لسانی تعلیم اور زبان کی صلاحیت کا مرکز",
-        "languages.save_preferences": "زبان کی ترجیحات محفوظ کریں",
     },
 }
 

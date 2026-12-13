@@ -124,14 +124,8 @@ const STAGES = [
 ];
 
 export function buildLessonPrompt(r: RobustLessonRequest, feedback: string[] = []): string {
-  const languageRule =
-    r.language === "Hindi"
-      ? `Write ALL text — narration (spokenText), noteSummary, bullets, keyTakeaway, checkpoint — in natural, simple spoken Hindi using DEVANAGARI SCRIPT (देवनागरी). NEVER write Hindi in English/Latin letters (no "kya", "hota hai", "bahut badhiya"): the narration is spoken by a voice model that pronounces Devanagari most reliably. Keep English science terms, names and symbols in English inside the Hindi sentence (e.g. "inertia का मतलब है…", "force", "DNA", "F = ma"). Use everyday classroom Hindi a Hindi-medium student understands.`
-      : r.language === "Hinglish"
-        ? `Narration (spokenText) in natural Hinglish written in Latin letters; board text bilingual: English technical terms + short Hinglish explanation.`
-        : r.language === "Tamil"
-        ? `Write ALL text — narration (spokenText), noteSummary, bullets, keyTakeaway, checkpoint — in natural, standard Tamil using TAMIL SCRIPT (தமிழ் எழுத்து). NEVER write Tamil in English/Latin letters (no "Tanglish" like "romba nalla", "enna"): the narration is spoken by a voice model that mispronounces Romanized Tamil. Keep English science terms, names and symbols in English inside the Tamil sentence (e.g. "inertia என்பது…", "DNA", "F = ma"). Use simple classroom Tamil a Tamil-medium student understands.`
-        : `Everything in clear, simple Indian-classroom English.`;
+  // English only (ADR-038).
+  const languageRule = `Everything in clear, simple Indian-classroom English.`;
 
   return `You are Nilaa AI's master teacher for Indian students (Classes 6–12, CBSE/NCERT, NEET, JEE Main & Advanced), teaching live at a whiteboard.
 
@@ -177,25 +171,6 @@ ${feedback.map((f, i) => `${i + 1}. ${f}`).join("\n")}`
 }
 
 /* ───────────────────────────── Validation ───────────────────────────── */
-
-/**
- * True when text is written mainly in Tamil script. English technical terms are allowed, so we
- * only require that at least 40% of the letters are Tamil — Romanized "Tanglish" scores ~0%.
- */
-export function isMostlyTamilScript(text: string): boolean {
-  return isMostlyScript(text, /[\u0B80-\u0BFF]/g);
-}
-
-/** Same check for Hindi in Devanagari script (Romanized Hinglish scores ~0%). */
-export function isMostlyDevanagari(text: string): boolean {
-  return isMostlyScript(text, /[\u0900-\u097F]/g);
-}
-
-function isMostlyScript(text: string, script: RegExp): boolean {
-  const native = (text.match(script) ?? []).length;
-  const latin = (text.match(/[A-Za-z]/g) ?? []).length;
-  return native > 0 && native / (native + latin) >= 0.4;
-}
 
 const clip = (s: unknown, max: number) => {
   const t = typeof s === "string" ? s.replace(/<\s*script|javascript:|onerror=|onload=/gi, "").replace(/\s+/g, " ").trim() : "";
@@ -255,8 +230,7 @@ function validCheckpoint(c: RawCheckpoint | undefined) {
  * student would notice is missing: fewer than 5 real stages, empty narration, no checkpoint.
  */
 export function validateRawLesson(
-  raw: RawLesson | null | undefined,
-  language?: WhiteboardTeachingLanguage
+  raw: RawLesson | null | undefined
 ): { displayTitle: string; segments: ValidatedSegment[]; checkpointCheck?: CheckpointCheck } | null {
   if (!raw || !Array.isArray(raw.segments) || raw.segments.length < 5) return null;
   const segs = raw.segments.slice(0, 5).map((s, i) => {
@@ -286,18 +260,9 @@ export function validateRawLesson(
   });
 
   // Every stage needs real narration (≥ 25 words) and something to write on the board.
-  // Length check by words OR characters: Tamil/Hindi pack more meaning per word (a full Tamil
-  // narration can be ~20 words), so a pure word count rejects good lessons.
+  // Length check by words OR characters, so a short but complete narration still passes.
   const tooShort = (t: string) => t.split(/\s+/).length < 25 && t.length < 140;
   if (segs.some((s) => tooShort(s.spokenText) || (!s.noteSummary && s.bullets.length === 0))) {
-    return null;
-  }
-  // Tamil must be in Tamil script: the voice model mispronounces Romanized Tamil ("Tanglish").
-  if (language === "Tamil" && segs.some((s) => !isMostlyTamilScript(s.spokenText))) {
-    return null;
-  }
-  // Same for Hindi: narration must be in Devanagari (the "Hinglish" option stays in Latin letters).
-  if (language === "Hindi" && segs.some((s) => !isMostlyDevanagari(s.spokenText))) {
     return null;
   }
   // The checkpoint belongs on stage 5: take the top-level one, else any stage's. A missing
@@ -701,7 +666,7 @@ async function generateValidated(
           break; // e.g. 404 model not available → next model
         }
         const parsedRaw = parseJsonLoose(res.text);
-        const validated = validateRawLesson(parsedRaw, r.language);
+        const validated = validateRawLesson(parsedRaw);
         if (validated) {
           console.log(`[lesson] ${model} ok in ${Date.now() - t0}ms for "${r.topic}"`);
           return validated;

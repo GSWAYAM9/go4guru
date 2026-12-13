@@ -2,6 +2,8 @@
 
 **Design Mandate (Sections 21–22):** Use **ElevenLabs** as the initial voice provider behind a clean `VoiceProviderInterface` abstraction, and manage languages via an honest, empirical **Language Capability Registry** that never advertises unsupported voice or academic capabilities.
 
+> **Current scope (ADR-038, 2026-12-13): English only.** The registry, the six preference dimensions and the voice pipeline below still exist, but only `en` is enabled; every other language is refused with `422 LANGUAGE_NOT_SUPPORTED` and disabled in the database. The rest of this document describes the architecture for when other languages are re-enabled.
+
 ---
 
 ## 1. Pluggable Voice Provider Interface

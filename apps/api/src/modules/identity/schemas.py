@@ -144,6 +144,24 @@ class UserProfileUpdateRequest(BaseModel):
         Literal["monolingual", "bilingual_stem_en", "side_by_side"] | None
     ) = None
 
+    @field_validator(
+        "ui_language",
+        "preferred_explanation_language",
+        "preferred_voice_language",
+        "preferred_subtitle_language",
+        "preferred_question_language",
+        "preferred_answer_language",
+    )
+    @classmethod
+    def _english_only(cls, value: str | None) -> str | None:
+        """Nilaa AI is English-only (ADR-038)."""
+        if value is None:
+            return None
+        norm = value.strip().lower()
+        if norm != "en":
+            raise ValueError("Nilaa AI teaches in English only; use 'en'.")
+        return norm
+
 
 class StudentProfileResponse(BaseModel):
     """Student academic profile & onboarding state."""

@@ -127,6 +127,7 @@
   - `credit_lots`: `id`, `user_id`, `source` (`free_signup|free_monthly|plan|topup|grant`), `credits_granted`, `credits_remaining` (0..granted), `expires_at`, `payment_order_id (FK nullable)`.
   - `credit_transactions`: append-only `grant`/`charge` rows: `action`, `ref`, `credits` (signed), `shortfall`, `uses`, `lots_jsonb`; unique `(user_id, kind, action, ref)`.
   - `payment_orders`: Razorpay orders: `product_code`, `billing_cycle`, `amount_paise`, `currency`, unique `provider_order_id`, unique `provider_payment_id`, `status` (`created|paid`), `paid_at`.
+- English only (ADR-038, migration `0015_english_only`, data only): every `user_profiles` language column is `en`; non-English `language_capabilities` rows are kept but disabled (all support flags false, `capability_status = availability_status = disabled`).
 - `analytics_snapshots`, `notifications`, `notification_preferences`, `safety_incidents`, `feature_flags`.
 
 ---

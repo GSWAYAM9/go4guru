@@ -46,18 +46,12 @@ test("generateWhiteboardLesson produces schema-valid actions for every built-in 
   }
 });
 
-test("generateWhiteboardLesson personalizes greeting by student name and teaching language", () => {
-  const hindi = generateWhiteboardLesson("Real Numbers", {
+test("generateWhiteboardLesson personalizes the English greeting by student name", () => {
+  const lesson = generateWhiteboardLesson("Real Numbers", {
     studentName: "Priya",
-    language: "Hindi",
+    language: "English",
   });
-  assert.match(hindi.segments[0].spokenText, /नमस्ते Priya/);
-
-  const hinglish = generateWhiteboardLesson("Photosynthesis", {
-    studentName: "Rohan",
-    language: "Hinglish",
-  });
-  assert.match(hinglish.segments[0].spokenText, /Hello Rohan! Aaj hum/);
+  assert.match(lesson.segments[0].spokenText, /Hello, Priya!/);
 });
 
 test("getKaraokeCaptionState highlights words proportionally from start to end", () => {

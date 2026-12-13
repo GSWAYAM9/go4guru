@@ -5,7 +5,6 @@ import { useState, type FormEvent } from "react";
 import {
   inferSubjectFromTopic,
   type SavedWhiteboardSession,
-  type WhiteboardTeachingLanguage,
 } from "@/lib/whiteboard-engine";
 import { BrandName } from "@/components/brand/brand";
 import { Go4GuruMark } from "./go4guru-mark";
@@ -30,8 +29,6 @@ interface WhiteboardLaunchCardProps {
     completedSegments: number;
     totalSegments: number;
   }>;
-  selectedLanguage: WhiteboardTeachingLanguage;
-  onSelectLanguage: (lang: WhiteboardTeachingLanguage) => void;
   onStartTopic: (
     topic: string,
     mode: "guided_ai" | "demo_offline",
@@ -79,21 +76,12 @@ export const TARGET_TRACKS: TrackOption[] = [
 
 const SUBJECTS = ["Physics", "Mathematics", "Chemistry", "Biology"];
 
-const LANGUAGES: Array<{ id: WhiteboardTeachingLanguage; label: string }> = [
-  { id: "English", label: "English" },
-  { id: "Hindi", label: "हिन्दी (Hindi)" },
-  { id: "Tamil", label: "தமிழ் (Tamil)" },
-  { id: "Hinglish", label: "Hinglish" },
-];
-
 export function WhiteboardLaunchCard({
   studentName,
   initialTopic,
   starterTopics,
   activeSession,
   recentSessions,
-  selectedLanguage,
-  onSelectLanguage,
   onStartTopic,
   onResumeSaved,
   creditNotice = null,
@@ -304,8 +292,8 @@ export function WhiteboardLaunchCard({
               </div>
             </div>
 
-            {/* Subject & Teaching Language Selectors */}
-            <div className="grid grid-cols-2 gap-3">
+            {/* Subject (lessons are taught in English, ADR-038) */}
+            <div>
               <div>
                 <label className="text-xs font-bold text-slate-700 block mb-1">
                   Subject:
@@ -321,20 +309,6 @@ export function WhiteboardLaunchCard({
                 </select>
               </div>
 
-              <div>
-                <label className="text-xs font-bold text-slate-700 block mb-1">
-                  Teaching Language:
-                </label>
-                <select
-                  value={selectedLanguage}
-                  onChange={(e) => onSelectLanguage(e.target.value as WhiteboardTeachingLanguage)}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-[#1D4ED8] focus:outline-none"
-                >
-                  {LANGUAGES.map((l) => (
-                    <option key={l.id} value={l.id}>{l.label}</option>
-                  ))}
-                </select>
-              </div>
             </div>
 
             {/* AI Teacher Persona */}

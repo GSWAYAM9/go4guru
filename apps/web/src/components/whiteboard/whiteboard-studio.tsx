@@ -15,7 +15,6 @@ import {
   getKaraokeCaptionState,
   getStarterTopicsForProfile,
   inferSubjectFromTopic,
-  SPEECH_INPUT_LANGUAGES,
   TEACHING_LANGUAGES,
   type LessonNoteEntry,
   type PersistedWhiteboardState,
@@ -394,8 +393,8 @@ export function WhiteboardStudio() {
 
       const voices = window.speechSynthesis.getVoices();
       if (voices && voices.length > 0) {
-        // Find voices matching the spoken language first (hi-IN, ta-IN, en-IN)
-        const langPrefix = currentLang === "Hindi" ? "hi" : currentLang === "Tamil" ? "ta" : "en";
+        // Prefer English voices (English only, ADR-038)
+        const langPrefix = "en";
         const langVoices = voices.filter((v) => v.lang.toLowerCase().startsWith(langPrefix));
         const candidatePool = langVoices.length > 0 ? langVoices : voices;
 
@@ -1182,10 +1181,8 @@ export function WhiteboardStudio() {
         });
       }
 
-      // NOTE: browser SpeechRecognition is locked to ONE language (en-IN / hi-IN / ta-IN), so a
-      // Hindi or Tamil question asked while "EN" is selected comes back as garbled English.
-      // The recorded audio is therefore transcribed by Gemini first (it auto-detects English,
-      // Hindi/Hinglish and Tamil/Tanglish); the browser text is only a fallback.
+      // The recorded audio is transcribed on the server first (English only, ADR-038); the
+      // browser's own speech-recognition text is only a fallback.
 
       // 1. First priority: Use raw PCM audio buffers encoded to standard WAV
       let audioBlob: Blob | null = null;
@@ -1214,7 +1211,7 @@ export function WhiteboardStudio() {
         setIsTranscribingAudio(true);
         setActiveDialogue({
           tutorReply: "Processing your voice question with Nilaa AI...",
-          socraticHint: "Transcribing your question in English, हिन्दी, or தமிழ்...",
+          socraticHint: "Transcribing your question in English...",
         });
 
         try {
@@ -1264,7 +1261,7 @@ export function WhiteboardStudio() {
             // The recording was too unclear in every language — ask again rather than answer a guess.
             setActiveDialogue({
               tutorReply: "I couldn't catch that clearly. Could you ask your question again, a little slower?",
-              socraticHint: "Speak close to the mic in English, हिन्दी, or தமிழ் — or type your doubt below.",
+              socraticHint: "Speak close to the mic in English — or type your doubt below.",
             });
             if (isDoubtMode) setTeacherState("listening");
             return;
@@ -1301,7 +1298,7 @@ export function WhiteboardStudio() {
       } else {
         setActiveDialogue({
           tutorReply: "I'm listening! Please speak your question into your microphone or type it in the box.",
-          socraticHint: "Speak now in English, हिन्दी, or தமிழ், or click any quick question below.",
+          socraticHint: "Speak now in English, or click any quick question below.",
         });
       }
 
@@ -1350,7 +1347,7 @@ export function WhiteboardStudio() {
     }
   }, []);
 
-  // STEP 5: Start Speech Recognition & Audio Stream in English, Hindi, or Tamil
+  // STEP 5: Start Speech Recognition & Audio Stream (English)
   const startSpeechListening = useCallback(
     async (overrideLang?: WhiteboardTeachingLanguage) => {
       setIsRequestingMic(true);
@@ -1374,13 +1371,8 @@ export function WhiteboardStudio() {
       }) : {};
       const Ctor = w.SpeechRecognition || w.webkitSpeechRecognition;
 
-      const currentLang = overrideLang || preferences.speechInputLanguage || preferences.teachingLanguage;
-      const bcp47 =
-        currentLang === "Hindi"
-          ? "hi-IN"
-          : currentLang === "Tamil"
-            ? "ta-IN"
-            : "en-IN";
+      void overrideLang; // English only (ADR-038)
+      const bcp47 = "en-IN";
 
       if (!stream) {
         // Even if getUserMedia failed (e.g. no hardware or permissions block),
@@ -1422,7 +1414,7 @@ export function WhiteboardStudio() {
             setIsListening(true);
             setTeacherState("listening");
             setActiveDialogue({
-              tutorReply: "I'm listening to your voice! Ask your doubt now in English, हिन्दी, or தமிழ்...",
+              tutorReply: "I'm listening to your voice! Ask your doubt now in English...",
               socraticHint: "Speak into your microphone or tap any Quick Doubt question below.",
             });
             return;
@@ -1436,7 +1428,7 @@ export function WhiteboardStudio() {
         setIsListening(false);
         setActiveDialogue({
           tutorReply: "Microphone permission is required to ask doubts by voice. Please allow microphone access in your browser, or tap one of the quick doubt questions below!",
-          socraticHint: "You can click 'Allow Microphone Access' below, or type your question in English, हिन्दी, or தமிழ்.",
+          socraticHint: "You can click 'Allow Microphone Access' below, or type your question in English.",
         });
         return;
       }
@@ -1629,7 +1621,7 @@ export function WhiteboardStudio() {
       setTeacherState("listening");
       setActiveDialogue({
         tutorReply: "I'm listening! Ask your doubt now — I'll pick it up when you pause.",
-        socraticHint: "Speak in English, हिन्दी, or தமிழ். Tap ⏹️ when you're done if it doesn't submit automatically.",
+        socraticHint: "Speak in English. Tap ⏹️ when you're done if it doesn't submit automatically.",
       });
     },
     [preferences.speechInputLanguage, preferences.teachingLanguage, requestMicrophoneStream, teardownAudioGraph]
@@ -1668,7 +1660,7 @@ export function WhiteboardStudio() {
     setLessonSnapshot(snapshot);
     setIsDoubtMode(true);
     setActiveDialogue({
-      tutorReply: "I've paused the board for you! Ask your doubt in English, हिन्दी, or தமிழ் — by speaking or typing.",
+      tutorReply: "I've paused the board for you! Ask your doubt in English — by speaking or typing.",
       socraticHint: "Tap the 🎤 microphone or choose any question chip below to get an instant explanation!",
     });
 
@@ -1846,27 +1838,12 @@ export function WhiteboardStudio() {
 
   // Quick Doubt Questions tailored to current topic & language
   const quickDoubtQuestions = useMemo(() => {
-    const lang = preferences.teachingLanguage;
-    if (lang === "Hindi") {
-      return [
-        "क्या आप इसे दोबारा आसान शब्दों में समझा सकते हैं?",
-        "इनर्शिया क्या होता है और यह मास पर कैसे निर्भर करता है?",
-        "दैनिक जीवन का एक आसान उदाहरण दीजिए।",
-      ];
-    }
-    if (lang === "Tamil") {
-      return [
-        "இதை மீண்டும் எளிய முறையில் விளக்க முடியுமா?",
-        "நிலைமம் என்றால் என்ன? அது நிறையுடன் எப்படி தொடர்புடையது?",
-        "ஒரு எளிய நிஜ வாழ்க்கை உதாரணம் கூறுங்கள்.",
-      ];
-    }
     return [
       "Can you explain once again in simple words?",
       "Why does inertia depend on mass?",
       "Give a real-life example of this concept.",
     ];
-  }, [preferences.teachingLanguage]);
+  }, []);
 
   // Karaoke caption text
   const captionState = useMemo(() => {
@@ -1888,8 +1865,6 @@ export function WhiteboardStudio() {
         starterTopics={starterChips}
         activeSession={persistedState.activeSession}
         recentSessions={persistedState.recentSessions}
-        selectedLanguage={preferences.teachingLanguage}
-        onSelectLanguage={(lang) => setPreferences((p) => ({ ...p, teachingLanguage: lang }))}
         onStartTopic={startTopicLesson}
         creditNotice={creditBlock}
         onResumeSaved={() => {
@@ -2379,11 +2354,7 @@ export function WhiteboardStudio() {
                     <button
                       type="button"
                       onClick={() => {
-                        const fallbackDoubt = preferences.teachingLanguage === "Hindi"
-                          ? "क्या आप इसे दोबारा आसान शब्दों में समझा सकते हैं?"
-                          : preferences.teachingLanguage === "Tamil"
-                            ? "இதை மீண்டும் எளிய முறையில் விளக்க முடியுமா?"
-                            : "Can you explain once again in simple words?";
+                        const fallbackDoubt ="Can you explain once again in simple words?";
                         setDoubtInputText(fallbackDoubt);
                         void handleSubmitDoubt(fallbackDoubt);
                       }}
@@ -2403,11 +2374,7 @@ export function WhiteboardStudio() {
                         <span className="relative inline-flex rounded-full h-3 w-3 bg-rose-600" />
                       </span>
                       <span className="text-xs font-bold text-rose-900">
-                        {preferences.speechInputLanguage === "Hindi" || preferences.teachingLanguage === "Hindi"
-                          ? "🎙️ सुन रही हूँ... अपना सवाल बोलें (हिन्दी / Hinglish)!"
-                          : preferences.speechInputLanguage === "Tamil" || preferences.teachingLanguage === "Tamil"
-                            ? "🎙️ கேட்கிறேன்... சந்தேகத்தைக் கேளுங்கள் (தமிழ் / Tanglish)!"
-                            : "🎙️ Listening to you... Speak your question now!"}
+                        {"🎙️ Listening to you... Speak your question now!"}
                       </span>
                     </div>
                     <button
@@ -2615,37 +2582,6 @@ export function WhiteboardStudio() {
             </div>
           )}
 
-          {/* Language Switcher Pill */}
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-slate-500 uppercase">Input Language:</span>
-            <div className="flex items-center gap-1">
-              {(["English", "Hindi", "Tamil"] as WhiteboardTeachingLanguage[]).map((lng) => (
-                <button
-                  key={lng}
-                  type="button"
-                  onClick={() => {
-                    const speechLang = lng === "Hindi" ? "Hindi" : lng === "Tamil" ? "Tamil" : "English";
-                    setPreferences((p) => ({
-                      ...p,
-                      teachingLanguage: lng,
-                      speechInputLanguage: speechLang as any,
-                    }));
-                    if (isListening) {
-                      void startSpeechListening(lng);
-                    }
-                  }}
-                  className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold transition ${
-                    preferences.teachingLanguage === lng
-                      ? "bg-[#1565E8] text-white shadow-xs"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                  }`}
-                >
-                  {lng === "Hindi" ? "हिन्दी" : lng === "Tamil" ? "தமிழ்" : "EN"}
-                </button>
-              ))}
-            </div>
-          </div>
-
           {/* Prominent Tap to Speak Button in Doubt Mode */}
           {isDoubtMode && !isListening && (
             <button
@@ -2655,11 +2591,7 @@ export function WhiteboardStudio() {
             >
               <span>🎙️</span>
               <span>
-                {preferences.teachingLanguage === "Hindi"
-                  ? "🎙️ बोलकर सवाल पूछें (हिन्दी / Hinglish)"
-                  : preferences.teachingLanguage === "Tamil"
-                    ? "🎙️ பேசி சந்தேகம் கேட்க (தமிழ் / Tanglish)"
-                    : "🎙️ Tap to Speak Your Doubt (English)"}
+                {"🎙️ Tap to Speak Your Doubt (English)"}
               </span>
             </button>
           )}
@@ -2691,11 +2623,7 @@ export function WhiteboardStudio() {
                     ? "Recording voice... Click to stop and submit doubt"
                     : isTranscribingAudio
                       ? "Transcribing your voice with Nilaa AI..."
-                      : preferences.teachingLanguage === "Hindi"
-                        ? "हिन्दी या Hinglish में अपना सवाल बोलें"
-                        : preferences.teachingLanguage === "Tamil"
-                          ? "தமிழ் அல்லது Tanglish-ல் உங்கள் சந்தேகத்தைப் பேசுங்கள்"
-                          : "Speak your doubt in English, हिन्दी, or தமிழ்"
+                      :"Speak your doubt in English"
                 }
                 aria-label="Speak doubt"
               >
@@ -2721,18 +2649,10 @@ export function WhiteboardStudio() {
               disabled={doubtIsSubmitting}
               placeholder={
                 isListening
-                  ? preferences.speechInputLanguage === "Hindi" || preferences.teachingLanguage === "Hindi"
-                    ? "🎙️ बोलिए, मैं सुन रही हूँ (हिन्दी में पूछें)..."
-                    : preferences.speechInputLanguage === "Tamil" || preferences.teachingLanguage === "Tamil"
-                      ? "🎙️ பேசுங்கள், நான் கேட்கிறேன் (தமிழில் கேளுங்கள்)..."
-                      : "🎙️ Listening to you... Speak now in English"
+                  ?"🎙️ Listening to you... Speak now in English"
                   : isTranscribingAudio
                     ? "⏳ Transcribing your voice..."
-                    : preferences.teachingLanguage === "Hindi"
-                      ? "सवाल पूछें (हिन्दी / English / Hinglish)..."
-                      : preferences.teachingLanguage === "Tamil"
-                        ? "சந்தேகத்தைக் கேளுங்கள் (தமிழ் / English / Tanglish)..."
-                        : "Ask your doubt in English, हिन्दी, or தமிழ்..."
+                    :"Ask your doubt in English..."
               }
               className={`flex-1 rounded-xl border bg-white px-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:outline-none transition ${
                 isListening ? "border-rose-400 ring-2 ring-rose-200" : "border-slate-300"

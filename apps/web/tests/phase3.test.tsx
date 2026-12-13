@@ -68,40 +68,6 @@ describe("Phase 3 Grounded AI Tutor UI", () => {
           { status: 200, headers: { "Content-Type": "application/json" } }
         )
       )
-      // fetchAiModels
-      .mockResolvedValueOnce(
-        new Response(
-          JSON.stringify({
-            primary_provider: "auto",
-            providers: [
-              {
-                provider: "gemini",
-                configured: false,
-                fast_model: "gemini-2.5-flash",
-                reasoning_model: "gemini-2.5-pro",
-                circuit_state: "closed",
-                notes: "Gemini",
-              },
-              {
-                provider: "grounded_fallback",
-                configured: true,
-                fast_model: "deterministic-v1",
-                reasoning_model: "deterministic-v1",
-                circuit_state: "closed",
-                notes: "Fallback",
-              },
-            ],
-            daily_turn_limit: 60,
-            rpm_limit: 15,
-            supported_languages: ["en", "hi"],
-            known_limitations: [
-              "Only external providers with configured backend keys run live LLM inference.",
-              "Non-symbolic qualitative answers are marked unverified.",
-            ],
-          }),
-          { status: 200, headers: { "Content-Type": "application/json" } }
-        )
-      )
       // fetchAiUsage
       .mockResolvedValueOnce(
         new Response(

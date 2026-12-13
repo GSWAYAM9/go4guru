@@ -3,27 +3,15 @@ import {
   type WhiteboardAction,
 } from "@go4guru/whiteboard-schema";
 
-export type WhiteboardTeachingLanguage =
-  | "English"
-  | "Hindi"
-  | "Hinglish"
-  | "Tamil"
-  | "Telugu"
-  | "Kannada"
-  | "Spanish";
+/** Nilaa AI teaches in English only (ADR-038). */
+export type WhiteboardTeachingLanguage = "English";
 
 export type WhiteboardVoicePersona =
   | "Studio Tutor"
   | "Warm Mentor"
   | "Concise Coach";
 
-export type WhiteboardSpeechInputLanguage =
-  | "Detect language"
-  | "English"
-  | "Hindi"
-  | "Tamil"
-  | "Telugu"
-  | "Spanish";
+export type WhiteboardSpeechInputLanguage = "English";
 
 export interface WhiteboardPreferences {
   captionsEnabled: boolean;
@@ -140,12 +128,6 @@ export const TEACHING_LANGUAGES: Array<{
   speechLang: string;
 }> = [
   { id: "English", nativeLabel: "English", speechLang: "en-IN" },
-  { id: "Hindi", nativeLabel: "हिन्दी (Hindi)", speechLang: "hi-IN" },
-  { id: "Hinglish", nativeLabel: "Hinglish (English + Hindi)", speechLang: "en-IN" },
-  { id: "Tamil", nativeLabel: "தமிழ் (Tamil)", speechLang: "ta-IN" },
-  { id: "Telugu", nativeLabel: "తెలుగు (Telugu)", speechLang: "te-IN" },
-  { id: "Kannada", nativeLabel: "ಕನ್ನಡ (Kannada)", speechLang: "kn-IN" },
-  { id: "Spanish", nativeLabel: "Español (Spanish)", speechLang: "es-ES" },
 ];
 
 export const VOICE_PERSONAS: Array<{
@@ -178,12 +160,7 @@ export const SPEECH_INPUT_LANGUAGES: Array<{
   id: WhiteboardSpeechInputLanguage;
   bcp47: string;
 }> = [
-  { id: "Detect language", bcp47: "en-IN" },
   { id: "English", bcp47: "en-IN" },
-  { id: "Hindi", bcp47: "hi-IN" },
-  { id: "Tamil", bcp47: "ta-IN" },
-  { id: "Telugu", bcp47: "te-IN" },
-  { id: "Spanish", bcp47: "es-ES" },
 ];
 
 export const DEFAULT_WHITEBOARD_PREFERENCES: WhiteboardPreferences = {
@@ -191,7 +168,7 @@ export const DEFAULT_WHITEBOARD_PREFERENCES: WhiteboardPreferences = {
   teachingLanguage: "English",
   voicePersona: "Studio Tutor",
   voiceSpeed: 1,
-  speechInputLanguage: "Detect language",
+  speechInputLanguage: "English",
   voiceMuted: false,
 };
 
@@ -324,22 +301,8 @@ function localizeGreeting(
   language: WhiteboardTeachingLanguage
 ): string {
   const safeName = studentName.trim() || "there";
-  switch (language) {
-    case "Hindi":
-      return `नमस्ते ${safeName}! आज हम ${topicTitle} को बोर्ड पर चित्र और समीकरण के साथ समझेंगे।`;
-    case "Hinglish":
-      return `Hello ${safeName}! Aaj hum ${topicTitle} ko step-by-step board par diagram aur examples ke saath samjhenge.`;
-    case "Tamil":
-      return `வணக்கம் ${safeName}! இன்று நாம் ${topicTitle} பாடத்தை படிப்படியாக பலகையில் கற்றுக்கொள்வோம்.`;
-    case "Telugu":
-      return `నమస్కారం ${safeName}! ఈరోజు మనం ${topicTitle} గురించి బోర్డుపై దశలవారీగా నేర్చుకుందాం.`;
-    case "Kannada":
-      return `ನಮಸ್ಕಾರ ${safeName}! ಇಂದು ನಾವು ${topicTitle} ವಿಷಯವನ್ನು ಹಂತ ಹಂತವಾಗಿ ಬೋರ್ಡ್‌ನಲ್ಲಿ ಕಲಿಯೋಣ.`;
-    case "Spanish":
-      return `¡Hola, ${safeName}! Hoy vamos a explorar ${topicTitle} paso a paso en la pizarra.`;
-    default:
-      return `Hello, ${safeName}! Today, we're going to explore ${topicTitle} step by step on the board.`;
-  }
+  void language;
+  return `Hello, ${safeName}! Today, we're going to explore ${topicTitle} step by step on the board.`;
 }
 
 function makeAction(
@@ -1258,38 +1221,15 @@ function buildMotionLesson(
   language: WhiteboardTeachingLanguage,
   mode: "guided_ai" | "demo_offline"
 ): WhiteboardLesson {
-  const isHindi = language === "Hindi" || language === "Hinglish";
-  const isTamil = language === "Tamil";
+  const seg1Spoken = `Welcome ${studentName}! Today we master Newton's Laws of Motion. Have you wondered why your body lurches forward when a moving bus suddenly brakes? That is the heart of inertia!`;
 
-  const seg1Spoken = isHindi
-    ? `नमस्ते ${studentName}! आज हम न्यूटन के गति के नियमों को बिल्कुल बेसिक से समझेंगे। क्या आपने कभी सोचा है कि चलती बस के अचानक रुकने पर हम आगे की तरफ क्यों झुक जाते हैं? यही है इनर्शिया का रहस्य!`
-    : isTamil
-      ? `வணக்கம் ${studentName}! இன்று நாம் நியூட்டனின் இயக்க விதிகள் பற்றி தெளிவாகக் கற்றுக் கொள்வோம். பஸ் திடீரென நிற்கும்போது நாம் ஏன் முன்னோக்கி சாய்கிறோம் என்று யோசித்திருக்கிறீர்களா? அதுதான் நிலைமம்!`
-      : `Welcome ${studentName}! Today we master Newton's Laws of Motion. Have you wondered why your body lurches forward when a moving bus suddenly brakes? That is the heart of inertia!`;
+  const seg2Spoken = `Step 2: Newton's First Law states an object remains at rest or in uniform motion unless acted upon by an external unbalanced force. Mathematically: if net force is zero, acceleration is zero.`;
 
-  const seg2Spoken = isHindi
-    ? `स्टेप 2: न्यूटन का पहला नियम कहता है कि कोई भी वस्तु अपनी स्थिति तब तक नहीं बदलती जब तक उस पर कोई बाहरी असंतुलित बल न लगे। गणितीय रूप से, यदि नेट फोर्स शून्य है, तो त्वरण भी शून्य होता है।`
-    : isTamil
-      ? `படி 2: நியூட்டனின் முதல் விதி: புற விசை செயல்படாதவரை எந்தப் பொருளும் தனது ஓய்வு அல்லது இயக்க நிலையை மாற்றாது. நிகர விசை பூஜ்ஜியம் எனில், முடுக்கமும் பூஜ்ஜியம்.`
-      : `Step 2: Newton's First Law states an object remains at rest or in uniform motion unless acted upon by an external unbalanced force. Mathematically: if net force is zero, acceleration is zero.`;
+  const seg3Spoken = `Step 3: Look at the visual board breakdown: F = m × a. Net force produces acceleration proportional to force and inversely proportional to mass. Watch how the force vectors balance.`;
 
-  const seg3Spoken = isHindi
-    ? `स्टेप 3: आइए बोर्ड पर बल और त्वरण का संबंध देखें। दूसरा नियम हमें सूत्र देता है: एफ बराबर एम गुणा ए। जितना अधिक द्रव्यमान, उतना ही अधिक बल चाहिए त्वरण उत्पन्न करने के लिए!`
-    : isTamil
-      ? `படி 3: விசை மற்றும் முடுக்கத்தின் தொடர்பைப் பாருங்கள்: F = m × a. நிறை அதிகமாக இருந்தால், அதே முடுக்கத்தை உண்டாக்க அதிக விசை தேவைப்படுகிறது.`
-      : `Step 3: Look at the visual board breakdown: F = m × a. Net force produces acceleration proportional to force and inversely proportional to mass. Watch how the force vectors balance.`;
+  const seg4Spoken = `Step 4: Worked Example: A constant net force of 20 Newtons acts on a 5 kilogram block. Acceleration = Force divided by mass = 20 / 5 = 4 meters per second squared.`;
 
-  const seg4Spoken = isHindi
-    ? `स्टेप 4: एक उदाहरण हल करते हैं। यदि 5 किलोग्राम द्रव्यमान की वस्तु पर 20 न्यूटन का बल लगाया जाए, तो त्वरण कितना होगा? a = F / m = 20 / 5 = 4 मीटर प्रति सेकंड स्क्वायर!`
-    : isTamil
-      ? `படி 4: ஒரு கணக்கு தீர்ப்போம். 5 கிலோகிராம் நிறைக்கு 20 நியூட்டன் விசை செலுத்தப்பட்டால், முடுக்கம் a = 20 / 5 = 4 m/s² ஆகும்.`
-      : `Step 4: Worked Example: A constant net force of 20 Newtons acts on a 5 kilogram block. Acceleration = Force divided by mass = 20 / 5 = 4 meters per second squared.`;
-
-  const seg5Spoken = isHindi
-    ? `स्टेप 5: अब एक क्विक चेक प्रश्न आपके लिए। यदि किसी चलती हुई कार पर लगने वाले सभी बल आपस में संतुलित हो जाएं, तो कार की गति में क्या होगा? ध्यान से सोचकर उत्तर दें!`
-    : isTamil
-      ? `படி 5: விரைவுச் சோதனை: ஒரு காரின் மீது செயல்படும் அனைத்து விசைகளும் சமநிலையில் இருந்தால், அதன் வேகம் என்னவாகும்? யோசித்து விடையளியுங்கள்!`
-      : `Step 5: Quick practice check. If all horizontal forces on a moving vehicle become completely balanced, what happens to its velocity? Pick your answer!`;
+  const seg5Spoken = `Step 5: Quick practice check. If all horizontal forces on a moving vehicle become completely balanced, what happens to its velocity? Pick your answer!`;
 
   return {
     id: `wb-motion-${mode}`,

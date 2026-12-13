@@ -71,7 +71,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       active = false;
     };
   }, [token]);
-  const { preferences, capabilities, isRtl, t } = useLanguage();
+  const { isRtl, t } = useLanguage();
 
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -102,13 +102,6 @@ export function AppShell({ children }: { children: ReactNode }) {
       document.removeEventListener("keydown", onKey);
     };
   }, []);
-
-  const activeUiLang = capabilities.find(
-    (c) => c.language_code === preferences.ui_language
-  );
-  const languageLabel = activeUiLang
-    ? activeUiLang.language_code.toUpperCase()
-    : preferences.ui_language.toUpperCase();
 
   const roles = user?.roles ?? [];
   const workspaceRoles = apiRoles ?? [];
@@ -305,17 +298,6 @@ export function AppShell({ children }: { children: ReactNode }) {
           {/* Right-side actions */}
           <div className="ml-auto flex items-center gap-2">
             {user ? <CreditBalanceChip /> : null}
-            <Link
-              href="/languages"
-              title={t("nav.languages", "Languages")}
-              className="hidden h-9 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 sm:inline-flex"
-            >
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" />
-              </svg>
-              {languageLabel}
-            </Link>
 
             {user ? (
               <div className="relative hidden lg:block">
@@ -350,11 +332,6 @@ export function AppShell({ children }: { children: ReactNode }) {
                       <li>
                         <Link href="/account" className="block rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-50">
                           {t("nav.account", "Account settings")}
-                        </Link>
-                      </li>
-                      <li>
-                        <Link href="/languages" className="block rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-50">
-                          {t("nav.languages", "Languages")}
                         </Link>
                       </li>
                     </ul>
@@ -464,9 +441,6 @@ export function AppShell({ children }: { children: ReactNode }) {
                   </Link>
                 </div>
               )}
-              <Link href="/languages" className="mt-3 block px-1 text-xs font-medium text-slate-500 hover:text-[#1D4ED8]">
-                {t("nav.languages", "Languages")} · {languageLabel}
-              </Link>
             </div>
           </div>
         )}

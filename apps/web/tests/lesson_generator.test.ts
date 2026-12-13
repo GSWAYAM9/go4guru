@@ -2,8 +2,7 @@ import { describe, expect, it } from "vitest";
 import { isValidWhiteboardAction } from "@go4guru/whiteboard-schema";
 import {
   assembleLesson,
-  isMostlyDevanagari,
-  isMostlyTamilScript,
+  buildLessonPrompt,
   sanitizeLatex,
   validateRawLesson,
   type RobustLessonRequest,
@@ -126,48 +125,10 @@ describe("board layout", () => {
   });
 });
 
-describe("Tamil script enforcement", () => {
-  it("accepts Tamil script with English science terms and rejects Romanized Tanglish", () => {
-    expect(isMostlyTamilScript("inertia என்பது ஒரு பொருள் தன் நிலையை மாற்ற மறுக்கும் தன்மை ஆகும்")).toBe(true);
-    expect(isMostlyTamilScript("Vanakkam nanba! Romba nalla question kettenga. Bus oru speed-la poogum pothu")).toBe(false);
-    expect(isMostlyTamilScript("What is inertia?")).toBe(false);
-  });
-
-  it("rejects a Tamil lesson whose narration is in Latin letters", () => {
-    const tanglish = rawLesson();
-    tanglish.segments.forEach((s) => (s.spokenText = `Vanakkam nanba ${words(40)}`));
-    expect(validateRawLesson(tanglish, "Tamil")).toBeNull();
-
-    const tamil = rawLesson();
-    tamil.segments.forEach((s) => (s.spokenText = "வணக்கம் மாணவர்களே இன்று நாம் inertia பற்றி படிக்கப் போகிறோம் ".repeat(6)));
-    expect(validateRawLesson(tamil, "Tamil")).not.toBeNull();
-    expect(validateRawLesson(tanglish, "English")).not.toBeNull();
-  });
-
-  it("accepts a real Tamil narration that has fewer than 25 words", () => {
-    const l = rawLesson();
-    const tamil =
-      "நியூட்டனின் முதல் விதியின்படி, புறவிசை செயல்படாதவரை எந்தப் பொருளும் தனது ஓய்வு நிலையையோ அல்லது சீரான இயக்க நிலையையோ மாற்றிக்கொள்வதில்லை. இதுவே inertia. பேருந்து திடீரென நிற்கும்போது நாம் முன்னோக்கிச் சாய்வது இதனால்தான்.";
-    expect(tamil.split(/\s+/).length).toBeLessThan(25);
-    l.segments.forEach((s) => (s.spokenText = tamil));
-    expect(validateRawLesson(l, "Tamil")).not.toBeNull();
-  });
-});
-
-describe("Hindi Devanagari enforcement", () => {
-  it("accepts Devanagari with English science terms and rejects Romanized Hinglish", () => {
-    expect(isMostlyDevanagari("inertia का मतलब है कि कोई भी चीज़ अपनी अवस्था बदलना नहीं चाहती")).toBe(true);
-    expect(isMostlyDevanagari("Arre, bahut hi badhiya sawal pucha aapne! Newton ka pehla niyam")).toBe(false);
-  });
-
-  it("rejects a Hindi lesson in Latin letters but allows it for the Hinglish option", () => {
-    const hinglish = rawLesson();
-    hinglish.segments.forEach((s) => (s.spokenText = `Arre bahut badhiya sawal hai ${words(40)}`));
-    expect(validateRawLesson(hinglish, "Hindi")).toBeNull();
-    expect(validateRawLesson(hinglish, "Hinglish")).not.toBeNull();
-
-    const hindi = rawLesson();
-    hindi.segments.forEach((s) => (s.spokenText = "आज हम inertia के बारे में पढ़ेंगे और समझेंगे कि चीज़ें क्यों रुकती हैं ".repeat(4)));
-    expect(validateRawLesson(hindi, "Hindi")).not.toBeNull();
+describe("English-only lessons (ADR-038)", () => {
+  it("asks the model for English", () => {
+    const prompt = buildLessonPrompt(req);
+    expect(prompt).toContain("Everything in clear, simple Indian-classroom English.");
+    expect(prompt).not.toMatch(/Devanagari|Tamil|Hinglish/i);
   });
 });

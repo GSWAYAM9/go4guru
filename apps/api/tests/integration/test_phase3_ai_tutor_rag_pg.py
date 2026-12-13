@@ -260,7 +260,7 @@ async def test_phase3_ai_tutor_rag_safety_evals_and_quotas_pg18(
                     "session_type": "tutor",
                     "title": "Electricity Doubt Session",
                     "teaching_mode": "step_by_step",
-                    "language_code": "hi",
+                    "language_code": "en",
                     "subject_id": subj["id"],
                 },
             )

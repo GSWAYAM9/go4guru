@@ -9,6 +9,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field, model_validator
 
+from src.core.languages import EnglishLanguageCode, OptionalEnglishLanguageCode
+
 ClassroomState = Literal[
     "IDLE",
     "READY",
@@ -142,9 +144,9 @@ class LessonGenerateRequest(BaseModel):
     subject_id: UUID | None = None
     chapter_id: UUID | None = None
     concept_id: UUID | None = None
-    language_code: str = Field(default="en", max_length=16)
-    voice_language: str = Field(default="en", max_length=16)
-    subtitle_language: str = Field(default="en", max_length=16)
+    language_code: EnglishLanguageCode = Field(default="en", max_length=16)
+    voice_language: EnglishLanguageCode = Field(default="en", max_length=16)
+    subtitle_language: EnglishLanguageCode = Field(default="en", max_length=16)
 
 
 class LessonPlanOut(BaseModel):
@@ -161,8 +163,8 @@ class LessonPlanOut(BaseModel):
 class ClassroomSessionCreateRequest(BaseModel):
     lesson_plan_id: UUID
     playback_speed: float = Field(default=1.0, ge=0.75, le=1.75)
-    voice_language: str | None = Field(default=None, max_length=16)
-    subtitle_language: str | None = Field(default=None, max_length=16)
+    voice_language: OptionalEnglishLanguageCode = Field(default=None, max_length=16)
+    subtitle_language: OptionalEnglishLanguageCode = Field(default=None, max_length=16)
 
 
 class ClassroomControlRequest(BaseModel):
@@ -180,8 +182,8 @@ class ClassroomControlRequest(BaseModel):
     ]
     playback_position_ms: int | None = Field(default=None, ge=0)
     playback_speed: float | None = Field(default=None, ge=0.75, le=1.75)
-    voice_language: str | None = Field(default=None, max_length=16)
-    subtitle_language: str | None = Field(default=None, max_length=16)
+    voice_language: OptionalEnglishLanguageCode = Field(default=None, max_length=16)
+    subtitle_language: OptionalEnglishLanguageCode = Field(default=None, max_length=16)
 
 
 class CheckpointSubmitRequest(BaseModel):
@@ -232,7 +234,7 @@ class WhiteboardSnapshotOut(BaseModel):
 
 class TTSRequestBody(BaseModel):
     text: str = Field(min_length=1, max_length=3000)
-    language_code: str = Field(default="en", max_length=16)
+    language_code: EnglishLanguageCode = Field(default="en", max_length=16)
     voice_id: str | None = None
     speed: float = Field(default=1.0, ge=0.75, le=1.75)
     classroom_session_id: UUID | None = None

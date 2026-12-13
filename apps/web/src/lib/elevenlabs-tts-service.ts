@@ -49,43 +49,21 @@ const VOICE_MAP: Record<string, string> = {
   "Concise Coach": "pFZP5JQG7iQjIQuC4Bku",
 };
 
-export function normalizeMathForSpeech(text: string, language = "English"): string {
+export function normalizeMathForSpeech(text: string): string {
+  // Lessons are spoken in English only (ADR-038).
   let s = text.replace(/\$\$/g, " ").replace(/\$/g, " ");
 
-  if (language === "Hindi" || language === "Hinglish") {
-    s = s.replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "$1 बटा $2");
-    s = s.replace(/\\sqrt\{([^}]+)\}/g, "अंडर रूट $1");
-    s = s.replace(/\\sum/g, "सिग्मा");
-    s = s.replace(/\\vec\{([^}]+)\}/g, "वेक्टर $1");
-    s = s.replace(/\\Delta/g, "डेल्टा");
-    s = s.replace(/\\implies/g, "का अर्थ है");
-    s = s.replace(/\\iff/g, "यदि और केवल यदि");
-    s = s.replace(/\s*=\s*/g, " बराबर ");
-    s = s.replace(/\s*\+\s*/g, " प्लस ");
-    s = s.replace(/(?<=\w)\s*-\s*(?=\w)/g, " माइनस ");
-    s = s.replace(/\\times/g, " गुणा ");
-  } else if (language === "Tamil") {
-    s = s.replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "$1 கீழ் $2");
-    s = s.replace(/\\sqrt\{([^}]+)\}/g, "வர்க்கமூலம் $1");
-    s = s.replace(/\\sum/g, "கூட்டுத்தொகை");
-    s = s.replace(/\\vec\{([^}]+)\}/g, "திசையன் $1");
-    s = s.replace(/\s*=\s*/g, " சமம் ");
-    s = s.replace(/\s*\+\s*/g, " கூட்டல் ");
-    s = s.replace(/(?<=\w)\s*-\s*(?=\w)/g, " கழித்தல் ");
-    s = s.replace(/\\times/g, " பெருக்கல் ");
-  } else {
-    s = s.replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "$1 over $2");
-    s = s.replace(/\\sqrt\{([^}]+)\}/g, "square root of $1");
-    s = s.replace(/\\sin/g, " sine ").replace(/\\cos/g, " cosine ").replace(/\\tan/g, " tangent ");
-    s = s.replace(/\\times/g, " times ").replace(/\\cdot/g, " dot ");
-    s = s.replace(/\\sum/g, " sum of ");
-    s = s.replace(/\\vec\{([^}]+)\}/g, "vector $1");
-    s = s.replace(/\\Delta/g, "delta");
-    s = s.replace(/\\implies/g, " implies ");
-    s = s.replace(/\s*=\s*/g, " equals ");
-    s = s.replace(/\s*\+\s*/g, " plus ");
-    s = s.replace(/(?<=\w)\s*-\s*(?=\w)/g, " minus ");
-  }
+  s = s.replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "$1 over $2");
+  s = s.replace(/\\sqrt\{([^}]+)\}/g, "square root of $1");
+  s = s.replace(/\\sin/g, " sine ").replace(/\\cos/g, " cosine ").replace(/\\tan/g, " tangent ");
+  s = s.replace(/\\times/g, " times ").replace(/\\cdot/g, " dot ");
+  s = s.replace(/\\sum/g, " sum of ");
+  s = s.replace(/\\vec\{([^}]+)\}/g, "vector $1");
+  s = s.replace(/\\Delta/g, "delta");
+  s = s.replace(/\\implies/g, " implies ");
+  s = s.replace(/\s*=\s*/g, " equals ");
+  s = s.replace(/\s*\+\s*/g, " plus ");
+  s = s.replace(/(?<=\w)\s*-\s*(?=\w)/g, " minus ");
 
   s = s.replace(/([A-Za-z0-9\)]+)\^2\b/g, "$1 squared");
   s = s.replace(/([A-Za-z0-9\)]+)\^3\b/g, "$1 cubed");
@@ -106,7 +84,7 @@ export async function synthesizeLessonChunkSpeech(
   const isMale = /arun|sir|male|guy/i.test(rawPersona);
   const persona = isMale ? "Arun Sir" : "Nilaa AI";
   const voiceId = isMale ? (VOICE_MAP["Arun Sir"] || "VR6AewLTigWG4xSOukaG") : (VOICE_MAP["Nilaa AI"] || "EXAVITQu4vr4xnSDxMaL");
-  const cleanText = normalizeMathForSpeech(req.text, req.language);
+  const cleanText = normalizeMathForSpeech(req.text);
 
   // Generate realistic fallback character cues and word cues
   const words = cleanText.split(/\s+/).filter(Boolean);

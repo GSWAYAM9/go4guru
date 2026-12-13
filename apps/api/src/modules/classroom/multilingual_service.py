@@ -16,6 +16,7 @@ from src.core.config import Settings
 from src.core.errors import AppError
 from src.modules.classroom.models import LanguageCapability
 from src.modules.classroom.multilingual_logic import (
+    SUPPORTED_LANGUAGE_CODES,
     GlossaryTermEntry,
     LanguageCapabilityRecord,
     LanguageEvaluationSample,
@@ -23,6 +24,7 @@ from src.modules.classroom.multilingual_logic import (
     audit_terminology_consistency,
     build_bilingual_explanation,
     get_ui_localization_bundle,
+    is_supported_language,
     resolve_all_six_preferences,
     resolve_language_for_modality,
     run_language_quality_suite,
@@ -78,6 +80,22 @@ _EVAL_BASELINE_SAMPLES: tuple[tuple[str, str], ...] = (
         "For any quadratic equation $ax^2 + bx + c = 0$, the discriminant is $\\Delta = b^2 - 4ac$.",
     ),
 )
+
+
+def require_supported_language(code: str | None, field: str = "language_code") -> str:
+    """Nilaa AI is English-only (ADR-038): refuse any other language with a clear 422."""
+    norm = (code or "").strip().lower()
+    if not is_supported_language(norm):
+        raise AppError(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            code="LANGUAGE_NOT_SUPPORTED",
+            message=(
+                f"Nilaa AI teaches in English only; '{norm or code}' is not available "
+                f"for '{field}'."
+            ),
+            details={"field": field, "supported_languages": list(SUPPORTED_LANGUAGE_CODES)},
+        )
+    return norm
 
 
 class MultilingualService:
@@ -205,7 +223,9 @@ class MultilingualService:
         capability_status: str | None = None,
         tts_only: bool = False,
     ) -> list[LanguageCapabilityDetailOut]:
-        stmt = select(LanguageCapability)
+        stmt = select(LanguageCapability).where(
+            LanguageCapability.language_code.in_(SUPPORTED_LANGUAGE_CODES)
+        )
         if capability_status:
             stmt = stmt.where(LanguageCapability.capability_status == capability_status)
         if tts_only:
@@ -225,7 +245,7 @@ class MultilingualService:
         caller: AuthenticatedUser,
     ) -> LanguageCapabilityDetailOut:
         _ = caller
-        code = language_code.strip().lower()
+        code = require_supported_language(language_code)
         row = await self.db.get(LanguageCapability, code)
         if row is None:
             raise AppError(
@@ -287,7 +307,7 @@ class MultilingualService:
         for field in lang_fields:
             val = raw.get(field)
             if val is not None:
-                norm = val.strip().lower()
+                norm = require_supported_language(val, field)
                 if cap_map and norm not in cap_map:
                     raise AppError(
                         status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
@@ -335,7 +355,7 @@ class MultilingualService:
     # UI Localization Bundle (Merged with Approved DB Translation Entries)
     # ------------------------------------------------------------------
     async def get_ui_bundle(self, language_code: str) -> UiLocalizationBundleOut:
-        code = language_code.strip().lower()
+        code = require_supported_language(language_code)
         bundle = get_ui_localization_bundle(code)
         # Overlay any approved ui_string translations from DB
         approved_rows = (
@@ -423,7 +443,7 @@ class MultilingualService:
         payload: GlossaryTermCreateRequest,
         caller: AuthenticatedUser,
     ) -> GlossaryTermOut:
-        code = payload.language_code.strip().lower()
+        code = require_supported_language(payload.language_code)
         cap = await self.db.get(LanguageCapability, code)
         if cap is None:
             raise AppError(
@@ -437,7 +457,9 @@ class MultilingualService:
                 MultilingualGlossaryTerm.language_code == code,
             )
         )
-        is_reviewer = "multilingual:review" in caller.permissions or "platform_admin" in caller.roles
+        is_reviewer = (
+            "multilingual:review" in caller.permissions or "platform_admin" in caller.roles
+        )
         review_state = "approved" if is_reviewer else "in_review"
         now = datetime.now(UTC)
 
@@ -493,6 +515,9 @@ class MultilingualService:
     async def preview_bilingual_explanation(
         self, payload: BilingualPreviewRequest
     ) -> BilingualPreviewResponse:
+        require_supported_language(payload.explanation_language, "explanation_language")
+        require_supported_language(payload.subtitle_language, "subtitle_language")
+        require_supported_language(payload.voice_language, "voice_language")
         cap_map = await self._load_capability_map()
         exp_res = resolve_language_for_modality(
             payload.explanation_language, "explanation", cap_map
@@ -572,7 +597,7 @@ class MultilingualService:
         payload: TranslationEntryCreateRequest,
         caller: AuthenticatedUser,
     ) -> TranslationEntryOut:
-        code = payload.target_language_code.strip().lower()
+        code = require_supported_language(payload.target_language_code, "target_language_code")
         cap = await self.db.get(LanguageCapability, code)
         if cap is None:
             raise AppError(
@@ -711,7 +736,7 @@ class MultilingualService:
         payload: LanguageQualityRunRequest,
         caller: AuthenticatedUser,
     ) -> LanguageQualityEvaluationOut:
-        code = payload.language_code.strip().lower()
+        code = require_supported_language(payload.language_code)
         cap_row = await self.db.get(LanguageCapability, code)
         if cap_row is None:
             raise AppError(
@@ -811,7 +836,13 @@ class MultilingualService:
     # Speech-to-Text (STT) Capability & Voice Provider Truthful Status
     # ------------------------------------------------------------------
     async def get_voice_provider_status(self) -> VoiceProviderStatusOut:
-        rows = (await self.db.scalars(select(LanguageCapability))).all()
+        rows = (
+            await self.db.scalars(
+                select(LanguageCapability).where(
+                    LanguageCapability.language_code.in_(SUPPORTED_LANGUAGE_CODES)
+                )
+            )
+        ).all()
         tts_langs = sorted([r.language_code for r in rows if r.tts_supported])
         stt_langs = sorted([r.language_code for r in rows if r.stt_supported])
         configured = self.voice_adapter.is_configured()
@@ -836,8 +867,8 @@ class MultilingualService:
     async def transcribe_stt(
         self, payload: STTRequestBody, caller: AuthenticatedUser
     ) -> STTResponseOut:
+        req_lang = require_supported_language(payload.language_code)
         cap_map = await self._load_capability_map()
-        req_lang = payload.language_code.strip().lower()
         cap = cap_map.get(req_lang)
 
         if cap is None or not cap.stt_supported:

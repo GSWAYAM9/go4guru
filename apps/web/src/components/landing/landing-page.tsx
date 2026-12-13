@@ -398,7 +398,6 @@ export function LandingPage() {
                 { href: "/teacher", label: "Teachers" },
                 { href: "/mentor", label: "Mentors" },
                 { href: "/institution", label: "Schools" },
-                { href: "/languages", label: "Language settings" },
               ]}
             />
             <FooterColumn

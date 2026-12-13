@@ -176,9 +176,9 @@ class NotationPreservationOut(BaseModel):
 
 class BilingualPreviewRequest(BaseModel):
     source_text: str = Field(min_length=5, max_length=4000)
-    explanation_language: str = Field(default="hi", min_length=2, max_length=16)
-    subtitle_language: str = Field(default="hi", min_length=2, max_length=16)
-    voice_language: str = Field(default="hi", min_length=2, max_length=16)
+    explanation_language: str = Field(default="en", min_length=2, max_length=16)
+    subtitle_language: str = Field(default="en", min_length=2, max_length=16)
+    voice_language: str = Field(default="en", min_length=2, max_length=16)
     bilingual_mode: BilingualMode = "bilingual_stem_en"
 
 

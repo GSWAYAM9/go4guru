@@ -43,10 +43,7 @@ async def test_phase4_classroom_fsm_whiteboard_voice_and_isolation_pg18(
             assert r_lang.status_code == 200
             langs = {row["language_code"]: row for row in r_lang.json()}
             assert langs["en"]["tts_supported"] is True
-            assert langs["hi"]["tts_supported"] is True
-            assert langs["ta"]["tts_supported"] is False
-            assert langs["ta"]["subtitle_supported"] is True
-            assert langs["ur"]["rtl"] is True
+            assert set(langs) == {"en"}  # English only (ADR-038)
 
             # 2. Register Student A & Student B
             r_a = await client.post(
@@ -83,7 +80,7 @@ async def test_phase4_classroom_fsm_whiteboard_voice_and_isolation_pg18(
                     "topic_title": "Quadratic Kinematics",
                     "language_code": "en",
                     "voice_language": "en",
-                    "subtitle_language": "hi",
+                    "subtitle_language": "en",
                 },
             )
             assert r_gen.status_code == 201

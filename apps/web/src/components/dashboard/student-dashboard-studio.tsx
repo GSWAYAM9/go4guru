@@ -94,7 +94,7 @@ function getSubjectAccent(subject: string): {
       symbol: "Δ",
     };
   }
-  if (lower.includes("english") || lower.includes("hindi")) {
+  if (lower.includes("english")) {
     return {
       bar: "bg-amber-600",
       activeBg: "bg-amber-50/80",

@@ -2,7 +2,6 @@
 
 import type {
   AiMessageOut,
-  AiModelsCatalogResponse,
   AiSessionOut,
   AiUsageQuotaResponse,
   SubjectOut,
@@ -21,7 +20,6 @@ import { MarkdownMath } from "@/components/markdown-math";
 import {
   ApiClientError,
   createAiSession,
-  fetchAiModels,
   fetchAiUsage,
   fetchSubjects,
   flagAiMessage,
@@ -49,19 +47,17 @@ export default function TutorPage() {
   const [sessions, setSessions] = useState<AiSessionOut[]>([]);
   const [activeSession, setActiveSession] = useState<AiSessionOut | null>(null);
   const [messages, setMessages] = useState<AiMessageOut[]>([]);
-  const [modelsCatalog, setModelsCatalog] =
-    useState<AiModelsCatalogResponse | null>(null);
   const [usage, setUsage] = useState<AiUsageQuotaResponse | null>(null);
   const [subjects, setSubjects] = useState<SubjectOut[]>([]);
 
   const [newTitle, setNewTitle] = useState("New Curriculum Doubt Session");
   const [newSubjectId, setNewSubjectId] = useState("");
   const [newMode, setNewMode] = useState<TeachingMode>("explain");
-  const [newLanguage, setNewLanguage] = useState("en");
+  const newLanguage = "en"; // English only (ADR-038)
 
   const [promptInput, setPromptInput] = useState("");
   const [turnMode, setTurnMode] = useState<TeachingMode>("explain");
-  const [turnLanguage, setTurnLanguage] = useState("en");
+  const turnLanguage = "en"; // English only (ADR-038)
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [flagStatus, setFlagStatus] = useState<string | null>(null);
@@ -75,7 +71,6 @@ export default function TutorPage() {
     async (authToken: string, sess: AiSessionOut) => {
       setActiveSession(sess);
       setTurnMode(sess.teaching_mode);
-      setTurnLanguage(sess.language_code);
       try {
         const rows = await listAiMessages(authToken, sess.id);
         setMessages(rows);
@@ -97,14 +92,12 @@ export default function TutorPage() {
       setLoading(true);
       setError(null);
       try {
-        const [sessRows, modRes, usageRes, subRows] = await Promise.all([
+        const [sessRows, usageRes, subRows] = await Promise.all([
           listAiSessions(authToken),
-          fetchAiModels(authToken),
           fetchAiUsage(authToken),
           fetchSubjects(),
         ]);
         setSessions(sessRows);
-        setModelsCatalog(modRes);
         setUsage(usageRes);
         setSubjects(subRows);
         if (sessRows.length > 0) {
@@ -154,7 +147,6 @@ export default function TutorPage() {
       setSessions((prev) => [created, ...prev]);
       setActiveSession(created);
       setTurnMode(created.teaching_mode);
-      setTurnLanguage(created.language_code);
       setMessages([]);
     } catch (err) {
       if (err instanceof ApiClientError) {
@@ -169,7 +161,6 @@ export default function TutorPage() {
 
   async function handleModeSync(nextMode: TeachingMode, nextLang: string) {
     setTurnMode(nextMode);
-    setTurnLanguage(nextLang);
     if (!token || !activeSession) return;
     try {
       const updated = await updateAiSessionMode(token, activeSession.id, {
@@ -359,28 +350,6 @@ export default function TutorPage() {
                       ))}
                     </select>
                   </div>
-                  <div>
-                    <label
-                      htmlFor="ai-new-lang"
-                      className="block text-xs font-medium text-slate-700"
-                    >
-                      Language
-                    </label>
-                    <select
-                      id="ai-new-lang"
-                      value={newLanguage}
-                      onChange={(e) => setNewLanguage(e.target.value)}
-                      className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-xs"
-                    >
-                      {(modelsCatalog?.supported_languages ?? ["en", "hi"]).map(
-                        (lang) => (
-                          <option key={lang} value={lang}>
-                            {lang}
-                          </option>
-                        )
-                      )}
-                    </select>
-                  </div>
                 </div>
                 <button
                   type="submit"
@@ -467,25 +436,6 @@ export default function TutorPage() {
                           {m.label}
                         </option>
                       ))}
-                    </select>
-                    <label htmlFor="turn-lang" className="sr-only">
-                      Explanation Language
-                    </label>
-                    <select
-                      id="turn-lang"
-                      value={turnLanguage}
-                      onChange={(e) =>
-                        void handleModeSync(turnMode, e.target.value)
-                      }
-                      className="rounded-md border border-slate-300 px-2.5 py-1.5 text-xs"
-                    >
-                      {(modelsCatalog?.supported_languages ?? ["en", "hi"]).map(
-                        (lang) => (
-                          <option key={lang} value={lang}>
-                            Lang: {lang}
-                          </option>
-                        )
-                      )}
                     </select>
                   </div>
                 </div>
