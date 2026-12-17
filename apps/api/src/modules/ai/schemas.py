@@ -6,7 +6,7 @@ from datetime import datetime
 from typing import Any, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from src.core.languages import EnglishLanguageCode, OptionalEnglishLanguageCode
 
@@ -75,6 +75,12 @@ class AnonymizedStudentContext(BaseModel):
     is_minor: bool = True
 
 
+SAT_ACT_SECTIONS: dict[str, tuple[str, ...]] = {
+    "SAT": ("Mathematics", "Reading and Writing"),
+    "ACT": ("Mathematics", "English", "Reading", "Science"),
+}
+
+
 class CurriculumContext(BaseModel):
     board_code: str | None = None
     grade_number: int | None = None
@@ -89,6 +95,9 @@ class CurriculumContext(BaseModel):
     concept_title: str | None = None
     learning_objectives: list[str] = Field(default_factory=list)
     prerequisites: list[str] = Field(default_factory=list)
+    # SAT/ACT sessions (ADR-040): the test and section the student is preparing for.
+    exam_track: Literal["SAT", "ACT"] | None = None
+    exam_section: str | None = None
 
 
 class CitedChunk(BaseModel):
@@ -161,6 +170,19 @@ class AiSessionCreateRequest(BaseModel):
     chapter_id: UUID | None = None
     topic_id: UUID | None = None
     concept_id: UUID | None = None
+    exam_track: Literal["SAT", "ACT"] | None = None
+    exam_section: str | None = Field(default=None, max_length=40)
+
+    @model_validator(mode="after")
+    def _sat_act_section(self) -> AiSessionCreateRequest:
+        """A section is only valid with its test, and must be one of that test's sections."""
+        if self.exam_section is not None:
+            if self.exam_track is None:
+                raise ValueError("exam_section needs exam_track (SAT or ACT).")
+            if self.exam_section not in SAT_ACT_SECTIONS[self.exam_track]:
+                allowed = ", ".join(SAT_ACT_SECTIONS[self.exam_track])
+                raise ValueError(f"{self.exam_track} sections are: {allowed}.")
+        return self
 
 
 class AiSessionOut(BaseModel):

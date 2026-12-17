@@ -7,6 +7,11 @@ import {
   type SavedWhiteboardSession,
 } from "@/lib/whiteboard-engine";
 import { BrandName } from "@/components/brand/brand";
+import {
+  SAT_ACT_STARTER_TOPICS,
+  SAT_ACT_SUBJECTS,
+  asSatActExam,
+} from "@/lib/sat-act";
 import { Go4GuruMark } from "./go4guru-mark";
 
 interface StarterChip {
@@ -43,14 +48,25 @@ interface WhiteboardLaunchCardProps {
   onResumeSaved: () => void;
   /** Shown when a lesson could not start because of credits (ADR-030). */
   creditNotice?: string | null;
+  /** Track to preselect, e.g. "SAT" from /whiteboard?track=SAT (ADR-040). */
+  initialTrack?: string;
+  /** Subject to preselect when it belongs to the track. */
+  initialSubject?: string;
 }
 
 export interface TrackOption {
   id: string;
   label: string;
-  group: "Middle (6-8)" | "High (9-10)" | "Senior (11-12)" | "Competitive";
+  group: "Middle (6-8)" | "High (9-10)" | "Senior (11-12)" | "Competitive" | "International";
   curriculum: string;
-  difficultyLevel: "easy_foundational" | "intermediate" | "senior_rigor" | "competitive_neet" | "extreme_jee";
+  difficultyLevel:
+    | "easy_foundational"
+    | "intermediate"
+    | "senior_rigor"
+    | "competitive_neet"
+    | "extreme_jee"
+    | "college_admission_sat"
+    | "college_admission_act";
   badge: string;
 }
 
@@ -72,9 +88,19 @@ export const TARGET_TRACKS: TrackOption[] = [
   { id: "NEET", label: "NEET UG", group: "Competitive", curriculum: "NEET UG Medical", difficultyLevel: "competitive_neet", badge: "Medical Entrance" },
   { id: "JEE Main", label: "JEE Main", group: "Competitive", curriculum: "NTA JEE Main", difficultyLevel: "extreme_jee", badge: "Engineering Entrance" },
   { id: "JEE Advanced", label: "JEE Advanced", group: "Competitive", curriculum: "IIT JEE Advanced", difficultyLevel: "extreme_jee", badge: "Extreme IIT Rigor" },
+
+  // US college admission tests (ADR-040)
+  { id: "SAT", label: "SAT", group: "International", curriculum: "Digital SAT · College Board", difficultyLevel: "college_admission_sat", badge: "College Admission" },
+  { id: "ACT", label: "ACT", group: "International", curriculum: "ACT · English, Math, Reading, Science", difficultyLevel: "college_admission_act", badge: "College Admission" },
 ];
 
 const SUBJECTS = ["Physics", "Mathematics", "Chemistry", "Biology"];
+
+/** Subjects offered for a track: SAT/ACT sections, otherwise the science subjects. */
+export function subjectsForTrack(trackId: string): readonly string[] {
+  const exam = asSatActExam(trackId);
+  return exam ? SAT_ACT_SUBJECTS[exam] : SUBJECTS;
+}
 
 export function WhiteboardLaunchCard({
   studentName,
@@ -85,15 +111,36 @@ export function WhiteboardLaunchCard({
   onStartTopic,
   onResumeSaved,
   creditNotice = null,
+  initialTrack,
+  initialSubject,
 }: WhiteboardLaunchCardProps) {
+  const startTrack = TARGET_TRACKS.some((t) => t.id === initialTrack) ? initialTrack! : "Class 10";
+  const startSubjects = subjectsForTrack(startTrack);
   const [topicInput, setTopicInput] = useState(initialTopic);
-  const [selectedTrack, setSelectedTrack] = useState("Class 10");
-  const [selectedSubject, setSelectedSubject] = useState("Physics");
+  const [selectedTrack, setSelectedTrack] = useState(startTrack);
+  const [selectedSubject, setSelectedSubject] = useState(
+    initialSubject && startSubjects.includes(initialSubject) ? initialSubject : startSubjects[0]
+  );
   const [selectedTeacher, setSelectedTeacher] = useState("Nilaa AI");
   const [validationError, setValidationError] = useState<string | null>(null);
 
   const firstName = studentName.trim().split(/\s+/)[0] || "Learner";
   const activeTrackObj = TARGET_TRACKS.find((t) => t.id === selectedTrack) || TARGET_TRACKS[4];
+  const satActExam = asSatActExam(selectedTrack);
+  const trackSubjects = subjectsForTrack(selectedTrack);
+  const visibleStarters = satActExam ? SAT_ACT_STARTER_TOPICS[satActExam] : starterTopics;
+
+  function chooseTrack(trackId: string) {
+    setSelectedTrack(trackId);
+    const subjects = subjectsForTrack(trackId);
+    if (!subjects.includes(selectedSubject)) setSelectedSubject(subjects[0]);
+  }
+
+  /** Subject guessed from the topic, kept only when the track offers it (SAT/ACT sections). */
+  function subjectFor(topic: string, fallback: string): string {
+    const inferred = inferSubjectFromTopic(topic, fallback);
+    return trackSubjects.includes(inferred) ? inferred : fallback;
+  }
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -103,7 +150,7 @@ export function WhiteboardLaunchCard({
       return;
     }
     setValidationError(null);
-    const inferred = inferSubjectFromTopic(cleaned, selectedSubject);
+    const inferred = subjectFor(cleaned, selectedSubject);
     const track = TARGET_TRACKS.find((t) => t.id === selectedTrack) || TARGET_TRACKS[4];
     onStartTopic(cleaned, "guided_ai", {
       targetClass: track.label,
@@ -158,7 +205,7 @@ export function WhiteboardLaunchCard({
               </div>
             </div>
             <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 border border-emerald-200">
-              Classes 6-12 · NEET · JEE
+              Classes 6-12 · NEET · JEE · SAT · ACT
             </span>
           </div>
 
@@ -215,7 +262,7 @@ export function WhiteboardLaunchCard({
                     <button
                       key={track.id}
                       type="button"
-                      onClick={() => setSelectedTrack(track.id)}
+                      onClick={() => chooseTrack(track.id)}
                       className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                         selectedTrack === track.id
                           ? "bg-[#1565E8] text-white shadow-sm ring-1 ring-[#1565E8]"
@@ -236,7 +283,7 @@ export function WhiteboardLaunchCard({
                     <button
                       key={track.id}
                       type="button"
-                      onClick={() => setSelectedTrack(track.id)}
+                      onClick={() => chooseTrack(track.id)}
                       className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                         selectedTrack === track.id
                           ? "bg-[#1565E8] text-white shadow-sm ring-1 ring-[#1565E8]"
@@ -257,7 +304,7 @@ export function WhiteboardLaunchCard({
                     <button
                       key={track.id}
                       type="button"
-                      onClick={() => setSelectedTrack(track.id)}
+                      onClick={() => chooseTrack(track.id)}
                       className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                         selectedTrack === track.id
                           ? "bg-[#1565E8] text-white shadow-sm ring-1 ring-[#1565E8]"
@@ -278,11 +325,33 @@ export function WhiteboardLaunchCard({
                     <button
                       key={track.id}
                       type="button"
-                      onClick={() => setSelectedTrack(track.id)}
+                      onClick={() => chooseTrack(track.id)}
                       className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                         selectedTrack === track.id
                           ? "bg-[#C2410C] text-white shadow-sm ring-1 ring-[#C2410C]"
                           : "bg-amber-50/80 text-amber-900 hover:bg-amber-100 border border-amber-200"
+                      }`}
+                    >
+                      {track.label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* US college admission tests (SAT, ACT) */}
+                <div className="flex items-center gap-1.5 flex-wrap pt-0.5 border-t border-slate-200/60">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-violet-700 w-16">
+                    SAT/ACT:
+                  </span>
+                  {TARGET_TRACKS.filter((t) => t.group === "International").map((track) => (
+                    <button
+                      key={track.id}
+                      type="button"
+                      aria-pressed={selectedTrack === track.id}
+                      onClick={() => chooseTrack(track.id)}
+                      className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                        selectedTrack === track.id
+                          ? "bg-violet-700 text-white shadow-sm ring-1 ring-violet-700"
+                          : "bg-violet-50/80 text-violet-900 hover:bg-violet-100 border border-violet-200"
                       }`}
                     >
                       {track.label}
@@ -295,15 +364,16 @@ export function WhiteboardLaunchCard({
             {/* Subject (lessons are taught in English, ADR-038) */}
             <div>
               <div>
-                <label className="text-xs font-bold text-slate-700 block mb-1">
-                  Subject:
+                <label htmlFor="wb-subject" className="text-xs font-bold text-slate-700 block mb-1">
+                  {satActExam ? `${satActExam} section:` : "Subject:"}
                 </label>
                 <select
+                  id="wb-subject"
                   value={selectedSubject}
                   onChange={(e) => setSelectedSubject(e.target.value)}
                   className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-[#1D4ED8] focus:outline-none"
                 >
-                  {SUBJECTS.map((s) => (
+                  {trackSubjects.map((s) => (
                     <option key={s} value={s}>{s}</option>
                   ))}
                 </select>
@@ -349,12 +419,18 @@ export function WhiteboardLaunchCard({
                     if (validationError) setValidationError(null);
                     if (val.trim()) {
                       const inferred = inferSubjectFromTopic(val);
-                      if (inferred && SUBJECTS.includes(inferred)) {
+                      if (inferred && trackSubjects.includes(inferred)) {
                         setSelectedSubject(inferred);
                       }
                     }
                   }}
-                  placeholder="e.g. Laws of Motion, Photosynthesis, Quadratic Equations..."
+                  placeholder={
+                    satActExam === "SAT"
+                      ? "e.g. Systems of equations, Words in context, Transitions..."
+                      : satActExam === "ACT"
+                        ? "e.g. Comma rules, Trigonometry, Reading data tables..."
+                        : "e.g. Laws of Motion, Photosynthesis, Quadratic Equations..."
+                  }
                   className="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 shadow-inner placeholder:text-slate-400 focus:border-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20"
                 />
               </div>
@@ -374,10 +450,10 @@ export function WhiteboardLaunchCard({
           {/* Quick Starter Topics */}
           <div className="mt-6 border-t border-slate-100 pt-5">
             <div className="text-xs font-bold text-slate-600 mb-2.5">
-              Popular CBSE, NEET &amp; JEE Topics:
+              {satActExam ? `Popular ${satActExam} Topics:` : "Popular CBSE, NEET & JEE Topics:"}
             </div>
             <div className="flex flex-wrap gap-1.5">
-              {starterTopics.slice(0, 6).map((chip) => (
+              {visibleStarters.slice(0, 6).map((chip) => (
                 <button
                   key={chip.topic}
                   type="button"

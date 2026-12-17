@@ -852,6 +852,9 @@ export async function createAiSession(
     subject_id?: string | null;
     chapter_id?: string | null;
     concept_id?: string | null;
+    /** SAT/ACT preparation (ADR-040). */
+    exam_track?: "SAT" | "ACT" | null;
+    exam_section?: string | null;
   }
 ): Promise<AiSessionOut> {
   return apiFetch<AiSessionOut>("/api/v1/ai/sessions", {
@@ -1379,6 +1382,7 @@ export async function createHomeworkFromUploads(
     upload_ids: string[];
     title: string;
     selected_subject?: HomeworkSubjectSelection;
+    exam_track?: "SAT" | "ACT" | null;
     language_code?: string;
     manual_transcript?: string;
   }

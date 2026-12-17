@@ -36,6 +36,7 @@ export interface HomeworkCheckApi {
     upload_ids: string[];
     title: string;
     selected_subject: HomeworkSubjectSelection;
+    exam_track?: "SAT" | "ACT" | null;
     manual_transcript?: string;
   }): Promise<HomeworkSubmissionDetailOut>;
   readPage(submissionId: string, pageNo: number): Promise<HomeworkOcrPageOut>;
@@ -99,6 +100,7 @@ export async function uploadAndCreate(
     files: File[];
     title: string;
     selected_subject: HomeworkSubjectSelection;
+    exam_track?: "SAT" | "ACT" | null;
     manual_transcript?: string;
   },
   opts: HomeworkCheckOptions = {}
@@ -151,6 +153,7 @@ export async function uploadAndCreate(
     upload_ids: uploadIds,
     title: input.title,
     selected_subject: input.selected_subject,
+    ...(input.exam_track ? { exam_track: input.exam_track } : {}),
     ...(input.manual_transcript ? { manual_transcript: input.manual_transcript } : {}),
   });
 }
@@ -239,6 +242,7 @@ export async function runHomeworkCheck(
     files: File[];
     title: string;
     selected_subject: HomeworkSubjectSelection;
+    exam_track?: "SAT" | "ACT" | null;
     manual_transcript?: string;
   },
   opts: HomeworkCheckOptions = {}

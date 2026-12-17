@@ -187,3 +187,58 @@ async def test_exam_style_seed_list_and_check(client: AsyncClient) -> None:
     )
     assert missing.status_code == 404
     assert (await client.get("/api/v1/exam-style-practice/questions")).status_code == 401
+
+
+async def test_sat_act_tutor_session(client: AsyncClient) -> None:
+    """A tutor session can be scoped to a SAT/ACT section (ADR-040)."""
+    headers, _ = await register_and_login(client, "student")
+    res = await client.post(
+        "/api/v1/ai/sessions",
+        json={"title": "SAT grammar", "exam_track": "SAT", "exam_section": "Reading and Writing"},
+        headers=headers,
+    )
+    assert res.status_code == 201, res.text
+    ctx = res.json()["curriculum_context"]
+    assert ctx["exam_track"] == "SAT" and ctx["exam_section"] == "Reading and Writing"
+
+    listed = (await client.get("/api/v1/ai/sessions", headers=headers)).json()
+    items = listed if isinstance(listed, list) else listed.get("items", [])
+    assert any(s["curriculum_context"].get("exam_track") == "SAT" for s in items)
+
+    bad = await client.post(
+        "/api/v1/ai/sessions",
+        json={"title": "Bad", "exam_track": "SAT", "exam_section": "Science"},
+        headers=headers,
+    )
+    assert bad.status_code == 422
+
+
+async def test_sat_homework_submission_keeps_exam_track(client: AsyncClient) -> None:
+    """Homework AI records the SAT/ACT choice and returns it (ADR-040)."""
+    headers, _ = await register_and_login(client, "student")
+    created = await client.post(
+        "/api/v1/homework/submissions",
+        headers=headers,
+        data={"title": "SAT algebra", "selected_subject": "mathematics", "exam_track": "SAT"},
+        files={
+            "files": (
+                "q.txt",
+                b"Question: Solve 3x + 2 = 11\nStep 1: 3x = 9\nStep 2: x = 3",
+                "text/plain",
+            )
+        },
+    )
+    assert created.status_code == 201, created.text
+    assert created.json()["exam_track"] == "SAT"
+
+    listed = (await client.get("/api/v1/homework/submissions", headers=headers)).json()
+    rows = listed if isinstance(listed, list) else listed.get("items", [])
+    assert rows[0]["exam_track"] == "SAT"
+
+    bad = await client.post(
+        "/api/v1/homework/submissions",
+        headers=headers,
+        data={"title": "Bad", "exam_track": "GRE"},
+        files={"files": ("q.txt", b"x = 1", "text/plain")},
+    )
+    assert bad.status_code == 422

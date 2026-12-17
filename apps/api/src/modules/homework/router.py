@@ -21,6 +21,7 @@ from src.modules.homework import service
 from src.modules.homework.schemas import (
     EvaluateRequest,
     HomeworkEvaluationOut,
+    HomeworkExamTrack,
     HomeworkOcrPageOut,
     HomeworkRetryRequest,
     HomeworkSubjectSelection,
@@ -66,6 +67,7 @@ async def upload_homework_submission(
     ],
     title: Annotated[str, Form(min_length=1, max_length=200)] = "Homework Submission",
     selected_subject: Annotated[HomeworkSubjectSelection, Form()] = "auto",
+    exam_track: Annotated[HomeworkExamTrack | None, Form()] = None,
     language_code: Annotated[str, Form(min_length=2, max_length=16)] = "en",
     manual_transcript: Annotated[str | None, Form(max_length=20000)] = None,
     subject_id: Annotated[UUID | None, Form()] = None,
@@ -97,6 +99,7 @@ async def upload_homework_submission(
         subject_id=subject_id,
         chapter_id=chapter_id,
         concept_id=concept_id,
+        exam_track=exam_track,
     )
     await charge_student_credits(
         db, caller, request, action="photo_doubt", ref=_homework_ref(result.id), count_repeat=False

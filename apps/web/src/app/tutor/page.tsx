@@ -29,6 +29,7 @@ import {
   updateAiSessionMode,
 } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-context";
+import { SAT_ACT_SUBJECTS, asSatActExam, type SatActExam } from "@/lib/sat-act";
 
 const MODES: { value: TeachingMode; label: string }[] = [
   { value: "explain", label: "Concept Explain" },
@@ -52,6 +53,8 @@ export default function TutorPage() {
 
   const [newTitle, setNewTitle] = useState("New Curriculum Doubt Session");
   const [newSubjectId, setNewSubjectId] = useState("");
+  const [newExamTrack, setNewExamTrack] = useState<SatActExam | "">("");
+  const [newExamSection, setNewExamSection] = useState("");
   const [newMode, setNewMode] = useState<TeachingMode>("explain");
   const newLanguage = "en"; // English only (ADR-038)
 
@@ -142,7 +145,9 @@ export default function TutorPage() {
         title: newTitle.trim() || "Tutor Session",
         teaching_mode: newMode,
         language_code: newLanguage,
-        subject_id: newSubjectId || null,
+        subject_id: newExamTrack ? null : newSubjectId || null,
+        exam_track: newExamTrack || null,
+        exam_section: newExamTrack && newExamSection ? newExamSection : null,
       });
       setSessions((prev) => [created, ...prev]);
       setActiveSession(created);
@@ -308,6 +313,50 @@ export default function TutorPage() {
                 </div>
                 <div>
                   <label
+                    htmlFor="ai-sess-exam"
+                    className="block text-xs font-medium text-slate-700"
+                  >
+                    Preparing For
+                  </label>
+                  <select
+                    id="ai-sess-exam"
+                    value={newExamTrack}
+                    onChange={(e) => {
+                      setNewExamTrack(asSatActExam(e.target.value) ?? "");
+                      setNewExamSection("");
+                    }}
+                    className="mt-1 w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm"
+                  >
+                    <option value="">School / NEET / JEE (my class)</option>
+                    <option value="SAT">SAT</option>
+                    <option value="ACT">ACT</option>
+                  </select>
+                </div>
+                {newExamTrack ? (
+                  <div>
+                    <label
+                      htmlFor="ai-sess-section"
+                      className="block text-xs font-medium text-slate-700"
+                    >
+                      {newExamTrack} Section
+                    </label>
+                    <select
+                      id="ai-sess-section"
+                      value={newExamSection}
+                      onChange={(e) => setNewExamSection(e.target.value)}
+                      className="mt-1 w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm"
+                    >
+                      <option value="">All {newExamTrack} sections</option>
+                      {SAT_ACT_SUBJECTS[newExamTrack].map((s) => (
+                        <option key={s} value={s}>
+                          {s}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                ) : (
+                <div>
+                  <label
                     htmlFor="ai-sess-subject"
                     className="block text-xs font-medium text-slate-700"
                   >
@@ -327,6 +376,7 @@ export default function TutorPage() {
                     ))}
                   </select>
                 </div>
+                )}
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label
@@ -412,8 +462,19 @@ export default function TutorPage() {
                       {activeSession.title}
                     </h2>
                     <p className="text-xs text-slate-600">
-                      Scope: {activeSession.curriculum_context.board_code ?? "CBSE"} ·{" "}
-                      {activeSession.curriculum_context.subject_name ?? "General STEM"}
+                      {activeSession.curriculum_context.exam_track ? (
+                        <>
+                          Preparing for: {activeSession.curriculum_context.exam_track}
+                          {" · "}
+                          {activeSession.curriculum_context.exam_section ??
+                            `All ${activeSession.curriculum_context.exam_track} sections`}
+                        </>
+                      ) : (
+                        <>
+                          Scope: {activeSession.curriculum_context.board_code ?? "CBSE"} ·{" "}
+                          {activeSession.curriculum_context.subject_name ?? "General STEM"}
+                        </>
+                      )}
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">

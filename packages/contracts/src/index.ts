@@ -637,6 +637,9 @@ export interface AiCurriculumContextOut {
   concept_title: string | null;
   learning_objectives: string[];
   prerequisites: string[];
+  /** SAT/ACT sessions (ADR-040). */
+  exam_track?: "SAT" | "ACT" | null;
+  exam_section?: string | null;
 }
 
 export interface AiSessionOut {
@@ -1319,6 +1322,8 @@ export interface HomeworkSubmissionSummaryOut {
   id: string;
   title: string;
   selected_subject: HomeworkSubjectSelection;
+  /** SAT/ACT the homework was submitted for (ADR-040). */
+  exam_track?: "SAT" | "ACT" | null;
   detected_subject: HomeworkSubjectArea | null;
   subject_confidence: number | null;
   language_code: string;
@@ -1338,6 +1343,8 @@ export interface HomeworkSubmissionDetailOut {
   student_id: string;
   title: string;
   selected_subject: HomeworkSubjectSelection;
+  /** SAT/ACT the homework was submitted for (ADR-040). */
+  exam_track?: "SAT" | "ACT" | null;
   detected_subject: HomeworkSubjectArea | null;
   subject_confidence: number | null;
   language_code: string;

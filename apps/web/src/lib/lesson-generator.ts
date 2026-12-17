@@ -125,9 +125,15 @@ const STAGES = [
 
 export function buildLessonPrompt(r: RobustLessonRequest, feedback: string[] = []): string {
   // English only (ADR-038).
-  const languageRule = `Everything in clear, simple Indian-classroom English.`;
+  const satAct = /\b(SAT|ACT)\b/.test(`${r.targetClass} ${r.curriculum}`);
+  const languageRule = satAct
+    ? `Everything in clear, simple English, with American spelling for SAT/ACT learners.`
+    : `Everything in clear, simple Indian-classroom English.`;
+  const audience = satAct
+    ? "students preparing for the SAT and ACT"
+    : "Indian students (Classes 6–12, CBSE/NCERT, NEET, JEE Main & Advanced)";
 
-  return `You are Nilaa AI's master teacher for Indian students (Classes 6–12, CBSE/NCERT, NEET, JEE Main & Advanced), teaching live at a whiteboard.
+  return `You are Nilaa AI's master teacher for ${audience}, teaching live at a whiteboard.
 
 Teach this lesson:
 - Topic: "${r.topic}"

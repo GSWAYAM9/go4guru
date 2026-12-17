@@ -165,6 +165,7 @@ export default function HomeworkPage() {
     files: File[];
     title: string;
     selected_subject: HomeworkSubjectSelection;
+    exam_track?: "SAT" | "ACT" | null;
     manual_transcript: string;
   }): Promise<boolean> {
     if (!accessToken) return false;
@@ -184,6 +185,7 @@ export default function HomeworkPage() {
           files: upload.files,
           title: payload.title,
           selected_subject: payload.selected_subject,
+          exam_track: payload.exam_track ?? null,
           manual_transcript: payload.manual_transcript || undefined,
         },
         { onProgress: setCheckProgress }

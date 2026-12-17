@@ -715,3 +715,26 @@ Records significant architectural, security, legal, cost, and data decisions wit
   - API: `GET /api/v1/exam-style-practice/summary`, `GET /questions` (no answers in the response) and `POST /questions/{code}/check` (returns the answer and explanation only after the student answers; student-produced responses accept a fraction or decimal within 0.001).
   - Website: `/pyq/sat-act` → "Nilaa AI original practice", labelled "Original practice … not previous-year papers".
 - **Not done:** original Reading & Writing / English / Reading / Science items. These need written passages and a human review step (ADR-014 precedent) and are left for a later batch.
+
+## ADR-040: SAT and ACT as learning tracks in the whiteboard classroom, AI Tutor and Homework AI
+
+- **Date:** 2026-12-17 · **Status:** Accepted (owner request)
+- **Context:** The owner asked that a student preparing for the SAT or ACT can type a topic and start learning, in the whiteboard classroom, the AI Tutor and Homework AI.
+- **Sections used:** the digital SAT has Reading and Writing plus Math, with a calculator allowed on all of Math. The ACT has English, Mathematics and Reading, with Science optional since 2025. Prompts name sections only, never question counts or timings, which change.
+- **Whiteboard classroom:**
+  - A new "SAT/ACT" row offers SAT and ACT chips (difficulty `college_admission_sat` / `college_admission_act`).
+  - The subject list becomes the test's sections: SAT has Mathematics and Reading and Writing; ACT has Mathematics, English, Reading and Science.
+  - Starter topics and the placeholder switch to SAT/ACT topics.
+  - On a SAT/ACT track the chosen section is kept rather than re-guessed from topic keywords (e.g. "history passages" stays Reading and Writing).
+  - The lesson prompt switches audience, uses American spelling, adds test strategy (wording, elimination, traps), requires original examples only, and runs the independent examiner pass (`rigorous`).
+  - `/whiteboard?track=SAT&subject=…&topic=…` opens or starts on that track.
+- **AI Tutor:**
+  - `POST /api/v1/ai/sessions` accepts `exam_track` (`SAT|ACT`) and an optional `exam_section` checked against that test's sections (422 otherwise).
+  - These are stored in the session's existing `curriculum_context_jsonb`, so no migration is needed.
+  - The pedagogical plan replaces the CBSE/JEE framing with SAT/ACT framing, and the prompt starts with "Test Preparation: …".
+  - The tutor page adds "Preparing For" and a section picker, and the session header shows the test.
+- **Homework AI:**
+  - Uploads (multipart and staged) accept `exam_track`. It is stored in `homework_submissions.metadata_jsonb` (no migration) and returned on submission detail and summary.
+  - Both markers (multi-question and single-question) add SAT/ACT framing in place of "CBSE/NCERT level".
+  - The subject list is unchanged. The uploader narrows it per test: SAT has auto, mathematics and english; ACT also has physics and chemistry for Science passages. Biology is not a homework subject, so ACT Science biology passages use auto-detect.
+- **Not done:** RAG grounding for SAT/ACT. The tutor still retrieves only published NCERT chunks, so SAT/ACT answers rely on the model without citations, and the deterministic maths verifier still runs.

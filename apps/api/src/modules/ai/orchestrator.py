@@ -256,6 +256,10 @@ class AIOrchestratorService:
             topic_id=payload.topic_id,
             concept_id=payload.concept_id,
         )
+        if payload.exam_track:
+            # SAT/ACT preparation (ADR-040) is framed by the test, not by a CBSE class.
+            curr_ctx.exam_track = payload.exam_track
+            curr_ctx.exam_section = payload.exam_section
         lang = (payload.language_code or student_ctx.preferred_explanation_language or "en").strip()
 
         sess = AiSession(

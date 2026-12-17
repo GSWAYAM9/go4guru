@@ -78,7 +78,16 @@ def build_pedagogical_plan(
         grade_band = "Classes 6-12 General Foundation (clear progressive scaffolding)"
 
     target = student_ctx.primary_exam_target
-    if target == "jee_main":
+    if curriculum_ctx.exam_track in {"SAT", "ACT"}:
+        # SAT/ACT sessions (ADR-040) override the CBSE class framing.
+        grade_band = "High school, US college admission test level (clear steps, American usage)"
+        section = f", {curriculum_ctx.exam_section} section" if curriculum_ctx.exam_section else ""
+        exam_framing = (
+            f"{curriculum_ctx.exam_track}{section} (skill first, then test-style questions, "
+            "answer-choice elimination, time-saving strategies and common traps; original "
+            "examples only, never quoted official questions)"
+        )
+    elif target == "jee_main":
         exam_framing = (
             "JEE Main (time-efficient algebraic checks, formula dimensional verification)"
         )
@@ -185,7 +194,15 @@ def build_specialized_prompts(
         "\n".join(f"- [chunk_id={c.chunk_id}] ({c.hierarchy_path}): {c.excerpt}" for c in chunks)
         or "(No published embedding-allowed chunks matched this query.)"
     )
+    exam_scope = (
+        f"Test Preparation: {curriculum_ctx.exam_track}"
+        + (f" ({curriculum_ctx.exam_section})" if curriculum_ctx.exam_section else "")
+        + "\n"
+        if curriculum_ctx.exam_track
+        else ""
+    )
     user_prompt = (
+        f"{exam_scope}"
         f"Curriculum Scope: board={curriculum_ctx.board_code}, grade={curriculum_ctx.grade_number}"
         f", subject={curriculum_ctx.subject_name}, chapter={curriculum_ctx.chapter_title}, "
         f"concept={curriculum_ctx.concept_title}\n"

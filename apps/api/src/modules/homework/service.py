@@ -327,6 +327,7 @@ async def _load_submission_detail(
         selected_subject=submission.selected_subject,  # type: ignore[arg-type]
         detected_subject=submission.detected_subject,  # type: ignore[arg-type]
         subject_confidence=submission.subject_confidence,
+        exam_track=_exam_track(submission),  # type: ignore[arg-type]
         language_code=submission.language_code,
         status=submission.status,  # type: ignore[arg-type]
         page_count=submission.page_count,
@@ -444,6 +445,12 @@ _PAGE_EXT = {
 }
 
 
+
+def _exam_track(submission: HomeworkSubmission) -> str | None:
+    """SAT/ACT the homework was submitted for (ADR-040), kept in the submission's metadata."""
+    track = (submission.metadata_jsonb or {}).get("exam_track")
+    return track if track in ("SAT", "ACT") else None
+
 async def _create_submission_records(
     db: AsyncSession,
     *,
@@ -457,6 +464,7 @@ async def _create_submission_records(
     subject_id: UUID | None = None,
     chapter_id: UUID | None = None,
     concept_id: UUID | None = None,
+    exam_track: str | None = None,
 ) -> tuple[HomeworkSubmission, list[HomeworkOcrResult]]:
     """Store files and per-page media privately; create the submission and pending page rows."""
     clean_title = scrub_pii_text(title.strip())[:200] or "Untitled Homework Submission"
@@ -482,6 +490,7 @@ async def _create_submission_records(
             "file_count": len(prepared),
             "flow": "multi_question",
             **({"manual_transcript": manual_clean} if manual_clean else {}),
+            **({"exam_track": exam_track} if exam_track in ("SAT", "ACT") else {}),
         },
     )
     db.add(submission)
@@ -705,6 +714,7 @@ async def _evaluate_and_persist(
         previous_errors=previous_errors,
         dropped_questions=dropped,
         previous_results=previous_results,
+        exam_track=_exam_track(submission),
     )
     draft = multi.draft
 
@@ -806,6 +816,7 @@ async def create_submission_and_evaluate(
     chapter_id: UUID | None = None,
     concept_id: UUID | None = None,
     ai_gateway: AIRouterGateway | None = None,
+    exam_track: str | None = None,
 ) -> HomeworkSubmissionDetailOut:
     """Validate, store, read every page (in parallel) and mark every question in one request."""
     prepared = _validate_uploads(settings, uploaded_files)
@@ -821,6 +832,7 @@ async def create_submission_and_evaluate(
         subject_id=subject_id,
         chapter_id=chapter_id,
         concept_id=concept_id,
+        exam_track=exam_track,
     )
     gateway = ai_gateway or AIRouterGateway(settings)
     pipeline = HomeworkOcrPipeline(settings, ai_gateway=gateway)
@@ -1026,6 +1038,7 @@ async def create_submission_from_uploads(
         selected_subject=payload.selected_subject,
         language_code=payload.language_code,
         manual_transcript=payload.manual_transcript,
+        exam_track=payload.exam_track,
     )
     chunk_keys: list[str] = []
     for session in sessions:
@@ -1189,6 +1202,7 @@ async def list_submissions(
                 selected_subject=sub.selected_subject,  # type: ignore[arg-type]
                 detected_subject=sub.detected_subject,  # type: ignore[arg-type]
                 subject_confidence=sub.subject_confidence,
+                exam_track=_exam_track(sub),  # type: ignore[arg-type]
                 language_code=sub.language_code,
                 status=sub.status,  # type: ignore[arg-type]
                 page_count=sub.page_count,
@@ -1434,6 +1448,7 @@ async def submit_student_retry(
         is_minor=caller.is_minor,
         ai_gateway=ai_gateway,
         previous_errors=previous_errors,
+        exam_track=_exam_track(submission),
     )
 
     # Record progress comparison metadata in verifier_results
@@ -1560,6 +1575,7 @@ async def _retry_multi_question(
         ai_gateway=gateway,
         previous_errors=previous_errors,
         dropped_questions=dropped,
+        exam_track=_exam_track(submission),
     )
     redone = {_label_norm(r["label"]) for r in multi.results}
     kept = [q for q in previous if _label_norm(q.get("label", "")) not in redone]

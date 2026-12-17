@@ -1,3 +1,4 @@
+import { satActExamFromLabels, satActGuideline } from "@/lib/sat-act";
 import {
   isValidWhiteboardAction,
   type WhiteboardAction,
@@ -48,7 +49,7 @@ export function parseGeminiJsonResponse<T>(rawText: string): T {
 export interface LessonGenerationRequest {
   topic: string;
   subject?: string;
-  targetClass?: string; // "Class 6" .. "Class 12" | "NEET" | "JEE Main" | "JEE Advanced"
+  targetClass?: string; // "Class 6" .. "Class 12" | "NEET" | "JEE Main" | "JEE Advanced" | "SAT" | "ACT"
   curriculum?: string; // "CBSE & NCERT" | "NEET UG" | "JEE Main" | "JEE Advanced"
   difficultyLevel?: string; // "easy_foundational" | "intermediate" | "senior_rigor" | "competitive_neet" | "extreme_jee"
   teacherPersona?: string;
@@ -116,7 +117,7 @@ function makeAction(
   return candidate;
 }
 
-const GEMINI_SYSTEM_PROMPT = `You are Nilaa AI Teacher, an elite, interactive STEM & Humanities master tutor for Indian school students (Classes 6-12), CBSE/NCERT curriculum, and competitive exams (NEET, JEE Main, JEE Advanced).
+const GEMINI_SYSTEM_PROMPT = `You are Nilaa AI Teacher, an elite, interactive STEM & Humanities master tutor for Indian school students (Classes 6-12), CBSE/NCERT curriculum, competitive exams (NEET, JEE Main, JEE Advanced), and students preparing for the SAT and ACT.
 You teach like a world-class teacher standing at a whiteboard with an interactive class.
 You output strictly structured JSON adhering to the Nilaa AI Lesson Pipeline:
 Each lesson contains exactly 5 pedagogical stages (chunks):
@@ -140,7 +141,11 @@ export async function generateLessonWithGemini(
   const targetClass = req.targetClass || "Class 10";
   const curriculum = req.curriculum || "CBSE & NCERT";
   const topic = req.topic?.trim() || "Real Numbers";
-  const subject = inferSubjectFromTopic(topic, req.subject || "Mathematics");
+  const satActExam = satActExamFromLabels(targetClass, curriculum);
+  // SAT/ACT sections stay as chosen; topic keywords would otherwise turn them into a science subject.
+  const subject = satActExam
+    ? req.subject || "Mathematics"
+    : inferSubjectFromTopic(topic, req.subject || "Mathematics");
   const language = req.teachingLanguage || "English";
   const proficiency = req.studentProficiency || "intermediate";
   const duration = req.durationMinutes || 30;
@@ -152,7 +157,9 @@ export async function generateLessonWithGemini(
 
   let difficultyGuideline = "";
   const diff = req.difficultyLevel || "intermediate";
-  if (diff === "easy_foundational" || /class\s*[6-8]/i.test(targetClass)) {
+  if (satActExam) {
+    difficultyGuideline = satActGuideline(satActExam, subject);
+  } else if (diff === "easy_foundational" || /class\s*[6-8]/i.test(targetClass)) {
     difficultyGuideline = `DIFFICULTY: FOUNDATIONAL / MIDDLE SCHOOL (Classes 6-8). Keep explanations friendly, intuitive, and everyday-relatable. Use clean numbers, avoid dense jargon, and build confidence through visual analogies.`;
   } else if (diff === "senior_rigor" || /class\s*(11|12)/i.test(targetClass)) {
     difficultyGuideline = `DIFFICULTY: SENIOR SECONDARY / BOARDS (Classes 11-12). Provide formal theoretical rigor, complete derivations, calculus/vector notation where relevant, and board exam standard numericals.`;
@@ -182,6 +189,7 @@ export async function generateLessonWithGemini(
       // Class 11–12 / JEE / NEET: stronger model first + independent examiner pass.
       rigorous:
         ["extreme_jee", "competitive_neet", "senior_rigor"].includes(String(req.difficultyLevel)) ||
+        Boolean(satActExam) ||
         /class\s*1[12]\b|jee|neet|iit/i.test(`${targetClass} ${curriculum}`),
     },
     apiKey,

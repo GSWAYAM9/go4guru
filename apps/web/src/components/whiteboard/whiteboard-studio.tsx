@@ -27,7 +27,8 @@ import {
 import { AIAvatarTeacher, type AvatarTeacherState } from "./ai-avatar-teacher";
 import type { CharacterCue } from "@/lib/elevenlabs-tts-service";
 import { Go4GuruMark } from "./go4guru-mark";
-import { WhiteboardLaunchCard } from "./whiteboard-launch-card";
+import { TARGET_TRACKS, WhiteboardLaunchCard } from "./whiteboard-launch-card";
+import { isSatActTrack } from "@/lib/sat-act";
 import { WhiteboardStage } from "./whiteboard-stage";
 import {
   exportBoardAsSvg,
@@ -63,6 +64,8 @@ export function WhiteboardStudio() {
   const { user } = useAuth();
 
   const initialTopicParam = searchParams.get("topic")?.trim() ?? "";
+  const initialTrackParam = searchParams.get("track")?.trim() ?? "";
+  const initialSubjectParam = searchParams.get("subject")?.trim() ?? "";
   const autostartParam = searchParams.get("autostart") === "1";
 
   const [phase, setPhase] = useState<StudioPhase>("picker");
@@ -594,10 +597,10 @@ export function WhiteboardStudio() {
       }
 
       try {
-        const resolvedSubject = inferSubjectFromTopic(
-          topic,
-          options?.subject || subjects[0] || "Mathematics"
-        );
+        // SAT/ACT sections (e.g. "Reading and Writing") are kept as chosen (ADR-040).
+        const resolvedSubject = isSatActTrack(options?.targetClass)
+          ? options?.subject || "Mathematics"
+          : inferSubjectFromTopic(topic, options?.subject || subjects[0] || "Mathematics");
 
         // The lesson id is created first: it is the reference each step is charged under.
         const lessonSessionId = `wb-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
@@ -778,9 +781,22 @@ export function WhiteboardStudio() {
       void startTopicLesson(initialTopicParam || "Laws of Motion", "guided_ai");
     } else if (initialTopicParam) {
       autostartConsumedRef.current = true;
-      void startTopicLesson(initialTopicParam, "guided_ai");
+      // /whiteboard?topic=…&track=SAT&subject=… starts on that track (ADR-040).
+      const track = TARGET_TRACKS.find((t) => t.id === initialTrackParam);
+      void startTopicLesson(
+        initialTopicParam,
+        "guided_ai",
+        track
+          ? {
+              targetClass: track.label,
+              curriculum: track.curriculum,
+              difficultyLevel: track.difficultyLevel,
+              subject: initialSubjectParam || undefined,
+            }
+          : undefined
+      );
     }
-  }, [autostartParam, initialTopicParam, startTopicLesson]);
+  }, [autostartParam, initialTopicParam, initialTrackParam, initialSubjectParam, startTopicLesson]);
 
   // Session countdown timer
   useEffect(() => {
@@ -1863,6 +1879,8 @@ export function WhiteboardStudio() {
         studentName={studentName}
         initialTopic={initialTopicParam}
         starterTopics={starterChips}
+        initialTrack={initialTrackParam || undefined}
+        initialSubject={initialSubjectParam || undefined}
         activeSession={persistedState.activeSession}
         recentSessions={persistedState.recentSessions}
         onStartTopic={startTopicLesson}

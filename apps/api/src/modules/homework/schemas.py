@@ -27,6 +27,22 @@ HomeworkSubjectSelection = Literal[
     "social_science",
 ]
 
+# SAT/ACT preparation (ADR-040): marked with test framing; the subject list stays the same.
+HomeworkExamTrack = Literal["SAT", "ACT"]
+
+SAT_ACT_MARKING_RULE: dict[str, str] = {
+    "SAT": (
+        "The student is preparing for the digital SAT (Reading and Writing, Math). Mark to that "
+        "standard, use American spelling, and in hints point out the test skill being practised "
+        "and how to eliminate wrong answer choices."
+    ),
+    "ACT": (
+        "The student is preparing for the ACT (English, Math, Reading, optional Science). Mark to "
+        "that standard, use American spelling, and in hints point out the test skill being "
+        "practised and how to eliminate wrong answer choices."
+    ),
+}
+
 HomeworkSubmissionStatus = Literal[
     "uploaded",
     "ocr_processing",
@@ -256,6 +272,7 @@ class HomeworkSubmissionSummaryOut(BaseModel):
     selected_subject: HomeworkSubjectSelection
     detected_subject: HomeworkSubjectArea | None = None
     subject_confidence: float | None = None
+    exam_track: HomeworkExamTrack | None = None
     language_code: str
     status: HomeworkSubmissionStatus
     page_count: int
@@ -275,6 +292,7 @@ class HomeworkSubmissionDetailOut(BaseModel):
     selected_subject: HomeworkSubjectSelection
     detected_subject: HomeworkSubjectArea | None = None
     subject_confidence: float | None = None
+    exam_track: HomeworkExamTrack | None = None
     language_code: str
     status: HomeworkSubmissionStatus
     page_count: int
@@ -337,6 +355,7 @@ class StagedSubmissionRequest(BaseModel):
     upload_ids: list[UUID] = Field(min_length=1, max_length=50)
     title: str = Field(default="Homework Submission", min_length=1, max_length=200)
     selected_subject: HomeworkSubjectSelection = "auto"
+    exam_track: HomeworkExamTrack | None = None
     language_code: EnglishLanguageCode = Field(default="en", min_length=2, max_length=16)
     manual_transcript: str | None = Field(default=None, max_length=20000)
 

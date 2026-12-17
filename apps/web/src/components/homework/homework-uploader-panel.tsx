@@ -12,6 +12,13 @@ import {
   SUBJECT_OPTIONS,
   validateHomeworkFileQueue,
 } from "@/lib/homework-helpers";
+import { asSatActExam, type SatActExam } from "@/lib/sat-act";
+
+/** Subjects Homework AI marks for each test's sections (ADR-040). */
+export const SAT_ACT_HOMEWORK_SUBJECTS: Record<SatActExam, readonly HomeworkSubjectSelection[]> = {
+  SAT: ["auto", "mathematics", "english"],
+  ACT: ["auto", "mathematics", "english", "physics", "chemistry"],
+};
 
 interface HomeworkUploaderPanelProps {
   submitting: boolean;
@@ -19,6 +26,7 @@ interface HomeworkUploaderPanelProps {
     files: File[];
     title: string;
     selected_subject: HomeworkSubjectSelection;
+    exam_track?: SatActExam | null;
     manual_transcript: string;
   }) => Promise<boolean>;
 }
@@ -31,7 +39,11 @@ export function HomeworkUploaderPanel({
   const [title, setTitle] = useState("");
   const [selectedSubject, setSelectedSubject] =
     useState<HomeworkSubjectSelection>("auto");
+  const [examTrack, setExamTrack] = useState<SatActExam | "">("");
   const [files, setFiles] = useState<File[]>([]);
+  const subjectOptions = examTrack
+    ? SUBJECT_OPTIONS.filter((o) => SAT_ACT_HOMEWORK_SUBJECTS[examTrack].includes(o.value))
+    : SUBJECT_OPTIONS;
   const [manualTranscript, setManualTranscript] = useState("");
   const [showTranscriptHelper, setShowTranscriptHelper] = useState(false);
   const [validationErrors, setValidationErrors] = useState<string[]>([]);
@@ -79,6 +91,7 @@ export function HomeworkUploaderPanel({
       files,
       title: title.trim() || "Homework Submission",
       selected_subject: selectedSubject,
+      exam_track: examTrack || null,
       manual_transcript: manualTranscript.trim(),
     });
     if (ok) {
@@ -137,6 +150,31 @@ export function HomeworkUploaderPanel({
 
         <div>
           <label
+            htmlFor="homework-exam"
+            className="block text-xs font-medium text-slate-700"
+          >
+            Preparing for
+          </label>
+          <select
+            id="homework-exam"
+            value={examTrack}
+            onChange={(e) => {
+              const exam = asSatActExam(e.target.value);
+              setExamTrack(exam ?? "");
+              if (exam && !SAT_ACT_HOMEWORK_SUBJECTS[exam].includes(selectedSubject)) {
+                setSelectedSubject("auto");
+              }
+            }}
+            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+          >
+            <option value="">School / NEET / JEE</option>
+            <option value="SAT">SAT</option>
+            <option value="ACT">ACT</option>
+          </select>
+        </div>
+
+        <div>
+          <label
             htmlFor="homework-subject"
             className="block text-xs font-medium text-slate-700"
           >
@@ -150,7 +188,7 @@ export function HomeworkUploaderPanel({
             }
             className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
           >
-            {SUBJECT_OPTIONS.map((opt) => (
+            {subjectOptions.map((opt) => (
               <option key={opt.value} value={opt.value}>
                 {opt.label}
               </option>
