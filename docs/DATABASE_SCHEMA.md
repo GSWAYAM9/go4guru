@@ -127,6 +127,9 @@
   - `credit_lots`: `id`, `user_id`, `source` (`free_signup|free_monthly|plan|topup|grant`), `credits_granted`, `credits_remaining` (0..granted), `expires_at`, `payment_order_id (FK nullable)`.
   - `credit_transactions`: append-only `grant`/`charge` rows: `action`, `ref`, `credits` (signed), `shortfall`, `uses`, `lots_jsonb`; unique `(user_id, kind, action, ref)`.
   - `payment_orders`: Razorpay orders: `product_code`, `billing_cycle`, `amount_paise`, `currency`, unique `provider_order_id`, unique `provider_payment_id`, `status` (`created|paid`), `paid_at`.
+- SAT/ACT practice (ADR-039, migration `0016_official_practice_index`):
+  - `official_practice_items`: `id`, `exam` (`SAT|ACT`), `section`, `domain`, `skill`, `difficulty` (`easy|medium|hard`), `question_format`, `exam_year`, `official_ref`, `source`, `source_label`, `official_url`; unique `(exam, official_ref)`; index on the facets. Metadata only, with no question content. Seeded in the migration (4,556 rows).
+  - `exam_style_questions`: `id`, unique `code`, `exam`, `section`, `domain`, `skill`, `difficulty`, `question_format`, `stem`, `options_jsonb`, `answer_key`, `answer_value`, `answer_kind` (`number|pi`), `explanation`, `template`, `params_jsonb`, `source`, `is_pyq` (check: always false). Seeded at deploy.
 - English only (ADR-038, migration `0015_english_only`, data only): every `user_profiles` language column is `en`; non-English `language_capabilities` rows are kept but disabled (all support flags false, `capability_status = availability_status = disabled`).
 - `analytics_snapshots`, `notifications`, `notification_preferences`, `safety_incidents`, `feature_flags`.
 

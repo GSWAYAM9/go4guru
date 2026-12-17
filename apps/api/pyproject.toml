@@ -68,6 +68,7 @@ ignore = ["S101"]
 # Offline content-generation scripts (ADR-023): template data lines are long and maths text
 # intentionally uses Unicode symbols (−, ×, ², π); random is for question variety, not security.
 "scripts/question_pack/*.py" = ["E501", "RUF001", "RUF002", "RUF003", "E741", "S311", "RUF005", "S608", "B905"]
+"scripts/exam_style/*.py" = ["E501", "RUF001", "RUF002", "RUF003", "S311", "RUF005"]
 
 [tool.mypy]
 python_version = "3.12"

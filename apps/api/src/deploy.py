@@ -4,6 +4,7 @@ Run as: python -m src.deploy
   1. Apply Alembic migrations (src.core.deploy_migrate, advisory-locked).
   2. Seed the published NCERT curriculum skeleton and exam-track syllabus mappings (idempotent).
   3. Seed the chapter question pack (idempotent, ADR-023).
+  4. Seed Nilaa AI's original SAT/ACT-style practice (idempotent, ADR-039).
 Lives outside src.core because seeding uses domain modules' public contracts.
 """
 
@@ -16,7 +17,7 @@ from src.core.database import DatabaseManager
 from src.core.deploy_migrate import main as migrate_main
 from src.modules.assessment.public import seed_exam_syllabi
 from src.modules.curriculum.public import seed_ncert_curriculum
-from src.modules.question_bank.public import seed_question_pack
+from src.modules.question_bank.public import seed_exam_style_questions, seed_question_pack
 
 
 async def seed() -> None:
@@ -41,6 +42,9 @@ async def seed() -> None:
             f"linked to chapter concepts {pack.linked_to_concepts}"
             + (f", unknown chapters {unknown}" if unknown else "")
         )
+        async with db_mgr.session_factory() as db:
+            style = await seed_exam_style_questions(db)
+        print(f"deploy: SAT/ACT-style practice read {style.read}, added {style.inserted}")
     finally:
         await db_mgr.dispose()
 

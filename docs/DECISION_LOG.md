@@ -688,3 +688,30 @@ Records significant architectural, security, legal, cost, and data decisions wit
     - Old saved whiteboard preferences load as English.
 - **Kept:** non-Latin names are still accepted for people (e.g. a guardian's name in Devanagari); only the teaching language changed.
 - **Impact on AGENTS.md §14 (multilingual architecture):** the six-preference model and the capability registry remain in code, restricted to English. Re-adding a language means re-enabling its registry row, adding it to `SUPPORTED_LANGUAGE_CODES` and the web types, and restoring prompts.
+
+## ADR-039: SAT/ACT official-practice index and original SAT/ACT-style practice
+
+- **Date:** 2026-12-17 · **Status:** Accepted (owner approved the scope)
+- **Context:** The owner supplied two spreadsheets (SAT: 4,497 rows; ACT: 459 rows) with full question text, options, answers and explanations, and asked to load them into the PYQ bank.
+- **Why the question text is not loaded:**
+  - College Board states that SAT materials are not available for commercial licence.
+  - ACT practice booklets forbid reproduction without written permission, and the ACT rows point at a secured act.org folder.
+  - AGENTS.md §11 (no unverified PYQs) and §13 (content rights) apply: these are official practice questions, not previous-year papers, and no licence exists.
+- **Decision 1: official-practice index (metadata only).**
+  - Table `official_practice_items` (migration `0016_official_practice_index`), seeded from `question_bank/seed_data/official_practice_index.json`, with 4,556 rows:
+    - SAT: 4,097 rows from the SAT Suite Question Bank, with College Board's 8-character question ID.
+    - ACT 2025–26 practice test: 155 rows.
+    - ACT booklets on ERIC (2007, ED499163; 1996, ED411285): 304 rows.
+  - Each row keeps only exam, section, domain, skill, difficulty, format, year, the publisher's reference and the official link.
+  - 400 SAT rows taken from a third-party Hugging Face copy (AGIEval) were dropped.
+  - No question text, options, answers or explanations are stored. A test enforces this.
+  - API: `GET /api/v1/official-practice/summary` and `/items` (signed-in only).
+  - Website: `/pyq/sat-act` → "Official practice index", with filters, counts and an "Open on official site" link for each item. It is labelled "Official practice", never PYQ.
+- **Decision 2: Nilaa AI original SAT/ACT-style practice.**
+  - `scripts/exam_style/generate.py` builds 345 maths questions from 12 templates: linear equations, systems, linear functions, quadratics, vertex form, exponential change, percentages, rates and ratios, centre statistics, two-way-table probability, right triangles and circles.
+  - Each template is used at three difficulties. SAT questions have 4 options plus some student-produced responses; ACT questions have 5 options.
+  - Answers are computed, not written. `tests/unit/test_exam_style_questions.py` re-derives every answer from the stored parameters with separate formulas and checks that exactly one option matches.
+  - Table `exam_style_questions` (same migration) has a check constraint that `is_pyq = false`. It is seeded at deploy by `seed_exam_style_questions` (idempotent by `code`). Source is `nilaa_original_generated`, owned by Nilaa AI.
+  - API: `GET /api/v1/exam-style-practice/summary`, `GET /questions` (no answers in the response) and `POST /questions/{code}/check` (returns the answer and explanation only after the student answers; student-produced responses accept a fraction or decimal within 0.001).
+  - Website: `/pyq/sat-act` → "Nilaa AI original practice", labelled "Original practice … not previous-year papers".
+- **Not done:** original Reading & Writing / English / Reading / Science items. These need written passages and a human review step (ADR-014 precedent) and are left for a later batch.

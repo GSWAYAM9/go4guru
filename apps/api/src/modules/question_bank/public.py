@@ -18,6 +18,12 @@ from src.modules.question_bank.models import (
     QuestionSolution,
     QuestionVersion,
 )
+from src.modules.question_bank.exam_style import (
+    ExamStyleSeedResult,
+    exam_style_router,
+    seed_exam_style_questions,
+)
+from src.modules.question_bank.official_practice import official_practice_router
 from src.modules.question_bank.pack_seed import PackSeedResult, seed_question_pack
 from src.modules.question_bank.router import imports_router, questions_router
 
@@ -190,6 +196,10 @@ __all__ = [
     "imports_router",
     "list_published_questions_for_practice",
     "list_questions_for_exam_prep",
+    "official_practice_router",
+    "ExamStyleSeedResult",
+    "exam_style_router",
+    "seed_exam_style_questions",
     "questions_router",
     "select_questions_for_assessment",
 ]

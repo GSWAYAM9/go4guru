@@ -259,3 +259,63 @@ class ImportStagingRow(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         ForeignKey("questions.id", ondelete="SET NULL"),
         nullable=True,
     )
+
+
+class OfficialPracticeItem(UUIDPrimaryKeyMixin, TimestampMixin, Base):
+    """Index entry for an official SAT/ACT practice question hosted by its publisher (ADR-039).
+
+    Metadata only: exam, section, skill, difficulty and the publisher's own reference and link.
+    No question text, options, answers or explanations are stored — the publisher hosts those.
+    """
+
+    __tablename__ = "official_practice_items"
+    __table_args__ = (
+        UniqueConstraint("exam", "official_ref", name="uq_official_practice_exam_ref"),
+        Index(
+            "ix_official_practice_facets", "exam", "section", "domain", "skill", "difficulty"
+        ),
+    )
+
+    exam: Mapped[str] = mapped_column(String(16), nullable=False)
+    section: Mapped[str] = mapped_column(String(64), nullable=False)
+    domain: Mapped[str] = mapped_column(String(96), nullable=False)
+    skill: Mapped[str] = mapped_column(String(120), nullable=False)
+    difficulty: Mapped[str] = mapped_column(String(16), nullable=False)
+    question_format: Mapped[str] = mapped_column(String(32), nullable=False)
+    exam_year: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    official_ref: Mapped[str] = mapped_column(String(120), nullable=False)
+    source: Mapped[str] = mapped_column(String(48), nullable=False)
+    source_label: Mapped[str] = mapped_column(String(96), nullable=False)
+    official_url: Mapped[str] = mapped_column(String(300), nullable=False)
+
+
+class ExamStyleQuestion(UUIDPrimaryKeyMixin, TimestampMixin, Base):
+    """Nilaa AI's own SAT/ACT-style practice question (ADR-039).
+
+    Built by code from templates with computed answers (scripts/exam_style/generate.py). Owned by
+    Nilaa AI, never copied from College Board or ACT material, and never a PYQ.
+    """
+
+    __tablename__ = "exam_style_questions"
+    __table_args__ = (
+        UniqueConstraint("code", name="uq_exam_style_questions_code"),
+        Index("ix_exam_style_facets", "exam", "domain", "skill", "difficulty"),
+    )
+
+    code: Mapped[str] = mapped_column(String(40), nullable=False)
+    exam: Mapped[str] = mapped_column(String(16), nullable=False)
+    section: Mapped[str] = mapped_column(String(64), nullable=False)
+    domain: Mapped[str] = mapped_column(String(96), nullable=False)
+    skill: Mapped[str] = mapped_column(String(120), nullable=False)
+    difficulty: Mapped[str] = mapped_column(String(16), nullable=False)
+    question_format: Mapped[str] = mapped_column(String(32), nullable=False)
+    stem: Mapped[str] = mapped_column(Text, nullable=False)
+    options_jsonb: Mapped[list[str] | None] = mapped_column(JSONBVariant, nullable=True)
+    answer_key: Mapped[str | None] = mapped_column(String(1), nullable=True)
+    answer_value: Mapped[str] = mapped_column(String(40), nullable=False)
+    answer_kind: Mapped[str] = mapped_column(String(16), nullable=False)
+    explanation: Mapped[str] = mapped_column(Text, nullable=False)
+    template: Mapped[str] = mapped_column(String(16), nullable=False)
+    params_jsonb: Mapped[dict[str, Any]] = mapped_column(JSONBVariant, nullable=False)
+    source: Mapped[str] = mapped_column(String(48), nullable=False)
+    is_pyq: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)

@@ -56,7 +56,12 @@ from src.modules.learning.public import dashboard_router, learning_router
 from src.modules.mentor.public import mentor_router
 from src.modules.notifications.public import notifications_router
 from src.modules.organization.public import organization_router
-from src.modules.question_bank.public import imports_router, questions_router
+from src.modules.question_bank.public import (
+    exam_style_router,
+    imports_router,
+    official_practice_router,
+    questions_router,
+)
 from src.modules.revision.public import revision_router
 from src.modules.teacher.public import teacher_router
 
@@ -152,6 +157,8 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
     application.include_router(curriculum_router)
     application.include_router(questions_router)
     application.include_router(imports_router)
+    application.include_router(official_practice_router)
+    application.include_router(exam_style_router)
     application.include_router(practice_router)
     application.include_router(quizzes_router)
     application.include_router(assessments_router)

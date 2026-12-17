@@ -66,3 +66,13 @@
 | `/api/whiteboard/playback` | `POST` | Record a whiteboard lesson `start`, `progress`, `pause`, `resume` or `end` (ADR-028). Body: `{ action, sessionId, segmentIndex, segmentProgressMs, remainingSeconds, lesson? }` (`lesson` is required for `start`). The server stamps pause times, never lets `remainingSeconds` increase within a session, and stores the lesson so a reload resumes the same boards. Returns `200 { activeSession }`, `400` for an invalid body, `401` when not signed in, `403` for a cross-origin request, and `409` when the action does not match the saved session. | Signed-in user; own session only |
 
 **Language policy (ADR-038):** Nilaa AI is English-only. Every request field that names a language (`language_code`, `voice_language`, `subtitle_language`, profile and `/api/v1/languages/preferences` fields, `/api/v1/voice/stt`, `/api/v1/languages/*` writes) accepts only `en`. Anything else returns `422` (`LANGUAGE_NOT_SUPPORTED` from the language service, or a validation error from schema checks). `GET /api/v1/languages/capabilities` and `GET /api/v1/voice/capabilities` list English only.
+
+**SAT/ACT practice (ADR-039):** signed-in users only; 401 otherwise.
+
+| Path | Method | Purpose |
+| --- | --- | --- |
+| `/api/v1/official-practice/summary` | `GET` | Counts by exam, section, domain, skill and difficulty, plus the publisher sources with links. Filters: `exam` (`SAT|ACT`), `section`, `domain`, `skill`, `difficulty` (`easy|medium|hard`). Each facet is narrowed by the other filters, not by itself. |
+| `/api/v1/official-practice/items` | `GET` | Paged index items (`limit` 1–200, `offset`): exam, section, domain, skill, difficulty, format, year, `official_ref`, `source_label`, `official_url`. Never question text. |
+| `/api/v1/exam-style-practice/summary` | `GET` | Counts for Nilaa AI original SAT/ACT-style questions (`exam`, `domain`, `skill`, `difficulty` filters), with `label` and `notice`. |
+| `/api/v1/exam-style-practice/questions` | `GET` | Questions without answers (`limit` 1–20, `offset`): `code`, stem, options (4 for SAT, 5 for ACT, or `null` for a student-produced response), `label`, `is_pyq: false`. |
+| `/api/v1/exam-style-practice/questions/{code}/check` | `POST` | Body `{ "answer": "B" }` or `{ "answer": "7/2" }`. Returns `correct`, `answer_key`, `answer_value` and `explanation`. Student-produced responses accept fractions or decimals within 0.001. 404 `QUESTION_NOT_FOUND`. |

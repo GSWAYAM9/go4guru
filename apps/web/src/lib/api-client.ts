@@ -2699,3 +2699,178 @@ export function verifyCheckoutPayment(
     body: JSON.stringify(payment),
   });
 }
+
+// ---------------------------------------------------------------------------
+// Official SAT/ACT practice index (ADR-039). Metadata and publisher links only.
+// ---------------------------------------------------------------------------
+
+export type OfficialPracticeExam = "SAT" | "ACT";
+export type OfficialPracticeDifficulty = "easy" | "medium" | "hard";
+
+export interface OfficialPracticeFilters {
+  exam?: OfficialPracticeExam;
+  section?: string;
+  domain?: string;
+  skill?: string;
+  difficulty?: OfficialPracticeDifficulty;
+}
+
+export interface OfficialPracticeFacet {
+  value: string;
+  count: number;
+}
+
+export interface OfficialPracticeSource {
+  source: string;
+  source_label: string;
+  official_url: string;
+  count: number;
+}
+
+export interface OfficialPracticeSummary {
+  total: number;
+  exams: OfficialPracticeFacet[];
+  sections: OfficialPracticeFacet[];
+  domains: OfficialPracticeFacet[];
+  skills: OfficialPracticeFacet[];
+  difficulties: OfficialPracticeFacet[];
+  sources: OfficialPracticeSource[];
+  notice: string;
+}
+
+export interface OfficialPracticeItem {
+  exam: OfficialPracticeExam;
+  section: string;
+  domain: string;
+  skill: string;
+  difficulty: OfficialPracticeDifficulty;
+  question_format: "multiple_choice" | "grid_in";
+  exam_year: number | null;
+  official_ref: string;
+  source_label: string;
+  official_url: string;
+}
+
+export interface OfficialPracticeItemPage {
+  total: number;
+  limit: number;
+  offset: number;
+  items: OfficialPracticeItem[];
+  notice: string;
+}
+
+function officialPracticeQuery(
+  filters: OfficialPracticeFilters,
+  extra: Record<string, number> = {}
+): string {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(filters)) {
+    if (value) params.set(key, String(value));
+  }
+  for (const [key, value] of Object.entries(extra)) params.set(key, String(value));
+  const qs = params.toString();
+  return qs ? `?${qs}` : "";
+}
+
+export function getOfficialPracticeSummary(
+  token: string | null,
+  filters: OfficialPracticeFilters = {}
+): Promise<OfficialPracticeSummary> {
+  return apiFetch<OfficialPracticeSummary>(
+    `/api/v1/official-practice/summary${officialPracticeQuery(filters)}`,
+    { token }
+  );
+}
+
+export function listOfficialPracticeItems(
+  token: string | null,
+  filters: OfficialPracticeFilters = {},
+  limit = 50,
+  offset = 0
+): Promise<OfficialPracticeItemPage> {
+  return apiFetch<OfficialPracticeItemPage>(
+    `/api/v1/official-practice/items${officialPracticeQuery(filters, { limit, offset })}`,
+    { token }
+  );
+}
+
+// Nilaa AI original SAT/ACT-style practice (ADR-039). Never PYQs; answers come only from /check.
+
+export interface ExamStyleFilters {
+  exam?: OfficialPracticeExam;
+  domain?: string;
+  skill?: string;
+  difficulty?: OfficialPracticeDifficulty;
+}
+
+export interface ExamStyleSummary {
+  total: number;
+  exams: OfficialPracticeFacet[];
+  domains: OfficialPracticeFacet[];
+  skills: OfficialPracticeFacet[];
+  difficulties: OfficialPracticeFacet[];
+  label: string;
+  notice: string;
+}
+
+export interface ExamStyleQuestion {
+  code: string;
+  exam: OfficialPracticeExam;
+  section: string;
+  domain: string;
+  skill: string;
+  difficulty: OfficialPracticeDifficulty;
+  question_format: "multiple_choice" | "grid_in";
+  stem: string;
+  options: string[] | null;
+  answer_unit: "number" | "pi";
+  label: string;
+  is_pyq: false;
+}
+
+export interface ExamStyleQuestionPage {
+  total: number;
+  items: ExamStyleQuestion[];
+  notice: string;
+}
+
+export interface ExamStyleCheckResult {
+  code: string;
+  correct: boolean;
+  answer_key: string | null;
+  answer_value: string;
+  explanation: string;
+}
+
+export function getExamStyleSummary(
+  token: string | null,
+  filters: ExamStyleFilters = {}
+): Promise<ExamStyleSummary> {
+  return apiFetch<ExamStyleSummary>(
+    `/api/v1/exam-style-practice/summary${officialPracticeQuery({ ...filters })}`,
+    { token }
+  );
+}
+
+export function listExamStyleQuestions(
+  token: string | null,
+  filters: ExamStyleFilters = {},
+  limit = 10,
+  offset = 0
+): Promise<ExamStyleQuestionPage> {
+  return apiFetch<ExamStyleQuestionPage>(
+    `/api/v1/exam-style-practice/questions${officialPracticeQuery({ ...filters }, { limit, offset })}`,
+    { token }
+  );
+}
+
+export function checkExamStyleAnswer(
+  token: string | null,
+  code: string,
+  answer: string
+): Promise<ExamStyleCheckResult> {
+  return apiFetch<ExamStyleCheckResult>(
+    `/api/v1/exam-style-practice/questions/${encodeURIComponent(code)}/check`,
+    { method: "POST", token, body: JSON.stringify({ answer }) }
+  );
+}

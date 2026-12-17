@@ -219,6 +219,12 @@ export default function PyqDashboardPage() {
                   CBSE Board PYQs for Class 10 and 12, and NCERT Solutions for Classes 6–12. Not
                   affiliated with CBSE, NCERT or NTA.
                 </p>
+                <Link
+                  href="/pyq/sat-act"
+                  className="inline-flex w-fit items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-bold text-[#0A48CD] hover:border-[#1565E8]"
+                >
+                  SAT &amp; ACT official practice →
+                </Link>
               </div>
 
               {/* Action Buttons */}
