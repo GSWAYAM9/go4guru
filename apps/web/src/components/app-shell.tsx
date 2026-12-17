@@ -143,6 +143,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       { href: "/assessments", label: t("nav.assessments", "Assessments"), description: t("nav.desc.assessments", "Full tests with detailed results") },
       { href: "/exams", label: t("nav.exams", "Exam Prep"), description: t("nav.desc.exams", "NEET, JEE and board mock tests") },
       { href: "/pyq", label: t("nav.pyq", "PYQ & NCERT Bank"), description: t("nav.desc.pyq", "Previous-year and NCERT questions") },
+      { href: "/pyq/sat-act", label: t("nav.satAct", "SAT & ACT Practice"), description: t("nav.desc.satAct", "Official practice links and original SAT/ACT-style drills") },
       { href: "/homework", label: t("nav.homework", "Homework AI"), description: t("nav.desc.homework", "Upload homework for AI feedback") },
     ],
   };

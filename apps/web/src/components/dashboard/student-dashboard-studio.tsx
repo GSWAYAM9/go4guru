@@ -712,6 +712,14 @@ export function StudentDashboardStudio() {
                 >
                   Not preparing for any
                 </button>
+                {activeExams.includes("SAT / ACT") ? (
+                  <Link
+                    href="/pyq/sat-act"
+                    className="rounded-xl border border-[#1D4ED8]/30 bg-[#EEF3FF] px-4 py-2 text-sm font-semibold text-[#0A48CD] transition hover:border-[#1D4ED8] whitespace-nowrap"
+                  >
+                    Open SAT &amp; ACT practice →
+                  </Link>
+                ) : null}
                 {examSaveNotice ? (
                   <span role="status" className="text-xs font-medium text-emerald-700">
                     {examSaveNotice}
@@ -730,6 +738,14 @@ export function StudentDashboardStudio() {
                 </strong>
                 <span aria-hidden="true"> · </span>
                 <span>Teaching in {primaryLanguageTitle}</span>
+                {activeExams.includes("SAT / ACT") ? (
+                  <>
+                    <span aria-hidden="true"> · </span>
+                    <Link href="/pyq/sat-act" className="font-semibold text-[#1D4ED8] hover:underline">
+                      SAT &amp; ACT practice
+                    </Link>
+                  </>
+                ) : null}
               </span>
               <button
                 type="button"
