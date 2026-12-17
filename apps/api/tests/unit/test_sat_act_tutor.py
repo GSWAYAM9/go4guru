@@ -66,3 +66,23 @@ def test_valid_sat_act_sessions(track: str, section: str | None) -> None:
 def test_invalid_sat_act_sessions(payload: dict[str, str]) -> None:
     with pytest.raises(ValidationError):
         AiSessionCreateRequest(title="Prep", **payload)
+
+
+def test_tutor_prompt_is_english_only() -> None:
+    plan = build_pedagogical_plan(
+        intent=INTENT,
+        mode_override=None,
+        student_ctx=AnonymizedStudentContext(grade_number=9),
+        curriculum_ctx=CurriculumContext(),
+    )
+    system, _ = build_specialized_prompts(
+        plan=plan,
+        student_ctx=AnonymizedStudentContext(grade_number=9),
+        curriculum_ctx=CurriculumContext(),
+        chunks=[],
+        history_text="",
+        scrubbed_query="What is acceleration?",
+    )
+    assert "English only" in system
+    assert "never add Hindi" in system
+    assert "bilingual" not in system

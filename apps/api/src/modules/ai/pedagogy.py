@@ -172,8 +172,9 @@ def build_specialized_prompts(
         )
 
     lang_rule = (
-        f"Respond in language '{plan.target_language}' (use bilingual STEM English terms in "
-        "parentheses when helpful), keeping formulas inside $...$ / $$...$$ KaTeX delimiters."
+        "Respond in clear, simple English only (ADR-038): never add Hindi, Tamil or any other "
+        "language, script or translation, even in parentheses. Keep formulas inside $...$ / "
+        "$$...$$ KaTeX delimiters."
     )
 
     system_instruction = (
