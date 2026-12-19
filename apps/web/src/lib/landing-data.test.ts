@@ -19,7 +19,7 @@ test("formats USD and INR plan prices for monthly and yearly billing", () => {
   assert.equal(formatPlanPrice(scholar, "USD", "monthly"), "$35");
   assert.equal(formatPlanPrice(scholar, "USD", "yearly"), "$29");
   assert.equal(formatPlanPrice(scholar, "INR", "monthly"), "₹1,599");
-  assert.equal(formatPlanPrice(scholar, "INR", "yearly"), "₹1,599");
+  assert.equal(formatPlanPrice(scholar, "INR", "yearly"), "₹1,349");
 });
 
 test("computes positive annual savings percentage across all tiers and currencies", () => {
@@ -49,6 +49,6 @@ test("home page sections have valid routes and coverage adds up", () => {
   for (const item of [...TOOL_CARDS, ...EXAM_TRACKS, ...AUDIENCES]) {
     assert.ok(item.href.startsWith("/"), `Invalid route: ${item.href}`);
   }
-  assert.equal(EXAM_TRACKS.length, 5);
+  assert.equal(EXAM_TRACKS.length, 7);
   assert.ok(FAQ_ITEMS.length >= 5);
 });

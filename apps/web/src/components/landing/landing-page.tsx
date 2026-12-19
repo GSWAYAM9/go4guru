@@ -222,9 +222,9 @@ export function LandingPage() {
           <div className="relative mx-auto max-w-6xl space-y-8 px-4 sm:px-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="max-w-2xl space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-cyan-100">Board and entrance exams</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-cyan-100">Board, entrance and admission exams</p>
                 <h2 id="exams-title" className="text-3xl font-extrabold tracking-tight text-balance">
-                  Five exam tracks, each with its own marking scheme.
+                  Seven exam tracks, each with its own format.
                 </h2>
               </div>
               <Link

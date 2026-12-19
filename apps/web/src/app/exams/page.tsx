@@ -439,6 +439,18 @@ export default function ExamPrepPage() {
             onSelectPattern={setSelectedPatternId}
           />
 
+          {/* SAT and ACT live on their own practice page (ADR-039, ADR-040). */}
+          <Link
+            href="/pyq/sat-act"
+            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-violet-200 bg-violet-50 px-4 py-3 text-sm text-violet-900 transition hover:border-violet-400"
+          >
+            <span>
+              <span className="font-bold">SAT &amp; ACT</span> · official practice links and
+              original SAT/ACT-style drills
+            </span>
+            <span className="font-bold">Open SAT &amp; ACT practice →</span>
+          </Link>
+
           {/* Workspace Sub-Navigation Tabs */}
           <div
             role="tablist"

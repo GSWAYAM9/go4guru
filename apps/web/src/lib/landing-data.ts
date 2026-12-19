@@ -214,6 +214,20 @@ export const EXAM_TRACKS: readonly ExamTrack[] = [
     focus: "Speed and accuracy drills with NEET negative marking.",
     href: "/exams",
   },
+  {
+    id: "sat",
+    title: "SAT",
+    papers: "Reading and Writing, Math",
+    focus: "Whiteboard lessons, original maths drills and official practice links.",
+    href: "/pyq/sat-act",
+  },
+  {
+    id: "act",
+    title: "ACT",
+    papers: "English, Math, Reading, Science (optional)",
+    focus: "Whiteboard lessons, original maths drills and official practice links.",
+    href: "/pyq/sat-act",
+  },
 ] as const;
 
 export const AUDIENCES: readonly AudienceColumn[] = [
@@ -394,7 +408,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
     id: "exam-coverage",
     question: "Which classes and exams are covered?",
     answer:
-      "Classes 6 to 12 on the NCERT syllabus: Mathematics, Science and Social Science up to Class 10, and Mathematics, Physics, Chemistry and Biology in Classes 11 and 12. Exam tracks cover CBSE Class 10 and 12 boards, JEE Main, JEE Advanced and NEET UG.",
+      "Classes 6 to 12 on the NCERT syllabus: Mathematics, Science and Social Science up to Class 10, and Mathematics, Physics, Chemistry and Biology in Classes 11 and 12. Exam tracks cover CBSE Class 10 and 12 boards, JEE Main, JEE Advanced and NEET UG, plus the SAT and ACT for students applying to universities abroad.",
   },
   {
     id: "educational-tours",
