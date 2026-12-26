@@ -739,3 +739,11 @@ Records significant architectural, security, legal, cost, and data decisions wit
   - The subject list is unchanged. The uploader narrows it per test: SAT has auto, mathematics and english; ACT also has physics and chemistry for Science passages. Biology is not a homework subject, so ACT Science biology passages use auto-detect.
 - **Not done:** RAG grounding for SAT/ACT. The tutor still retrieves only published NCERT chunks, so SAT/ACT answers rely on the model without citations, and the deterministic maths verifier still runs.
 - **Follow-up (2026-12-17):** the AI Tutor's language rule still asked for "bilingual STEM English terms in parentheses", and live answers added Hindi glosses such as "Acceleration (त्वरण)". The rule now says English only and forbids any other language or script, even in parentheses (`pedagogy.build_specialized_prompts`, covered by a unit test).
+
+## ADR-041: EduConnect welcome video recorded with the Nilaa AI teacher
+
+- **Date:** 2026-12-26 · **Status:** Accepted (owner request)
+- **Decision:** The ADR-037 recorder (`/record-intro`, `POST /api/admin/intro-video`) now holds a small fixed list of scripts: the homepage introduction and the EduConnect welcome. The page offers a script picker. The route takes `scriptId`, defaults to the introduction, returns 400 for unknown ids, and never voices free text.
+- **Pronunciation:** spoken text differs from the caption text only where needed: "Go4Guru" is voiced as "Go for Guru" and "MyTuty" as "My Tuty".
+- **Simli session limits:** raised to 900 s for the session and 180 s idle, for the roughly 80-second script.
+- **Access:** unchanged — admins, or emails in `INTRO_RECORDER_EMAILS` (go4guru project).

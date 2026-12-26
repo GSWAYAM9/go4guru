@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { requireSession } from "@/lib/require-session";
 import { parseUserRoles } from "@/lib/auth-helpers";
 import { synthesizeLessonChunkSpeech } from "@/lib/elevenlabs-tts-service";
-import { INTRO_SCRIPT, canRecordIntro } from "@/lib/intro-video";
+import { canRecordIntro, recordingScript } from "@/lib/intro-video";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -26,6 +26,12 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  const body = (await request.json().catch(() => ({}))) as { scriptId?: unknown };
+  const script = recordingScript(body.scriptId);
+  if (!script) {
+    return NextResponse.json({ error: "Unknown script." }, { status: 400, headers: NO_STORE });
+  }
+
   const simliKey = process.env.SIMLI_API_KEY;
   if (!simliKey || !process.env.ELEVENLABS_API_KEY) {
     return NextResponse.json(
@@ -35,7 +41,7 @@ export async function POST(request: NextRequest) {
   }
 
   const speech = await synthesizeLessonChunkSpeech({
-    text: INTRO_SCRIPT,
+    text: script.spoken,
     voicePersona: "Nilaa AI",
     language: "English",
   });
@@ -50,7 +56,7 @@ export async function POST(request: NextRequest) {
   const tokenRes = await fetch("https://api.simli.ai/compose/token", {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-simli-api-key": simliKey },
-    body: JSON.stringify({ faceId, handleSilence: true, maxSessionLength: 600, maxIdleTime: 120 }),
+    body: JSON.stringify({ faceId, handleSilence: true, maxSessionLength: 900, maxIdleTime: 180 }),
   });
   const token = tokenRes.ok ? ((await tokenRes.json()) as { session_token?: string }) : null;
   if (!token?.session_token) {
@@ -62,7 +68,9 @@ export async function POST(request: NextRequest) {
 
   return NextResponse.json(
     {
-      script: INTRO_SCRIPT,
+      scriptId: script.id,
+      script: script.text,
+      fileName: script.fileName,
       audioUrl: speech.audioUrl,
       durationMs: speech.durationMs,
       wordCues: speech.wordCues,

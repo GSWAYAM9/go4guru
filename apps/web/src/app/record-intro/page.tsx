@@ -2,11 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { decodeAudioDataToSimliChunks } from "@/lib/simli-audio-bridge";
+import { RECORDING_SCRIPTS, type RecordingScriptId } from "@/lib/intro-video";
 
 type Phase = "idle" | "preparing" | "connecting" | "recording" | "done" | "error";
 
 interface IntroAssets {
   script: string;
+  fileName: string;
   audioUrl: string;
   durationMs: number;
   wordCues: Array<{ word: string; startMs: number; endMs: number }>;
@@ -36,6 +38,8 @@ export default function IntroVideoRecorderPage() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [message, setMessage] = useState("Press Record to make the homepage introduction video.");
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  const [scriptId, setScriptId] = useState<RecordingScriptId>("intro");
+  const [fileName, setFileName] = useState("nilaa-intro.webm");
   const clientRef = useRef<{ stop: () => Promise<void> } | null>(null);
 
   useEffect(() => () => void clientRef.current?.stop().catch(() => {}), []);
@@ -45,10 +49,15 @@ export default function IntroVideoRecorderPage() {
     setPhase("preparing");
     setMessage("Generating the voice…");
     try {
-      const res = await fetch("/api/admin/intro-video", { method: "POST" });
+      const res = await fetch("/api/admin/intro-video", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ scriptId }),
+      });
       const body = await res.json();
       if (!res.ok) throw new Error(body.error || `Request failed (${res.status})`);
       const assets = body as IntroAssets;
+      setFileName(assets.fileName);
       const chunks = await decodeAudioDataToSimliChunks(assets.audioUrl);
 
       setPhase("connecting");
@@ -120,18 +129,36 @@ export default function IntroVideoRecorderPage() {
       setPhase("error");
       setMessage(err instanceof Error ? err.message : "Recording failed.");
     }
-  }, []);
+  }, [scriptId]);
 
   const busy = phase === "preparing" || phase === "connecting" || phase === "recording";
 
   return (
     <main className="mx-auto max-w-3xl space-y-6 px-4 py-10">
       <div>
-        <h1 className="text-2xl font-extrabold text-[#0A48CD]">Homepage intro video</h1>
+        <h1 className="text-2xl font-extrabold text-[#0A48CD]">Record a Nilaa AI teacher video</h1>
         <p className="mt-1 text-sm text-slate-600">
-          Records the Nilaa AI teacher speaking the homepage introduction. Admins and allowed emails only.
+          Records the Nilaa AI teacher speaking one of the fixed scripts. Admins and allowed emails only.
         </p>
       </div>
+      <label className="block text-sm font-semibold text-slate-700">
+        Script
+        <select
+          value={scriptId}
+          disabled={busy}
+          onChange={(e) => setScriptId(e.target.value as RecordingScriptId)}
+          className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-normal"
+        >
+          {Object.values(RECORDING_SCRIPTS).map((s) => (
+            <option key={s.id} value={s.id}>
+              {s.title}
+            </option>
+          ))}
+        </select>
+      </label>
+      <p className="rounded-lg bg-slate-50 p-3 text-sm leading-relaxed text-slate-700">
+        {RECORDING_SCRIPTS[scriptId].text}
+      </p>
       <div className="flex items-center gap-3">
         <button
           type="button"
@@ -152,7 +179,7 @@ export default function IntroVideoRecorderPage() {
       {downloadUrl ? (
         <div className="space-y-2">
           <video src={downloadUrl} controls playsInline className="w-full rounded-xl" />
-          <a href={downloadUrl} download="nilaa-intro.webm" className="text-sm font-semibold text-[#1565E8] hover:underline">
+          <a href={downloadUrl} download={fileName} className="text-sm font-semibold text-[#1565E8] hover:underline">
             Download recording
           </a>
         </div>

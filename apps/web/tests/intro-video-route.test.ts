@@ -12,7 +12,7 @@ vi.mock("@/lib/elevenlabs-tts-service", () => ({
 }));
 
 import { POST } from "@/app/api/admin/intro-video/route";
-import { INTRO_SCRIPT, canRecordIntro } from "@/lib/intro-video";
+import { EDUCONNECT_SCRIPT, INTRO_SCRIPT, canRecordIntro, recordingScript } from "@/lib/intro-video";
 
 const req = (body: unknown = {}) =>
   new NextRequest("http://localhost:3000/api/admin/intro-video", {
@@ -70,6 +70,27 @@ describe("POST /api/admin/intro-video", () => {
       expect.objectContaining({ text: INTRO_SCRIPT, voicePersona: "Nilaa AI" })
     );
     expect(res.headers.get("Cache-Control")).toBe("no-store");
+  });
+
+  it("voices the EduConnect welcome when asked by id", async () => {
+    signedInAs("platform_admin");
+    const res = await POST(req({ scriptId: "educonnect" }));
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body).toMatchObject({ scriptId: "educonnect", fileName: "educonnect-welcome.webm" });
+    expect(body.script).toBe(EDUCONNECT_SCRIPT);
+    const spoken = synthesizeLessonChunkSpeech.mock.calls[0][0].text as string;
+    expect(spoken).toContain("built by Nilaa AI and Go for Guru");
+    expect(spoken).toContain("My School and My Tuty");
+    expect(spoken).not.toContain("Go4Guru");
+  });
+
+  it("refuses unknown script ids and never voices free text", async () => {
+    signedInAs("platform_admin");
+    expect((await POST(req({ scriptId: "anything", text: "free text" }))).status).toBe(400);
+    expect(synthesizeLessonChunkSpeech).not.toHaveBeenCalled();
+    expect(recordingScript(undefined)?.id).toBe("intro");
+    expect(recordingScript({})).toBeNull();
   });
 
   it("reports when the voice provider returns no audio", async () => {
