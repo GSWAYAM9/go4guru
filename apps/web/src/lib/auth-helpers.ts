@@ -59,6 +59,11 @@ export const PUBLIC_ROUTE_PATHS = [
   "/reset-password",
   "/verify-email",
   "/auth",
+  // Policy pages must be readable without an account (Razorpay website review, ADR-042).
+  "/contact",
+  "/refund-policy",
+  "/terms",
+  "/privacy",
 ] as const;
 
 export function isProtectedPath(pathname: string): boolean {

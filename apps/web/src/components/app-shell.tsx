@@ -1,6 +1,7 @@
 "use client";
 
 import { StatusBadge } from "@go4guru/ui";
+import { LegalFooterLinks } from "@/components/legal/legal-page";
 import Link from "next/link";
 import { CreditBalanceChip } from "@/components/credits/credit-balance-chip";
 import { usePathname, useRouter } from "next/navigation";
@@ -449,11 +450,14 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <div className="flex-1">{children}</div>
 
-      <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
-        {t(
-          "footer.disclaimer",
-          "Nilaa AI (USA & India) — Independent educational platform; not endorsed by or affiliated with NCERT, CBSE, or NTA."
-        )}
+      <footer className="space-y-2 border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
+        <p>
+          {t(
+            "footer.disclaimer",
+            "Nilaa AI (USA & India) — Independent educational platform; not endorsed by or affiliated with NCERT, CBSE, or NTA."
+          )}
+        </p>
+        <LegalFooterLinks className="justify-center" />
       </footer>
     </div>
   );

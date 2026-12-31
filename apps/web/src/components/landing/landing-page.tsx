@@ -359,7 +359,7 @@ export function LandingPage() {
 
       <footer className="border-t border-slate-200 bg-white pb-10 pt-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
             <div className="space-y-4">
               <Link href="/" className="inline-flex items-center gap-3 whitespace-nowrap">
                 <BrandLogo className="h-11" />
@@ -407,6 +407,15 @@ export function LandingPage() {
                 { href: "/login", label: "Log in" },
                 { href: "/dashboard", label: "Dashboard" },
                 { href: "#faq", label: "FAQ" },
+              ]}
+            />
+            <FooterColumn
+              title="Policies"
+              links={[
+                { href: "/contact", label: "Contact us" },
+                { href: "/refund-policy", label: "Refund & cancellation" },
+                { href: "/terms", label: "Terms & conditions" },
+                { href: "/privacy", label: "Privacy policy" },
               ]}
             />
           </div>

@@ -747,3 +747,15 @@ Records significant architectural, security, legal, cost, and data decisions wit
 - **Pronunciation:** spoken text differs from the caption text only where needed: "Go4Guru" is voiced as "Go for Guru" and "MyTuty" as "My Tuty".
 - **Simli session limits:** raised to 900 s for the session and 180 s idle, for the roughly 80-second script.
 - **Access:** unchanged — admins, or emails in `INTRO_RECORDER_EMAILS` (go4guru project).
+
+## ADR-042: Public policy pages for payments (Razorpay website review)
+
+- **Date:** 2026-12-31 · **Status:** Accepted (owner supplied the entity, email and refund rule)
+- **Context:** Live Razorpay payments failed with "Business – Website Mismatch": teacher.nilaaai.com was not a registered website on the merchant account. Razorpay's website review expects Contact, Cancellation & Refunds, Terms and Privacy pages, and the site had none.
+- **Decision:** Four public pages — `/contact`, `/refund-policy`, `/terms` and `/privacy` — added to `PUBLIC_ROUTE_PATHS`.
+  - Operator: GO4GURU Inc. (USA). Support: go4guru.notes@gmail.com.
+  - Refund rule (owner): no refunds once credits are bought.
+  - Payment-error cases are still refunded or credited: charged with no credits delivered, or charged twice. These are needed for Razorpay and for consumer law.
+  - The privacy page names the processors actually used: Gemini, ElevenLabs, Simli, Razorpay, Vercel and Resend.
+- **Links:** landing footer ("Policies" column), app footer, and the credits page note above plans.
+- **Not legal advice:** the owner should have the texts reviewed by counsel (AGENTS.md §8). No postal address or phone is listed yet; Razorpay may ask for one.

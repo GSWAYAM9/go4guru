@@ -314,7 +314,15 @@ export function CreditsStudio() {
             <p className="text-xs text-slate-500">
               Plans are paid in advance for 1 month or 1 year and do not renew automatically.
               Credits are added every 30 days while the plan is paid. Buying a different plan
-              starts it straight away.
+              starts it straight away. All purchases are final; see our{" "}
+              <Link href="/refund-policy" className="font-semibold text-[#1565E8] hover:underline">
+                refund policy
+              </Link>{" "}
+              and{" "}
+              <Link href="/terms" className="font-semibold text-[#1565E8] hover:underline">
+                terms
+              </Link>
+              .
             </p>
           </section>
 
