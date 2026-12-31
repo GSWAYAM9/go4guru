@@ -3,6 +3,13 @@ import type { ReactNode } from "react";
 
 export const LEGAL_ENTITY = "GO4GURU Inc.";
 export const SUPPORT_EMAIL = "go4guru.notes@gmail.com";
+export const SUPPORT_PHONE = "+91 87542 55117";
+export const SUPPORT_PHONE_HREF = "tel:+918754255117";
+export const INDIA_ADDRESS = [
+  "198, Virudhunagar Main Road",
+  "Aruppukottai 626101",
+  "Tamil Nadu, India",
+] as const;
 export const LEGAL_UPDATED = "31 December 2026";
 
 export const LEGAL_LINKS = [

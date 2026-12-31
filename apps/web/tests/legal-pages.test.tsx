@@ -27,6 +27,15 @@ describe("policy pages", () => {
     expect(screen.getAllByRole("link", { name: "go4guru.notes@gmail.com" }).length).toBeGreaterThan(0);
   });
 
+  it("lists the India address and phone on the contact page", () => {
+    render(<ContactPage />);
+    expect(screen.getByText("198, Virudhunagar Main Road")).toBeTruthy();
+    expect(screen.getByText("Aruppukottai 626101")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "+91 87542 55117" }).getAttribute("href")).toBe(
+      "tel:+918754255117"
+    );
+  });
+
   it("names the operator and support email on every page", () => {
     for (const Page of [ContactPage, TermsPage, PrivacyPage, RefundPolicyPage]) {
       render(<Page />);

@@ -758,4 +758,4 @@ Records significant architectural, security, legal, cost, and data decisions wit
   - Payment-error cases are still refunded or credited: charged with no credits delivered, or charged twice. These are needed for Razorpay and for consumer law.
   - The privacy page names the processors actually used: Gemini, ElevenLabs, Simli, Razorpay, Vercel and Resend.
 - **Links:** landing footer ("Policies" column), app footer, and the credits page note above plans.
-- **Not legal advice:** the owner should have the texts reviewed by counsel (AGENTS.md §8). No postal address or phone is listed yet; Razorpay may ask for one.
+- **Not legal advice:** the owner should have the texts reviewed by counsel (AGENTS.md §8). The Contact page lists the India office address (Aruppukottai, Tamil Nadu) and phone supplied by the owner.

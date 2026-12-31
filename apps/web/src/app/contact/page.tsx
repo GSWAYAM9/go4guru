@@ -1,4 +1,11 @@
-import { LEGAL_ENTITY, LegalPage, SupportEmail } from "@/components/legal/legal-page";
+import {
+  INDIA_ADDRESS,
+  LEGAL_ENTITY,
+  LegalPage,
+  SUPPORT_PHONE,
+  SUPPORT_PHONE_HREF,
+  SupportEmail,
+} from "@/components/legal/legal-page";
 
 export const metadata = { title: "Contact us · Nilaa AI" };
 
@@ -14,6 +21,9 @@ export default function ContactPage() {
           <li>
             Email: <SupportEmail />
           </li>
+          <li>
+            Phone: <a href={SUPPORT_PHONE_HREF}>{SUPPORT_PHONE}</a>
+          </li>
           <li>Website: teacher.nilaaai.com</li>
           <li>We reply within 2 working days (Monday to Friday).</li>
         </ul>
@@ -26,6 +36,17 @@ export default function ContactPage() {
           (it starts with <code>pay_</code> and is in the payment confirmation). See our{" "}
           <a href="/refund-policy">refund and cancellation policy</a>.
         </p>
+      </section>
+      <section>
+        <h2>Address (India office)</h2>
+        <address className="not-italic">
+          {LEGAL_ENTITY}
+          {INDIA_ADDRESS.map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
+          ))}
+        </address>
       </section>
       <section>
         <h2>Business</h2>
